@@ -1,9 +1,10 @@
-<!DOCTYPE html>
+
+    <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>صانع الاختبارات الاحترافي</title>
+    <title>صانع الاختبارات الاحترافي المتكامل</title>
     <link rel="manifest" href="manifest.json">
     
     <!-- مكتبة KaTeX للمعادلات الرياضية -->
@@ -20,17 +21,20 @@
         * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
         body { margin: 0; background: var(--bg-app); color: #1e293b; }
 
-        /* شريط الأدوات العلوي */
+        /* شريط الأدوات */
         .toolbar {
-            background: #fff; padding: 12px 20px; border-bottom: 1px solid var(--border);
-            display: flex; gap: 10px; flex-wrap: wrap; align-items: center; position: sticky; top: 0; z-index: 100;
+            background: #fff; padding: 10px 15px; border-bottom: 1px solid var(--border);
+            display: flex; gap: 8px; flex-wrap: wrap; align-items: center; position: sticky; top: 0; z-index: 100;
         }
         button {
-            background: var(--primary); color: #fff; border: none; padding: 8px 14px;
-            border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 14px;
+            background: var(--primary); color: #fff; border: none; padding: 7px 12px;
+            border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 13px;
         }
         button.secondary { background: #475569; }
+        button.purple { background: #7c3aed; }
+        button.teal { background: #0d9488; }
         button.success { background: #16a34a; }
+        button.danger { background: #dc2626; }
         button:hover { opacity: 0.9; }
 
         /* منطقة العمل والورقة A4 */
@@ -40,241 +44,150 @@
             box-shadow: 0 4px 15px rgba(0,0,0,0.1); position: relative;
         }
 
-        /* ترويسة الاختبار */
+        /* الترويسة والشعار */
         .exam-header {
             display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
             border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 15px;
         }
         .header-box { font-size: 14px; line-height: 1.6; }
         .header-box.left { text-align: left; }
-        .logo-placeholder {
-            width: 70px; height: 70px; border: 1px dashed #64748b; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center; font-size: 12px; cursor: pointer;
+        .logo-box {
+            width: 75px; height: 75px; border: 1px dashed #64748b; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; font-size: 11px;
+            cursor: pointer; overflow: hidden; text-align: center; background: #f8fafc;
         }
+        .logo-box img { width: 100%; height: 100%; object-fit: contain; }
+
         .student-info {
             display: flex; justify-content: space-between; border: 1px solid #000;
             padding: 8px 12px; margin-bottom: 20px; font-weight: bold; font-size: 14px;
         }
 
-        /* تنسيق الأسئلة */
+        /* الأسئلة */
         .questions-container.two-columns { column-count: 2; column-gap: 20px; column-rule: 1px solid #cbd5e1; }
-        .question-block { break-inside: avoid; margin-bottom: 18px; position: relative; padding: 5px; border-radius: 4px; }
+        .question-block { break-inside: avoid; margin-bottom: 18px; position: relative; padding: 6px; border-radius: 4px; }
         .question-block:hover { background: #f8fafc; }
         .q-title { font-weight: bold; margin-bottom: 8px; }
         .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding-right: 15px; }
+        .quran-text {
+            font-family: 'Amiri', 'Traditional Arabic', serif; font-size: 19px;
+            background: #f8fafc; padding: 10px; border-right: 3px solid #0d9488; margin: 8px 0;
+        }
+        .drawn-img { max-width: 100%; height: auto; display: block; margin: 8px auto; border: 1px solid #e2e8f0; }
+
         .delete-btn {
             position: absolute; left: 5px; top: 5px; background: #ef4444; color: white;
             border: none; border-radius: 4px; padding: 2px 6px; font-size: 11px; cursor: pointer; display: none;
         }
         .question-block:hover .delete-btn { display: block; }
 
-        /* إعدادات الطباعة وتصدير PDF */
+        /* النوافذ المنبثقة (الرسم والقرآن) */
+        .modal {
+            display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+            z-index: 200; align-items: center; justify-content: center;
+        }
+        .modal-content {
+            background: #fff; padding: 20px; border-radius: 10px; width: 90%; max-width: 550px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        canvas { border: 1px solid #94a3b8; cursor: crosshair; background: #fff; display: block; margin: 0 auto; }
+        .draw-tools { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; justify-content: center; }
+
         @media print {
             body { background: #fff; }
-            .toolbar, .delete-btn { display: none !important; }
+            .toolbar, .delete-btn, .modal { display: none !important; }
             .workspace { padding: 0; }
             .a4-page { box-shadow: none; width: 100%; padding: 10mm; }
-            [contenteditable] { outline: none; }
+            .logo-box { border: none; background: transparent; }
         }
     </style>
 </head>
 <body>
 
+    <!-- شريط الأدوات الرئيسي -->
     <div class="toolbar">
-        <button onclick="addMCQ()">+ اختيار من متعدد</button>
-        <button onclick="addTrueFalse()">+ صح أو خطأ</button>
-        <button onclick="addEssay()">+ سؤال مقالي</button>
-        <button class="secondary" onclick="toggleColumns()">تبديل الأعمدة (1 / 2)</button>
-        <button class="secondary" onclick="renderMath()">تحديث المعادلات الرياضية</button>
-        <button class="success" onclick="window.print()">طباعة / حفظ PDF</button>
-        <button class="secondary" onclick="clearExam()" style="background:#dc2626">مسح الكل</button>
+        <button onclick="addMCQ()">+ اختيار متعدد</button>
+        <button onclick="addTrueFalse()">+ صح/خطأ</button>
+        <button onclick="addEssay()">+ مقالي</button>
+        <button class="purple" onclick="openModal('drawModal')">🎨 لوحة الرسم والكيمياء</button>
+        <button class="teal" onclick="openModal('quranModal')">📖 إدراج آية قرآنية</button>
+        <button class="secondary" onclick="toggleColumns()">الأعمدة (1 / 2)</button>
+        <button class="secondary" onclick="renderMath()">∑ تحديث المعادلات</button>
+        <button class="success" onclick="window.print()">🖨️ طباعة / PDF</button>
+        <button class="danger" onclick="clearExam()">مسح الكل</button>
     </div>
 
+    <!-- ورقة الاختبار -->
     <div class="workspace">
         <div class="a4-page" id="examPaper">
-            <!-- الترويسة -->
             <div class="exam-header">
-                <div class="header-box" contenteditable="true">
+                <div class="header-box" id="headerRight" contenteditable="true">
                     الجمهورية / الوزارة<br>
                     مديرية التربية والتعليم<br>
                     مدرسة: النموذجية الثانوية
                 </div>
-                <div class="logo-placeholder" onclick="alert('يمكنك استبدال هذا العنصر برفع صورة شعار المدرسة')">الشعار</div>
-                <div class="header-box left" contenteditable="true">
-                    المادة: الرياضيات<br>
+                
+                <!-- رفع الشعار -->
+                <div class="logo-box" id="logoContainer" onclick="document.getElementById('logoInput').click()" title="اضغط لرفع الشعار">
+                    اضغط لرفع<br>الشعار
+                </div>
+                <input type="file" id="logoInput" accept="image/*" style="display:none" onchange="uploadLogo(event)">
+
+                <div class="header-box left" id="headerLeft" contenteditable="true">
+                    المادة: العلوم / الرياضيات<br>
                     الصف: العاشر<br>
                     الزمن: ساعة ونصف
                 </div>
             </div>
 
-            <!-- بيانات الطالب -->
             <div class="student-info" contenteditable="true">
                 <span>اسم الطالب: ........................................</span>
                 <span>الشعبة: ( ..... )</span>
                 <span>الدرجة: ....... / 40</span>
             </div>
 
-            <!-- حاوية الأسئلة -->
             <div class="questions-container" id="questionsList"></div>
         </div>
     </div>
 
-    <script>
-        const questionsList = document.getElementById('questionsList');
+    <!-- نافذة استوديو الرسم والرموز الكيميائية -->
+    <div class="modal" id="drawModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 style="margin:0">استوديو الرسم الهندسي والكيميائي</h3>
+                <button class="danger" onclick="closeModal('drawModal')">إغلاق</button>
+            </div>
+            <div class="draw-tools">
+                <button class="secondary" onclick="setTool('pen')">قلم حر</button>
+                <button class="secondary" onclick="setTool('line')">خط مستقيم</button>
+                <button class="secondary" onclick="setTool('rect')">مستطيل</button>
+                <button class="secondary" onclick="setTool('circle')">دائرة</button>
+                <button class="purple" onclick="drawBenzene()">حلقة بنزين ⬡</button>
+                <button class="danger" onclick="clearCanvas()">مسح اللوحة</button>
+            </div>
+            <canvas id="drawCanvas" width="480" height="260"></canvas>
+            <div style="text-align:center; margin-top:12px;">
+                <button class="success" onclick="insertDrawing()">إدراج الرسم في الورقة</button>
+            </div>
+        </div>
+    </div>
 
-        // تحميل البيانات المحفوظة تلقائياً
-        window.onload = () => {
-            const saved = localStorage.getItem('savedExamHTML');
-            if (saved) questionsList.innerHTML = saved;
-            registerSW();
-        };
+    <!-- نافذة إدراج القرآن الكريم -->
+    <div class="modal" id="quranModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 style="margin:0">مكتبة الآيات القرآنية</h3>
+                <button class="danger" onclick="closeModal('quranModal')">إغلاق</button>
+            </div>
+            <label>اختر السورة أو اكتب النص مباشرة:</label>
+            <select id="surahSelect" onchange="loadSurahSample()" style="width:100%; padding:8px; margin:8px 0;">
+                <option value="">-- اختر سورة جاهزة --</option>
+                <option value="بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ﴿١﴾ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ﴿٢﴾ الرَّحْمَٰنِ الرَّحِيمِ ﴿٣﴾ مَالِكِ يَوْمِ الدِّينِ ﴿٤﴾ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ﴿٥﴾ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ﴿٦﴾ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ ﴿٧﴾">سورة الفاتحة</option>
+                <option value="بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ﴿١﴾ قُلْ هُوَ اللَّهُ أَحَدٌ ﴿١﴾ اللَّهُ الصَّمَدُ ﴿٢﴾ لَمْ يَلِدْ وَلَمْ يُولَدْ ﴿٣﴾ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ ﴿٤﴾">سورة الإخلاص</option>
+                <option value="بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ﴿١﴾ وَالْعَصْرِ ﴿١﴾ إِنَّ الْإِنسَانَ لَفِي خُسْرٍ ﴿٢﴾ إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ ﴿٣﴾">سورة العصر</option>
+            </select>
+            <textarea id="quranInput" rows="4" style="width:100%; padding:8px; font-size:16px;" placeholder="أو الصق الآية القرآنية هنا..."></textarea>
+    
 
-        // حفظ التغييرات تلقائياً
-        function saveState() {
-            localStorage.setItem('savedExamHTML', questionsList.innerHTML);
-        }
-        questionsList.addEventListener('input', saveState);
-
-        function addMCQ() {
-            const qNum = questionsList.children.length + 1;
-            const html = `
-                <div class="question-block">
-                    <button class="delete-btn" onclick="removeQ(this)">حذف</button>
-                    <div class="q-title" contenteditable="true">س${qNum}: اختر الإجابة الصحيحة مما يلي (مثال معادلة: $$x^2 + 5 = 14$$):</div>
-                    <div class="options-grid" contenteditable="true">
-                        <div>أ) الخيار الأول</div>
-                        <div>ب) الخيار الثاني</div>
-                        <div>ج) الخيار الثالث</div>
-                        <div>د) الخيار الرابع</div>
-                    </div>
-                </div>`;
-            questionsList.insertAdjacentHTML('beforeend', html);
-            saveState();
-        }
-
-        function addTrueFalse() {
-            const qNum = questionsList.children.length + 1;
-            const html = `
-                <div class="question-block">
-                    <button class="delete-btn" onclick="removeQ(this)">حذف</button>
-                    <div class="q-title" contenteditable="true">س${qNum}: ضع علامة (✓) أو (✗) أمام العبارات التالية:</div>
-                    <div contenteditable="true" style="padding-right:15px; line-height:1.8;">
-                        1- اكتب العبارة الأولى هنا. ( &nbsp;&nbsp;&nbsp; )<br>
-                        2- اكتب العبارة الثانية هنا. ( &nbsp;&nbsp;&nbsp; )
-                    </div>
-                </div>`;
-            questionsList.insertAdjacentHTML('beforeend', html);
-            saveState();
-        }
-
-        function addEssay() {
-            const qNum = questionsList.children.length + 1;
-            const html = `
-                <div class="question-block">
-                    <button class="delete-btn" onclick="removeQ(this)">حذف</button>
-                    <div class="q-title" contenteditable="true">س${qNum}: أجب عن السؤال التالي مع توضيح خطوات الحل:</div>
-                    <div contenteditable="true" style="height: 60px; border-bottom: 1px dotted #94a3b8;"></div>
-                </div>`;
-            questionsList.insertAdjacentHTML('beforeend', html);
-            saveState();
-        }
-
-        function removeQ(btn) {
-            btn.parentElement.remove();
-            saveState();
-        }
-
-        function toggleColumns() {
-            questionsList.classList.toggle('two-columns');
-            saveState();
-        }
-
-        function renderMath() {
-            if (window.renderMathInElement) {
-                renderMathInElement(document.getElementById('examPaper'), {
-                    delimiters: [
-                        {left: "$$", right: "$$", display: true},
-                        {left: "$", right: "$", display: false}
-                    ]
-                });
-            }
-        }
-
-        function clearExam() {
-            if(confirm('هل أنت متأكد من مسح جميع الأسئلة؟')) {
-                questionsList.innerHTML = '';
-                saveState();
-            }
-        }
-
-        function registerSW() {
-            if ('serviceWorker' in navigator) {
-                navigator.serviceWorker.register('sw.js').catch(() => {});
-            }
-        }
-    </script>
-    function removeQ(btn) { btn.parentElement.remove(); saveState(); }
-function toggleColumns() { questionsList.classList.toggle('two-columns'); saveState(); }
-function clearExam() {
-if(confirm('مسح جميع الأسئلة؟')) { questionsList.innerHTML = ''; saveState(); }
-}
-// تحديث المعادلات الرياضية والكيميائية
-function renderMath() {
-if (window.renderMathInElement) {
-renderMathInElement(document.getElementById('examPaper'), {
-delimiters: [{left: "$$", right: "$$", display: true}, {left: "$", right: "$", display: false}]
-});
-}
-}
-// إدارة النوافذ المنبثقة
-function openModal(id) { document.getElementById(id).style.display = 'flex'; }
-function closeModal(id) { document.getElementById(id).style.display = 'none'; }
-// 3. منطق لوحة الرسم الهندسي والكيميائي
-const canvas = document.getElementById('drawCanvas');
-const ctx = canvas.getContext('2d');
-let drawing = false, tool = 'pen', startX, startY, snapshot;
-function setTool(t) { tool = t; }
-function clearCanvas() { ctx.clearRect(0, 0, canvas.width, canvas.height); }
-canvas.addEventListener('mousedown', (e) => {
-drawing = true;
-startX = e.offsetX; startY = e.offsetY;
-snapshot = ctx.getImageData(0, 0, canvas.width, canvas.height);
-ctx.beginPath(); ctx.moveTo(startX, startY);
-});
-canvas.addEventListener('mousemove', (e) => {
-if (!drawing) return;
-ctx.putImageData(snapshot, 0, 0);
-ctx.lineWidth = 2; ctx.strokeStyle = '#000';
-if (tool === 'pen') {
-ctx.lineTo(e.offsetX, e.offsetY); ctx.stroke();
-snapshot = ctx.getImageData(0, 0, canvas.width, canvas.height);
-} else if (tool === 'line') {
-ctx.beginPath(); ctx.moveTo(startX, startY); ctx.lineTo(e.offsetX, e.offsetY); ctx.stroke();
-} else if (tool === 'rect') {
-ctx.strokeRect(startX, startY, e.offsetX - startX, e.offsetY - startY);
-} else if (tool === 'circle') {
-let r = Math.hypot(e.offsetX - startX, e.offsetY - startY);
-ctx.beginPath(); ctx.arc(startX, startY, r, 0, Math.PI * 2); ctx.stroke();
-}
-});
-canvas.addEventListener('mouseup', () => drawing = false);
-// رسم حلقة بنزين كيميائية جاهزة
-function drawBenzene() {
-const cx = canvas.width / 2, cy = canvas.height / 2, r = 50;
-ctx.lineWidth = 2; ctx.beginPath();
-for (let i = 0; i < 6; i++) {
-let angle = (Math.PI / 3) * i - Math.PI / 2;
-let x = cx + r * Math.cos(angle), y = cy + r * Math.sin(angle);
-i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
-}
-ctx.closePath(); ctx.stroke();
-ctx.beginPath(); ctx.arc(cx, cy, r * 0.6, 0, Math.PI * 2); ctx.stroke();
-}
-function insertDrawing() {
-const imgData = canvas.toDataURL('image/png');
-const qNum = questionsList.children.length + 1;
-questionsList.insertAdjacentHTML('beforeend',  <div class="question-block"> <button class="delete-btn" onclick="removeQ(this)">حذف</button> <div class="q-title" contenteditable="true">س${qNum}: تأمل الشكل التالي ثم أجب:</div> <img src="${imgData}" class="drawn-img"> </div>);
-saveState(); clearCanvas(); closeModal('drawModal');
-}
-</body>
-</html>
+         
