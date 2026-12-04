@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#183b56">
+<title>صانع الامتحانات الذكي - المدرّسة سوليناز زفنكي</title>
+<style>
+:root{--navy:#183b56;--teal:#1c9a91;--bg:#f4f7fa;--ink:#203243;--muted:#718096;--line:#e4eaf0;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{min-height:100vh;display:grid;grid-template-columns:250px 1fr}
+.sidebar{background:var(--navy);color:#fff;padding:25px 17px;display:flex;flex-direction:column;gap:25px}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 8px}.brand-icon{width:43px;height:43px;border-radius:13px;background:#fff;color:var(--navy);display:grid;place-items:center;font-size:23px}
+.brand strong{font-size:17px;display:block}.brand small{color:#c6d6e2;font-size:11px}
+.nav-label{color:#a9bfce;font-size:11px;padding:0 12px;margin-bottom:-13px}
+.nav{display:grid;gap:7px}.nav button{border:0;background:transparent;color:#dce7ee;text-align:right;padding:13px 14px;border-radius:10px;font-size:14px}
+.nav button.active,.nav button:hover{background:#ffffff1b;color:#fff}.nav .ico{display:inline-block;width:28px}
+.sidebar-note{margin-top:auto;background:#ffffff12;border:1px solid #ffffff20;border-radius:13px;padding:14px;font-size:12px;line-height:1.8;color:#dce7ee}
+.main{min-width:0}.topbar{height:74px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px}
+.topbar small{color:var(--muted)}.avatar{width:38px;height:38px;border-radius:50%;background:#e2f2f1;color:#147d76;display:grid;place-items:center;font-weight:bold}
+.content{max-width:1200px;margin:auto;padding:30px 34px 50px}.welcome{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}
+h1{font-size:25px;margin:0 0 8px}.welcome p{margin:0;color:var(--muted);font-size:14px}
+.primary{border:0;background:var(--teal);color:white;padding:12px 19px;border-radius:10px;font-weight:bold;box-shadow:0 5px 13px #1c9a9128}
+.primary:hover{background:#167f78}.secondary{border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 15px;border-radius:9px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:25px}.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:19px;display:flex;justify-content:space-between;align-items:center}
+.stat small{color:var(--muted)}.stat strong{font-size:27px;display:block;margin-top:8px}.stat-icon{width:45px;height:45px;border-radius:12px;background:#e8f5f4;color:var(--teal);display:grid;place-items:center;font-size:21px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:22px;margin-bottom:20px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.panel h2{font-size:17px;margin:0}.muted{color:var(--muted);font-size:13px}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.quick button{background:#f8fbfc;border:1px solid var(--line);border-radius:12px;padding:17px;text-align:right;color:var(--ink)}.quick button:hover{border-color:var(--teal);background:#f1fbfa}.quick b{display:block;margin:8px 0 5px}.quick span{color:var(--muted);font-size:12px}.quick .qico{font-size:22px}
+table{width:100%;border-collapse:collapse;text-align:right}th,td{padding:13px 10px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-weight:normal}tbody tr:last-child td{border-bottom:0}.empty{text-align:center;color:var(--muted);padding:28px}
+.view{display:none}.view.active{display:block}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.field{display:grid;gap:7px}.field label{font-size:13px;font-weight:bold}.field input,.field select,.field textarea{width:100%;border:1px solid #dce4eb;border-radius:9px;padding:11px;background:#fff;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px #1c9a9115}
+.full{grid-column:1/-1}.section-title{font-size:16px;margin:4px 0 16px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.question-card{border:1px solid var(--line);border-radius:12px;padding:16px;margin:13px 0;background:#fcfdfd}.question-top{display:flex;justify-content:space-between;gap:10px}.question-card textarea{width:100%;min-height:75px;border:1px solid #dce4eb;border-radius:8px;padding:10px;margin:12px 0}.options{display:grid;grid-template-columns:1fr 1fr;gap:8px}.options input{width:100%;padding:9px;border:1px solid #dce4eb;border-radius:8px}.correct{display:flex;align-items:center;gap:8px;font-size:12px;margin-top:12px;color:#267b61}
+.pill{font-size:11px;background:#eaf6f5;color:#187e77;border-radius:30px;padding:5px 9px}
+.exam-actions button{margin-left:5px}.danger{color:#b84b4b}
+.notice{background:#eff8f7;border:1px solid #d5efec;color:#226d68;padding:12px 14px;border-radius:10px;font-size:13px;line-height:1.7;margin-bottom:15px}
+@media(max-width:800px){.app{grid-template-columns:1fr}.sidebar{padding:12px 14px;gap:12px}.brand{padding:0}.nav-label,.sidebar-note{display:none}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:10px}.topbar{height:60px;padding:0 17px}.content{padding:22px 15px}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:22px}.stat-icon{display:none}.quick{grid-template-columns:1fr}.welcome{align-items:flex-start;flex-direction:column}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.panel{padding:16px}table{min-width:520px}.table-wrap{overflow:auto}}
+@media print{.sidebar,.topbar,.no-print{display:none!important}.app{display:block}.content{padding:0}.view{display:none!important}#printArea{display:block!important}}
+</style>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#183b56">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="brand-icon">✎</div><div><strong>صانع الامتحانات الذكي</strong><small>المدرّسة سوليناز زفنكي</small></div></div>
+ <div class="nav-label">القائمة الرئيسية</div>
+ <nav class="nav">
+  <button class="active" data-view="home"><span class="ico">▦</span> لوحة التحكم</button>
+  <button data-view="create"><span class="ico">＋</span> إنشاء امتحان</button>
+  <button data-view="bank"><span class="ico">▤</span> بنك الأسئلة</button>
+  <button data-view="archive"><span class="ico">▣</span> الامتحانات المحفوظة</button>
+ </nav>
+ <div class="sidebar-note">ابدئي بإنشاء امتحان جديد، ثم أضيفي الأسئلة وحددي الدرجات. يمكنك حفظه أو طباعته أو معاينته إلكترونياً.</div>
+</aside>
+<main class="main">
+ <header class="topbar"><div><strong id="topTitle">لوحة التحكم</strong><br><small>المدرّسة سوليناز زفنكي</small></div><div class="avatar">س</div></header>
+ <div class="content">
+  <section class="view active" id="home">
+   <div class="welcome"><div><h1>مرحباً بكِ في صانع الامتحانات الذكي</h1><p>ثانوية القادسية بالقامشلي · المعلوماتية · الصف الثاني الثانوي</p></div><button class="primary" onclick="showView('create')">＋ إنشاء امتحان جديد</button></div>
+   <div class="stats">
+    <div class="stat"><div><small>إجمالي الامتحانات</small><strong id="statExams">0</strong></div><div class="stat-icon">▤</div></div>
+    <div class="stat"><div><small>إجمالي الأسئلة المحفوظة</small><strong id="statQuestions">0</strong></div><div class="stat-icon">☷</div></div>
+    <div class="stat"><div><small>آخر امتحان</small><strong id="statLast" style="font-size:16px">—</strong></div><div class="stat-icon">◷</div></div>
+   </div>
+   <div class="panel"><div class="panel-head"><h2>ابدئي من هنا</h2><span class="muted">اختصارات سريعة</span></div>
+    <div class="quick">
+     <button onclick="showView('create')"><div class="qico">📝</div><b>إنشاء امتحان ورقي</b><span>إعداد امتحان قابل للطباعة</span></button>
+     <button onclick="showView('create')"><div class="qico">💻</div><b>إنشاء اختبار إلكتروني</b><span>اختبار مع تصحيح تلقائي للأسئلة الموضوعية</span></button>
+     <button onclick="showView('bank')"><div class="qico">📚</div><b>إدارة بنك الأسئلة</b><span>تنظيم الأسئلة حسب المادة والصف</span></button>
+    </div>
+   </div>
+   <div class="panel"><div class="panel-head"><h2>أحدث الامتحانات</h2><button class="secondary" onclick="showView('archive')">عرض الأرشيف</button></div><div id="recentTable"></div></div>
+  </section>
+  <section class="view" id="create">
+   <div class="welcome"><div><h1>إنشاء امتحان جديد</h1><p>أدخلي بيانات الامتحان ثم أضيفي الأسئلة.</p></div><span class="pill">المرحلة الثانوية</span></div>
+   <div class="notice">يمكنك إعداد نسخة ورقية للطباعة أو معاينة الاختبار إلكترونياً. في هذه النسخة الأولية تُحفظ البيانات على الجهاز نفسه.</div>
+   <div class="panel">
+    <h2 class="section-title">ترويسة المدرسة والجهة التعليمية</h2>
+    <div class="form-grid">
+     <div class="field"><label>اسم الدولة</label><input id="countryName" value="الجمهورية العربية السورية"></div>
+     <div class="field"><label>الوزارة</label><input id="ministryName" value="وزارة التربية"></div>
+     <div class="field"><label>المحافظة / المديرية</label><input id="directorate" value="مديرية التربية في محافظة الحسكة"></div>
+     <div class="field"><label>اسم المدرسة</label><input id="schoolName" value="ثانوية القادسية بالقامشلي"></div>
+     <div class="field"><label>اسم المدرّس / المدرّسة</label><input id="teacherName" value="المدرّسة سوليناز زفنكي"></div>
+    </div>
+   </div>
+   <div class="panel">
+    <h2 class="section-title">بيانات الامتحان</h2>
+    <div class="form-grid">
+     <div class="field"><label>اسم الامتحان</label><input id="examName" placeholder="مثال: امتحان الفصل الأول"></div>
+     <div class="field"><label>المادة</label><select id="subject"><option value="">اختاري المادة</option><option selected>المعلوماتية</option><option>الرياضيات</option><option>اللغة العربية</option><option>اللغة الإنكليزية</option><option>الفيزياء</option><option>الكيمياء</option><option>علم الأحياء</option><option>التاريخ</option><option>الجغرافيا</option><option>المعلوماتية</option><option>أخرى</option></select></div>
+     <div class="field"><label>الصف</label><select id="grade"><option>الأول الثانوي</option><option selected>الثاني الثانوي</option><option>الثالث الثانوي</option></select></div>
+     <div class="field"><label>الفصل الدراسي</label><select id="term"><option>الفصل الأول</option><option>الفصل الثاني</option><option>الفصل الثالث</option></select></div>
+     <div class="field"><label>مدة الامتحان (بالدقائق)</label><input id="duration" type="number" min="1" value="60"></div>
+     <div class="field"><label>العلامة الكلية</label><input id="totalMark" type="number" min="1" value="100"></div>
+     <div class="field full"><label>تعليمات للطلاب</label><textarea id="instructions" rows="2" placeholder="اقرأ الأسئلة جيداً وأجب عن جميع الفقرات..."></textarea></div>
+    </div>
+   </div>
+   <div class="panel">
+    <div class="panel-head"><h2>أسئلة الامتحان</h2><span class="muted" id="qCount">0 سؤال</span></div>
+    <div id="questions"></div>
+    <div class="actions no-print"><button class="secondary" onclick="addQuestion('mcq')">＋ اختيار من متعدد</button><button class="secondary" onclick="addQuestion('tf')">＋ صح أو خطأ</button><button class="secondary" onclick="addQuestion('essay')">＋ سؤال مقالي</button></div>
+    <div class="actions no-print"><button class="primary" onclick="saveExam()">حفظ الامتحان</button><button class="secondary" onclick="previewExam()">معاينة إلكترونية</button><button class="secondary" onclick="printExam()">طباعة / PDF</button></div>
+   </div>
+  </section>
+  <section class="view" id="bank">
+   <div class="welcome"><div><h1>بنك الأسئلة</h1><p>ستظهر هنا الأسئلة التي تحفظينها لإعادة استخدامها لاحقاً.</p></div></div>
+   <div class="panel"><div class="empty">بنك الأسئلة قيد التطوير. يمكنك حالياً حفظ الامتحانات كاملة في الأرشيف.</div></div>
+  </section>
+  <section class="view" id="archive">
+   <div class="welcome"><div><h1>الامتحانات المحفوظة</h1><p>استعرضي الامتحانات التي أنشأتها على هذا الجهاز.</p></div><button class="primary" onclick="showView('create')">＋ امتحان جديد</button></div>
+   <div class="panel"><div id="archiveTable"></div></div>
+  </section>
+  <section id="printArea" style="display:none"></section>
+ </div>
+</main>
+</div>
+<div id="modal" style="display:none;position:fixed;inset:0;background:#102536aa;z-index:5;padding:18px;overflow:auto">
+ <div style="background:white;max-width:760px;margin:25px auto;border-radius:15px;padding:22px">
+  <div class="panel-head"><h2 id="modalTitle">معاينة الامتحان</h2><button class="secondary" onclick="closeModal()">إغلاق ✕</button></div>
+  <div id="modalBody"></div>
+ </div>
+</div>
+<script>
+let questions=[], exams=JSON.parse(localStorage.getItem('smartExamArchive')||'[]');
+const $=id=>document.getElementById(id);
+function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));$('topTitle').textContent=({home:'لوحة التحكم',create:'إنشاء امتحان',bank:'بنك الأسئلة',archive:'الامتحانات المحفوظة'})[id];if(id==='archive')renderArchive();if(id==='home')renderHome();window.scrollTo(0,0)}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+function addQuestion(type){let q={type,text:'',mark:1,options:type==='mcq'?['','','','']:[],correct:0};questions.push(q);renderQuestions()}
+function renderQuestions(){ $('qCount').textContent=questions.length+' سؤال';$('questions').innerHTML=questions.map((q,i)=>`<div class="question-card"><div class="question-top"><strong>السؤال ${i+1} <span class="pill">${q.type==='mcq'?'اختيار من متعدد':q.type==='tf'?'صح أو خطأ':'مقالي'}</span></strong><button class="secondary danger" onclick="removeQuestion(${i})">حذف</button></div><textarea placeholder="اكتبي نص السؤال هنا..." oninput="questions[${i}].text=this.value">${esc(q.text)}</textarea><div class="field" style="max-width:180px"><label>العلامة</label><input type="number" min="0" value="${q.mark}" onchange="questions[${i}].mark=Number(this.value)"></div>${q.type==='mcq'?`<div class="options">${q.options.map((o,j)=>`<input placeholder="الخيار ${j+1}" value="${esc(o)}" oninput="questions[${i}].options[${j}]=this.value">`).join('')}</div><label class="correct"><input type="number" min="1" max="4" value="${q.correct+1}" style="width:55px" onchange="questions[${i}].correct=Math.max(0,Math.min(3,Number(this.value)-1))"> رقم الإجابة الصحيحة (1–4)</label>`:''}${q.type==='tf'?`<label class="correct">الإجابة الصحيحة: <select onchange="questions[${i}].correct=this.value==='true'"><option value="true" ${q.correct===true?'selected':''}>صح</option><option value="false" ${q.correct===false?'selected':''}>خطأ</option></select></label>`:''}</div>`).join('')}
+function removeQuestion(i){questions.splice(i,1);renderQuestions()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function collect(){return {id:Date.now(),country:$('countryName').value,ministry:$('ministryName').value,directorate:$('directorate').value,school:$('schoolName').value,teacher:$('teacherName').value,name:$('examName').value.trim()||'امتحان دون عنوان',subject:$('subject').value,grade:$('grade').value,term:$('term').value,duration:$('duration').value,totalMark:$('totalMark').value,instructions:$('instructions').value,questions:JSON.parse(JSON.stringify(questions)),date:new Date().toLocaleDateString('ar')}}
+function saveExam(){if(!questions.length){alert('أضيفي سؤالاً واحداً على الأقل قبل الحفظ.');return}let e=collect();exams.unshift(e);localStorage.setItem('smartExamArchive',JSON.stringify(exams));alert('تم حفظ الامتحان بنجاح على هذا الجهاز.');renderHome();showView('archive')}
+function renderHome(){$('statExams').textContent=exams.length;$('statQuestions').textContent=exams.reduce((n,e)=>n+e.questions.length,0);$('statLast').textContent=exams[0]?.date||'—';$('recentTable').innerHTML=tableHTML(exams.slice(0,5))}
+function tableHTML(list){if(!list.length)return '<div class="empty">لا توجد امتحانات محفوظة بعد. ابدئي بإنشاء امتحانك الأول.</div>';return `<div class="table-wrap"><table><thead><tr><th>اسم الامتحان</th><th>المادة</th><th>الصف</th><th>عدد الأسئلة</th><th>التاريخ</th><th>إجراء</th></tr></thead><tbody>${list.map(e=>`<tr><td><b>${esc(e.name)}</b></td><td>${esc(e.subject||'—')}</td><td>${esc(e.grade)}</td><td>${e.questions.length}</td><td>${esc(e.date)}</td><td class="exam-actions"><button class="secondary" onclick="openExam(${e.id})">عرض</button><button class="secondary danger" onclick="deleteExam(${e.id})">حذف</button></td></tr>`).join('')}</tbody></table></div>`}
+function renderArchive(){$('archiveTable').innerHTML=tableHTML(exams)}
+function deleteExam(id){if(confirm('هل تريدين حذف هذا الامتحان؟')){exams=exams.filter(e=>e.id!==id);localStorage.setItem('smartExamArchive',JSON.stringify(exams));renderArchive();renderHome()}}
+function openExam(id){let e=exams.find(x=>x.id===id);if(!e)return;showModal(e,false)}
+function previewExam(){if(!questions.length){alert('أضيفي أسئلة أولاً لمعاينة الامتحان.');return}showModal(collect(),true)}
+function showModal(e,interactive){$('modalTitle').textContent=interactive?'معاينة إلكترونية':'تفاصيل الامتحان';$('modalBody').innerHTML=examMarkup(e,interactive);$('modal').style.display='block'}
+function closeModal(){$('modal').style.display='none'}
+function examMarkup(e,interactive){let out='<div style="border:1px solid #333;padding:13px;margin-bottom:18px;color:#111"><div style="text-align:center"><b>'+esc(e.country||'')+'</b><br>'+esc(e.ministry||'')+'<br>'+esc(e.directorate||'')+'<br><b>'+esc(e.school||'')+'</b><br>'+esc(e.teacher||'')+'</div><hr><h2 style="text-align:center">'+esc(e.name)+'</h2><p style="text-align:center">'+esc(e.subject||'')+' — '+esc(e.grade)+' — '+esc(e.term)+'</p><p>المدة: '+esc(e.duration)+' دقيقة | العلامة الكلية: '+esc(e.totalMark)+' | التاريخ: '+esc(e.date||'')+'</p><p>اسم الطالب: .............................................. الشعبة: ................</p></div><p>'+esc(e.instructions||'')+'</p>';e.questions.forEach((q,i)=>{out+='<div style="padding:13px 0;border-bottom:1px solid #bbb;color:#111"><b>'+(i+1)+'. '+esc(q.text)+'</b> <small>('+esc(q.mark)+' علامة)</small>';if(q.type==='mcq'){q.options.forEach((o,j)=>{out+='<label style="display:block;margin:9px 0"><input type="'+(interactive?'radio':'checkbox')+'" name="q'+i+'" value="'+j+'"> '+esc(o||'—')+'</label>'})}else if(q.type==='tf'){out+='<label style="display:block;margin:8px 0"><input type="radio" name="q'+i+'" value="true"> صح</label><label><input type="radio" name="q'+i+'" value="false"> خطأ</label>'}else{out+='<textarea style="width:100%;min-height:75px;margin-top:10px;border:1px solid #999;border-radius:7px"></textarea>'}out+='</div>'});out+='<div style="display:flex;justify-content:space-between;margin-top:28px;color:#111"><span>العلامة: .......... / '+esc(e.totalMark)+'</span><span>توقيع المدرّسة: ........................</span></div>';if(interactive)out+='<button class="primary" style="margin-top:16px" onclick="gradePreview()">إنهاء الاختبار وتصحيح الإجابات</button><div id="gradeResult"></div>';return out}
+function gradePreview(){let e=collect(),score=0,possible=0;e.questions.forEach((q,i)=>{possible+=Number(q.mark)||0;if(q.type==='mcq'){let a=document.querySelector('input[name="q'+i+'"]:checked');if(a&&Number(a.value)===Number(q.correct))score+=Number(q.mark)||0}else if(q.type==='tf'){let a=document.querySelector('input[name="q'+i+'"]:checked');if(a&&String(a.value)===String(q.correct))score+=Number(q.mark)||0}});$('gradeResult').innerHTML='<div class="notice" style="margin-top:15px">علامتك في الأسئلة الموضوعية: <b>'+score+'</b> من <b>'+possible+'</b>. الأسئلة المقالية تحتاج إلى تصحيح يدوي.</div>'}
+renderQuestions();renderHome();
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+</script>
+</body></html>
