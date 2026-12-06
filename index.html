@@ -1,193 +1,227 @@
 
-    <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>صانع الاختبارات الاحترافي المتكامل</title>
-    <link rel="manifest" href="manifest.json">
-    
-    <!-- مكتبة KaTeX للمعادلات الرياضية -->
-    <link rel="stylesheet" href="https://jsdelivr.net">
-    <script defer src="https://jsdelivr.net"></script>
-    <script defer src="https://jsdelivr.net"></script>
-
-    <style>
-        :root {
-            --primary: #2563eb;
-            --bg-app: #f1f5f9;
-            --border: #cbd5e1;
-        }
-        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
-        body { margin: 0; background: var(--bg-app); color: #1e293b; }
-
-        /* شريط الأدوات */
-        .toolbar {
-            background: #fff; padding: 10px 15px; border-bottom: 1px solid var(--border);
-            display: flex; gap: 8px; flex-wrap: wrap; align-items: center; position: sticky; top: 0; z-index: 100;
-        }
-        button {
-            background: var(--primary); color: #fff; border: none; padding: 7px 12px;
-            border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 13px;
-        }
-        button.secondary { background: #475569; }
-        button.purple { background: #7c3aed; }
-        button.teal { background: #0d9488; }
-        button.success { background: #16a34a; }
-        button.danger { background: #dc2626; }
-        button:hover { opacity: 0.9; }
-
-        /* منطقة العمل والورقة A4 */
-        .workspace { padding: 20px; display: flex; justify-content: center; overflow-x: auto; }
-        .a4-page {
-            width: 210mm; min-height: 297mm; background: #fff; padding: 15mm;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1); position: relative;
-        }
-
-        /* الترويسة والشعار */
-        .exam-header {
-            display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
-            border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 15px;
-        }
-        .header-box { font-size: 14px; line-height: 1.6; }
-        .header-box.left { text-align: left; }
-        .logo-box {
-            width: 75px; height: 75px; border: 1px dashed #64748b; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center; font-size: 11px;
-            cursor: pointer; overflow: hidden; text-align: center; background: #f8fafc;
-        }
-        .logo-box img { width: 100%; height: 100%; object-fit: contain; }
-
-        .student-info {
-            display: flex; justify-content: space-between; border: 1px solid #000;
-            padding: 8px 12px; margin-bottom: 20px; font-weight: bold; font-size: 14px;
-        }
-
-        /* الأسئلة */
-        .questions-container.two-columns { column-count: 2; column-gap: 20px; column-rule: 1px solid #cbd5e1; }
-        .question-block { break-inside: avoid; margin-bottom: 18px; position: relative; padding: 6px; border-radius: 4px; }
-        .question-block:hover { background: #f8fafc; }
-        .q-title { font-weight: bold; margin-bottom: 8px; }
-        .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding-right: 15px; }
-        .quran-text {
-            font-family: 'Amiri', 'Traditional Arabic', serif; font-size: 19px;
-            background: #f8fafc; padding: 10px; border-right: 3px solid #0d9488; margin: 8px 0;
-        }
-        .drawn-img { max-width: 100%; height: auto; display: block; margin: 8px auto; border: 1px solid #e2e8f0; }
-
-        .delete-btn {
-            position: absolute; left: 5px; top: 5px; background: #ef4444; color: white;
-            border: none; border-radius: 4px; padding: 2px 6px; font-size: 11px; cursor: pointer; display: none;
-        }
-        .question-block:hover .delete-btn { display: block; }
-
-        /* النوافذ المنبثقة (الرسم والقرآن) */
-        .modal {
-            display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6);
-            z-index: 200; align-items: center; justify-content: center;
-        }
-        .modal-content {
-            background: #fff; padding: 20px; border-radius: 10px; width: 90%; max-width: 550px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-        }
-        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
-        canvas { border: 1px solid #94a3b8; cursor: crosshair; background: #fff; display: block; margin: 0 auto; }
-        .draw-tools { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; justify-content: center; }
-
-        @media print {
-            body { background: #fff; }
-            .toolbar, .delete-btn, .modal { display: none !important; }
-            .workspace { padding: 0; }
-            .a4-page { box-shadow: none; width: 100%; padding: 10mm; }
-            .logo-box { border: none; background: transparent; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منصة المعلوماتية - الصف العاشر</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f3f6fc;color:#24324a}
+header{background:linear-gradient(135deg,#142c55,#2866a5);color:white;padding:28px 16px;text-align:center}
+header h1{font-size:25px;margin:8px}
+header p{margin:8px;font-size:15px}
+.teacher{color:#d8eaff}
+nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;background:white;padding:12px;box-shadow:0 2px 8px #0001}
+button{cursor:pointer;font-family:inherit}
+nav button,.action{border:0;border-radius:9px;padding:11px 17px;background:#e8effb;color:#194b83;font-weight:bold}
+nav button.active,.action{background:#2365a8;color:white}
+main{max-width:950px;margin:25px auto;padding:0 14px}
+.welcome,.section{background:white;border-radius:15px;padding:22px;margin-bottom:18px;box-shadow:0 3px 14px #0000000c}
+h2{color:#194b83;margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}
+.unit{border:1px solid #dce6f3;border-radius:12px;padding:17px;background:#fbfdff}
+.unit h3{color:#245b91}
+.unit button{width:100%;margin-top:8px}
+.lesson{padding:14px;border-bottom:1px solid #e6edf5}
+.lesson button{border:0;background:#edf4ff;color:#174e83;padding:12px;border-radius:8px;width:100%;text-align:right;font-size:15px}
+#lessonContent{line-height:2;font-size:17px}
+.question{padding:15px;border:1px solid #e0e8f2;border-radius:10px;margin:12px 0}
+.question label{display:block;padding:7px}
+footer{text-align:center;background:#142c55;color:white;padding:22px;margin-top:35px;line-height:2}
+.hidden{display:none}
+</style>
 </head>
 <body>
 
-    <!-- شريط الأدوات الرئيسي -->
-    <div class="toolbar">
-        <button onclick="addMCQ()">+ اختيار متعدد</button>
-        <button onclick="addTrueFalse()">+ صح/خطأ</button>
-        <button onclick="addEssay()">+ مقالي</button>
-        <button class="purple" onclick="openModal('drawModal')">🎨 لوحة الرسم والكيمياء</button>
-        <button class="teal" onclick="openModal('quranModal')">📖 إدراج آية قرآنية</button>
-        <button class="secondary" onclick="toggleColumns()">الأعمدة (1 / 2)</button>
-        <button class="secondary" onclick="renderMath()">∑ تحديث المعادلات</button>
-        <button class="success" onclick="window.print()">🖨️ طباعة / PDF</button>
-        <button class="danger" onclick="clearExam()">مسح الكل</button>
-    </div>
+<header>
+<h1>منصة المعلوماتية التعليمية</h1>
+<p>الصف العاشر - المنهاج السوري</p>
+<p class="teacher">إعداد وإشراف المدرّسة سوليناز زفنكي</p>
+<p>ثانوية القادسية بالقامشلي</p>
+</header>
 
-    <!-- ورقة الاختبار -->
-    <div class="workspace">
-        <div class="a4-page" id="examPaper">
-            <div class="exam-header">
-                <div class="header-box" id="headerRight" contenteditable="true">
-                    الجمهورية / الوزارة<br>
-                    مديرية التربية والتعليم<br>
-                    مدرسة: النموذجية الثانوية
-                </div>
-                
-                <!-- رفع الشعار -->
-                <div class="logo-box" id="logoContainer" onclick="document.getElementById('logoInput').click()" title="اضغط لرفع الشعار">
-                    اضغط لرفع<br>الشعار
-                </div>
-                <input type="file" id="logoInput" accept="image/*" style="display:none" onchange="uploadLogo(event)">
+<nav>
+<button class="active" onclick="showPage('home',this)">الرئيسية</button>
+<button onclick="showPage('units',this)">الوحدات والدروس</button>
+<button onclick="showPage('tests',this)">الاختبارات</button>
+<button onclick="showPage('about',this)">عن المنصة</button>
+</nav>
 
-                <div class="header-box left" id="headerLeft" contenteditable="true">
-                    المادة: العلوم / الرياضيات<br>
-                    الصف: العاشر<br>
-                    الزمن: ساعة ونصف
-                </div>
-            </div>
+<main>
 
-            <div class="student-info" contenteditable="true">
-                <span>اسم الطالب: ........................................</span>
-                <span>الشعبة: ( ..... )</span>
-                <span>الدرجة: ....... / 40</span>
-            </div>
+<div id="home" class="page">
+<div class="welcome">
+<h2>أهلاً بكم في منصة المعلوماتية</h2>
+<p>منصة تعليمية لمساعدة طلاب الصف العاشر على فهم مادة المعلوماتية ومراجعة الدروس والتدرب على الأسئلة.</p>
+<button class="action" onclick="showPage('units')">ابدأ التعلم الآن</button>
+</div>
+<div class="grid">
+<div class="unit"><h3>📚 الدروس</h3><p>تعلم وحدات الكتاب بالترتيب.</p></div>
+<div class="unit"><h3>📝 الاختبارات</h3><p>اختبر معلوماتك وتابع إجاباتك.</p></div>
+<div class="unit"><h3>💻 المعلوماتية</h3><p>تعلم البرمجة والشبكات وقواعد المعطيات.</p></div>
+</div>
+</div>
 
-            <div class="questions-container" id="questionsList"></div>
-        </div>
-    </div>
+<div id="units" class="page hidden">
+<div class="section">
+<h2>الوحدات الدراسية</h2>
+<div class="grid">
+<div class="unit">
+<h3>الوحدة الأولى</h3>
+<p>قواعد المعطيات - Access</p>
+<button class="action" onclick="openUnit(1)">عرض الدروس</button>
+</div>
+<div class="unit">
+<h3>الوحدة الثانية</h3>
+<p>بناء برنامج بلغة البرمجة C#</p>
+<button class="action" onclick="openUnit(2)">عرض الدروس</button>
+</div>
+<div class="unit">
+<h3>الوحدة الثالثة</h3>
+<p>دروس الوحدة الثالثة</p>
+<button class="action" onclick="openUnit(3)">عرض الدروس</button>
+</div>
+<div class="unit">
+<h3>الوحدة الرابعة</h3>
+<p>الشبكات</p>
+<button class="action" onclick="openUnit(4)">عرض الدروس</button>
+</div>
+<div class="unit">
+<h3>الوحدة الخامسة</h3>
+<p>اعتبارات الأمان</p>
+<button class="action" onclick="openUnit(5)">عرض الدروس</button>
+</div>
+</div>
+</div>
+<div id="lessons" class="section hidden">
+<h2 id="unitTitle"></h2>
+<div id="lessonList"></div>
+<button class="action" onclick="backUnits()">العودة إلى الوحدات</button>
+</div>
+<div id="lessonView" class="section hidden">
+<h2 id="lessonTitle"></h2>
+<div id="lessonContent"></div>
+<button class="action" onclick="backLessons()">العودة إلى الدروس</button>
+</div>
+</div>
 
-    <!-- نافذة استوديو الرسم والرموز الكيميائية -->
-    <div class="modal" id="drawModal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3 style="margin:0">استوديو الرسم الهندسي والكيميائي</h3>
-                <button class="danger" onclick="closeModal('drawModal')">إغلاق</button>
-            </div>
-            <div class="draw-tools">
-                <button class="secondary" onclick="setTool('pen')">قلم حر</button>
-                <button class="secondary" onclick="setTool('line')">خط مستقيم</button>
-                <button class="secondary" onclick="setTool('rect')">مستطيل</button>
-                <button class="secondary" onclick="setTool('circle')">دائرة</button>
-                <button class="purple" onclick="drawBenzene()">حلقة بنزين ⬡</button>
-                <button class="danger" onclick="clearCanvas()">مسح اللوحة</button>
-            </div>
-            <canvas id="drawCanvas" width="480" height="260"></canvas>
-            <div style="text-align:center; margin-top:12px;">
-                <button class="success" onclick="insertDrawing()">إدراج الرسم في الورقة</button>
-            </div>
-        </div>
-    </div>
+<div id="tests" class="page hidden">
+<div class="section">
+<h2>اختبار معلوماتية تجريبي</h2>
+<p>اختر الإجابة الصحيحة:</p>
+<form id="quiz">
+<div class="question">
+<strong>1- ما البرنامج المستخدم في الوحدة الأولى لإنشاء قواعد المعطيات؟</strong>
+<label><input type="radio" name="q1" value="0"> Word</label>
+<label><input type="radio" name="q1" value="1"> Access</label>
+<label><input type="radio" name="q1" value="0"> Paint</label>
+</div>
+<div class="question">
+<strong>2- ما لغة البرمجة المستخدمة في الوحدة الثانية؟</strong>
+<label><input type="radio" name="q2" value="1"> C#</label>
+<label><input type="radio" name="q2" value="0"> HTML</label>
+<label><input type="radio" name="q2" value="0"> SQL فقط</label>
+</div>
+<div class="question">
+<strong>3- ما موضوع الوحدة الرابعة؟</strong>
+<label><input type="radio" name="q3" value="0"> قواعد المعطيات</label>
+<label><input type="radio" name="q3" value="1"> الشبكات</label>
+<label><input type="radio" name="q3" value="0"> الطباعة</label>
+</div>
+<button type="button" class="action" onclick="checkQuiz()">تصحيح الاختبار</button>
+</form>
+<h3 id="result"></h3>
+</div>
+</div>
 
-    <!-- نافذة إدراج القرآن الكريم -->
-    <div class="modal" id="quranModal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3 style="margin:0">مكتبة الآيات القرآنية</h3>
-                <button class="danger" onclick="closeModal('quranModal')">إغلاق</button>
-            </div>
-            <label>اختر السورة أو اكتب النص مباشرة:</label>
-            <select id="surahSelect" onchange="loadSurahSample()" style="width:100%; padding:8px; margin:8px 0;">
-                <option value="">-- اختر سورة جاهزة --</option>
-                <option value="بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ﴿١﴾ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ﴿٢﴾ الرَّحْمَٰنِ الرَّحِيمِ ﴿٣﴾ مَالِكِ يَوْمِ الدِّينِ ﴿٤﴾ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ﴿٥﴾ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ﴿٦﴾ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ ﴿٧﴾">سورة الفاتحة</option>
-                <option value="بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ﴿١﴾ قُلْ هُوَ اللَّهُ أَحَدٌ ﴿١﴾ اللَّهُ الصَّمَدُ ﴿٢﴾ لَمْ يَلِدْ وَلَمْ يُولَدْ ﴿٣﴾ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ ﴿٤﴾">سورة الإخلاص</option>
-                <option value="بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ﴿١﴾ وَالْعَصْرِ ﴿١﴾ إِنَّ الْإِنسَانَ لَفِي خُسْرٍ ﴿٢﴾ إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ ﴿٣﴾">سورة العصر</option>
-            </select>
-            <textarea id="quranInput" rows="4" style="width:100%; padding:8px; font-size:16px;" placeholder="أو الصق الآية القرآنية هنا..."></textarea>
-    
+<div id="about" class="page hidden">
+<div class="section">
+<h2>عن المنصة</h2>
+<p>منصة تعليمية خاصة بمادة المعلوماتية للصف العاشر في المنهاج السوري.</p>
+<p>إعداد وإشراف المدرّسة: سوليناز زفنكي.</p>
+<p>ثانوية القادسية بالقامشلي.</p>
+</div>
+</div>
 
-         
+</main>
+
+<footer>
+منصة المعلوماتية التعليمية<br>
+إعداد وإشراف المدرّسة سوليناز زفنكي<br>
+جميع الحقوق محفوظة
+</footer>
+
+<script>
+const lessons={
+1:[
+["مقدمة في قواعد المعطيات","نتعرف إلى مفهوم قاعدة المعطيات واستخداماتها وأهميتها في تنظيم المعلومات."],
+["برنامج Microsoft Access","نتعرف إلى برنامج Access وأقسام نافذته الرئيسية."],
+["إنشاء قاعدة معطيات","نتعلم إنشاء قاعدة معطيات فارغة وحفظها."],
+["الجداول والمفاتيح","نتعرف إلى الجداول وأنواع المفاتيح في قواعد المعطيات."],
+["العلاقات والاستعلامات","نتعرف إلى العلاقات بين الجداول وإنشاء الاستعلامات."]
+],
+2:[
+["بناء برنامج بلغة C#","نتعرف إلى بيئة البرمجة وإنشاء مشروع جديد."],
+["بنى الاختيار","نتعرف إلى بنى الاختيار وتنفيذ التعليمات حسب الشروط."],
+["بنى التكرار والحلقات","نتعرف إلى الحلقات التكرارية واستخداماتها."],
+["التوابع","نتعرف إلى مفهوم التوابع وكيفية استخدامها."],
+["الخوارزميات العودية","نتعرف إلى مفهوم التوابع والخوارزميات العودية."]
+],
+3:[
+["دروس الوحدة الثالثة","ستضاف دروس هذه الوحدة وفق صفحات الكتاب."]
+],
+4:[
+["مقدمة في الشبكات","نتعرف إلى الشبكات الحاسوبية وأهميتها."],
+["مشاركة الموارد","نتعرف إلى مشاركة الملفات والطابعات بين الأجهزة."],
+["الاتصال بين الأجهزة","نتعرف إلى كيفية اتصال الأجهزة ضمن الشبكة."],
+["عناوين الشبكة","نتعرف إلى تمييز الأجهزة على الشبكة."]
+],
+5:[
+["مقدمة في اعتبارات الأمان","نتعرف إلى أهمية الأمان في استخدام الحاسوب."],
+["الحماية والأمان","نتعرف إلى موضوعات الأمان الواردة في الوحدة."]
+]
+};
+
+function showPage(id,btn){
+document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+if(btn)btn.classList.add('active');
+}
+
+function openUnit(n){
+document.getElementById('lessons').classList.remove('hidden');
+document.getElementById('lessonView').classList.add('hidden');
+document.getElementById('unitTitle').textContent='دروس الوحدة '+n;
+document.getElementById('lessonList').innerHTML=lessons[n].map((l,i)=>
+'<div class="lesson"><button onclick="openLesson('+n+','+i+')">'+(i+1)+' - '+l[0]+'</button></div>'
+).join('');
+}
+
+function openLesson(n,i){
+document.getElementById('lessons').classList.add('hidden');
+document.getElementById('lessonView').classList.remove('hidden');
+document.getElementById('lessonTitle').textContent=lessons[n][i][0];
+document.getElementById('lessonContent').textContent=lessons[n][i][1];
+}
+
+function backUnits(){
+document.getElementById('lessons').classList.add('hidden');
+}
+function backLessons(){
+document.getElementById('lessonView').classList.add('hidden');
+document.getElementById('lessons').classList.remove('hidden');
+}
+
+function checkQuiz(){
+let score=0;
+for(let i=1;i<=3;i++){
+let a=document.querySelector('input[name="q'+i+'"]:checked');
+if(a)score+=Number(a.value);
+}
+document.getElementById('result').textContent='نتيجتك: '+score+' من 3';
+}
+</script>
+</body>
+</html>
