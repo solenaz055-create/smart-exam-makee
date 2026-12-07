@@ -24,6 +24,47 @@ header p{margin:8px;font-size:15px}
 .teacher{color:#d8eaff}
 nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;background:white;padding:12px;box-shadow:0 2px 8px #0001}
 button{cursor:pointer;font-family:inherit}
+nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 15px;
+  background: #eaf2ff;
+  border-radius: 14px;
+  margin: 15px auto;
+}
+
+nav button {
+  background: linear-gradient(135deg,#173b70,#2866a5);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 11px 20px;
+  font-size: 15px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+nav button:hover,
+nav button.active {
+  background: #f0b429;
+  color: #173b70;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+  nav {
+    gap: 7px;
+    padding: 10px 5px;
+  }
+
+  nav button {
+    padding: 9px 12px;
+    font-size: 13px;
+  }
+}    
 nav button,.action{border:0;border-radius:9px;padding:11px 17px;background:#e8effb;color:#194b83;font-weight:bold}
 nav button.active,.action{background:#2365a8;color:white}
 main{max-width:950px;margin:25px auto;padding:0 14px}
