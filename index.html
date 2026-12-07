@@ -18,7 +18,7 @@
     
     *{box-sizing:border-box}
 body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f3f6fc;color:#24324a}
-header{background:linear-gradient(135deg,#142c55,#2866a5);color:white;padding:28px 16px;text-align:center}
+header{position: relative;background:linear-gradient(135deg,#142c55,#2866a5);color:white;padding:28px 16px;text-align:center}
 header h1{font-size:25px;margin:8px}
 header p{margin:8px;font-size:15px}
 .teacher{color:#d8eaff}
@@ -42,11 +42,18 @@ footer{text-align:center;background:#142c55;color:white;padding:22px;margin-top:
 .hidden{display:none}
 .logo-container {
   position: absolute;
-  top: 15px;
+  top: 50%;
   right: 15px;
+  transform: translateY(-50%);
   display: flex;
   align-items: center;
   z-index: 10;
+}
+
+.platform-logo {
+  width: 110px;
+  height: auto;
+  object-fit: contain;
 }
 
 .platform-logo {
@@ -58,9 +65,6 @@ footer{text-align:center;background:#142c55;color:white;padding:22px;margin-top:
 
 
 <header>
-  header {
-  position: relative;
-}
 <div class="logo-container">
   <img src="logo.png" alt="شعار المدرّسة سوليناز زفنكي" class="platform-logo">
 </div>
@@ -68,7 +72,7 @@ footer{text-align:center;background:#142c55;color:white;padding:22px;margin-top:
 <p>الصف العاشر - المنهاج السوري</p>
 <p class="teacher">إعداد وإشراف المدرّسة سوليناز زفنكي</p>
 <p>ثانوية القادسية بالقامشلي</p>
->
+
 </header>
 
 <nav>
