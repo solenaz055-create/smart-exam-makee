@@ -41,32 +41,34 @@ h2{color:#194b83;margin-top:0}
 footer{text-align:center;background:#142c55;color:white;padding:22px;margin-top:35px;line-height:2}
 .hidden{display:none}
 .logo-container {
+  position: absolute;
+  top: 15px;
+  right: 15px;
   display: flex;
-  justify-content: flex-start;
   align-items: center;
-  margin: 10px 0;
+  z-index: 10;
 }
 
 .platform-logo {
-  width: 130px;
+  width: 110px;
   height: auto;
   object-fit: contain;
-  background: transparent;
-  display: block;
-}
-  </style>
+}  </style>
 </head>
 
 
 <header>
-
+  header {
+  position: relative;
+}
+<div class="logo-container">
+  <img src="logo.png" alt="شعار المدرّسة سوليناز زفنكي" class="platform-logo">
+</div>
 <h1>منصة المعلوماتية التعليمية</h1>
 <p>الصف العاشر - المنهاج السوري</p>
 <p class="teacher">إعداد وإشراف المدرّسة سوليناز زفنكي</p>
 <p>ثانوية القادسية بالقامشلي</p>
-<div class="logo-container">
-  <img src="logo.png" alt="شعار المدرّسة سوليناز زفنكي" class="platform-logo">
-</div>
+>
 </header>
 
 <nav>
