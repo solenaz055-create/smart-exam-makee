@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تحدي قواعد المعطيات</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:20px;
+ font-family:'Cairo',sans-serif;
+ background:linear-gradient(135deg,#eaf2ff,#f7faff);
+ color:#183153;min-height:100vh
+}
+.container{max-width:850px;margin:25px auto}
+header{
+ text-align:center;background:linear-gradient(120deg,#1456a0,#247bd1);
+ color:white;padding:28px 15px;border-radius:22px;
+ box-shadow:0 8px 22px #164c8425
+}
+header h1{margin:0 0 8px;font-size:27px}
+header p{margin:0}
+.card{
+ background:white;padding:24px;margin-top:20px;
+ border-radius:20px;box-shadow:0 5px 20px #173b6012
+}
+h2{color:#15599d;margin-top:0}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+button{
+ font-family:inherit;border:0;border-radius:12px;
+ padding:13px 18px;font-size:16px;font-weight:700;
+ cursor:pointer;transition:.2s
+}
+button:hover{transform:translateY(-2px);filter:brightness(.97)}
+.level{color:white;min-height:90px}
+.easy{background:#269b72}
+.medium{background:#e4a52c}
+.hard{background:#d75b65}
+.primary{background:#1766b1;color:white}
+.secondary{background:#eaf2fb;color:#17538c}
+.hidden{display:none!important}
+.info{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700}
+.progress{height:10px;background:#e6edf5;border-radius:20px;overflow:hidden;margin:17px 0}
+#bar{height:100%;width:0;background:#269b72;transition:.3s}
+.question{font-size:20px;font-weight:800;line-height:1.8;margin:18px 0}
+.answers{display:grid;gap:11px}
+.answer{
+ background:#f2f6fc;color:#23466d;text-align:right;
+ border:2px solid transparent;width:100%
+}
+.answer:hover{border-color:#7eaddb}
+.answer.correct{background:#e1f7e9;border-color:#32a56a;color:#17633b}
+.answer.wrong{background:#fff0ef;border-color:#df6961;color:#a52c29}
+.answer:disabled{cursor:default;transform:none}
+.feedback{
+ padding:15px;border-radius:12px;margin-top:16px;
+ line-height:1.8;font-weight:600
+}
+.good{background:#e7f8ed;color:#17633b}
+.bad{background:#fff1ed;color:#9c342d}
+.result{text-align:center}
+.score{font-size:48px;color:#1766b1;font-weight:800}
+.medal{font-size:55px;margin:10px}
+footer{text-align:center;color:#71849a;margin:25px 0;font-size:13px}
+@media(max-width:550px){
+ body{padding:12px}
+ .levels{grid-template-columns:1fr}
+ header h1{font-size:22px}
+ .card{padding:18px}
+ .question{font-size:18px}
+}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+ <h1>🏆 تحدّي قواعد المعطيات</h1>
+ <p>منصة المعلوماتية للجميع</p>
+ <p>اختبري معلوماتك وتقدّمي نحو التميّز!</p>
+</header>
+
+<section class="card" id="start">
+ <h2>اختاري مستوى التحدّي</h2>
+ <p>أجيبي عن خمسة أسئلة في كل مستوى، واحصلي على نقاط مع شرح فوري للإجابات.</p>
+ <div class="levels">
+  <button class="level easy" onclick="startQuiz('easy')">🌱<br>المستوى السهل</button>
+  <button class="level medium" onclick="startQuiz('medium')">⭐<br>المستوى المتوسط</button>
+  <button class="level hard" onclick="startQuiz('hard')">🔥<br>مستوى التحدّي</button>
+ </div>
+ <p id="records" style="margin-top:20px;line-height:2"></p>
+</section>
+
+<section class="card hidden" id="quiz">
+ <div class="info">
+  <span id="levelName"></span>
+  <span>⭐ النقاط: <b id="score">0</b></span>
+  <span id="counter"></span>
+ </div>
+ <div class="progress"><div id="bar"></div></div>
+ <div class="question" id="question"></div>
+ <div class="answers" id="answers"></div>
+ <div id="feedback" class="hidden"></div>
+ <button class="primary hidden" id="next" onclick="nextQuestion()" style="margin-top:18px;width:100%">السؤال التالي ←</button>
+</section>
+
+<section class="card hidden result" id="result">
+ <div class="medal" id="medal"></div>
+ <h2 id="resultTitle"></h2>
+ <div class="score" id="finalScore"></div>
+ <p id="resultText"></p>
+ <p id="bestScore"></p>
+ <button class="primary" onclick="restartLevel()">🔄 إعادة المستوى</button>
+ <button class="secondary" onclick="backHome()">اختيار مستوى آخر</button>
+</section>
+
+<footer>إعداد: منصة المعلوماتية للجميع</footer>
+</div>
+
+<script>
+const questions={
+easy:[
+{q:"ما المقصود بقاعدة المعطيات؟",a:["مجموعة منظمة من المعطيات","برنامج للرسم فقط","جهاز حاسوب","لغة برمجة"],c:0,e:"قاعدة المعطيات هي مجموعة منظمة من المعطيات."},
+{q:"أي مما يلي مثال على استخدام قواعد المعطيات؟",a:["تنظيم بيانات مكتبة","تشغيل المصباح","رسم صورة فقط","تغيير خلفية الشاشة"],c:0,e:"يمكن استخدام قاعدة المعطيات لتنظيم بيانات الكتب والمستعيرين في المكتبة."},
+{q:"ماذا يمثل الحقل في الجدول؟",a:["نوعاً محدداً من البيانات","مجموعة من الجداول","قاعدة المعطيات كاملة","برنامجاً مستقلاً"],c:0,e:"الحقل يمثل نوعاً محدداً من البيانات، مثل الاسم أو العنوان."},
+{q:"ماذا يسمى الصف في جدول قاعدة المعطيات؟",a:["سجلاً","حقلاً","استعلاماً","علاقة"],c:0,e:"السجل هو مجموعة القيم التي تصف عنصراً واحداً ضمن الجدول."},
+{q:"ما فائدة تنظيم البيانات في قاعدة معطيات؟",a:["تسهيل حفظها والبحث فيها","زيادة حجم الشاشة","إيقاف الحاسوب","حذف جميع البيانات"],c:0,e:"يساعد التنظيم على حفظ البيانات والوصول إليها والبحث فيها بسهولة."}
+],
+medium:[
+{q:"في قاعدة بيانات الجامعة، ما الذي يمكن أن يمثله جدول الطلاب؟",a:["بيانات الطلاب","بيانات الطقس","أجزاء الحاسوب","برامج الرسم"],c:0,e:"يمكن تنظيم بيانات الطلاب في جدول خاص ضمن قاعدة بيانات الجامعة."},
+{q:"إذا احتوى الجدول على حقل للاسم وحقل للعمر، فماذا يمثل كل حقل؟",a:["نوعاً من المعلومات","سجلاً كاملاً","جدولاً آخر","قاعدة بيانات جديدة"],c:0,e:"كل حقل يحدد نوع المعلومات المخزنة فيه."},
+{q:"ما الهدف من التصفية؟",a:["عرض البيانات التي تحقق شروطاً محددة","حذف قاعدة البيانات","إغلاق الجدول","إنشاء جهاز جديد"],c:0,e:"تساعد التصفية على إظهار البيانات التي تنطبق عليها شروط معينة."},
+{q:"ما الهدف من الاستعلام؟",a:["استخراج بيانات وفق شروط","تغيير نظام التشغيل","إيقاف البرنامج","تنسيق الشاشة فقط"],c:0,e:"يستخدم الاستعلام للوصول إلى بيانات محددة وفق شروط."},
+{q:"لماذا نربط الجداول بالعلاقات؟",a:["لربط البيانات المرتبطة في جداول مختلفة","لتكرار جميع البيانات","لحذف الحقول","لإغلاق قاعدة المعطيات"],c:0,e:"تساعد العلاقات على ربط البيانات ذات الصلة بين الجداول."}
+],
+hard:[
+{q:"في قاعدة بيانات مشفى، أين يمكن تنظيم بيانات المرضى؟",a:["في جدول مخصص للمرضى","في ملف الصور فقط","في جدول الطقس","في برنامج الرسم"],c:0,e:"يمكن تخصيص جدول لبيانات المرضى ضمن قاعدة بيانات المشفى."},
+{q:"إذا أردنا عرض الكتب التي تنتمي إلى تصنيف معين، فما الأنسب؟",a:["استخدام التصفية أو الاستعلام","حذف جدول الكتب","إغلاق قاعدة المعطيات","إعادة تشغيل الحاسوب"],c:0,e:"يمكن استخدام التصفية أو الاستعلام للوصول إلى الكتب المطابقة للتصنيف المطلوب."},
+{q:"في جدول الطلاب، ماذا يمثل سجل واحد؟",a:["بيانات طالب واحد","نوعاً واحداً من الحقول","كل جداول الجامعة","قاعدة البيانات كاملة"],c:0,e:"السجل يجمع القيم الخاصة بعنصر واحد، مثل بيانات طالب واحد."},
+{q:"إذا كانت بيانات الكتب وبيانات المستعيرين في جدولين، فما فائدة العلاقة بينهما؟",a:["ربط البيانات المرتبطة بين الجدولين","دمج كل الحقول عشوائياً","حذف بيانات المستعيرين","إلغاء الحاجة إلى الجداول"],c:0,e:"تتيح العلاقة ربط بيانات الكتب ببيانات المستعيرين عند الحاجة."},
+{q:"ما الفرق الأساسي بين الحقل والسجل؟",a:["الحقل نوع معلومة والسجل مجموعة قيم تصف عنصراً","الحقل جدول والسجل قاعدة بيانات","لا يوجد فرق","السجل نوع جهاز والحقل برنامج"],c:0,e:"الحقل يحدد نوع المعلومة، أما السجل فيجمع القيم التي تصف عنصراً واحداً."}
+]
+};
+
+let currentLevel="easy";
+let index=0;
+let points=0;
+let answered=false;
+let lastLevel="easy";
+
+const names={easy:"المستوى السهل",medium:"المستوى المتوسط",hard:"مستوى التحدّي"};
+
+function showRecords(){
+ let lines=[];
+ for(let key of ["easy","medium","hard"]){
+  let value=localStorage.getItem("dbBest_"+key);
+  if(value!==null) lines.push(names[key]+": أفضل نتيجة "+value+" / 10");
+ }
+ document.getElementById("records").innerHTML=lines.length?
+ "🏅 أفضل نتائجك السابقة:<br>"+lines.join("<br>"):"لم تسجّلي نتائج بعد. ابدئي التحدّي الآن!";
+}
+
+function startQuiz(level){
+ currentLevel=level;
+ lastLevel=level;
+ index=0;
+ points=0;
+ document.getElementById("start").classList.add("hidden");
+ document.getElementById("result").classList.add("hidden");
+ document.getElementById("quiz").classList.remove("hidden");
+ document.getElementById("levelName").textContent=names[level];
+ document.getElementById("score").textContent=points;
+ showQuestion();
+}
+
+function showQuestion(){
+ answered=false;
+ const item=questions[currentLevel][index];
+ document.getElementById("counter").textContent=
+ "السؤال "+(index+1)+" من 5";
+ document.getElementById("bar").style.width=(index/5*100)+"%";
+ document.getElementById("question").textContent=item.q;
+ document.getElementById("feedback").className="hidden";
+ document.getElementById("feedback").textContent="";
+ document.getElementById("next").classList.add("hidden");
+ const area=document.getElementById("answers");
+ area.innerHTML="";
+ item.a.forEach((answer,i)=>{
+  const btn=document.createElement("button");
+  btn.className="answer";
+  btn.textContent=answer;
+  btn.onclick=()=>chooseAnswer(i,btn);
+  area.appendChild(btn);
+ });
+}
+
+function chooseAnswer(choice,button){
+ if(answered)return;
+ answered=true;
+ const item=questions[currentLevel][index];
+ const buttons=document.querySelectorAll(".answer");
+ buttons.forEach((b,i)=>{
+  b.disabled=true;
+  if(i===item.c)b.classList.add("correct");
+ });
+ const feedback=document.getElementById("feedback");
+ if(choice===item.c){
+  points+=2;
+  document.getElementById("score").textContent=points;
+  feedback.className="feedback good";
+  feedback.textContent="✅ إجابة صحيحة! أحسنتِ. "+item.e;
+ }else{
+  button.classList.add("wrong");
+  feedback.className="feedback bad";
+  feedback.textContent="❌ ليست الإجابة الصحيحة. الإجابة الصحيحة: "+item.a[item.c]+". "+item.e;
+ }
+ document.getElementById("next").textContent=
+ index===4?"عرض النتيجة 🏆":"السؤال التالي ←";
+ document.getElementById("next").classList.remove("hidden");
+}
+
+function nextQuestion(){
+ if(!answered)return;
+ index++;
+ if(index<5)showQuestion();
+ else finishQuiz();
+}
+
+function finishQuiz(){
+ document.getElementById("quiz").classList.add("hidden");
+ document.getElementById("result").classList.remove("hidden");
+ document.getElementById("bar").style.width="100%";
+ document.getElementById("finalScore").textContent=points+" / 10";
+ let medal="🌱",title="بداية جميلة!";
+ let message="واصلي التدريب وستحققين تقدماً رائعاً.";
+ if(points>=6){medal="🥈";title="أحسنتِ!";}
+ if(points>=8){medal="🥇";title="ممتاز!";}
+ if(points===10){medal="🏆";title="بطلة التحدّي!";}
+ document.getElementById("medal").textContent=medal;
+ document.getElementById("resultTitle").textContent=title;
+ document.getElementById("resultText").textContent=message;
+ let old=Number(localStorage.getItem("dbBest_"+currentLevel)||0);
+ let best=Math.max(old,points);
+ localStorage.setItem("dbBest_"+currentLevel,best);
+ document.getElementById("bestScore").textContent=
+ "أفضل نتيجة لك في هذا المستوى: "+best+" / 10";
+}
+
+function restartLevel(){startQuiz(lastLevel);}
+
+function backHome(){
+ document.getElementById("result").classList.add("hidden");
+ document.getElementById("start").classList.remove("hidden");
+ showRecords();
+}
+
+showRecords();
+</script>
+</body>
+</html>
