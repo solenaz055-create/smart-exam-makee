@@ -388,8 +388,7 @@ function openLesson(n,i){
 document.getElementById('lessons').classList.add('hidden');
 document.getElementById('lessonView').classList.remove('hidden');
 document.getElementById('lessonTitle').textContent=lessons[n][i][0];
-document.getElementById('lessonContent').textContent=lessons[n][i][1];
-}
+document.getElementById('lessonContent').innerHTML = '<p>'+lessons[n][i][1]+'</p>' + (n===1 && i===0 ? '<iframe src="lesson1.pdf" width="100%" height="600" style="border:0"></iframe><p><a href="lesson1.pdf" download>تحميل الدرس PDF</a></p>' : '');
 
 function backUnits(){
 document.getElementById('lessons').classList.add('hidden');
