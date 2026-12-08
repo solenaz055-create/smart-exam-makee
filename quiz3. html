@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تحدّي الأجهزة الذكية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{
+  font-family:'Cairo',sans-serif;
+  background:#f0f5fb;
+  margin:0;padding:20px;
+  color:#173b70;
+}
+.container{
+  max-width:750px;margin:25px auto;
+  background:white;padding:25px;
+  border-radius:18px;
+  box-shadow:0 5px 20px #0001;
+}
+h1{text-align:center;color:#1766b1}
+.subtitle{text-align:center;color:#666}
+.levels{
+  display:flex;gap:10px;flex-wrap:wrap;
+  justify-content:center;margin:25px 0;
+}
+button{
+  font-family:inherit;cursor:pointer;
+  border:0;border-radius:10px;
+  padding:12px 20px;font-weight:bold;
+}
+.level{
+  background:#1766b1;color:white;
+}
+.level:hover{background:#104b85}
+.question{
+  background:#f5f8fc;padding:18px;
+  border-radius:12px;margin:20px 0;
+  font-size:18px;font-weight:bold;
+}
+.option{
+  display:block;width:100%;text-align:right;
+  background:#edf3fa;color:#173b70;
+  margin:10px 0;padding:13px;
+  font-size:16px;
+}
+.option:hover{background:#dceafa}
+.option:disabled{cursor:default;opacity:1}
+.correct{background:#d4edda!important;color:#155724!important}
+.wrong{background:#f8d7da!important;color:#721c24!important}
+#feedback{
+  padding:12px;border-radius:10px;
+  margin:15px 0;display:none;
+}
+#next{
+  background:#28a745;color:white;
+  display:none;width:100%;font-size:17px;
+}
+#result{text-align:center;font-size:20px;font-weight:bold}
+#restart{
+  background:#1766b1;color:white;
+  display:none;width:100%;margin-top:15px;
+}
+.hidden{display:none}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>🏆 تحدّي الأجهزة الذكية</h1>
+<p class="subtitle">اختبر معلوماتك في الأجهزة الذكية وأنظمة تشغيلها وتطبيقاتها</p>
+
+<div id="start">
+<h3 style="text-align:center">اختر مستوى التحدّي</h3>
+<div class="levels">
+<button class="level" onclick="startQuiz('easy')">المستوى السهل</button>
+<button class="level" onclick="startQuiz('medium')">المستوى المتوسط</button>
+<button class="level" onclick="startQuiz('hard')">المستوى الصعب</button>
+</div>
+</div>
+
+<div id="quiz" class="hidden">
+<p id="progress"></p>
+<div class="question" id="question"></div>
+<div id="options"></div>
+<div id="feedback"></div>
+<button id="next" onclick="nextQuestion()">السؤال التالي</button>
+</div>
+
+<div id="result" class="hidden"></div>
+<button id="restart" onclick="location.reload()">العودة إلى المستويات</button>
+</div>
+
+<script>
+const questions = {
+easy:[
+{q:"ما المقصود بالجهاز الذكي؟",a:["جهاز يعمل دون كهرباء","جهاز يمتلك قدرات معالجة واتصال","جهاز يستخدم للطباعة فقط","جهاز لا يحتوي على برامج"],c:1,e:"الجهاز الذكي يمتلك قدرات معالجة البيانات والاتصال وتنفيذ التطبيقات."},
+{q:"أي مما يلي يُعد جهازاً ذكياً؟",a:["الهاتف الذكي","المسطرة","القلم العادي","الكتاب الورقي"],c:0,e:"الهاتف الذكي من أشهر الأجهزة الذكية."},
+{q:"ما وظيفة نظام التشغيل؟",a:["تزيين الجهاز فقط","إدارة موارد الجهاز وتشغيل التطبيقات","زيادة حجم الشاشة","شحن البطارية"],c:1,e:"نظام التشغيل يدير مكونات الجهاز ويوفر بيئة لتشغيل التطبيقات."},
+{q:"أي مما يلي نظام تشغيل للأجهزة الذكية؟",a:["Android","Word","Excel","PowerPoint"],c:0,e:"Android نظام تشغيل يُستخدم في كثير من الهواتف والأجهزة الذكية."},
+{q:"ما المقصود بالتطبيق؟",a:["برنامج يؤدي وظيفة محددة","قطعة من الشاشة","نوع من البطاريات","سلك توصيل"],c:0,e:"التطبيق برنامج صُمم لتنفيذ مهمة أو مجموعة مهام."}
+],
+medium:[
+{q:"أي من الأنظمة التالية يُستخدم في هواتف iPhone؟",a:["Windows","Android","iOS","Linux فقط"],c:2,e:"iOS هو نظام التشغيل الخاص بأجهزة iPhone."},
+{q:"ما الوظيفة الأساسية لمتجر التطبيقات؟",a:["تنظيف الشاشة","تحميل التطبيقات وتحديثها","زيادة سعة البطارية","إصلاح الكاميرا"],c:1,e:"متجر التطبيقات يتيح البحث عن التطبيقات وتنزيلها وتحديثها."},
+{q:"أي مما يلي يُعد من تطبيقات التواصل؟",a:["تطبيق المراسلة","تطبيق الآلة الحاسبة","تطبيق الساعة","تطبيق المصباح"],c:0,e:"تطبيقات المراسلة تتيح التواصل وتبادل الرسائل."},
+{q:"لماذا تحتاج التطبيقات إلى تحديثات؟",a:["لتغيير لون الجهاز دائماً","لإصلاح الأخطاء وتحسين الأداء وإضافة ميزات","لإيقاف نظام التشغيل","لإزالة الذاكرة"],c:1,e:"التحديثات تحسن أداء التطبيقات وتعالج مشكلاتها الأمنية والبرمجية."},
+{q:"ما المقصود بواجهة المستخدم؟",a:["وسيلة تفاعل المستخدم مع الجهاز","بطارية الجهاز","ذاكرة التخزين فقط","الشاحن"],c:0,e:"واجهة المستخدم تتيح التعامل مع الجهاز وأوامره."}
+],
+hard:[
+{q:"ما المقصود بتعدد المهام في نظام التشغيل؟",a:["تشغيل تطبيق واحد فقط","إمكانية إدارة عدة مهام في الوقت نفسه","إيقاف جميع التطبيقات","زيادة حجم الشاشة"],c:1,e:"تعدد المهام يسمح للنظام بإدارة أكثر من عملية أو تطبيق."},
+{q:"ما أهمية أذونات التطبيقات؟",a:["تحديد ما يمكن للتطبيق الوصول إليه","زيادة سرعة الإنترنت دائماً","تغيير نظام التشغيل","زيادة مساحة الشاشة"],c:0,e:"الأذونات تتحكم بوصول التطبيق إلى الكاميرا والموقع والملفات وغيرها."},
+{q:"أي إجراء يساعد على حماية الجهاز الذكي؟",a:["تثبيت تطبيقات مجهولة","مشاركة كلمة المرور","تحديث النظام بانتظام","تعطيل قفل الشاشة"],c:2,e:"تحديث النظام يعالج الثغرات ويحسن الحماية."},
+{q:"ما الفرق الأساسي بين نظام التشغيل والتطبيق؟",a:["لا يوجد فرق","نظام التشغيل يدير الجهاز والتطبيق ينفذ مهمة محددة","التطبيق يدير جميع مكونات الجهاز دائماً","كلاهما قطعة مادية"],c:1,e:"نظام التشغيل هو البرنامج الأساسي لإدارة الجهاز، أما التطبيق فيقدم وظيفة للمستخدم."},
+{q:"ماذا يحدث غالباً عند إغلاق تطبيق لا يستجيب؟",a:["يُعاد تشغيل الجهاز دائماً","يُنهى عمل التطبيق ويمكن فتحه مجدداً","تُحذف جميع الملفات","يتوقف نظام التشغيل نهائياً"],c:1,e:"إنهاء التطبيق المتوقف قد يسمح بإعادة تشغيله بصورة طبيعية."}
+]
+};
+
+let currentLevel="";
+let index=0;
+let score=0;
+let answered=false;
+
+function startQuiz(level){
+ currentLevel=level;
+ index=0;
+ score=0;
+ document.getElementById("start").classList.add("hidden");
+ document.getElementById("quiz").classList.remove("hidden");
+ showQuestion();
+}
+
+function showQuestion(){
+ answered=false;
+ const q=questions[currentLevel][index];
+ document.getElementById("progress").textContent=
+ "السؤال "+(index+1)+" من 5";
+ document.getElementById("question").textContent=q.q;
+ const options=document.getElementById("options");
+ options.innerHTML="";
+ q.a.forEach((answer,i)=>{
+  const btn=document.createElement("button");
+  btn.className="option";
+  btn.textContent=answer;
+  btn.onclick=()=>checkAnswer(i);
+  options.appendChild(btn);
+ });
+ document.getElementById("feedback").style.display="none";
+ document.getElementById("next").style.display="none";
+ document.getElementById("next").textContent=
+ index===4?"عرض النتيجة":"السؤال التالي";
+}
+
+function checkAnswer(choice){
+ if(answered)return;
+ answered=true;
+ const q=questions[currentLevel][index];
+ const buttons=document.querySelectorAll(".option");
+ buttons.forEach((btn,i)=>{
+  btn.disabled=true;
+  if(i===q.c)btn.classList.add("correct");
+  else if(i===choice)btn.classList.add("wrong");
+ });
+ const feedback=document.getElementById("feedback");
+ feedback.style.display="block";
+ if(choice===q.c){
+  score+=2;
+  feedback.style.background="#d4edda";
+  feedback.style.color="#155724";
+  feedback.textContent="إجابة صحيحة! أحسنت. "+q.e;
+ }else{
+  feedback.style.background="#f8d7da";
+  feedback.style.color="#721c24";
+  feedback.textContent="إجابة غير صحيحة. "+q.e;
+ }
+ document.getElementById("next").style.display="block";
+}
+
+function nextQuestion(){
+ if(!answered)return;
+ index++;
+ if(index<5){
+  showQuestion();
+ }else{
+  showResult();
+ }
+}
+
+function showResult(){
+ document.getElementById("quiz").classList.add("hidden");
+ const result=document.getElementById("result");
+ result.classList.remove("hidden");
+ const key="smartBest_"+currentLevel;
+ let best=Number(localStorage.getItem(key)||0);
+ if(score>best){
+  best=score;
+  localStorage.setItem(key,best);
+ }
+ let message=score>=8?"ممتاز! أداء رائع 🌟":
+ score>=6?"جيد جداً! واصل التقدم 👏":
+ "حاول مرة أخرى، فأنت تستطيع 💪";
+ result.innerHTML=
+ "<h2>انتهى التحدّي!</h2>"+
+ "<p>"+message+"</p>"+
+ "<p>علامتك: "+score+" من 10</p>"+
+ "<p>أفضل نتيجة لك: "+best+" من 10</p>";
+ document.getElementById("restart").style.display="block";
+}
+</script>
+</body>
+</html>
