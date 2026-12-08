@@ -1,0 +1,370 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تحدّي البرمجة بلغة C#</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px;font-family:'Cairo',sans-serif;background:linear-gradient(135deg,#eaf2ff,#f7faff);color:#183153;min-height:100vh}
+.container{max-width:850px;margin:25px auto}
+header{text-align:center;background:linear-gradient(120deg,#1456a0,#247bd1);color:white;padding:28px 15px;border-radius:22px;box-shadow:0 8px 22px #164c8425}
+header h1{margin:0 0 8px;font-size:27px}
+header p{margin:5px}
+.card{background:white;padding:24px;margin-top:20px;border-radius:20px;box-shadow:0 5px 20px #173b6012}
+h2{color:#15599d;margin-top:0}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+button{font-family:inherit;border:0;border-radius:12px;padding:13px 18px;font-size:16px;font-weight:700;cursor:pointer;transition:.2s}
+button:hover{transform:translateY(-2px);filter:brightness(.97)}
+.level{color:white;min-height:90px}
+.easy{background:#269b72}
+.medium{background:#e4a52c}
+.hard{background:#d75b65}
+.primary{background:#1766b1;color:white}
+.secondary{background:#eaf2fb;color:#17538c}
+.hidden{display:none!important}
+.info{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700}
+.progress{height:10px;background:#e6edf5;border-radius:20px;overflow:hidden;margin:17px 0}
+#bar{height:100%;width:0;background:#269b72;transition:.3s}
+.question{font-size:20px;font-weight:800;line-height:1.8;margin:18px 0}
+.answers{display:grid;gap:11px}
+.answer{background:#f2f6fc;color:#23466d;text-align:right;border:2px solid transparent;width:100%}
+.answer:hover{border-color:#7eaddb}
+.answer.correct{background:#e1f7e9;border-color:#32a56a;color:#17633b}
+.answer.wrong{background:#fff0ef;border-color:#df6961;color:#a52c29}
+.answer:disabled{cursor:default;transform:none}
+.feedback{padding:15px;border-radius:12px;margin-top:16px;line-height:1.8;font-weight:600}
+.good{background:#e7f8ed;color:#17633b}
+.bad{background:#fff1ed;color:#9c342d}
+.result{text-align:center}
+.score{font-size:48px;color:#1766b1;font-weight:800}
+.medal{font-size:55px;margin:10px}
+footer{text-align:center;color:#71849a;margin:25px 0;font-size:13px}
+@media(max-width:550px){
+body{padding:12px}
+.levels{grid-template-columns:1fr}
+header h1{font-size:22px}
+.card{padding:18px}
+.question{font-size:18px}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+<h1>🏆 تحدّي البرمجة بلغة C#</h1>
+<p>منصة المعلوماتية للجميع</p>
+<p>اختبر معلوماتك وتقدّم نحو التميّز!</p>
+</header>
+
+<section class="card" id="start">
+<h2>اختر مستوى التحدّي</h2>
+<p>أجب عن خمسة أسئلة في كل مستوى، واحصل على نقاط مع شرح فوري للإجابات.</p>
+
+<div class="levels">
+<button class="level easy" onclick="startQuiz('easy')">🌱<br>المستوى السهل</button>
+<button class="level medium" onclick="startQuiz('medium')">⭐<br>المستوى المتوسط</button>
+<button class="level hard" onclick="startQuiz('hard')">🔥<br>مستوى التحدّي</button>
+</div>
+
+<p id="records" style="margin-top:20px;line-height:2"></p>
+</section>
+
+<section class="card hidden" id="quiz">
+<div class="info">
+<span id="levelName"></span>
+<span>⭐ النقاط: <b id="score">0</b></span>
+<span id="counter"></span>
+</div>
+
+<div class="progress"><div id="bar"></div></div>
+<div class="question" id="question"></div>
+<div class="answers" id="answers"></div>
+<div id="feedback" class="hidden"></div>
+
+<button class="primary hidden" id="next" onclick="nextQuestion()" style="margin-top:18px;width:100%">
+السؤال التالي ←
+</button>
+</section>
+
+<section class="card hidden result" id="result">
+<div class="medal" id="medal"></div>
+<h2 id="resultTitle"></h2>
+<div class="score" id="finalScore"></div>
+<p id="resultText"></p>
+<p id="bestScore"></p>
+<button class="primary" onclick="restartLevel()">🔄 إعادة المستوى</button>
+<button class="secondary" onclick="backHome()">اختيار مستوى آخر</button>
+</section>
+
+<footer>إعداد: منصة المعلوماتية للجميع</footer>
+</div>
+
+<script>
+const questions={
+
+easy:[
+{
+q:"ما لغة البرمجة المستخدمة في هذه الوحدة؟",
+a:["Python","C#","HTML","JavaScript"],
+c:1,
+e:"C# هي لغة البرمجة التي نتعلم استخدامها في هذه الوحدة."
+},
+{
+q:"ما الغرض من بيئة البرمجة؟",
+a:["إنشاء البرامج وكتابتها وتنفيذها","تصفح الإنترنت فقط","تشغيل الموسيقى","رسم الصور فقط"],
+c:0,
+e:"توفر بيئة البرمجة الأدوات اللازمة لكتابة البرامج وتنفيذها واختبارها."
+},
+{
+q:"ماذا نسمي مجموعة التعليمات المكتوبة لحل مشكلة؟",
+a:["صورة","خوارزمية","جدول","ملف صوتي"],
+c:1,
+e:"الخوارزمية هي مجموعة خطوات مرتبة ومنطقية لحل مشكلة."
+},
+{
+q:"ما وظيفة بنية الاختيار؟",
+a:["تكرار التعليمات دائماً","اتخاذ قرار وفق شرط","إيقاف الحاسوب","حفظ الملفات فقط"],
+c:1,
+e:"تسمح بنية الاختيار بتنفيذ تعليمات معينة بحسب تحقق شرط."
+},
+{
+q:"ما فائدة الحلقات التكرارية؟",
+a:["تكرار تنفيذ مجموعة من التعليمات","حذف البرنامج","تغيير لغة الحاسوب","إغلاق المشروع"],
+c:0,
+e:"تستخدم الحلقات التكرارية لتنفيذ مجموعة من التعليمات أكثر من مرة."
+}
+],
+
+medium:[
+{
+q:"ما التعليمة المستخدمة لعرض نص على شاشة التنفيذ في C#؟",
+a:["Console.WriteLine()","Console.Read()","if()","for()"],
+c:0,
+e:"تستخدم Console.WriteLine() لعرض النص أو القيم على شاشة التنفيذ مع الانتقال إلى سطر جديد."
+},
+{
+q:"ما الكلمة المستخدمة لتمثيل شرط في بنية الاختيار؟",
+a:["class","if","using","namespace"],
+c:1,
+e:"تستخدم if لفحص شرط وتنفيذ التعليمات عند تحققه."
+},
+{
+q:"أي حلقة تكرارية تناسب غالباً عندما نعرف عدد مرات التكرار مسبقاً؟",
+a:["if","for","else","switch"],
+c:1,
+e:"تستخدم حلقة for عادة عندما يكون عدد مرات التكرار معروفاً."
+},
+{
+q:"ما المقصود بالتوابع (Methods)؟",
+a:["مجموعة تعليمات تؤدي مهمة محددة ويمكن استدعاؤها","أجهزة إدخال","أنواع من الصور","ملفات صوتية"],
+c:0,
+e:"التابع مجموعة تعليمات تنفذ مهمة محددة، ويمكن استدعاؤه عند الحاجة."
+},
+{
+q:"أي نوع بيانات يستخدم لتخزين عدد صحيح في C#؟",
+a:["string","int","bool","char"],
+c:1,
+e:"يستخدم النوع int لتخزين الأعداد الصحيحة."
+}
+],
+
+hard:[
+{
+q:"ما نتيجة تنفيذ التعليمة التالية إذا كانت x تساوي 8؟\nif(x>5) Console.WriteLine(\"نعم\");",
+a:["لا يظهر شيء","تظهر كلمة نعم","تظهر كلمة خطأ","يتوقف البرنامج"],
+c:1,
+e:"بما أن 8 أكبر من 5 فإن الشرط يتحقق، ولذلك تظهر كلمة نعم."
+},
+{
+q:"ما وظيفة else في بنية الاختيار؟",
+a:["تنفيذ تعليمات عند عدم تحقق شرط if","تكرار التعليمات","تعريف متغير","إنشاء تابع جديد"],
+c:0,
+e:"تنفذ تعليمات else عندما لا يتحقق الشرط الموجود في if."
+},
+{
+q:"متى تستمر حلقة while في التكرار؟",
+a:["ما دام الشرط محققاً","مرة واحدة فقط دائماً","عندما يكون البرنامج مغلقاً","عند حذف الشرط"],
+c:0,
+e:"تستمر while في تنفيذ التعليمات ما دام شرطها محققاً."
+},
+{
+q:"ما فائدة تمرير وسيط إلى تابع؟",
+a:["تزويد التابع بقيمة يستخدمها في تنفيذ مهمته","حذف التابع","إغلاق البرنامج","تغيير نظام التشغيل"],
+c:0,
+e:"تسمح الوسائط بتمرير قيم إلى التابع ليستخدمها أثناء تنفيذ المهمة."
+},
+{
+q:"ما الذي يميز الخوارزمية الجيدة؟",
+a:["خطوات عشوائية وغير مرتبة","خطوات واضحة ومنطقية ومحددة","تعليمات غير مفهومة","عدم وجود بداية أو نهاية"],
+c:1,
+e:"يجب أن تكون خطوات الخوارزمية واضحة ومرتبة وقابلة للتنفيذ للوصول إلى الحل."
+}
+]
+};
+
+let currentLevel="easy";
+let index=0;
+let points=0;
+let answered=false;
+let lastLevel="easy";
+
+const names={
+easy:"المستوى السهل",
+medium:"المستوى المتوسط",
+hard:"مستوى التحدّي"
+};
+
+function showRecords(){
+let lines=[];
+
+for(let key of ["easy","medium","hard"]){
+let value=localStorage.getItem("csharpBest_"+key);
+if(value!==null){
+lines.push(names[key]+": أفضل نتيجة "+value+" / 10");
+}
+}
+
+document.getElementById("records").innerHTML=lines.length?
+"🏅 أفضل نتائجك السابقة:<br>"+lines.join("<br>"):
+"لم تسجّل نتائج بعد. ابدأ التحدّي الآن!";
+}
+
+function startQuiz(level){
+currentLevel=level;
+lastLevel=level;
+index=0;
+points=0;
+
+document.getElementById("start").classList.add("hidden");
+document.getElementById("result").classList.add("hidden");
+document.getElementById("quiz").classList.remove("hidden");
+document.getElementById("levelName").textContent=names[level];
+document.getElementById("score").textContent=points;
+
+showQuestion();
+}
+
+function showQuestion(){
+answered=false;
+
+const item=questions[currentLevel][index];
+
+document.getElementById("counter").textContent="السؤال "+(index+1)+" من 5";
+document.getElementById("bar").style.width=(index/5*100)+"%";
+document.getElementById("question").textContent=item.q;
+document.getElementById("feedback").className="hidden";
+document.getElementById("feedback").textContent="";
+document.getElementById("next").classList.add("hidden");
+
+const area=document.getElementById("answers");
+area.innerHTML="";
+
+item.a.forEach((answer,i)=>{
+const btn=document.createElement("button");
+btn.className="answer";
+btn.textContent=answer;
+btn.onclick=()=>chooseAnswer(i,btn);
+area.appendChild(btn);
+});
+}
+
+function chooseAnswer(choice,button){
+if(answered)return;
+
+answered=true;
+
+const item=questions[currentLevel][index];
+const buttons=document.querySelectorAll(".answer");
+
+buttons.forEach((b,i)=>{
+b.disabled=true;
+if(i===item.c)b.classList.add("correct");
+});
+
+const feedback=document.getElementById("feedback");
+
+if(choice===item.c){
+points+=2;
+document.getElementById("score").textContent=points;
+feedback.className="feedback good";
+feedback.textContent="✅ إجابة صحيحة! أحسنت. "+item.e;
+}else{
+button.classList.add("wrong");
+feedback.className="feedback bad";
+feedback.textContent="❌ ليست الإجابة الصحيحة. الإجابة الصحيحة: "+item.a[item.c]+". "+item.e;
+}
+
+document.getElementById("next").textContent=
+index===4?"عرض النتيجة 🏆":"السؤال التالي ←";
+
+document.getElementById("next").classList.remove("hidden");
+}
+
+function nextQuestion(){
+if(!answered)return;
+
+index++;
+
+if(index<5){
+showQuestion();
+}else{
+finishQuiz();
+}
+}
+
+function finishQuiz(){
+document.getElementById("quiz").classList.add("hidden");
+document.getElementById("result").classList.remove("hidden");
+document.getElementById("bar").style.width="100%";
+
+document.getElementById("finalScore").textContent=points+" / 10";
+
+let medal="🌱",title="بداية جميلة!";
+let message="واصل التدريب وستحقق تقدماً رائعاً.";
+
+if(points>=6){
+medal="🥈";
+title="أحسنت!";
+}
+if(points>=8){
+medal="🥇";
+title="ممتاز!";
+}
+if(points===10){
+medal="🏆";
+title="بطل التحدّي!";
+}
+
+document.getElementById("medal").textContent=medal;
+document.getElementById("resultTitle").textContent=title;
+document.getElementById("resultText").textContent=message;
+
+let old=Number(localStorage.getItem("csharpBest_"+currentLevel)||0);
+let best=Math.max(old,points);
+
+localStorage.setItem("csharpBest_"+currentLevel,best);
+
+document.getElementById("bestScore").textContent=
+"أفضل نتيجة لك في هذا المستوى: "+best+" / 10";
+}
+
+function restartLevel(){
+startQuiz(lastLevel);
+}
+
+function backHome(){
+document.getElementById("result").classList.add("hidden");
+document.getElementById("start").classList.remove("hidden");
+showRecords();
+}
+
+showRecords();
+</script>
+</body>
+</html>
