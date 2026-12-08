@@ -4,6 +4,70 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تحدي قواعد المعطيات</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px;font-family:'Cairo',sans-serif;background:linear-gradient(135deg,#eaf2ff,#f7faff);color:#183153;min-height:100vh}
+.container{max-width:850px;margin:25px auto}
+header{text-align:center;background:linear-gradient(120deg,#1456a0,#247bd1);color:white;padding:28px 15px;border-radius:22px;box-shadow:0 8px 22px #164c8425}
+header h1{margin:0 0 8px;font-size:27px}
+header p{margin:5px}
+.card{background:white;padding:24px;margin-top:20px;border-radius:20px;box-shadow:0 5px 20px #173b6012}
+h2{color:#15599d;margin-top:0}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+button{font-family:inherit;border:0;border-radius:12px;padding:13px 18px;font-size:16px;font-weight:700;cursor:pointer;transition:.2s}
+button:hover{transform:translateY(-2px);filter:brightness(.97)}
+.level{color:white;min-height:90px}
+.easy{background:#269b72}
+.medium{background:#e4a52c}
+.hard{background:#d75b65}
+.primary{background:#1766b1;color:white}
+.secondary{background:#eaf2fb;color:#17538c}
+.hidden{display:none!important}
+.info{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700}
+.progress{height:10px;background:#e6edf5;border-radius:20px;overflow:hidden;margin:17px 0}
+#bar{height:100%;width:0;background:#269b72;transition:.3s}
+.question{font-size:20px;font-weight:800;line-height:1.8;margin:18px 0}
+.answers{display:grid;gap:11px}
+.answer{background:#f2f6fc;color:#23466d;text-align:right;border:2px solid transparent;width:100%}
+.answer:hover{border-color:#7eaddb}
+.answer.correct{background:#e1f7e9;border-color:#32a56a;color:#17633b}
+.answer.wrong{background:#fff0ef;border-color:#df6961;color:#a52c29}
+.answer:disabled{cursor:default;transform:none}
+.feedback{padding:15px;border-radius:12px;margin-top:16px;line-height:1.8;font-weight:600}
+.good{background:#e7f8ed;color:#17633b}
+.bad{background:#fff1ed;color:#9c342d}
+.result{text-align:center}
+.score{font-size:48px;color:#1766b1;font-weight:800}
+.medal{font-size:55px;margin:10px}
+footer{text-align:center;color:#71849a;margin:25px 0;font-size:13px}
+@media(max-width:550px){body{padding:12px}.levels{grid-template-columns:1fr}header h1{font-size:22px}.card{padding:18px}.question{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>🏆 تحدّي قواعد المعطيات</h1>
+<p>منصة المعلوماتية للجميع</p>
+<p>اختبر معلوماتك وتقدّم نحو التميّز!</p>
+</header>
+
+<section class="card" id="start">
+<h2>اختر مستوى التحدّي</h2>
+<p>أجب عن خمسة أسئلة في كل مستوى، واحصل على نقاط مع شرح فوري للإجابات.</p>
+<div class="levels">
+<button class="level easy" onclick="startQuiz('easy')">🌱<br>المستوى السهل</button>
+<button class="level medium" onclick="startQuiz('medium')">⭐<br>المستوى المتوسط</button>
+<button class="level hard" onclick="startQuiz('hard')">🔥<br>مستوى التحدّي</button>
+</div>
+<p id="records" style="margin-top:20px;line-height:2"></p>
+</section>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>تحدّي الأجهزة الذكية</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
