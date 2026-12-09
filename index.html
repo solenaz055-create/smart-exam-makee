@@ -554,31 +554,36 @@ if(btn)btn.classList.add('active');
 
 function openUnit(n){
 
-document.getElementById('lessons').classList.remove('hidden');
-
-document.getElementById('lessonView').classList.add('hidden');
-
-document.getElementById('unitTitle').textContent='دروس الوحدة '+n;
-
-document.getElementById('lessonList').innerHTML=lessons[n].map((l,i)=>
-'<div class="lesson"><button onclick="openLesson('+n+','+i+')">'+(i+1)+' - '+l[0]+'</button></div>'
-).join('');
-
-}
-
 function openLesson(n,i){
 
 document.getElementById('lessons').classList.add('hidden');
-
 document.getElementById('lessonView').classList.remove('hidden');
 
 document.getElementById('lessonTitle').textContent=lessons[n][i][0];
 
 let content='';
 
-// دروس الوحدة الثالثة
+// الوحدة الأولى
+if(n===1){
 
-if(n===3){
+const files=[
+'lesson1.pdf',
+'lesson2.pdf',
+'lesson3.pdf',
+'lesson4.pdf'
+];
+
+const file=files[i];
+
+content=
+'<iframe src="'+file+'" width="100%" height="600" style="border:0"></iframe>'+
+'<p><a href="'+file+'" target="_blank" rel="noopener">فتح الدرس في نافذة جديدة</a></p>'+
+'<p><a href="'+file+'" download>تحميل الدرس PDF</a></p>';
+
+}
+
+// الوحدة الثالثة
+else if(n===3){
 
 const files=[
 'intromobile.pdf',
@@ -590,9 +595,9 @@ if(i<3){
 
 const file=files[i];
 
-content+='<iframe src="'+file+'" width="100%" height="600" style="border:0"></iframe>';
-
-content+='<p><a href="'+file+'" download>تحميل الدرس PDF</a></p>';
+content=
+'<iframe src="'+file+'" width="100%" height="600" style="border:0"></iframe>'+
+'<p><a href="'+file+'" download>تحميل الدرس PDF</a></p>';
 
 }else{
 
@@ -602,8 +607,7 @@ content='<p>سيضاف درس بناء تطبيقات الأجهزة الذكي�
 
 }
 
-// دروس الوحدة الثانية
-
+// الوحدة الثانية
 else if(n===2 && i<5){
 
 const files=[
@@ -617,7 +621,8 @@ const file=i===4
 ?'https://drive.google.com/file/d/1hKX7eYMzKHotf3bz5ziR2NqFdNLJwMwN/preview'
 :files[i];
 
-content+='<iframe src="'+file+'" width="100%" height="600" style="border:0"></iframe>';
+content=
+'<iframe src="'+file+'" width="100%" height="600" style="border:0"></iframe>';
 
 if(i<4){
 content+='<p><a href="'+file+'" download>تحميل الدرس PDF</a></p>';
@@ -625,6 +630,7 @@ content+='<p><a href="'+file+'" download>تحميل الدرس PDF</a></p>';
 
 }
 
+// بقية الدروس
 else{
 
 content='<p>'+lessons[n][i][1]+'</p>';
