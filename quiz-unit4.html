@@ -1,0 +1,456 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار الوحدة الرابعة - الشبكات</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:'Cairo',sans-serif;
+  background:linear-gradient(135deg,#eaf3ff,#f7faff);
+  color:#18324b;
+  min-height:100vh;
+}
+header{
+  background:linear-gradient(135deg,#123d70,#1875bd);
+  color:white;
+  text-align:center;
+  padding:28px 15px;
+  border-radius:0 0 25px 25px;
+  box-shadow:0 5px 18px #123d7025;
+}
+header h1{margin:0;font-size:25px}
+header p{margin:8px 0 0;font-size:15px}
+.container{max-width:850px;margin:25px auto;padding:15px}
+.card{
+  background:white;
+  padding:24px;
+  border-radius:18px;
+  box-shadow:0 5px 20px #173b6012;
+  margin-bottom:18px;
+}
+h2{color:#1766a8;margin-top:0}
+.levels{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:15px;
+}
+.level{
+  border:2px solid #e1edf8;
+  border-radius:16px;
+  padding:20px 12px;
+  text-align:center;
+  background:#fff;
+}
+.level h3{margin:5px 0;color:#1766a8}
+.level p{font-size:13px;color:#60758a}
+button{
+  font-family:inherit;
+  border:0;
+  cursor:pointer;
+  border-radius:11px;
+  padding:12px 20px;
+  font-weight:700;
+  font-size:15px;
+}
+.action{
+  background:#1766b1;
+  color:white;
+  width:100%;
+  margin-top:10px;
+}
+.action:hover{background:#104c87}
+.secondary{
+  background:#e9f2fb;
+  color:#1766a8;
+  margin:5px;
+}
+.hidden{display:none!important}
+.progress{
+  height:10px;
+  background:#e7eef6;
+  border-radius:20px;
+  overflow:hidden;
+  margin:15px 0;
+}
+.progress span{
+  display:block;
+  height:100%;
+  width:0;
+  background:#2196d2;
+  transition:.3s;
+}
+.question-number{color:#668096;font-size:14px}
+.question{
+  font-size:19px;
+  font-weight:700;
+  line-height:1.9;
+  margin:15px 0;
+}
+.option{
+  display:block;
+  width:100%;
+  text-align:right;
+  background:#f4f8fc;
+  border:2px solid #e1eaf3;
+  color:#24445f;
+  margin:10px 0;
+  padding:13px 15px;
+  font-weight:600;
+}
+.option:hover:not(:disabled){border-color:#3989c9;background:#edf6ff}
+.option:disabled{cursor:default;opacity:1}
+.option.correct{background:#e5f7ed;border-color:#24a363;color:#176c43}
+.option.wrong{background:#fff0ef;border-color:#d94d4d;color:#a52c2c}
+.feedback{
+  padding:15px;
+  border-radius:12px;
+  margin-top:15px;
+  line-height:1.8;
+}
+.feedback.good{background:#e8f7ef;color:#176c43}
+.feedback.bad{background:#fff1ef;color:#a52c2c}
+.score{
+  font-size:38px;
+  font-weight:800;
+  color:#1766b1;
+  text-align:center;
+}
+.center{text-align:center}
+.small{font-size:13px;color:#708398}
+footer{text-align:center;padding:20px;color:#6b8195;font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>الوحدة الرابعة: الشبكات</h1>
+  <p>اختبر معلوماتك وانتقل بين مستويات التحدّي</p>
+</header>
+
+<div class="container">
+
+  <section id="home" class="card">
+    <h2 class="center">اختر مستوى الاختبار</h2>
+    <p class="center">لكل مستوى خمسة أسئلة، وعلامة كل مستوى من 10.</p>
+
+    <div class="levels">
+      <div class="level">
+        <div style="font-size:35px">🌱</div>
+        <h3>المستوى السهل</h3>
+        <p>أسئلة أساسية من دروس الشبكات.</p>
+        <p id="best-easy" class="small">أفضل علامة: لم تبدأ بعد</p>
+        <button class="action" onclick="startQuiz('easy')">ابدأ المستوى</button>
+      </div>
+
+      <div class="level">
+        <div style="font-size:35px">⭐</div>
+        <h3>المستوى المتوسط</h3>
+        <p>أسئلة تحتاج إلى فهم وتطبيق.</p>
+        <p id="best-medium" class="small">أفضل علامة: لم تبدأ بعد</p>
+        <button class="action" onclick="startQuiz('medium')">ابدأ المستوى</button>
+      </div>
+
+      <div class="level">
+        <div style="font-size:35px">🔥</div>
+        <h3>مستوى التحدّي</h3>
+        <p>أسئلة في عناوين IP والراوتر.</p>
+        <p id="best-hard" class="small">أفضل علامة: لم تبدأ بعد</p>
+        <button class="action" onclick="startQuiz('hard')">ابدأ المستوى</button>
+      </div>
+    </div>
+
+    <p class="center small" style="margin-top:20px">
+      أجب عن الأسئلة الخمسة لتحصل على نتيجتك من 10.
+    </p>
+  </section>
+
+  <section id="quiz" class="card hidden">
+    <div class="row">
+      <span id="levelName"></span>
+      <span id="scoreNow" style="float:left">العلامة: 0</span>
+    </div>
+
+    <div class="progress"><span id="progressBar"></span></div>
+
+    <div id="questionNumber" class="question-number"></div>
+    <div id="questionText" class="question"></div>
+    <div id="options"></div>
+    <div id="feedback" class="feedback hidden"></div>
+
+    <button id="nextBtn" class="action hidden" onclick="nextQuestion()">السؤال التالي</button>
+    <button class="secondary" onclick="backHome()">العودة إلى المستويات</button>
+  </section>
+
+  <section id="result" class="card hidden center">
+    <h2>انتهى الاختبار! 🎉</h2>
+    <p id="resultLevel"></p>
+    <div class="score" id="finalScore">0 / 10</div>
+    <h3 id="resultMessage"></h3>
+    <p id="bestResult" class="small"></p>
+    <button class="action" onclick="restartLevel()">إعادة الاختبار</button>
+    <button class="secondary" onclick="backHome()">العودة إلى المستويات</button>
+  </section>
+
+</div>
+
+<footer>
+  منصة المعلوماتية للجميع
+</footer>
+
+<script>
+const quizzes = {
+easy: {
+ name:"🌱 المستوى السهل",
+ questions:[
+  {
+   q:"ما المقصود بالشبكة الحاسوبية؟",
+   a:["مجموعة حواسيب وأجهزة مرتبطة لتبادل المعلومات والموارد","مجموعة برامج على جهاز واحد","مجموعة ملفات مخزنة","أجهزة تعمل دون ارتباط"],
+   c:0,
+   e:"الشبكة الحاسوبية هي مجموعة حواسيب وأجهزة مرتبطة فيما بينها لتبادل المعلومات والاشتراك في الموارد."
+  },
+  {
+   q:"ما المصطلح الذي تطلقه Microsoft على شبكات Windows من نوع ند للند؟",
+   a:["Home Group","Wi-Fi Direct","Bluetooth","TCP/IP"],
+   c:0,
+   e:"Home Group هو اسم مجموعة المشاركة المنزلية."
+  },
+  {
+   q:"تتم حماية مجموعة المشاركة المنزلية باستخدام كلمة مرور يمكن تغييرها.",
+   a:["صح","خطأ"],
+   c:0,
+   e:"نعم، تحمى المجموعة بكلمة مرور يمكن تغييرها في أي وقت."
+  },
+  {
+   q:"أي من العناصر التالية يمكن مشاركتها ضمن مجموعة المشاركة المنزلية؟",
+   a:["الصور والموسيقى","ملفات الفيديو والمستندات","الطابعات","جميع ما سبق"],
+   c:3,
+   e:"يمكن مشاركة الصور والموسيقى والفيديو والمستندات والطابعات."
+  },
+  {
+   q:"هل يمكن إنشاء أكثر من مجموعة مشاركة منزلية واحدة على الشبكة نفسها؟",
+   a:["نعم","لا"],
+   c:1,
+   e:"لا يمكن إنشاء أكثر من مجموعة مشاركة منزلية واحدة على الشبكة نفسها."
+  }
+ ]
+},
+
+medium: {
+ name:"⭐ المستوى المتوسط",
+ questions:[
+  {
+   q:"ما الشرطان الأساسيان اللازمان للانضمام إلى مجموعة مشاركة منزلية؟",
+   a:["وجود الجهازين على الشبكة نفسها ومعرفة كلمة مرور المجموعة","وجود طابعة ومعرفة اسم المستخدم","وجود اتصال Bluetooth فقط","وجود برنامج نقل ملفات"],
+   c:0,
+   e:"يجب أن يكون الجهازان على الشبكة نفسها، وأن تتوفر كلمة مرور المجموعة."
+  },
+  {
+   q:"إذا أردنا السماح لمستخدم بقراءة ملف دون تعديله، فما نوع الإذن؟",
+   a:["قراءة","قراءة وكتابة","لا أحد","أشخاص معينين"],
+   c:0,
+   e:"إذن القراءة يسمح بالاطلاع على الملف دون التعديل عليه."
+  },
+  {
+   q:"يجب تشغيل الكمبيوتر المتصل مباشرة بالطابعة حتى يتمكن أعضاء المجموعة من استخدامها.",
+   a:["صح","خطأ"],
+   c:0,
+   e:"صحيح، يجب تشغيل الكمبيوتر المتصل مباشرة بالطابعة."
+  },
+  {
+   q:"هل تظهر أجهزة الكمبيوتر الموجودة في حالة الإسبات أو السكون في جزء التنقل ضمن مجموعة المشاركة المنزلية؟",
+   a:["نعم","لا"],
+   c:1,
+   e:"لا تظهر الأجهزة التي تم إيقاف تشغيلها أو التي في حالة الإسبات أو السكون."
+  },
+  {
+   q:"ما الطريقتان المذكورتان في الدرس للاستفادة من إنترنت الهاتف المحمول على أجهزة أخرى؟",
+   a:["نقطة اتصال نقالة وBluetooth","Wi-Fi Direct وTCP/IP","تغيير كلمة المرور وإعادة التشغيل","مشاركة الطابعة والملفات"],
+   c:0,
+   e:"يمكن مشاركة إنترنت الهاتف عبر نقطة اتصال نقالة أو عبر Bluetooth."
+  }
+ ]
+},
+
+hard: {
+ name:"🔥 مستوى التحدّي",
+ questions:[
+  {
+   q:"كم يبلغ طول عنوان IPv4 حسب شرح الدرس؟",
+   a:["16 بت","32 بت","48 بت","64 بت"],
+   c:1,
+   e:"يتكون عنوان IP من 32 بت مقسمة إلى أربعة أجزاء، كل جزء 8 بت."
+  },
+  {
+   q:"ما فئة عنوان IP التالي: 172.66.1.1 ؟",
+   a:["الفئة A","الفئة B","الفئة C","الفئة D"],
+   c:1,
+   e:"القيمة 172 تقع ضمن مجال الفئة B، وهو من 128 إلى 191."
+  },
+  {
+   q:"ما معرف الشبكة Network ID للعنوان 200.1.1.1 وفق جدول الفئات في الدرس؟",
+   a:["200","200.1","200.1.1","200.1.1.1"],
+   c:2,
+   e:"العنوان من الفئة C، ومعرف الشبكة يتكون من أول ثلاثة أجزاء."
+  },
+  {
+   q:"إذا امتلك جهازان على الشبكة عنوان IP نفسه، فلن يستطيع كلاهما الاتصال بالشبكة في آن واحد.",
+   a:["صح","خطأ"],
+   c:0,
+   e:"يجب أن يكون عنوان IP فريداً لكل جهاز، وتكراره يسبب تعارضاً."
+  },
+  {
+   q:"ما الإعدادات التي تدخل ضمن إعداد راوتر ADSL حسب الدرس؟",
+   a:["وصل خط الهاتف مع الراوتر","الدخول إلى العنوان 192.168.1.1 بحسب تعليمات الراوتر","اختيار اسم الشبكة SSID ونوع الحماية WPA2 وكلمة المرور","جميع ما سبق"],
+   c:3,
+   e:"كل هذه الخطوات واردة في إعداد راوتر ADSL، ثم يعاد إقلاع الراوتر لإنهاء الإعداد."
+  }
+ ]
+}
+};
+
+let currentLevel = "easy";
+let currentQuestion = 0;
+let score = 0;
+let answered = false;
+
+function showPage(id){
+ document.getElementById("home").classList.add("hidden");
+ document.getElementById("quiz").classList.add("hidden");
+ document.getElementById("result").classList.add("hidden");
+ document.getElementById(id).classList.remove("hidden");
+}
+
+function updateBestScores(){
+ ["easy","medium","hard"].forEach(level=>{
+  const best = localStorage.getItem("networkBest_"+level);
+  document.getElementById("best-"+level).textContent =
+   best === null ? "أفضل علامة: لم تبدأ بعد" : "أفضل علامة: "+best+" / 10";
+ });
+}
+
+function startQuiz(level){
+ currentLevel = level;
+ currentQuestion = 0;
+ score = 0;
+ answered = false;
+ document.getElementById("levelName").textContent=quizzes[level].name;
+ document.getElementById("scoreNow").textContent="العلامة: 0";
+ showPage("quiz");
+ showQuestion();
+}
+
+function showQuestion(){
+ const q=quizzes[currentLevel].questions[currentQuestion];
+ answered=false;
+
+ document.getElementById("questionNumber").textContent=
+  "السؤال "+(currentQuestion+1)+" من 5";
+
+ document.getElementById("questionText").textContent=q.q;
+ document.getElementById("progressBar").style.width=
+  ((currentQuestion)/5*100)+"%";
+
+ document.getElementById("feedback").className="feedback hidden";
+ document.getElementById("nextBtn").classList.add("hidden");
+
+ const options=document.getElementById("options");
+ options.innerHTML="";
+
+ q.a.forEach((answer,index)=>{
+  const btn=document.createElement("button");
+  btn.className="option";
+  btn.textContent=String.fromCharCode(1571+index)+". "+answer;
+  btn.onclick=()=>chooseAnswer(index);
+  options.appendChild(btn);
+ });
+}
+
+function chooseAnswer(index){
+ if(answered)return;
+ answered=true;
+
+ const q=quizzes[currentLevel].questions[currentQuestion];
+ const buttons=document.querySelectorAll(".option");
+ const feedback=document.getElementById("feedback");
+
+ buttons.forEach((btn,i)=>{
+  btn.disabled=true;
+  if(i===q.c)btn.classList.add("correct");
+  if(i===index && index!==q.c)btn.classList.add("wrong");
+ });
+
+ if(index===q.c){
+  score+=2;
+  feedback.textContent="إجابة صحيحة! أحسنت. "+q.e;
+  feedback.className="feedback good";
+ }else{
+  feedback.textContent="إجابة غير صحيحة. الإجابة الصحيحة هي: "+q.a[q.c]+". "+q.e;
+  feedback.className="feedback bad";
+ }
+
+ document.getElementById("scoreNow").textContent="العلامة: "+score;
+ document.getElementById("progressBar").style.width=
+  ((currentQuestion+1)/5*100)+"%";
+
+ document.getElementById("nextBtn").textContent=
+  currentQuestion===4?"عرض النتيجة":"السؤال التالي";
+
+ document.getElementById("nextBtn").classList.remove("hidden");
+}
+
+function nextQuestion(){
+ if(!answered)return;
+
+ currentQuestion++;
+
+ if(currentQuestion<5){
+  showQuestion();
+ }else{
+  finishQuiz();
+ }
+}
+
+function finishQuiz(){
+ showPage("result");
+
+ document.getElementById("resultLevel").textContent=quizzes[currentLevel].name;
+ document.getElementById("finalScore").textContent=score+" / 10";
+
+ let message="";
+ if(score===10)message="ممتاز! علامة كاملة 🌟";
+ else if(score>=8)message="أحسنت! أداء رائع 👏";
+ else if(score>=6)message="جيد جداً، واصل التقدم 👍";
+ else if(score>=4)message="بداية جيدة، راجع الدرس وحاول مجدداً.";
+ else message="لا تستسلم! أعد مراجعة الدرس ثم حاول مرة أخرى.";
+
+ document.getElementById("resultMessage").textContent=message;
+
+ const oldBest=Number(localStorage.getItem("networkBest_"+currentLevel) || 0);
+ const best=Math.max(score,oldBest);
+ localStorage.setItem("networkBest_"+currentLevel,best);
+
+ document.getElementById("bestResult").textContent=
+  "أفضل علامة لك في هذا المستوى: "+best+" / 10";
+
+ updateBestScores();
+}
+
+function restartLevel(){
+ startQuiz(currentLevel);
+}
+
+function backHome(){
+ updateBestScores();
+ showPage("home");
+}
+
+updateBestScores();
+</script>
+
+</body>
+</html>
