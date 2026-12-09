@@ -2,145 +2,252 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>منصة المعلوماتية للجميع  - الصف العاشر</title>
 
+<title>منصة المعلوماتية للجميع - الصف العاشر</title>
 
-  <style >   .logo {
-  width: 190px;
-  height: 180px;
-  object-fit: contain;
-  display: block;
-  margin: 0 auto 15px;
-  border-radius: 12px;
+<meta name="author" content="سوليناز زفنكي">
+<meta name="copyright" content="منصة المعلوماتية للجميع - 2026">
+<meta name="description" content="منصة تعليمية لمادة المعلوماتية للصف العاشر - المنهاج السوري">
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+
+body{
+margin:0;
+font-family:'Cairo',Tahoma,Arial,sans-serif;
+background:#f3f6fc;
+color:#24324a;
 }
-    
-    *{box-sizing:border-box}
-body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f3f6fc;color:#24324a}
-header{position: relative;background:linear-gradient(135deg,#142c55,#2866a5);color:white;padding:28px 16px;text-align:center}
-header h1{font-size:25px;margin:8px}
-header p{margin:8px;font-size:15px}
+
+header{
+position:relative;
+background:linear-gradient(135deg,#142c55,#2866a5);
+color:white;
+padding:28px 16px;
+text-align:center;
+}
+
+header h1{
+font-size:25px;
+margin:8px;
+}
+
+header p{
+margin:8px;
+font-size:15px;
+}
+
 .teacher{color:#d8eaff}
-nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;background:white;padding:12px;box-shadow:0 2px 8px #0001}
-button{cursor:pointer;font-family:inherit}
-nav {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  padding: 15px;
-  background: #eaf2ff;
-  border-radius: 14px;
-  margin: 15px auto;
+
+.logo-container{
+position:absolute;
+top:50%;
+right:15px;
+transform:translateY(-50%);
+display:flex;
+align-items:center;
+z-index:10;
 }
 
-nav button {
-  background: linear-gradient(135deg,#173b70,#2866a5);
-  color: white;
-  border: none;
-  border-radius: 25px;
-  padding: 11px 20px;
-  font-size: 15px;
-  font-weight: bold;
-  transition: 0.3s;
+.platform-logo{
+width:150px;
+height:150px;
+object-fit:contain;
+}
+
+nav{
+display:flex;
+justify-content:center;
+align-items:center;
+flex-wrap:wrap;
+gap:12px;
+padding:15px;
+background:#eaf2ff;
+border-radius:14px;
+margin:15px auto;
+}
+
+nav button{
+background:linear-gradient(135deg,#173b70,#2866a5);
+color:white;
+border:none;
+border-radius:25px;
+padding:11px 20px;
+font-size:15px;
+font-weight:bold;
+font-family:'Cairo',sans-serif;
+transition:.3s;
 }
 
 nav button:hover,
-body nav button.active {
-  background: #28a745;
-  color: white;
+nav button.active{
+background:#28a745;
+color:white;
 }
 
-@media (max-width: 600px) {
-  nav {
-    gap: 7px;
-    padding: 10px 5px;
-  }
+button{cursor:pointer;font-family:inherit}
 
-  nav button {
-    padding: 9px 12px;
-    font-size: 13px;
-  }
-}    
-main{max-width:950px;margin:25px auto;padding:0 14px}
-.welcome,.section{background:white;border-radius:15px;padding:22px;margin-bottom:18px;box-shadow:0 3px 14px #0000000c}
+@media(max-width:600px){
+header{padding:22px 10px}
+header h1{font-size:20px}
+.logo-container{
+position:static;
+transform:none;
+justify-content:center;
+margin-bottom:10px;
+}
+.platform-logo{
+width:100px;
+height:100px;
+}
+nav{gap:7px;padding:10px 5px}
+nav button{padding:9px 12px;font-size:13px}
+}
+
+main{
+max-width:950px;
+margin:25px auto;
+padding:0 14px;
+}
+
+.welcome,.section{
+background:white;
+border-radius:15px;
+padding:22px;
+margin-bottom:18px;
+box-shadow:0 3px 14px #0000000c;
+}
+
 h2{color:#194b83;margin-top:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}
-.unit{border:1px solid #dce6f3;border-radius:12px;padding:17px;background:#fbfdff}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+gap:13px;
+}
+
+.unit{
+border:1px solid #dce6f3;
+border-radius:12px;
+padding:17px;
+background:#fbfdff;
+}
+
 .unit h3{color:#245b91}
-.unit button{width:100%;margin-top:8px}
-.lesson{padding:14px;border-bottom:1px solid #e6edf5}
-.lesson button{border:0;background:#edf4ff;color:#174e83;padding:12px;border-radius:8px;width:100%;text-align:right;font-size:15px}
-#lessonContent{line-height:2;font-size:17px}
-.question{padding:15px;border:1px solid #e0e8f2;border-radius:10px;margin:12px 0}
-.question label{display:block;padding:7px}
-footer{text-align:center;background:#142c55;color:white;padding:22px;margin-top:35px;line-height:2}
+
+.unit button{
+width:100%;
+margin-top:8px;
+}
+
+.action{
+background:linear-gradient(135deg,#173b70,#2866a5);
+color:white;
+border:0;
+padding:11px 18px;
+border-radius:9px;
+font-weight:bold;
+}
+
+.action:hover{background:#28a745}
+
+.lesson{
+padding:14px;
+border-bottom:1px solid #e6edf5;
+}
+
+.lesson button{
+border:0;
+background:#edf4ff;
+color:#174e83;
+padding:12px;
+border-radius:8px;
+width:100%;
+text-align:right;
+font-size:15px;
+}
+
+#lessonContent{
+line-height:2;
+font-size:17px;
+}
+
+#lessonContent iframe{
+max-width:100%;
+border-radius:10px;
+}
+
+.question{
+padding:15px;
+border:1px solid #e0e8f2;
+border-radius:10px;
+margin:12px 0;
+}
+
+.question label{
+display:block;
+padding:7px;
+}
+
+.card{
+background:#fbfdff;
+border:1px solid #dce6f3;
+border-radius:13px;
+padding:20px;
+margin:15px 0;
+}
+
+.quiz-link{
+display:inline-block;
+background:#1766b1;
+color:white;
+padding:13px 25px;
+border-radius:12px;
+text-decoration:none;
+font-weight:bold;
+}
+
+.quiz-link:hover{background:#28a745}
+
+footer{
+text-align:center;
+background:linear-gradient(135deg,#142c55,#2866a5);
+color:white;
+padding:25px 15px;
+margin-top:35px;
+line-height:2;
+}
+
+footer a{color:white}
+
+footer svg{
+vertical-align:middle;
+}
+
 .hidden{display:none}
-.logo-container {
-  position: absolute;
-  top: 50%;
-  right: 15px;
-  transform: translateY(-50%);
-  display: flex;
-  align-items: center;
-  z-index: 10;
-}
 
-.platform-logo {
-  width: 150px;
-  height: 150px;
-  object-fit: contain;
-}
+.page{min-height:200px}
 
-.platform-logo {
-  width: 180px;
-  height: 180px;
-  object-fit: contain;
-  body nav button {
-  background: linear-gradient(135deg,#173b70,#2866a5);
-  color: white;
-  border: none;
-  border-radius: 25px;
-  padding: 11px 20px;
-  font-weight: bold;
-}
-
-body nav button.active {
-  background: #28a745;
-  color: white;
-}
-
-body nav button:hover {
-  background: #f0b429;
-  color: #173b70;
-}
-}  
-  nav,
-nav button {
-  font-family: 'Cairo', sans-serif;
-}
-    header,
-header h1,
-header h2,
-header p {
-  font-family: 'Cairo', sans-serif;
-}
-  </style>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/simple-icons@v14/icons/simple-icons.min.css">
+</style>
 </head>
 
+<body>
 
 <header>
+
 <div class="logo-container">
-  <img src="logo.png" alt="شعار المدرّسة سوليناز زفنكي" class="platform-logo">
+<img src="logo.png" alt="شعار المدرّسة سوليناز زفنكي" class="platform-logo">
 </div>
+
 <h1>منصة المعلوماتية للجميع</h1>
-<p>المنهاج السوري - الصف العاشر </p>
+<p>المنهاج السوري - الصف العاشر</p>
 <p>ثانوية القادسية بالقامشلي</p>
 <p class="teacher">إعداد وإشراف المدرّسة سوليناز زفنكي</p>
+
 </header>
 
 <nav>
@@ -150,215 +257,262 @@ header p {
 <button onclick="showPage('about',this)">عن المنصة</button>
 <button onclick="showPage('book',this)">📖 الكتاب المدرسي</button>
 </nav>
-<div id="book" class="page hidden">
-  <h2>📖 الكتاب المدرسي</h2>
-  <p>كتاب المعلوماتية للصف العاشر</p>
-<a href="book.pdf" target="_blank" rel="noopener noreferrer">📖 فتح الكتاب في نافذة جديدة</a>
-  <br><br>
-  <a href="book.pdf" download>تحميل الكتاب</a>
-</div>
-<main><body>
+
+<main>
+
+<!-- الرئيسية -->
 
 <div id="home" class="page">
+
 <div class="welcome">
 <h2>أهلاً بكم في منصة المعلوماتية</h2>
-<p>منصة تعليمية لمساعدة طلاب الصف العاشر على فهم مادة المعلوماتية ومراجعة الدروس والتدرب على الأسئلة.</p>
-<button class="action" onclick="showPage('units')">ابدأ التعلم الآن</button>
+
+<p>
+منصة تعليمية لمساعدة طلاب الصف العاشر على فهم مادة المعلوماتية ومراجعة الدروس والتدرب على الأسئلة.
+</p>
+
+<button class="action" onclick="showPage('units')">
+ابدأ التعلم الآن
+</button>
 </div>
+
 <div class="grid">
-<div class="unit"><h3>📚 الدروس</h3><p>تعلم وحدات الكتاب بالترتيب.</p></div>
-<div class="unit"><h3>📝 الاختبارات</h3><p>اختبر معلوماتك وتابع إجاباتك.</p></div>
-<div class="unit"><h3>💻 المعلوماتية</h3><p>تعلم البرمجة والشبكات وقواعد المعطيات.</p></div>
+
+<div class="unit">
+<h3>📚 الدروس</h3>
+<p>تعلم وحدات الكتاب بالترتيب.</p>
+</div>
+
+<div class="unit">
+<h3>📝 الاختبارات</h3>
+<p>اختبر معلوماتك وتابع إجاباتك.</p>
+</div>
+
+<div class="unit">
+<h3>💻 المعلوماتية</h3>
+<p>تعلم البرمجة والشبكات وقواعد المعطيات.</p>
+</div>
+
 </div>
 </div>
+
+<!-- الوحدات -->
 
 <div id="units" class="page hidden">
+
 <div class="section">
 <h2>الوحدات الدراسية</h2>
+
 <div class="grid">
 
 <div class="unit">
-  <h3>الوحدة الأولى</h3>
-  <p>قواعد المعطيات - Access</p>
-  <button class="action" onclick="openUnit(1)">عرض الدروس</button>
-  <button class="action" onclick="window.open('unit1.pdf', '_blank')">دليل المعلم</button>
+<h3>الوحدة الأولى</h3>
+<p>قواعد المعطيات - Access</p>
+<button class="action" onclick="openUnit(1)">عرض الدروس</button>
+<button class="action" onclick="window.open('unit1.pdf','_blank')">دليل المعلم</button>
 </div>
 
 <div class="unit">
-  <h3>الوحدة الثانية</h3>
-  <p>بناء برنامج بلغة البرمجة C#</p>
-  <button class="action" onclick="openUnit(2)">عرض الدروس</button>
-  <button class="action" onclick="window.open('https://drive.google.com/drive/folders/0B-vo3mMTMgIkLVdqcDZkd09nUzA?resourcekey=0-HW49BP3pbwNRW6DdtCjVNg', '_blank')">دليل المعلم ومصادر الوحدة</button>
+<h3>الوحدة الثانية</h3>
+<p>بناء برنامج بلغة البرمجة C#</p>
+<button class="action" onclick="openUnit(2)">عرض الدروس</button>
+<button class="action" onclick="window.open('https://drive.google.com/drive/folders/0B-vo3mMTMgIkLVdqcDZkd09nUzA?resourcekey=0-HW49BP3pbwNRW6DdtCjVNg','_blank')">دليل المعلم ومصادر الوحدة</button>
 </div>
-
-
 
 <div class="unit">
-  <h3>الوحدة الثالثة</h3>
-  <p>دروس الوحدة الثالثة</p>
-  <button class="action" onclick="openUnit(3)">عرض الدروس</button>
-  <button class="action" onclick="window.open('https://drive.google.com/drive/folders/0B-vo3mMTMgIkblhIQk92NG51STA?resourcekey=0-qmHmovbubwmRc5ZQTBpatA', '_blank')">دليل المعلم ومصادر الوحدة</button>
+<h3>الوحدة الثالثة</h3>
+<p>الأجهزة الذكية وأنظمة تشغيلها وتطبيقاتها</p>
+<button class="action" onclick="openUnit(3)">عرض الدروس</button>
+<button class="action" onclick="window.open('https://drive.google.com/drive/folders/0B-vo3mMTMgIkblhIQk92NG51STA?resourcekey=0-qmHmovbubwmRc5ZQTBpatA','_blank')">دليل المعلم ومصادر الوحدة</button>
 </div>
-
 
 <div class="unit">
-  <h3>الوحدة الرابعة</h3>
-  <p>الشبكات</p>
-  <button class="action" onclick="openUnit(4)">عرض الدروس</button>
-  <button class="action" onclick="window.open('https://drive.google.com/file/d/0B-vo3mMTMgIkemdNd2tRbHhLZ0E/view?usp=drivesdk&resourcekey=0-dlSs8lgrjiLmo_bBMkvJEw', '_blank')">دليل المعلم ومصادر الوحدة</button>
+<h3>الوحدة الرابعة</h3>
+<p>الشبكات</p>
+<button class="action" onclick="openUnit(4)">عرض الدروس</button>
+<button class="action" onclick="window.open('https://drive.google.com/file/d/0B-vo3mMTMgIkemdNd2tRbHhLZ0E/view?usp=drivesdk&resourcekey=0-dlSs8lgrjiLmo_bBMkvJEw','_blank')">دليل المعلم ومصادر الوحدة</button>
 </div>
-
 
 <div class="unit">
-  <h3>الوحدة الخامسة</h3>
-  <p>اعتبارات الأمان</p>
-  <button class="action" onclick="openUnit(5)">عرض الدروس</button>
-  <button class="action" onclick="window.open('https://drive.google.com/drive/folders/0B-vo3mMTMgIkU0pON3ZRSFd4alU?resourcekey=0-VJBPpwMLho3wUF2eDy3r5w', '_blank')">دليل المعلم ومصادر الوحدة</button>
+<h3>الوحدة الخامسة</h3>
+<p>اعتبارات الأمان</p>
+<button class="action" onclick="openUnit(5)">عرض الدروس</button>
+<button class="action" onclick="window.open('https://drive.google.com/drive/folders/0B-vo3mMTMgIkU0pON3ZRSFd4alU?resourcekey=0-VJBPpwMLho3wUF2eDy3r5w','_blank')">دليل المعلم ومصادر الوحدة</button>
 </div>
 
 </div>
 </div>
+
 <div id="lessons" class="section hidden">
 <h2 id="unitTitle"></h2>
 <div id="lessonList"></div>
 <button class="action" onclick="backUnits()">العودة إلى الوحدات</button>
 </div>
+
 <div id="lessonView" class="section hidden">
 <h2 id="lessonTitle"></h2>
 <div id="lessonContent"></div>
 <button class="action" onclick="backLessons()">العودة إلى الدروس</button>
 </div>
+
 </div>
 
-<div id="tests" class="page hidden">
-  <div class="section" style="text-align:center">
-  <h2>🏆 تحدّي قواعد المعطيات</h2>
-  <p>اختبر معلوماتك في الوحدة الأولى عبر ثلاثة مستويات من التحدّي.</p>
-  <a href="quiz-unit1.html" target="_blank"
-     style="display:inline-block;background:#1766b1;color:white;
-     padding:13px 25px;border-radius:12px;text-decoration:none;
-     font-weight:bold">
-     ابدأ التحدّي الآن
-  </a>
+<!-- الكتاب المدرسي -->
 
+<div id="book" class="page hidden">
 
-  <div class="card">
-  <h2>🏆   تحدي البرمجة بلغة c#</h2>
-  <p>اختبر معلوماتك في البرمجة عبر ثلاثة مستويات من التحدّي.</p>
-  <a href="quiz2.html" target="_blank"
-     style="display:inline-block;background:#1766b1;color:white;
-     padding:13px 25px;border-radius:12px;text-decoration:none;
-     font-weight:bold">
-     ابدأ اختبار الوحدة الثانية
-  </a>
-  
-    <div class="card">
-<h2>🏆 تحدّي الأجهزة الذكية</h2>
-<p>اختبر معلوماتك في الأجهزة الذكية وأنظمة تشغيلها وتطبيقاتها عبر ثلاثة مستويات.</p>
-<a href=" quiz3.html" target="_blank"
-style="display:inline-block;background:#1766b1;color:white;
-padding:13px 25px;border-radius:12px;text-decoration:none;
-font-weight:bold">
-ابدأ اختبار الوحدة الثالثة
+<div class="section">
+<h2>📖 الكتاب المدرسي</h2>
+<p>كتاب المعلوماتية للصف العاشر</p>
+
+<a href="book.pdf" target="_blank" rel="noopener noreferrer">
+📖 فتح الكتاب في نافذة جديدة
 </a>
 
-    <div class="card">
-<h2>🏆  تحدّي الشبكات </h2>
-<p>اختبر معلوماتك في الشبكات عبر ثلاثة مستويات.</p>
-<a href="quiz-unit4.html " target="_blank"
-style="display:inline-block;background:#1766b1;color:white;
-padding:13px 25px;border-radius:12px;text-decoration:none;
-font-weight:bold">
-ابدأ اختبار الوحدة الرابعة
-</a>      
-    </div>
+<br><br>
 
-    </div>
+<a href="book.pdf" download>تحميل الكتاب</a>
 </div>
 
+</div>
+
+<!-- الاختبارات -->
+
+<div id="tests" class="page hidden">
+
+<div class="section" style="text-align:center">
+
+<div class="card">
+<h2>🏆 تحدي قواعد المعطيات</h2>
+<p>اختبر معلوماتك في الوحدة الأولى عبر ثلاثة مستويات من التحدّي.</p>
+<a class="quiz-link" href="quiz-unit1.html" target="_blank">ابدأ التحدّي الآن</a>
+</div>
+
+<div class="card">
+<h2>🏆 تحدي البرمجة بلغة C#</h2>
+<p>اختبر معلوماتك في البرمجة عبر ثلاثة مستويات من التحدّي.</p>
+<a class="quiz-link" href="quiz2.html" target="_blank">ابدأ اختبار الوحدة الثانية</a>
+</div>
+
+<div class="card">
+<h2>🏆 تحدي الأجهزة الذكية</h2>
+<p>اختبر معلوماتك في الأجهزة الذكية وأنظمة تشغيلها وتطبيقاتها عبر ثلاثة مستويات.</p>
+<a class="quiz-link" href="quiz3.html" target="_blank">ابدأ اختبار الوحدة الثالثة</a>
+</div>
+
+<div class="card">
+<h2>🏆 تحدي الشبكات</h2>
+<p>اختبر معلوماتك في الشبكات عبر ثلاثة مستويات.</p>
+<a class="quiz-link" href="quiz-unit4.html" target="_blank">ابدأ اختبار الوحدة الرابعة</a>
+</div>
+
+</div>
+</div>
+
+<!-- عن المنصة -->
+
 <div id="about" class="page hidden">
+
 <div class="section">
 <h2>عن المنصة</h2>
+
 <p>منصة تعليمية خاصة بمادة المعلوماتية للصف العاشر في المنهاج السوري.</p>
+
 <p>إعداد وإشراف المدرّسة: سوليناز زفنكي.</p>
+
 <p>ثانوية القادسية بالقامشلي.</p>
+
 </div>
 </div>
 
 </main>
 
-  
-<footer style=background:linear-gradient(135deg,#142c55,#2866a5);;color:white;text-align:center;padding:25px 15px;margin-top:35px;direction:rtl;">
-  <h3>تواصلوا معنا</h3>
-  <p>يسعدني استقبال استفساراتكم وملاحظاتكم 🌷</p>
-  
+<!-- التذييل وحقوق الملكية -->
 
+<footer>
 
-  <div style="display:flex;justify-content:center;gap:25px;flex-wrap:wrap;font-size:17px;">
+<h3>تواصلوا معنا</h3>
 
-<div style="display:flex;justify-content:center;align-items:center;gap:28px;flex-wrap:wrap;">
+<p>يسعدني استقبال استفساراتكم وملاحظاتكم 🌷</p>
 
-  <!-- البريد الإلكتروني -->
-  <a href="mailto:solenaz055@gmail.com" title="البريد الإلكتروني" style="text-decoration:none;">
-    
+<div style="display:flex;justify-content:center;align-items:center;gap:28px;flex-wrap:wrap">
+
+<!-- البريد الإلكتروني -->
+
+<a href="mailto:solenaz055@gmail.com" title="البريد الإلكتروني">
+
 <svg width="38" height="38" viewBox="0 0 24 24">
-  <path fill="#EA4335" d="M3 5.5A2.5 2.5 0 0 1 5.5 3h13A2.5 2.5 0 0 1 21 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5z"/>
-  <path fill="white" d="M5 7.1V18h2.5V9.9L12 13.3l4.5-3.4V18H19V7.1l-7 5.2z"/>
-  <path fill="#4285F4" d="M5 7.1 12 12.3 19 7.1V5.5L12 10.7 5 5.5z"/>
+<path fill="#EA4335" d="M3 5.5A2.5 2.5 0 0 1 5.5 3h13A2.5 2.5 0 0 1 21 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5z"/>
+<path fill="white" d="M5 7.1V18h2.5V9.9L12 13.3l4.5-3.4V18H19V7.1l-7 5.2z"/>
 </svg>
 
-      <rect x="2" y="4" width="20" height="16" rx="3" fill="#EA4335"/>
-      <path d="M3 6L12 13L21 6" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-  </a>
+</a>
 
-  <!-- واتساب -->
-  <a href="https://wa.me/96395166875" target="_blank" title="واتساب" style="text-decoration:none;">
-    <svg width="38" height="38" viewBox="0 0 24 24">
-      <path fill="#25D366" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/>
-      <path fill="white" d="M16.5 14.2c-.3-.2-1.7-.9-2-.9s-.5-.2-.7.2-.8.9-1 .9-.4 0-.7-.2a8 8 0 0 1-2.4-2.1c-.2-.3 0-.5.2-.7l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6l-.9-2c-.2-.5-.4-.4-.7-.4h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.5s1.1 2.8 1.3 3c.2.2 2.2 3.4 5.3 4.6 3.1 1.2 3.1.8 3.7.7.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.1-1.4-.1-.1-.3-.2-.6-.4z"/>
-    </svg>
-  </a>
+<!-- واتساب -->
 
-  <!-- فيسبوك -->
-  <a href="https://www.facebook.com/share/p/19wwZatVDb/" target="_blank" title="فيسبوك" style="text-decoration:none;">
-    <svg width="38" height="38" viewBox="0 0 24 24">
-      <path fill="#1877F2" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.3c0-3 1.8-4.7 4.5-4.7 1.3 0 2.6.2 2.6.2v2.9h-1.5c-1.5 0-2 .9-2 1.9V12H17l-.5 3.5h-2.8v8.4A12 12 0 0 0 24 12z"/>
-    </svg>
-  </a>
+<a href="https://wa.me/96395166875" target="_blank" title="واتساب">
 
-  <!-- تلغرام -->
-  <a href="https://t.me/solenazzavnk" target="_blank" title="تلغرام" style="text-decoration:none;">
-    <svg width="38" height="38" viewBox="0 0 24 24">
-      <path fill="#229ED9" d="M22 3.5L18.6 20c-.3 1.2-1 1.5-2 .9l-5.3-3.9-2.6 2.5c-.3.3-.5.5-1 .5l.4-5.4 9.8-8.9c.4-.4-.1-.6-.6-.3L5.2 13.1.1 11.5c-1.1-.3-1.1-1.1.2-1.6L20.2 2.3c.9-.3 1.7.2 1.8 1.2z"/>
-    </svg>
-  </a>
+<svg width="38" height="38" viewBox="0 0 24 24">
+<path fill="#25D366" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/>
+<path fill="white" d="M16.5 14.2c-.3-.2-1.7-.9-2-.9s-.5-.2-.7.2-.8.9-1 .9-.4 0-.7-.2a8 8 0 0 1-2.4-2.1c-.2-.3 0-.5.2-.7l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6l-.9-2c-.2-.5-.4-.4-.7-.4h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.5s1.1 2.8 1.3 3c.2.2 2.2 3.4 5.3 4.6 3.1 1.2 3.1.8 3.7.7.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.1-1.4-.1-.1-.3-.2-.6-.4z"/>
+</svg>
+
+</a>
+
+<!-- فيسبوك -->
+
+<a href="https://www.facebook.com/share/p/19wwZatVDb/" target="_blank" title="فيسبوك">
+
+<svg width="38" height="38" viewBox="0 0 24 24">
+<path fill="#1877F2" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.3c0-3 1.8-4.7 4.5-4.7 1.3 0 2.6.2 2.6.2v2.9h-1.5c-1.5 0-2 .9-2 1.9V12H17l-.5 3.5h-2.8v8.4A12 12 0 0 0 24 12z"/>
+</svg>
+
+</a>
+
+<!-- تلغرام -->
+
+<a href="https://t.me/solenazzavnk" target="_blank" title="تلغرام">
+
+<svg width="38" height="38" viewBox="0 0 24 24">
+<path fill="#229ED9" d="M22 3.5L18.6 20c-.3 1.2-1 1.5-2 .9l-5.3-3.9-2.6 2.5c-.3.3-.5.5-1 .5l.4-5.4 9.8-8.9c.4-.4-.1-.6-.6-.3L5.2 13.1.1 11.5c-1.1-.3-1.1-1.1.2-1.6L20.2 2.3c.9-.3 1.7.2 1.8 1.2z"/>
+</svg>
+
+</a>
 
 </div>
 
+<hr style="border-color:#64748b;margin:20px 0">
 
-  </div>
+<div style="line-height:2.2">
 
-  <hr style="border-color:#64748b;margin:20px 0;">
-  
-  <p>جميع الحقوق محفوظة © 2026</p>
+<p style="font-weight:bold;font-size:17px">
+© جميع الحقوق محفوظة 2026
+</p>
 
+<p>منصة المعلوماتية للجميع</p>
 
-    
-  
+<p>إعداد وإشراف المدرّسة سوليناز زفنكي</p>
+
+<p style="font-size:13px;color:#d8eaff;max-width:700px;margin:auto">
+هذا العمل التعليمي، بما يتضمنه من تصميم وبرمجة وتنظيم ومحتوى أصلي، محمي بحقوق الملكية الفكرية.
+يُمنع نسخ المنصة أو إعادة نشرها أو استغلال تصميمها وبرمجتها أو إنشاء نسخة مطابقة منها دون إذن خطي مسبق من صاحبة العمل.
+</p>
+
+</div>
 
 </footer>
 
-
-
 <script>
+
 const lessons={
+
 1:[
 ["مقدمة في قواعد المعطيات","نتعرف إلى مفهوم قاعدة المعطيات واستخداماتها وأهميتها في تنظيم المعلومات."],
 ["برنامج Microsoft Access","نتعرف إلى برنامج Access وأقسام نافذته الرئيسية."],
 ["إنشاء قاعدة معطيات","نتعلم إنشاء قاعدة معطيات فارغة وحفظها."],
 ["المفاتيح والعلاقات","نتعرف إلى المفاتيح وأنواعها والعلاقات بين الجداول."]
 ],
+
 2:[
 ["مفاهيم البرمجة والخوارزميات","التعرف إلى الخوارزمية وخصائصها، والمتغيرات والثوابت والبرنامج والمترجم."],
 ["التعليمات الأساسية في C#","التعرف إلى تعليمات القراءة والكتابة والإسناد والشرط والتكرار."],
@@ -368,10 +522,10 @@ const lessons={
 ],
 
 3:[
-  ["مقدمة عن الأجهزة الذكية وأنواعها","intromobile.pdf"],
-  ["أنظمة تشغيل الأجهزة الذكية","system.pdf"],
-  ["تطبيقات الأجهزة الذكية","apps.pdf"],
-  ["بناء تطبيقات الأجهزة الذكية باستخدام App Inventor","سيضاف الملف لاحقاً."]
+["مقدمة عن الأجهزة الذكية وأنواعها","intromobile.pdf"],
+["أنظمة تشغيل الأجهزة الذكية","system.pdf"],
+["تطبيقات الأجهزة الذكية","apps.pdf"],
+["بناء تطبيقات الأجهزة الذكية باستخدام App Inventor","سيضاف الملف لاحقاً."]
 ],
 
 4:[
@@ -380,98 +534,129 @@ const lessons={
 ["الاتصال بين الأجهزة","نتعرف إلى كيفية اتصال الأجهزة ضمن الشبكة."],
 ["عناوين الشبكة","نتعرف إلى تمييز الأجهزة على الشبكة."]
 ],
+
 5:[
 ["مقدمة في اعتبارات الأمان","نتعرف إلى أهمية الأمان في استخدام الحاسوب."],
 ["الحماية والأمان","نتعرف إلى موضوعات الأمان الواردة في الوحدة."]
 ]
+
 };
 
 function showPage(id,btn){
+
 document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));
+
 document.getElementById(id).classList.remove('hidden');
+
+document.getElementById('lessons').classList.add('hidden');
+document.getElementById('lessonView').classList.add('hidden');
+
 document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+
 if(btn)btn.classList.add('active');
+
 }
 
 function openUnit(n){
+
 document.getElementById('lessons').classList.remove('hidden');
+
 document.getElementById('lessonView').classList.add('hidden');
+
 document.getElementById('unitTitle').textContent='دروس الوحدة '+n;
+
 document.getElementById('lessonList').innerHTML=lessons[n].map((l,i)=>
 '<div class="lesson"><button onclick="openLesson('+n+','+i+')">'+(i+1)+' - '+l[0]+'</button></div>'
 ).join('');
+
 }
 
 function openLesson(n,i){
-  document.getElementById('lessons').classList.add('hidden');
-  document.getElementById('lessonView').classList.remove('hidden');
-  document.getElementById('lessonTitle').textContent=lessons[n][i][0];
 
-  let content = '';
+document.getElementById('lessons').classList.add('hidden');
 
-  // دروس الوحدة الثالثة
-  if(n===3){
-    const files = [
-      'intromobile.pdf',
-      'system.pdf',
-      'apps.pdf'
-    ];
+document.getElementById('lessonView').classList.remove('hidden');
 
-    if(i<3){
-      const file = files[i];
+document.getElementById('lessonTitle').textContent=lessons[n][i][0];
 
-      content += '<iframe src="'+file+'" width="100%" height="600" style="border:0"></iframe>';
-      content += '<p><a href="'+file+'" download>تحميل الدرس PDF</a></p>';
-    }else{
-      content = '<p>سيضاف درس بناء تطبيقات الأجهزة الذكية باستخدام App Inventor قريباً.</p>';
-    }
-  }
+let content='';
 
-  // دروس الوحدة الثانية
-  else if(n===2 && i<5){
-    const files = [
-      'lesson%20c%231.pdf',
-      'lesson%20c%232.pdf',
-      'lesson%20c%233.pdf',
-      'lesson%20c%234.pdf'
-    ];
+// دروس الوحدة الثالثة
 
-    const file = i===4
-      ? 'https://drive.google.com/file/d/1hKX7eYMzKHotf3bz5ziR2NqFdNLJwMwN/preview'
-      : files[i];
+if(n===3){
 
-    content += '<iframe src="'+file+'" width="100%" height="600" style="border:0"></iframe>';
+const files=[
+'intromobile.pdf',
+'system.pdf',
+'apps.pdf'
+];
 
-    if(i<4){
-      content += '<p><a href="'+file+'" download>تحميل الدرس PDF</a></p>';
-    }
-  }
+if(i<3){
 
-  else{
-    content = '<p>'+lessons[n][i][1]+'</p>';
-  }
+const file=files[i];
 
-  document.getElementById('lessonContent').innerHTML = content;
+content+='<iframe src="'+file+'" width="100%" height="600" style="border:0"></iframe>';
+
+content+='<p><a href="'+file+'" download>تحميل الدرس PDF</a></p>';
+
+}else{
+
+content='<p>سيضاف درس بناء تطبيقات الأجهزة الذكية باستخدام App Inventor قريباً.</p>';
+
 }
 
+}
+
+// دروس الوحدة الثانية
+
+else if(n===2 && i<5){
+
+const files=[
+'lesson%20c%231.pdf',
+'lesson%20c%232.pdf',
+'lesson%20c%233.pdf',
+'lesson%20c%234.pdf'
+];
+
+const file=i===4
+?'https://drive.google.com/file/d/1hKX7eYMzKHotf3bz5ziR2NqFdNLJwMwN/preview'
+:files[i];
+
+content+='<iframe src="'+file+'" width="100%" height="600" style="border:0"></iframe>';
+
+if(i<4){
+content+='<p><a href="'+file+'" download>تحميل الدرس PDF</a></p>';
+}
+
+}
+
+else{
+
+content='<p>'+lessons[n][i][1]+'</p>';
+
+}
+
+document.getElementById('lessonContent').innerHTML=content;
+
+}
 
 function backLessons(){
-  document.getElementById('lessonView').classList.add('hidden');
-  document.getElementById('lessons').classList.remove('hidden');
-}
-  function backLessons(){
+
 document.getElementById('lessonView').classList.add('hidden');
+
 document.getElementById('lessons').classList.remove('hidden');
+
 }
 
-function checkQuiz(){
-let score=0;
-for(let i=1;i<=3;i++){
-let a=document.querySelector('input[name="q'+i+'"]:checked');
-if(a)score+=Number(a.value);
+function backUnits(){
+
+document.getElementById('lessons').classList.add('hidden');
+
+document.getElementById('lessonView').classList.add('hidden');
+
 }
-document.getElementById('result').textContent='نتيجتك: '+score+' من 3';
-}
+
 </script>
+
 </body>
 </html>
