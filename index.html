@@ -708,7 +708,8 @@ content=
 }
 
 
- // الوحدة الخامسة: التجارة الإلكترونية واعتبارات الأمان
+
+// الوحدة الخامسة: التجارة الإلكترونية واعتبارات الأمان
 else if(n===5){
 
 const unit5Files=[
@@ -718,15 +719,15 @@ const unit5Files=[
 'security2.pdf'
 ];
 
-const file=unit5Files[i];
+const file='./'+unit5Files[i];
 
-if(file){
+if(unit5Files[i]){
 
 content=
 '<p>يمكنك مشاهدة الدرس وتحميله من الروابط التالية:</p>'+
-'<iframe src="'+file+'" width="100%" height="600" style="border:0"></iframe>'+
-'<p><a href="'+file+'" target="_blank" rel="noopener">فتح الدرس في نافذة جديدة</a></p>'+
-'<p><a href="'+file+'" download>تحميل الدرس PDF</a></p>';
+'<iframe src="'+file+'" width="100%" height="600" style="border:0;border-radius:12px"></iframe>'+
+'<p><a href="'+file+'" target="_blank" rel="noopener" style="display:inline-block;background:#1766b1;color:white;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:bold">📖 فتح الدرس في نافذة جديدة</a></p>'+
+'<p><a href="'+file+'" download style="display:inline-block;background:#16845b;color:white;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:bold">⬇️ تحميل الدرس PDF</a></p>';
 
 }else{
 
