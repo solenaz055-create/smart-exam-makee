@@ -22,94 +22,59 @@ background:#f3f6fc;
 color:#24324a;
 }
 
-header{
-position:relative;
-background:linear-gradient(135deg,#142c55,#2866a5);
-color:white;
-padding:28px 16px;
-text-align:center;
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, #142c55, #2866a5);
+  color: white;
+  padding: 25px 30px;
+  direction: ltr; /* يضمن بقاء الصورة الأولى يساراً والثانية يميناً دائماً */
+  gap: 15px;
 }
 
-header h1{font-size:25px;margin:8px}
-header p{margin:8px;font-size:15px}
-.teacher{color:#d8eaff}
-
-.logo-container{
-position:absolute;
-top:50%;
-right:50px;
-transform:translateY(-50%);
-display:flex;
-align-items:center;
-z-index:10;
-}
-image_118b6276-1-container{
-position:absolute;
-top:50%;
-left:15px;
-transform:translateY(-50%);
-display:flex;
-align-items:center;
-z-index:10;
+/* حاوية النصوص في المنتصف */
+.header-text {
+  flex: 1;
+  text-align: center;
+  direction: rtl; /* يحافظ على اتجاه النص العربي */
 }
 
-.platform-logo{
-width:150px;
-height:150px;
-object-fit:contain;
+header h1 { font-size: 25px; margin: 4px 0; }
+header p { margin: 4px 0; font-size: 15px; }
+.teacher { color: #d8eaff; }
+
+.logo-container, .left-logo-container {
+  position: static;
+  transform: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0; /* يمنع انضغاط الشعار */
 }
 
-.platform-logo{
-width:150px;
-height:150px;
-object-fit:contain;
+.platform-logo {
+  width: 130px;
+  height: 130px;
+  object-fit: contain;
 }
 
-nav{
-display:flex;
-justify-content:center;
-align-items:center;
-flex-wrap:wrap;
-gap:12px;
-padding:15px;
-background:#eaf2ff;
-border-radius:14px;
-margin:15px auto;
+/* تنسيق الهاتف: يبقي الشعارين على اليمين واليسار والنص في المنتصف */
+@media (max-width: 768px) {
+  header {
+    padding: 15px 10px;
+    gap: 8px;
+  }
+  header h1 { font-size: 17px; }
+  header p { font-size: 12px; }
+  .platform-logo {
+    width: 65px;
+    height: 65px;
+  }
+  nav { gap: 7px; padding: 10px 5px; }
+  nav button { padding: 9px 12px; font-size: 13px; }
 }
 
-nav button{
-background:linear-gradient(135deg,#173b70,#2866a5);
-color:white;
-border:none;
-border-radius:25px;
-padding:11px 20px;
-font-size:15px;
-font-weight:bold;
-font-family:'Cairo',sans-serif;
-transition:.3s;
-}
-
-nav button:hover,
-nav button.active{
-background:#28a745;
-color:white;
-}
-
-button{cursor:pointer;font-family:inherit}
-
-@media(max-width:600px){
-header{padding:22px 10px}
-header h1{font-size:20px}
-.logo-container{
-position:static;
-transform:none;
-justify-content:center;
-margin-bottom:10px;
-}
-.platform-logo{width:100px;height:100px}
-nav{gap:7px;padding:10px 5px}
-nav button{padding:9px 12px;font-size:13px}
-}
 
 main{
 max-width:950px;
@@ -248,21 +213,24 @@ footer svg{vertical-align:middle}
 <body>
 
 <header>
-  <!-- الشعار الأيسر -->
+  <!-- الشعار على اليسار -->
   <div class="left-logo-container">
-    <img src="image_118b6276-1.png" alt="الشعار الأيسر" class="platform-logo">
-  </div>
-
-  <!-- الشعار الأيمن -->
-  <div class="logo-container">
-    <img src="logo.png" alt="الشعار الأيمن" class="platform-logo">
+    <img src="logo.png" alt="الشعار الأيسر" class="platform-logo">
   </div>
 
   <!-- النصوص في المنتصف -->
-  <h1> المعلوماتية للجميع</h1>
-  <p>المنهاج السوري - الصف العاشر </p>
-  <p class="teacher">   إعداد المدرّسة : سوليناز زفنكي </p>
+  <div class="header-text">
+    <h1>المعلوماتية للجميع</h1>
+    <p>المنهاج السوري - الصف العاشر</p>
+    <p class="teacher">إعداد المدرسة : سوليناز زفنكي</p>
+  </div>
+
+  <!-- الشعار على اليمين -->
+  <div class="logo-container">
+    <img src="image_118b6276-1.png" alt="الشعار الأيمن" class="platform-logo">
+  </div>
 </header>
+
 
 
 <nav>
