@@ -233,13 +233,57 @@ footer svg{vertical-align:middle}
 
 
 
-<nav>
-<button class="active" onclick="showPage('home',this)">الرئيسية</button>
-<button onclick="showPage('book',this)">📖 الكتاب المدرسي</button>
-<button onclick="showPage('units',this)">الوحدات والدروس</button>
-<button onclick="showPage('tests',this)">الاختبارات</button>
-<button onclick="showPage('about',this)">عن المنصة</button>
-</nav>
+nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  direction: rtl; /* ترتيب الأزرار من اليمين لليسار */
+  gap: 8px;
+  padding: 12px 10px;
+  background: #eaf2ff;
+  border-radius: 14px;
+  margin: 15px auto;
+  max-width: 950px;
+}
+
+/* اللون الأزرق للأزرار العادية */
+nav button {
+  background: linear-gradient(135deg, #173b70, #2866a5);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 9px 15px;
+  font-size: 13px;
+  font-weight: bold;
+  font-family: 'Cairo', sans-serif;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* اللون الأخضر للزر المفعّل وعند التمرير */
+nav button.active,
+nav button:hover {
+  background: #28a745 !important;
+  color: white;
+}
+
+/* ضبط المقاسات على الهاتف لتبقى في صف واحد */
+@media (max-width: 768px) {
+  nav {
+    gap: 5px;
+    padding: 10px 6px;
+    margin: 12px 10px;
+  }
+  nav button {
+    padding: 7px 11px;
+    font-size: 11.5px;
+  }
+}
+
 
 
 <main>
