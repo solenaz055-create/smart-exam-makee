@@ -320,7 +320,7 @@ footer{text-align:center;background:#142c55;color:white;padding:22px;margin-top:
 
 <nav>
 <button class="active" onclick="showPage('home',this)">الرئيسية</button>
-<button onclick="showBookOptions()">📖 الكتاب المدرسي</button>  
+<button onclick="showPage('book',this)">📖 الكتاب المدرسي</button>
 <button onclick="showPage('units',this)">الوحدات والدروس</button>
 <button onclick="showPage('tests',this)">الاختبارات</button>
 <button onclick="showPage('about',this)">عن المنصة</button>
@@ -655,10 +655,10 @@ btn.classList.add('active');
 const navButtons=document.querySelectorAll('nav button');
 const pageIndex={
 home:0,
-units:1,
-tests:2,
-about:3,
-book:4
+book:1,
+units:2,
+tests:3,
+about:4
 };
 navButtons[pageIndex[id]].classList.add('active');
 }
@@ -856,24 +856,7 @@ window.scrollTo(0,0);
 }
 
 
-<div id="bookOptions" class="hidden">
-  <div class="book-box">
-    <h2>📖 الكتاب المدرسي</h2>
-    <p>اختر ما تريد القيام به:</p>
 
-    <button type="button" onclick="window.open('book.pdf','_blank')">
-      📖 قراءة الكتاب
-    </button>
-
-    <a href="book.pdf" download="الكتاب المدرسي.pdf">
-      ⬇ تحميل الكتاب
-    </a>
-
-    <button type="button" onclick="document.getElementById('bookOptions').classList.add('hidden')">
-      إغلاق
-    </button>
-  </div>
-</div>
   </script>
 </body>
 </html>
