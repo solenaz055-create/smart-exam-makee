@@ -295,27 +295,72 @@ h2{color:#194b83;margin-top:0}
 .question label{display:block;padding:7px}
 footer{text-align:center;background:#142c55;color:white;padding:22px;margin-top:35px;line-height:2}
 .hidden{display:none}
+
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  direction: rtl;
+  background: linear-gradient(135deg,#142c55,#2866a5);
+  color: white;
+  padding: 20px 30px;
+  gap: 15px;
+}
+
+.main-header .header-text {
+  flex: 1;
+  text-align: center;
+}
+
+.main-header .logo-container {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.main-header .platform-logo {
+  width: 130px;
+  height: 130px;
+  object-fit: contain;
+}
+
+@media(max-width:600px) {
+  .main-header {
+    padding: 12px;
+  }
+
+  .main-header .platform-logo {
+    width: 75px;
+    height: 75px;
+  }
+
+  .main-header h1 {
+    font-size: 17px;
+  }
+
+  .main-header p {
+    font-size: 11px;
+  }
+}
+
 </style>
 </head>
 
 <body>
 
-<header>
-  <!-- الشعار على اليسار -->
-  <div class="logo-container">
-    <img src="logo.png" alt="الشعار الأيسر" class="platform-logo">
-  </div>
 
-  <!-- النصوص في المنتصف -->
+<header class="main-header">
+
   <div class="header-text">
     <h1>المعلوماتية للجميع</h1>
     <p>المنهاج السوري - الصف العاشر</p>
-    <p class="teacher">إعداد المدرسة : سوليناز زفنكي</p>
+    <p class="teacher">إعداد المدرّسة: سوليناز زفنكي</p>
   </div>
 
-  <!-- الشعار على اليمين -->
-  
-  
+  <div class="logo-container">
+    <img src="logo.png" alt="شعار المنصة" class="platform-logo">
+  </div>
+
 </header>
 
 <nav>
