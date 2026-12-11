@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>تحدي الوحدة الخامسة | المعلوماتية للجميع</title>
+<title>تحدي الوحدة الخامسة | منصة المعلوماتية للجميع</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
@@ -29,6 +29,7 @@ button{font-family:inherit;cursor:pointer;border:0}
 .secondary{background:#edf4ff;color:#174e83}
 .level button{width:100%;font-size:13px}
 .level button:disabled{opacity:.45;cursor:not-allowed}
+.level-notice{background:#eef5ff;border:1px solid #c9dcf5;border-right:5px solid #2866a5;border-radius:12px;padding:14px;margin:15px 0;color:#24517f;font-size:14px;line-height:2;text-align:right}
 .progress-wrap{height:9px;background:#e9eff7;border-radius:20px;overflow:hidden;margin:12px 0 20px}
 .progress{height:100%;width:0;background:linear-gradient(90deg,#1d8b63,#36b37e);transition:.3s}
 .meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#61738a;font-size:13px}
@@ -48,154 +49,184 @@ button{font-family:inherit;cursor:pointer;border:0}
 .small{font-size:13px;color:#6b7b90}
 .hidden{display:none!important}
 footer{text-align:center;color:#718096;padding:10px 15px 25px;font-size:13px}
-@media(max-width:600px){header{padding:20px 12px}.panel{padding:17px}.levels{grid-template-columns:1fr}.level{display:grid;grid-template-columns:48px 1fr;align-items:center;text-align:right;column-gap:10px}.level .num{grid-row:span 2;margin:0}.level h3{margin:0}.level p{margin:0 0 5px}.level button{grid-column:1/-1;margin-top:10px}.question{font-size:17px}.answer{font-size:14px}}
+@media(max-width:600px){
+header{padding:20px 12px}
+.panel{padding:17px}
+.levels{grid-template-columns:1fr}
+.level{display:grid;grid-template-columns:48px 1fr;align-items:center;text-align:right;column-gap:10px}
+.level .num{grid-row:span 2;margin:0}
+.level h3{margin:0}
+.level p{margin:0 0 5px}
+.level button{grid-column:1/-1;margin-top:10px}
+.question{font-size:17px}
+.answer{font-size:14px}
+}
 </style>
 </head>
 <body>
 <header>
-  <span class="tag">المنهاج السوري · الصف العاشر</span>
-  <h1>تحدي الوحدة الخامسة</h1>
-  <p>التجارة الإلكترونية واعتبارات الأمان</p>
-  <p>منصة المعلوماتية للجميع</p>
+<span class="tag">المنهاج السوري · الصف العاشر</span>
+<h1>🏆 تحدي الوحدة الخامسة</h1>
+<p>التجارة الإلكترونية واعتبارات الأمان</p>
+<p>منصة المعلوماتية للجميع</p>
 </header>
 <main>
 <section id="home" class="panel intro">
-  <h2>🏆 أهلاً بك في تحدّي الوحدة الخامسة</h2>
-  <p>اختبر معلوماتك في التجارة الإلكترونية والتشفير والخصوصية والشهادات الرقمية وجدار النار.</p>
-  <p><b>يتكوّن التحدّي من ثلاثة مستويات</b>، وفي كل مستوى خمسة أسئلة. اقرأ السؤال جيداً، واختر الإجابة الأنسب، ثم اطّلع على التصحيح والتوضيح.</p>
-  <div class="levels">
-    <div class="level"><div class="num">1</div><div><h3>المستوى الأول</h3><p>أساسيات ومفاهيم</p></div><button class="primary" onclick="startLevel(0)">ابدأ التحدّي</button></div>
-    <div class="level"><div class="num">2</div><div><h3>المستوى الثاني</h3><p>فهم وتطبيق</p></div><button class="primary" id="levelBtn1" onclick="startLevel(1)" disabled>مغلق 🔒</button></div>
-    <div class="level"><div class="num">3</div><div><h3>المستوى الثالث</h3><p>تفكير وتحدّي</p></div><button class="primary" id="levelBtn2" onclick="startLevel(2)" disabled>مغلق 🔒</button></div>
-  </div>
-  <p class="small">إعداد المدرّسة: سوليناز زفنكي</p>
+<h2>أهلاً بك في تحدّي الوحدة الخامسة</h2>
+<p>اختبر معلوماتك في التجارة الإلكترونية والتشفير والخصوصية والشهادات الرقمية وجدار النار.</p>
+<p><b>يتكوّن التحدّي من ثلاثة مستويات</b>، وفي كل مستوى خمسة أسئلة. اقرأ السؤال جيداً، واختر الإجابة الأنسب، ثم اطّلع على التصحيح والتوضيح.</p>
+<div class="levels">
+<div class="level"><div class="num">1</div><div><h3>المستوى الأساسي</h3><p>مفاهيم ومعلومات أساسية</p></div><button class="primary" onclick="startLevel(0)">ابدأ التحدّي</button></div>
+<div class="level"><div class="num">2</div><div><h3>المستوى المتوسط</h3><p>فهم وتطبيق المعلومات</p></div><button class="primary" id="levelBtn1" onclick="startLevel(1)" disabled>مغلق 🔒</button></div>
+<div class="level"><div class="num">3</div><div><h3>المستوى المتقدم</h3><p>تفكير وتحليل</p></div><button class="primary" id="levelBtn2" onclick="startLevel(2)" disabled>مغلق 🔒</button></div>
+</div>
+<div class="level-notice"><strong>📌 تنبيه مهم:</strong> لا يُفتح المستوى الثاني أو الثالث إلا بعد الحصول على <strong>3 إجابات صحيحة على الأقل من أصل 5</strong> في المستوى السابق.</div>
+<p class="small">إعداد المدرّسة: سوليناز زفنكي</p>
 </section>
-
 <section id="quiz" class="panel hidden">
-  <div class="meta"><span id="levelName"></span><span id="counter"></span><span id="points">النتيجة: 0</span></div>
-  <div class="progress-wrap"><div class="progress" id="progress"></div></div>
-  <div class="question" id="question"></div>
-  <div class="answers" id="answers"></div>
-  <div class="feedback" id="feedback"></div>
-  <div class="actions">
-    <button class="secondary" onclick="backHome()">العودة للمستويات</button>
-    <button class="primary" id="nextBtn" onclick="nextQuestion()" disabled>السؤال التالي</button>
-  </div>
+<div class="meta"><span id="levelName"></span><span id="counter"></span><span id="points">النتيجة: 0</span></div>
+<div class="progress-wrap"><div class="progress" id="progress"></div></div>
+<div class="question" id="question"></div>
+<div class="answers" id="answers"></div>
+<div class="feedback" id="feedback"></div>
+<div class="actions"><button class="secondary" onclick="backHome()">العودة للمستويات</button><button class="primary" id="nextBtn" onclick="nextQuestion()" disabled>السؤال التالي</button></div>
 </section>
-
 <section id="result" class="panel result hidden">
-  <h2 id="resultTitle">أحسنت!</h2>
-  <div class="score" id="score"></div>
-  <p id="resultText"></p>
-  <p class="small" id="resultNote"></p>
-  <div class="actions" style="justify-content:center">
-    <button class="secondary" onclick="backHome()">العودة إلى المستويات</button>
-    <button class="primary" id="retryBtn" onclick="retryLevel()">إعادة المستوى</button>
-  </div>
+<h2 id="resultTitle">انتهى التحدّي!</h2>
+<div class="score" id="score"></div>
+<p id="resultText"></p>
+<p class="small" id="resultNote"></p>
+<div class="actions" style="justify-content:center">
+<button class="secondary" onclick="backHome()">العودة إلى المستويات</button>
+<button class="primary" id="retryBtn" onclick="retryLevel()">إعادة المستوى</button>
+<button class="primary hidden" id="continueBtn" onclick="continueLevel()">المستوى التالي</button>
+</div>
 </section>
 </main>
 <footer>منصة المعلوماتية للجميع © 2026 · إعداد المدرّسة سوليناز زفنكي</footer>
-
 <script>
 const levels = [
 [
 {q:"ما المقصود بالتجارة الإلكترونية؟",a:["بيع وشراء المنتجات والخدمات عبر الإنترنت","إصلاح الحواسيب عن بُعد فقط","كتابة المستندات وتخزينها","تبادل الملفات داخل شبكة محلية فقط"],c:0,e:"التجارة الإلكترونية تشمل بيع وشراء المنتجات والخدمات والمعلومات عبر الإنترنت."},
-{q:"ما العلاقة الصحيحة بين التسويق الإلكتروني والتجارة الإلكترونية؟",a:["التسويق الإلكتروني أوسع من التجارة الإلكترونية","التسويق الإلكتروني جزء من التجارة الإلكترونية","لا توجد أي علاقة بينهما","التجارة الإلكترونية تقتصر على الإعلانات"],c:1,e:"التسويق الإلكتروني يهتم بالتعريف بالمنتجات والترويج لها، وهو جزء من النطاق الأوسع للتجارة الإلكترونية."},
-{q:"ما الذي يميز موقع التجارة الإلكترونية عن موقع الإعلانات؟",a:["يعرض الصور فقط","لا يحتوي على معلومات عن المنتجات","يتيح استعراض المنتجات وطلب شرائها إلكترونياً","يمنع التواصل بين البائع والمشتري"],c:2,e:"المتجر الإلكتروني يتيح اختيار المنتجات وإرسال طلب الشراء، أما موقع الإعلانات فقد يكتفي بعرض الإعلان."},
-{q:"من أين تُخصم قيمة المشتريات عند استخدام بطاقة Debit Card؟",a:["من قرض مستقل دائماً","من رصيد الحساب المرتبط بالبطاقة","من حساب المتجر","لا تُخصم أي قيمة"],c:1,e:"بطاقة الخصم Debit Card تخصم قيمة العملية من الأموال المتاحة في الحساب المرتبط بها."},
-{q:"أي بطاقة ترتبط عادة بإمكانية الشراء بالائتمان؟",a:["بطاقة Debit Card","بطاقة المكتبة","بطاقة Credit Card","بطاقة الهوية"],c:2,e:"بطاقة الائتمان Credit Card تتيح الشراء على أساس ائتماني وفق شروط الجهة المصدرة."}
+{q:"ما المقصود بالتعامل B2C؟",a:["تعامل شركة مع شركة","تعامل شركة مع مستهلك","تعامل مستهلك مع مستهلك","تعامل حكومي مع شركة"],c:1,e:"B2C تعني تعامل شركة مع مستهلك، مثل متجر إلكتروني يبيع منتجاً لفرد."},
+{q:"أي مما يأتي مثال على بطاقة دفع إلكترونية؟",a:["بطاقة ائتمان","دفتر ملاحظات","بطاقة مكتبة","بطاقة تعريف ورقية"],c:0,e:"بطاقة الائتمان وسيلة دفع إلكترونية تُستخدم في عمليات الشراء وفق شروط الجهة المصدرة."},
+{q:"ما الهدف الأساسي من التشفير؟",a:["زيادة حجم الملفات","حماية المعلومات من الوصول غير المصرح به","حذف المعلومات القديمة","تسريع الطباعة"],c:1,e:"يحوّل التشفير البيانات إلى صيغة غير مفهومة لمن لا يملك وسيلة فك التشفير المناسبة."},
+{q:"ما وظيفة جدار النار Firewall؟",a:["تنظيم حركة الاتصال وحماية الشبكة","تصميم صفحات الويب","زيادة سعة القرص الصلب","تشغيل الطابعة"],c:0,e:"جدار النار يراقب حركة مرور البيانات ويسمح أو يمنع الاتصالات وفق قواعد أمنية."}
 ],
 [
-{q:"عند بناء موقع تجارة إلكترونية، أي مجموعة تمثل عناصر أساسية يحتاج إليها الموقع؟",a:["لون الخلفية ونوع الخط فقط","عرض المنتجات والأسعار وتلقي الطلبات والدفع والتسليم","عدد الصور والمؤثرات الصوتية فقط","اسم الموقع وشعاره فقط"],c:1,e:"يحتاج المتجر إلى عرض واضح للمنتجات والأسعار، واستقبال الطلبات، ووسيلة للدفع والتسليم."},
 {q:"ما المقصود بالتعامل B2B في التجارة الإلكترونية؟",a:["تعامل شركة مع شركة أخرى","تعامل شركة مع مستهلك","تعامل مستهلك مع مستهلك","تعامل مستهلك مع جهة حكومية"],c:0,e:"B2B اختصار Business to Business، أي تعامل تجاري بين شركتين."},
-{q:"شخص يبيع هاتفاً مستعملاً يملكه لشخص آخر عبر منصة إلكترونية. ما نوع التعامل؟",a:["B2B","B2C","C2C","G2B"],c:2,e:"C2C يعني تعامل مستهلك مع مستهلك، وهو ما يصف بيع شخص لآخر."},
-{q:"لماذا يُعد شراء كتاب ورقي من متجر إلكتروني تجارة جزئية؟",a:["لأن عملية الطلب لم تتم عبر الإنترنت","لأن السلعة ملموسة بينما تمت بعض خطوات التجارة إلكترونياً","لأن الكتاب لا يُعد منتجاً","لأن الدفع لا يمكن أن يكون إلكترونياً"],c:1,e:"في التجارة الجزئية يكون جزء من عناصر العملية رقمياً بينما يبقى جزء آخر ملموساً؛ فالكتاب الورقي سلعة مادية."},
-{q:"أي مما يأتي يُعد من التحديات المحتملة للتجارة الإلكترونية؟",a:["إمكانية مقارنة المنتجات","تنوع الخيارات","عدم معاينة المنتج مباشرة قبل الشراء","سهولة الوصول إلى المتاجر"],c:2,e:"عدم معاينة المنتج مادياً قبل الشراء من التحديات، إلى جانب الحاجة للاتصال والانتباه لمشكلات الدفع والتسليم."}
+{q:"شخص يبيع هاتفاً مستعملاً لشخص آخر عبر منصة إلكترونية. ما نوع التعامل؟",a:["B2B","B2C","C2C","G2B"],c:2,e:"C2C يعني تعامل مستهلك مع مستهلك، مثل بيع شخص لآخر عبر منصة إلكترونية."},
+{q:"ما الذي يميز بطاقة Debit Card عن بطاقة Credit Card؟",a:["تُخصم قيمة الشراء عادة من رصيد الحساب المرتبط بها","لا يمكن استخدامها للشراء","تُستخدم للاتصال بالإنترنت فقط","لا تحتاج إلى حساب أو جهة إصدار"],c:0,e:"بطاقة الخصم المباشر Debit Card تخصم قيمة العملية من رصيد الحساب المرتبط بها."},
+{q:"ما المقصود بالتجارة الإلكترونية الجزئية؟",a:["أن تتم جميع مراحل التجارة رقمياً","أن يتم جزء من العملية إلكترونياً وجزء آخر بصورة تقليدية","أن تتم التجارة دون وجود مشترٍ","أن تقتصر العملية على الإعلان"],c:1,e:"في التجارة الجزئية يكون بعض عناصر العملية رقمياً، بينما تبقى عناصر أخرى مادية، مثل شراء كتاب ورقي من متجر إلكتروني."},
+{q:"ما فائدة الشهادة الرقمية؟",a:["التحقق من هوية جهة أو موقع إلكتروني","زيادة سرعة المعالج","ضغط الملفات","حذف الفيروسات تلقائياً"],c:0,e:"تساعد الشهادة الرقمية على التحقق من هوية الجهة المرتبطة بها، وتُستخدم ضمن اتصالات رقمية موثوقة."}
 ],
 [
-{q:"ما الهدف الأساسي من التشفير؟",a:["زيادة حجم الملفات","حماية المعلومات من الوصول أو الفهم غير المصرح به","حذف المعلومات القديمة","تسريع اتصال الإنترنت"],c:1,e:"يحوّل التشفير المعلومات الأصلية إلى صيغة غير مفهومة دون آلية ومفتاح فك التشفير المناسبين."},
-{q:"في مثال خوارزمية قيصر، تحولت الكلمة hello إلى khoor. ما مقدار إزاحة الحروف؟",a:["حرف واحد إلى الأمام","حرفان إلى الخلف","ثلاث مراتب إلى الأمام","ثلاث مراتب إلى الخلف"],c:2,e:"في المثال التعليمي تُزاح حروف الكلمة ثلاث مراتب إلى الأمام في الأبجدية اللاتينية."},
-{q:"ما وظيفة الشهادة الرقمية؟",a:["زيادة سرعة تحميل الموقع","التحقق من هوية شخص أو منظمة أو موقع إلكتروني","منع جميع الإعلانات","استبدال كلمة المرور في كل الحالات"],c:1,e:"تحتوي الشهادة الرقمية على معلومات تساعد على التحقق من هوية الجهة، ومن بياناتها تاريخ الإصدار وانتهاء الصلاحية."},
-{q:"ما دور التشفير في التوقيع الرقمي؟",a:["إخفاء اسم صاحب التوقيع دائماً","حذف المستند بعد توقيعه","المساعدة في التحقق من صحة التوقيع وهوية صاحبه وسلامة المحتوى","تحويل التوقيع إلى صورة فقط"],c:2,e:"يعتمد التوقيع الرقمي على عمليات تشفير ومفاتيح رقمية للتحقق من هوية صاحب التوقيع وسلامة المحتوى."},
-{q:"أي عبارة تصف جدار النار Firewall وصفاً صحيحاً؟",a:["نظام ينظم حركة الاتصال ويوفر حماية للشبكة، لكنه لا يزيل كل المخاطر","برنامج يضمن عدم حدوث أي هجوم إطلاقاً","أداة مخصصة لتصميم صفحات الويب","وسيلة لاستعادة الملفات المحذوفة فقط"],c:0,e:"جدار النار ينظم حركة الاتصال بين الشبكات ويوفر طبقة حماية، لكنه لا يغني عن بقية إجراءات الأمان."}
+{q:"في خوارزمية قيصر، إذا أُزيحت الحروف ثلاث مراتب إلى الأمام، فما تشفير الحرف A؟",a:["B","C","D","E"],c:2,e:"عند إزاحة الحروف ثلاث مراتب إلى الأمام يصبح A هو D."},
+{q:"ما الخاصية التي يهدف التوقيع الرقمي إلى دعمها؟",a:["التحقق من هوية الموقّع وسلامة المحتوى","تغيير ألوان المستند","إخفاء حجم الملف","منع فتح المستند نهائياً"],c:0,e:"يساعد التوقيع الرقمي على التحقق من هوية الموقّع وكشف أي تغيير يطرأ على المحتوى بعد توقيعه."},
+{q:"لماذا يُستخدم مفتاحان في نظام التشفير غير المتماثل؟",a:["مفتاح عام ومفتاح خاص مترابطان","مفتاحان متطابقان دائماً","مفتاح للصور وآخر للصوت فقط","لتجنب استخدام أي خوارزمية"],c:0,e:"يعتمد التشفير غير المتماثل على زوج من المفاتيح: عام يمكن مشاركته وخاص يجب الحفاظ على سريته."},
+{q:"وصلتك رسالة تطلب بيانات بطاقتك عبر رابط مجهول يشبه موقع مصرفك. ما التصرف الأكثر أماناً؟",a:["إدخال البيانات بسرعة","إرسال الرابط للأصدقاء","عدم فتح الرابط والتحقق من الموقع عبر عنوانه الرسمي","إعادة إرسال كلمة المرور"],c:2,e:"قد تكون الرسالة محاولة تصيّد. لا تدخل بياناتك عبر روابط مجهولة، واستخدم العنوان الرسمي للمؤسسة."},
+{q:"أي عبارة تصف جدار النار وصفاً دقيقاً؟",a:["يوفر طبقة حماية لكنه لا يغني عن بقية إجراءات الأمان","يمنع كل الهجمات دون استثناء","يستبدل برامج الحماية والتحديثات","يشفّر جميع ملفات الجهاز تلقائياً"],c:0,e:"جدار النار طبقة مهمة من الحماية، لكنه لا يمنع جميع المخاطر بمفرده؛ ويجب دعمه بالتحديثات وكلمات المرور الآمنة والوعي الأمني."}
 ]
 ];
 
-let currentLevel=0,currentQuestion=0,score=0,answered=false,unlocked=0,lastLevel=0;
+let currentLevel=0,currentQuestion=0,score=0,answered=false,unlocked=0,lastScore=0;
 
 function show(id){
   ["home","quiz","result"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==id));
 }
 function startLevel(n){
   if(n>unlocked)return;
-  currentLevel=n;lastLevel=n;currentQuestion=0;score=0;
+  currentLevel=n;currentQuestion=0;score=0;
   show("quiz");renderQuestion();
 }
 function renderQuestion(){
   const item=levels[currentLevel][currentQuestion];
   answered=false;
-  document.getElementById("levelName").textContent=["المستوى الأول","المستوى الثاني","المستوى الثالث"][currentLevel];
-  document.getElementById("counter").textContent=`السؤال ${currentQuestion+1} من ${levels[currentLevel].length}`;
-  document.getElementById("points").textContent="النتيجة: "+score;
-  document.getElementById("progress").style.width=(currentQuestion/levels[currentLevel].length*100)+"%";
+  document.getElementById("levelName").textContent=["المستوى الأساسي","المستوى المتوسط","المستوى المتقدم"][currentLevel];
+  document.getElementById("counter").textContent=`السؤال ${currentQuestion+1} من 5`;
+  document.getElementById("points").textContent=`النتيجة: ${score}`;
+  document.getElementById("progress").style.width=(currentQuestion/5*100)+"%";
   document.getElementById("question").textContent=item.q;
-  document.getElementById("feedback").className="feedback";
-  document.getElementById("feedback").textContent="";
-  document.getElementById("nextBtn").disabled=true;
-  document.getElementById("nextBtn").textContent=currentQuestion===levels[currentLevel].length-1?"عرض النتيجة":"السؤال التالي";
-  const box=document.getElementById("answers");box.innerHTML="";
+  const box=document.getElementById("answers");
+  box.innerHTML="";
   item.a.forEach((answer,i)=>{
-    const b=document.createElement("button");
-    b.className="answer";
-    b.textContent=["أ","ب","ج","د"][i]+". "+answer;
-    b.onclick=()=>chooseAnswer(i,b);
-    box.appendChild(b);
+    const btn=document.createElement("button");
+    btn.className="answer";
+    btn.textContent=answer;
+    btn.onclick=()=>chooseAnswer(i);
+    box.appendChild(btn);
   });
+  const feedback=document.getElementById("feedback");
+  feedback.className="feedback";
+  feedback.textContent="";
+  const next=document.getElementById("nextBtn");
+  next.disabled=true;
+  next.textContent=currentQuestion===4?"عرض النتيجة":"السؤال التالي";
 }
-function chooseAnswer(i,button){
+function chooseAnswer(index){
   if(answered)return;
   answered=true;
   const item=levels[currentLevel][currentQuestion];
-  const buttons=[...document.querySelectorAll(".answer")];
-  buttons.forEach((b,index)=>{
-    b.disabled=true;
-    if(index===item.c)b.classList.add("correct");
+  const buttons=document.querySelectorAll(".answer");
+  buttons.forEach((btn,i)=>{
+    btn.disabled=true;
+    if(i===item.c)btn.classList.add("correct");
+    if(i===index && index!==item.c)btn.classList.add("wrong");
   });
-  const good=i===item.c;
-  if(good)score++;
-  else button.classList.add("wrong");
-  const fb=document.getElementById("feedback");
-  fb.textContent=(good?"أحسنت! إجابة صحيحة. ":"ليست الإجابة الصحيحة. ")+item.e;
-  fb.className="feedback show "+(good?"good":"bad");
-  document.getElementById("points").textContent="النتيجة: "+score;
+  const feedback=document.getElementById("feedback");
+  if(index===item.c){
+    score++;
+    feedback.className="feedback show good";
+    feedback.innerHTML="<strong>✓ إجابة صحيحة!</strong><br>"+item.e;
+  }else{
+    feedback.className="feedback show bad";
+    feedback.innerHTML="<strong>✗ إجابة غير صحيحة.</strong><br>الإجابة الصحيحة: <strong>"+item.a[item.c]+"</strong><br>"+item.e;
+  }
+  document.getElementById("points").textContent=`النتيجة: ${score}`;
   document.getElementById("nextBtn").disabled=false;
 }
 function nextQuestion(){
   if(!answered)return;
-  if(currentQuestion<levels[currentLevel].length-1){
-    currentQuestion++;renderQuestion();
-  }else finishLevel();
+  if(currentQuestion<4){
+    currentQuestion++;
+    renderQuestion();
+  }else{
+    finishLevel();
+  }
 }
 function finishLevel(){
-  document.getElementById("score").textContent=score+" / "+levels[currentLevel].length;
-  const pct=score/levels[currentLevel].length;
-  document.getElementById("resultTitle").textContent=pct>=.8?"رائع! أداء متميز 🎉":pct>=.6?"أحسنت، واصل التقدم 🌟":"محاولة جيدة، راجع الإجابات ثم أعد التحدي";
-  document.getElementById("resultText").textContent="أنهيت "+["المستوى الأول","المستوى الثاني","المستوى الثالث"][currentLevel]+".";
-  if(pct>=.6 && currentLevel===unlocked && unlocked<2){
-    unlocked++;
-    document.getElementById("resultNote").textContent="تم فتح المستوى التالي! يمكنك متابعة التحدي.";
-    document.getElementById("levelBtn"+unlocked).disabled=false;
-    document.getElementById("levelBtn"+unlocked).textContent="ابدأ التحدّي";
-  }else if(pct<.6){
-    document.getElementById("resultNote").textContent="تحتاج إلى 3 إجابات صحيحة على الأقل لفتح المستوى التالي.";
-  }else{
-    document.getElementById("resultNote").textContent="يمكنك إعادة المستوى أو العودة إلى قائمة المستويات.";
-  }
-  document.getElementById("retryBtn").textContent="إعادة المستوى";
+  lastScore=score;
   show("result");
+  document.getElementById("score").textContent=score+" / 5";
+  document.getElementById("resultTitle").textContent=score>=3?"أحسنت! 🎉":"حاول مرة أخرى 🌱";
+  document.getElementById("resultText").textContent=score>=3?
+    "اجتزت هذا المستوى بنجاح. لقد أجبت عن "+score+" أسئلة إجابة صحيحة من أصل خمسة.":
+    "حصلت على "+score+" إجابات صحيحة من أصل خمسة. تحتاج إلى 3 إجابات صحيحة على الأقل لفتح المستوى التالي.";
+  const note=document.getElementById("resultNote");
+  const next=document.getElementById("continueBtn");
+  const retry=document.getElementById("retryBtn");
+  if(score>=3){
+    if(currentLevel<2){
+      unlocked=Math.max(unlocked,currentLevel+1);
+      document.getElementById("levelBtn"+(currentLevel+1)).disabled=false;
+      document.getElementById("levelBtn"+(currentLevel+1)).textContent="ابدأ المستوى";
+      note.textContent="تم فتح المستوى التالي بنجاح!";
+      next.classList.remove("hidden");
+    }else{
+      note.textContent="رائع! لقد أكملت المستويات الثلاثة.";
+      next.classList.add("hidden");
+    }
+  }else{
+    note.textContent="أعد المحاولة لتحسين نتيجتك وفتح المستوى التالي.";
+    next.classList.add("hidden");
+  }
+  retry.textContent="إعادة المستوى";
 }
-function retryLevel(){startLevel(lastLevel)}
-function backHome(){show("home")}
+function continueLevel(){
+  if(currentLevel<2)startLevel(currentLevel+1);
+}
+function retryLevel(){startLevel(currentLevel);}
+function backHome(){show("home");}
 </script>
 </body>
 </html>
