@@ -342,7 +342,40 @@ footer{text-align:center;background:#142c55;color:white;padding:22px;margin-top:
     font-size: 11px;
   }
 }
+.main-header {
+  position: relative !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  direction: rtl !important;
+}
 
+.main-header .header-text {
+  width: 100% !important;
+  text-align: center !important;
+  direction: rtl !important;
+}
+
+.main-header .logo-container {
+  position: absolute !important;
+  right: 20px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  display: flex !important;
+}
+
+.main-header .platform-logo {
+  width: 130px !important;
+  height: 130px !important;
+  object-fit: contain !important;
+}
+
+@media (max-width: 600px) {
+  .main-header .platform-logo {
+    width: 65px !important;
+    height: 65px !important;
+  }
+}
 </style>
 </head>
 
