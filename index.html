@@ -60,57 +60,6 @@ header p { margin: 4px 0; font-size: 15px; }
   object-fit: contain;
 }
 
-/* شريط أزرار التنقل *//* شريط الأزرار */
-nav {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  direction: rtl; /* يرتب الأزرار من اليمين لليسار: الرئيسية ثم الكتاب... */
-  gap: 8px;
-  padding: 12px 10px;
-  background: #eaf2ff;
-  border-radius: 14px;
-  margin: 15px auto;
-  max-width: 950px;
-}
-
-/* الأزرار باللون الأزرق */
-nav button {
-  background: linear-gradient(135deg, #173b70, #2866a5);
-  color: white;
-  border: none;
-  border-radius: 25px;
-  padding: 9px 15px;
-  font-size: 13px;
-  font-weight: bold;
-  font-family: 'Cairo', sans-serif;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  cursor: pointer;
-  transition: 0.3s;
-}
-
-/* الزر المفعّل باللون الأخضر */
-nav button.active,
-nav button:hover {
-  background: #28a745 !important;
-  color: white;
-}
-
-/* ضبط حجم الأزرار على شاشة الهاتف */
-@media (max-width: 768px) {
-  nav {
-    gap: 5px;
-    padding: 10px 6px;
-    margin: 12px 10px;
-  }
-  nav button {
-    padding: 7px 11px;
-    font-size: 11.5px;
-  }
-}
 
   header h1 { font-size: 17px; }
   header p { font-size: 12px; }
@@ -260,6 +209,53 @@ footer a{color:white}
 footer svg{vertical-align:middle}
 .hidden{display:none!important}
 .page{min-height:200px}
+nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  direction: rtl;
+  gap: 8px;
+  padding: 12px 10px;
+  background: #eaf2ff;
+  border-radius: 14px;
+  margin: 15px auto;
+  max-width: 950px;
+}
+
+nav button {
+  background: linear-gradient(135deg, #173b70, #2866a5);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 9px 15px;
+  font-size: 13px;
+  font-weight: bold;
+  font-family: 'Cairo', sans-serif;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+nav button.active,
+nav button:hover {
+  background: #28a745 !important;
+  color: white;
+}
+
+@media (max-width: 768px) {
+  nav {
+    gap: 5px;
+    padding: 10px 6px;
+    margin: 12px 10px;
+  }
+  nav button {
+    padding: 7px 11px;
+    font-size: 11.5px;
+  }
+}
 
 </style>
 </head>
