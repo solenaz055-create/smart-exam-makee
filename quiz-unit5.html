@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحدي الوحدة الخامسة | المعلوماتية للجميع</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',Tahoma,sans-serif;background:linear-gradient(135deg,#eef4fc,#f8fbff);color:#24324a;min-height:100vh}
+header{background:linear-gradient(135deg,#142c55,#2866a5);color:#fff;text-align:center;padding:26px 15px 30px}
+header .tag{display:inline-block;background:#ffffff20;border:1px solid #ffffff45;border-radius:30px;padding:5px 15px;font-size:13px}
+header h1{font-size:clamp(23px,5vw,36px);margin:10px 0 3px;font-weight:800}
+header p{margin:4px 0;color:#e3efff}
+main{width:min(900px,94%);margin:24px auto 40px}
+.panel{background:#fff;border-radius:20px;padding:24px;box-shadow:0 7px 25px #173b7012;margin-bottom:18px}
+h2{color:#194b83;margin:0 0 12px}
+.intro{text-align:center}
+.intro p{line-height:2}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}
+.level{border:1px solid #dce6f3;background:#f8fbff;border-radius:15px;padding:17px 10px;text-align:center}
+.level .num{width:42px;height:42px;display:grid;place-items:center;margin:0 auto 8px;background:#e4efff;color:#175a98;border-radius:50%;font-weight:800}
+.level h3{margin:5px 0;color:#245b91;font-size:16px}
+.level p{font-size:12px;color:#63748b;margin:4px 0 10px}
+button{font-family:inherit;cursor:pointer;border:0}
+.primary,.secondary,.answer{border-radius:11px;padding:11px 18px;font-weight:700;transition:.2s}
+.primary{background:linear-gradient(135deg,#173b70,#2866a5);color:#fff}
+.primary:hover{background:#21834f;transform:translateY(-1px)}
+.secondary{background:#edf4ff;color:#174e83}
+.level button{width:100%;font-size:13px}
+.level button:disabled{opacity:.45;cursor:not-allowed}
+.progress-wrap{height:9px;background:#e9eff7;border-radius:20px;overflow:hidden;margin:12px 0 20px}
+.progress{height:100%;width:0;background:linear-gradient(90deg,#1d8b63,#36b37e);transition:.3s}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#61738a;font-size:13px}
+.question{font-size:19px;font-weight:700;line-height:1.9;margin:18px 0}
+.answers{display:grid;gap:10px}
+.answer{width:100%;text-align:right;background:#f5f8fd;border:1px solid #dce6f3;color:#263c59;font-size:15px}
+.answer:hover:not(:disabled){background:#e8f1ff;border-color:#8fb7e7}
+.answer.correct{background:#e5f7ed;border-color:#4caf79;color:#17633a}
+.answer.wrong{background:#fff0ef;border-color:#e28b83;color:#9b3028}
+.feedback{display:none;margin-top:15px;padding:13px 15px;border-radius:12px;line-height:1.9}
+.feedback.show{display:block}
+.feedback.good{background:#e8f7ee;color:#17633a}
+.feedback.bad{background:#fff2ef;color:#92382f}
+.actions{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+.result{text-align:center}
+.score{font-size:42px;font-weight:800;color:#1766a8;margin:8px}
+.small{font-size:13px;color:#6b7b90}
+.hidden{display:none!important}
+footer{text-align:center;color:#718096;padding:10px 15px 25px;font-size:13px}
+@media(max-width:600px){header{padding:20px 12px}.panel{padding:17px}.levels{grid-template-columns:1fr}.level{display:grid;grid-template-columns:48px 1fr;align-items:center;text-align:right;column-gap:10px}.level .num{grid-row:span 2;margin:0}.level h3{margin:0}.level p{margin:0 0 5px}.level button{grid-column:1/-1;margin-top:10px}.question{font-size:17px}.answer{font-size:14px}}
+</style>
+</head>
+<body>
+<header>
+  <span class="tag">المنهاج السوري · الصف العاشر</span>
+  <h1>تحدي الوحدة الخامسة</h1>
+  <p>التجارة الإلكترونية واعتبارات الأمان</p>
+  <p>منصة المعلوماتية للجميع</p>
+</header>
+<main>
+<section id="home" class="panel intro">
+  <h2>🏆 أهلاً بك في تحدّي الوحدة الخامسة</h2>
+  <p>اختبر معلوماتك في التجارة الإلكترونية والتشفير والخصوصية والشهادات الرقمية وجدار النار.</p>
+  <p><b>يتكوّن التحدّي من ثلاثة مستويات</b>، وفي كل مستوى خمسة أسئلة. اقرأ السؤال جيداً، واختر الإجابة الأنسب، ثم اطّلع على التصحيح والتوضيح.</p>
+  <div class="levels">
+    <div class="level"><div class="num">1</div><div><h3>المستوى الأول</h3><p>أساسيات ومفاهيم</p></div><button class="primary" onclick="startLevel(0)">ابدأ التحدّي</button></div>
+    <div class="level"><div class="num">2</div><div><h3>المستوى الثاني</h3><p>فهم وتطبيق</p></div><button class="primary" id="levelBtn1" onclick="startLevel(1)" disabled>مغلق 🔒</button></div>
+    <div class="level"><div class="num">3</div><div><h3>المستوى الثالث</h3><p>تفكير وتحدّي</p></div><button class="primary" id="levelBtn2" onclick="startLevel(2)" disabled>مغلق 🔒</button></div>
+  </div>
+  <p class="small">إعداد المدرّسة: سوليناز زفنكي</p>
+</section>
+
+<section id="quiz" class="panel hidden">
+  <div class="meta"><span id="levelName"></span><span id="counter"></span><span id="points">النتيجة: 0</span></div>
+  <div class="progress-wrap"><div class="progress" id="progress"></div></div>
+  <div class="question" id="question"></div>
+  <div class="answers" id="answers"></div>
+  <div class="feedback" id="feedback"></div>
+  <div class="actions">
+    <button class="secondary" onclick="backHome()">العودة للمستويات</button>
+    <button class="primary" id="nextBtn" onclick="nextQuestion()" disabled>السؤال التالي</button>
+  </div>
+</section>
+
+<section id="result" class="panel result hidden">
+  <h2 id="resultTitle">أحسنت!</h2>
+  <div class="score" id="score"></div>
+  <p id="resultText"></p>
+  <p class="small" id="resultNote"></p>
+  <div class="actions" style="justify-content:center">
+    <button class="secondary" onclick="backHome()">العودة إلى المستويات</button>
+    <button class="primary" id="retryBtn" onclick="retryLevel()">إعادة المستوى</button>
+  </div>
+</section>
+</main>
+<footer>منصة المعلوماتية للجميع © 2026 · إعداد المدرّسة سوليناز زفنكي</footer>
+
+<script>
+const levels = [
+[
+{q:"ما المقصود بالتجارة الإلكترونية؟",a:["بيع وشراء المنتجات والخدمات عبر الإنترنت","إصلاح الحواسيب عن بُعد فقط","كتابة المستندات وتخزينها","تبادل الملفات داخل شبكة محلية فقط"],c:0,e:"التجارة الإلكترونية تشمل بيع وشراء المنتجات والخدمات والمعلومات عبر الإنترنت."},
+{q:"ما العلاقة الصحيحة بين التسويق الإلكتروني والتجارة الإلكترونية؟",a:["التسويق الإلكتروني أوسع من التجارة الإلكترونية","التسويق الإلكتروني جزء من التجارة الإلكترونية","لا توجد أي علاقة بينهما","التجارة الإلكترونية تقتصر على الإعلانات"],c:1,e:"التسويق الإلكتروني يهتم بالتعريف بالمنتجات والترويج لها، وهو جزء من النطاق الأوسع للتجارة الإلكترونية."},
+{q:"ما الذي يميز موقع التجارة الإلكترونية عن موقع الإعلانات؟",a:["يعرض الصور فقط","لا يحتوي على معلومات عن المنتجات","يتيح استعراض المنتجات وطلب شرائها إلكترونياً","يمنع التواصل بين البائع والمشتري"],c:2,e:"المتجر الإلكتروني يتيح اختيار المنتجات وإرسال طلب الشراء، أما موقع الإعلانات فقد يكتفي بعرض الإعلان."},
+{q:"من أين تُخصم قيمة المشتريات عند استخدام بطاقة Debit Card؟",a:["من قرض مستقل دائماً","من رصيد الحساب المرتبط بالبطاقة","من حساب المتجر","لا تُخصم أي قيمة"],c:1,e:"بطاقة الخصم Debit Card تخصم قيمة العملية من الأموال المتاحة في الحساب المرتبط بها."},
+{q:"أي بطاقة ترتبط عادة بإمكانية الشراء بالائتمان؟",a:["بطاقة Debit Card","بطاقة المكتبة","بطاقة Credit Card","بطاقة الهوية"],c:2,e:"بطاقة الائتمان Credit Card تتيح الشراء على أساس ائتماني وفق شروط الجهة المصدرة."}
+],
+[
+{q:"عند بناء موقع تجارة إلكترونية، أي مجموعة تمثل عناصر أساسية يحتاج إليها الموقع؟",a:["لون الخلفية ونوع الخط فقط","عرض المنتجات والأسعار وتلقي الطلبات والدفع والتسليم","عدد الصور والمؤثرات الصوتية فقط","اسم الموقع وشعاره فقط"],c:1,e:"يحتاج المتجر إلى عرض واضح للمنتجات والأسعار، واستقبال الطلبات، ووسيلة للدفع والتسليم."},
+{q:"ما المقصود بالتعامل B2B في التجارة الإلكترونية؟",a:["تعامل شركة مع شركة أخرى","تعامل شركة مع مستهلك","تعامل مستهلك مع مستهلك","تعامل مستهلك مع جهة حكومية"],c:0,e:"B2B اختصار Business to Business، أي تعامل تجاري بين شركتين."},
+{q:"شخص يبيع هاتفاً مستعملاً يملكه لشخص آخر عبر منصة إلكترونية. ما نوع التعامل؟",a:["B2B","B2C","C2C","G2B"],c:2,e:"C2C يعني تعامل مستهلك مع مستهلك، وهو ما يصف بيع شخص لآخر."},
+{q:"لماذا يُعد شراء كتاب ورقي من متجر إلكتروني تجارة جزئية؟",a:["لأن عملية الطلب لم تتم عبر الإنترنت","لأن السلعة ملموسة بينما تمت بعض خطوات التجارة إلكترونياً","لأن الكتاب لا يُعد منتجاً","لأن الدفع لا يمكن أن يكون إلكترونياً"],c:1,e:"في التجارة الجزئية يكون جزء من عناصر العملية رقمياً بينما يبقى جزء آخر ملموساً؛ فالكتاب الورقي سلعة مادية."},
+{q:"أي مما يأتي يُعد من التحديات المحتملة للتجارة الإلكترونية؟",a:["إمكانية مقارنة المنتجات","تنوع الخيارات","عدم معاينة المنتج مباشرة قبل الشراء","سهولة الوصول إلى المتاجر"],c:2,e:"عدم معاينة المنتج مادياً قبل الشراء من التحديات، إلى جانب الحاجة للاتصال والانتباه لمشكلات الدفع والتسليم."}
+],
+[
+{q:"ما الهدف الأساسي من التشفير؟",a:["زيادة حجم الملفات","حماية المعلومات من الوصول أو الفهم غير المصرح به","حذف المعلومات القديمة","تسريع اتصال الإنترنت"],c:1,e:"يحوّل التشفير المعلومات الأصلية إلى صيغة غير مفهومة دون آلية ومفتاح فك التشفير المناسبين."},
+{q:"في مثال خوارزمية قيصر، تحولت الكلمة hello إلى khoor. ما مقدار إزاحة الحروف؟",a:["حرف واحد إلى الأمام","حرفان إلى الخلف","ثلاث مراتب إلى الأمام","ثلاث مراتب إلى الخلف"],c:2,e:"في المثال التعليمي تُزاح حروف الكلمة ثلاث مراتب إلى الأمام في الأبجدية اللاتينية."},
+{q:"ما وظيفة الشهادة الرقمية؟",a:["زيادة سرعة تحميل الموقع","التحقق من هوية شخص أو منظمة أو موقع إلكتروني","منع جميع الإعلانات","استبدال كلمة المرور في كل الحالات"],c:1,e:"تحتوي الشهادة الرقمية على معلومات تساعد على التحقق من هوية الجهة، ومن بياناتها تاريخ الإصدار وانتهاء الصلاحية."},
+{q:"ما دور التشفير في التوقيع الرقمي؟",a:["إخفاء اسم صاحب التوقيع دائماً","حذف المستند بعد توقيعه","المساعدة في التحقق من صحة التوقيع وهوية صاحبه وسلامة المحتوى","تحويل التوقيع إلى صورة فقط"],c:2,e:"يعتمد التوقيع الرقمي على عمليات تشفير ومفاتيح رقمية للتحقق من هوية صاحب التوقيع وسلامة المحتوى."},
+{q:"أي عبارة تصف جدار النار Firewall وصفاً صحيحاً؟",a:["نظام ينظم حركة الاتصال ويوفر حماية للشبكة، لكنه لا يزيل كل المخاطر","برنامج يضمن عدم حدوث أي هجوم إطلاقاً","أداة مخصصة لتصميم صفحات الويب","وسيلة لاستعادة الملفات المحذوفة فقط"],c:0,e:"جدار النار ينظم حركة الاتصال بين الشبكات ويوفر طبقة حماية، لكنه لا يغني عن بقية إجراءات الأمان."}
+]
+];
+
+let currentLevel=0,currentQuestion=0,score=0,answered=false,unlocked=0,lastLevel=0;
+
+function show(id){
+  ["home","quiz","result"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==id));
+}
+function startLevel(n){
+  if(n>unlocked)return;
+  currentLevel=n;lastLevel=n;currentQuestion=0;score=0;
+  show("quiz");renderQuestion();
+}
+function renderQuestion(){
+  const item=levels[currentLevel][currentQuestion];
+  answered=false;
+  document.getElementById("levelName").textContent=["المستوى الأول","المستوى الثاني","المستوى الثالث"][currentLevel];
+  document.getElementById("counter").textContent=`السؤال ${currentQuestion+1} من ${levels[currentLevel].length}`;
+  document.getElementById("points").textContent="النتيجة: "+score;
+  document.getElementById("progress").style.width=(currentQuestion/levels[currentLevel].length*100)+"%";
+  document.getElementById("question").textContent=item.q;
+  document.getElementById("feedback").className="feedback";
+  document.getElementById("feedback").textContent="";
+  document.getElementById("nextBtn").disabled=true;
+  document.getElementById("nextBtn").textContent=currentQuestion===levels[currentLevel].length-1?"عرض النتيجة":"السؤال التالي";
+  const box=document.getElementById("answers");box.innerHTML="";
+  item.a.forEach((answer,i)=>{
+    const b=document.createElement("button");
+    b.className="answer";
+    b.textContent=["أ","ب","ج","د"][i]+". "+answer;
+    b.onclick=()=>chooseAnswer(i,b);
+    box.appendChild(b);
+  });
+}
+function chooseAnswer(i,button){
+  if(answered)return;
+  answered=true;
+  const item=levels[currentLevel][currentQuestion];
+  const buttons=[...document.querySelectorAll(".answer")];
+  buttons.forEach((b,index)=>{
+    b.disabled=true;
+    if(index===item.c)b.classList.add("correct");
+  });
+  const good=i===item.c;
+  if(good)score++;
+  else button.classList.add("wrong");
+  const fb=document.getElementById("feedback");
+  fb.textContent=(good?"أحسنت! إجابة صحيحة. ":"ليست الإجابة الصحيحة. ")+item.e;
+  fb.className="feedback show "+(good?"good":"bad");
+  document.getElementById("points").textContent="النتيجة: "+score;
+  document.getElementById("nextBtn").disabled=false;
+}
+function nextQuestion(){
+  if(!answered)return;
+  if(currentQuestion<levels[currentLevel].length-1){
+    currentQuestion++;renderQuestion();
+  }else finishLevel();
+}
+function finishLevel(){
+  document.getElementById("score").textContent=score+" / "+levels[currentLevel].length;
+  const pct=score/levels[currentLevel].length;
+  document.getElementById("resultTitle").textContent=pct>=.8?"رائع! أداء متميز 🎉":pct>=.6?"أحسنت، واصل التقدم 🌟":"محاولة جيدة، راجع الإجابات ثم أعد التحدي";
+  document.getElementById("resultText").textContent="أنهيت "+["المستوى الأول","المستوى الثاني","المستوى الثالث"][currentLevel]+".";
+  if(pct>=.6 && currentLevel===unlocked && unlocked<2){
+    unlocked++;
+    document.getElementById("resultNote").textContent="تم فتح المستوى التالي! يمكنك متابعة التحدي.";
+    document.getElementById("levelBtn"+unlocked).disabled=false;
+    document.getElementById("levelBtn"+unlocked).textContent="ابدأ التحدّي";
+  }else if(pct<.6){
+    document.getElementById("resultNote").textContent="تحتاج إلى 3 إجابات صحيحة على الأقل لفتح المستوى التالي.";
+  }else{
+    document.getElementById("resultNote").textContent="يمكنك إعادة المستوى أو العودة إلى قائمة المستويات.";
+  }
+  document.getElementById("retryBtn").textContent="إعادة المستوى";
+  show("result");
+}
+function retryLevel(){startLevel(lastLevel)}
+function backHome(){show("home")}
+</script>
+</body>
+</html>
