@@ -22,6 +22,8 @@ background:#f3f6fc;
 color:#24324a;
 }
 
+
+/* === بداية كود الترويسة والأزرار === */
 header {
   display: flex;
   justify-content: space-between;
@@ -29,11 +31,10 @@ header {
   background: linear-gradient(135deg, #142c55, #2866a5);
   color: white;
   padding: 25px 30px;
-  direction: ltr; /* يضمن بقاء الصورة الأولى يساراً والثانية يميناً دائماً */
+  direction: ltr; /* يثبت الشعار الأول يساراً والثاني يميناً */
   gap: 15px;
 }
 
-/* حاوية النصوص في المنتصف */
 .header-text {
   flex: 1;
   text-align: center;
@@ -50,7 +51,7 @@ header p { margin: 4px 0; font-size: 15px; }
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0; /* يمنع انضغاط الشعار */
+  flex-shrink: 0;
 }
 
 .platform-logo {
@@ -59,7 +60,48 @@ header p { margin: 4px 0; font-size: 15px; }
   object-fit: contain;
 }
 
-/* تنسيق الهاتف: يبقي الشعارين على اليمين واليسار والنص في المنتصف */
+/* شريط أزرار التنقل */
+nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  direction: rtl; /* ترتيب الأزرار من اليمين لليسار */
+  gap: 8px;
+  padding: 12px 10px;
+  background: #eaf2ff;
+  border-radius: 14px;
+  margin: 15px auto;
+  max-width: 950px;
+}
+
+/* الأزرار العادية باللون الأزرق */
+nav button {
+  background: linear-gradient(135deg, #173b70, #2866a5);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 9px 15px;
+  font-size: 13px;
+  font-weight: bold;
+  font-family: 'Cairo', sans-serif;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* الزر المفعّل وعند التمرير باللون الأخضر */
+nav button.active,
+nav button:hover {
+  background: #28a745 !important;
+  color: white;
+}
+
+button { cursor: pointer; font-family: inherit; }
+
+/* تنسيق شاشة الهاتف */
 @media (max-width: 768px) {
   header {
     padding: 15px 10px;
@@ -71,10 +113,17 @@ header p { margin: 4px 0; font-size: 15px; }
     width: 65px;
     height: 65px;
   }
-  nav { gap: 7px; padding: 10px 5px; }
-  nav button { padding: 9px 12px; font-size: 13px; }
+  nav {
+    gap: 5px;
+    padding: 10px 6px;
+    margin: 12px 10px;
+  }
+  nav button {
+    padding: 7px 11px;
+    font-size: 11.5px;
+  }
 }
-
+/* === نهاية كود الترويسة والأزرار === */
 
 main{
 max-width:950px;
