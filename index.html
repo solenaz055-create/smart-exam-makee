@@ -861,28 +861,19 @@ window.scrollTo(0,0);
     <h2>📖 الكتاب المدرسي</h2>
     <p>اختر ما تريد القيام به:</p>
 
-    <button onclick="readBook()">📖 قراءة الكتاب</button>
+    <button type="button" onclick="window.open('book.pdf','_blank')">
+      📖 قراءة الكتاب
+    </button>
 
     <a href="book.pdf" download="الكتاب المدرسي.pdf">
-      <button>⬇ تحميل الكتاب</button>
+      ⬇ تحميل الكتاب
     </a>
 
-    <button onclick="closeBookOptions()">إغلاق</button>
+    <button type="button" onclick="document.getElementById('bookOptions').classList.add('hidden')">
+      إغلاق
+    </button>
   </div>
 </div>
-
-<script>
-function showBookOptions(){
-  document.getElementById("bookOptions").classList.remove("hidden");
-}
-
-function closeBookOptions(){
-  document.getElementById("bookOptions").classList.add("hidden");
-}
-
-function readBook(){
-  window.open("book.pdf", "_blank");
-}
-</script>
+  </script>
 </body>
 </html>
