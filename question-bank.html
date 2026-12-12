@@ -30,7 +30,9 @@ main{max-width:1050px;margin:22px auto;padding:0 14px}.intro,.filters,.unitbox{b
 <section id="questions"></section>
 <p class="note">ملاحظة: تمت صياغة الأسئلة وفق موضوعات الكتاب والملفات التعليمية المرفوعة للمنصة. يمكن إضافة أسئلة تفصيلية أخرى أو تعديل الصياغة مع استكمال مراجعة بقية صفحات الدروس.</p>
 </main><footer>إعداد المدرّسة سوليناز زفنكي · منصة المعلوماتية للجميع</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+ 
 const units=[
  {id:1,name:'الوحدة الأولى: قواعد المعطيات – Access',lessons:['مفهوم قاعدة المعطيات','Microsoft Access ومكونات القاعدة','الجداول والحقول والسجلات','المفتاح الأساسي والمفتاح الأجنبي','العلاقات والاستعلامات']},
  {id:2,name:'الوحدة الثانية: بناء برنامج بلغة C#',lessons:['مدخل إلى البرمجة بلغة C#','بنى الاختيار والحلقات والتوابع','الخوارزميات العودية']},
@@ -103,7 +105,14 @@ const bank=[
 [5,3,'سهل','تعريف','ما جدار النار Firewall؟','نظام يوفر حماية للشبكة، ويراقب حركة البيانات وينظم الاتصالات وفق قواعد محددة.'],
 [5,3,'متوسط','علّل','لماذا لا يكفي وجود جدار النار وحده لحماية الحاسوب من جميع المخاطر؟','لأن جدار النار لا يزيل جميع المخاطر؛ لذلك يجب استخدام وسائل حماية أخرى وتحديث البرامج والحذر عند تصفح الإنترنت وفتح الملفات.']
 ];
-const $=id=>document.getElementById(id);const unitSel=$('unitFilter'),lessonSel=$('lessonFilter');
+const SUPABASE_URL = "https://fivmbweptbwvsyvyohgv.supabase.co";
+const SUPABASE_KEY = "sb_publishable_q_xHARbKvcgnSbcirTGtAw_l6dlsgtA  ";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+ const $=id=>document.getElementById(id);const unitSel=$('unitFilter'),lessonSel=$('lessonFilter');
 units.forEach(u=>{const o=document.createElement('option');o.value=u.id;o.textContent=u.name;unitSel.appendChild(o)});
 function updateLessons(){const id=unitSel.value;lessonSel.innerHTML='<option value="all">جميع الدروس</option>';units.filter(u=>id==='all'||String(u.id)===id).forEach(u=>u.lessons.forEach((l,i)=>{const o=document.createElement('option');o.value=u.id+'-'+i;o.textContent=(id==='all'?'و'+u.id+' – ':'')+l;lessonSel.appendChild(o)}));}
 function render(){const u=unitSel.value,l=lessonSel.value,lev=$('levelFilter').value,t=$('typeFilter').value,s=$('searchBox').value.trim().toLowerCase();const found=bank.filter(q=>{const lesson=q[0]+'-'+q[1];return(u==='all'||String(q[0])===u)&&(l==='all'||lesson===l)&&(lev==='all'||q[2]===lev)&&(t==='all'||q[3]===t)&&(!s||(q[4]+' '+q[5]).toLowerCase().includes(s))});$('count').textContent='عدد الأسئلة المعروضة: '+found.length+' من أصل '+bank.length+' سؤالاً';const root=$('questions');root.innerHTML='';if(!found.length){root.innerHTML='<div class="empty">لا توجد أسئلة تطابق خيارات البحث. جرّب تغيير التصفية.</div>';return}found.forEach((q,i)=>{const udata=units.find(x=>x.id===q[0]);const el=document.createElement('article');el.className='question';el.innerHTML=`<div class="qtop"><span class="qnum">سؤال ${i+1}</span><span class="pill">${udata.name}</span><span class="pill">${udata.lessons[q[1]]}</span><span class="pill">${q[2]}</span><span class="pill">${q[3]}</span></div><div class="qtext">${q[4]}</div><div class="answer"><b>الإجابة النموذجية:</b><div>${q[5]}</div></div><div class="actions"><button class="btn showbtn" type="button">عرض الإجابة</button><button class="btn copybtn" type="button">إخفاء الإجابة</button></div>`;const a=el.querySelector('.answer'),bs=el.querySelectorAll('button');bs[0].onclick=()=>a.classList.add('show');bs[1].onclick=()=>a.classList.remove('show');root.appendChild(el)})}
