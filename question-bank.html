@@ -162,5 +162,67 @@ function render(){const u=unitSel.value,l=lessonSel.value,lev=$('levelFilter').v
   render();
 }
 
-loadQuestions();}));$('searchBox').addEventListener('input',render);$('resetBtn').onclick=()=>{unitSel.value='all';updateLessons();lessonSel.value='all';$('levelFilter').value='all';$('typeFilter').value='all';$('searchBox').value='';render()};updateLessons();render();
-</script></body></html>
+loadQuestions();}));$('searchBox').addEventListener('input',render);$('resetBtn').onclick=()=>[unitSel,lessonSel,$('levelFilter'),$('typeFilter')].forEach(x=>{
+  x.addEventListener('change',()=>{
+    if(x===unitSel) updateLessons();
+    render();
+  });
+});
+
+$('searchBox').addEventListener('input',render);
+
+$('resetBtn').onclick=()=>{
+  unitSel.value='all';
+  updateLessons();
+  lessonSel.value='all';
+  $('levelFilter').value='all';
+  $('typeFilter').value='all';
+  $('searchBox').value='';
+  render();
+};
+
+async function loadQuestions() {
+  alert('بدأ تحميل الأسئلة');
+
+  const {data,error} = await supabaseClient
+    .from('questions')
+    .select('*')
+    .order('id');
+
+  if(error) {
+    console.error(error);
+    updateLessons();
+    render();
+    alert('تعذر الاتصال بقاعدة البيانات. الأسئلة المحلية محفوظة.');
+    return;
+  }
+
+  if(data && data.length) {
+    data.forEach(r=>{
+      const unit=units.find(u=>u.id===Number(r.unit));
+      const lessonIndex=unit ? unit.lessons.findIndex(l=>l===r.lesson) : -1;
+
+      if(lessonIndex<0) return;
+
+      const q=[
+        Number(r.unit),lessonIndex,
+        r.level||'',r.type||'',
+        r.question||'',r.answer||''
+      ];
+
+      const exists=bank.some(old=>old[0]===q[0] && old[1]===q[1] && old[4]===q[4]);
+
+      if(!exists) bank.push(q);
+    });
+  }
+
+  updateLessons();
+  render();
+}
+
+updateLessons();
+render();
+loadQuestions();
+</script>
+</body>
+</html>
