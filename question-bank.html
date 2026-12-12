@@ -1,47 +1,146 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>بنك الأسئلة الشامل | منصة المعلوماتية للجميع</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
-:root{--blue:#145da0;--blue2:#247bc1;--pale:#eaf4fc;--ink:#19324a;--muted:#64788b;--line:#d8e6f1;--bg:#f4f8fc;--green:#16845b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',sans-serif;line-height:1.9}
-header{background:linear-gradient(135deg,#0d477d,#247bc1);color:white;text-align:center;padding:30px 16px 26px}header .tag{display:inline-block;background:#ffffff20;border:1px solid #ffffff45;padding:3px 13px;border-radius:30px;font-size:13px}header h1{font-size:clamp(23px,5vw,34px);margin:9px 0 2px;font-weight:800}header p{margin:3px 0;color:#e5f2ff}
-main{max-width:1050px;margin:22px auto;padding:0 14px}.intro,.filters,.unitbox{background:white;border:1px solid var(--line);border-radius:17px;padding:17px;margin-bottom:16px;box-shadow:0 5px 18px #163c5b0a}
-.intro h2{margin:0 0 5px;color:var(--blue);font-size:21px}.intro p{margin:0;color:var(--muted)}
-.filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:end}.field label{display:block;font-weight:700;font-size:13px;margin:0 0 4px}.field input,.field select{width:100%;padding:10px 11px;border:1px solid #cbdceb;border-radius:10px;background:#fff;font:inherit;font-size:14px;color:var(--ink);outline:none}.field input:focus,.field select:focus{border-color:var(--blue2);box-shadow:0 0 0 3px #247bc11a}
-.stats{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin:4px 2px 12px}.question{background:#fff;border:1px solid var(--line);border-radius:15px;margin:0 0 12px;overflow:hidden}.qtop{padding:13px 15px 7px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.qnum{background:var(--pale);color:var(--blue);border-radius:8px;padding:2px 9px;font-weight:800;font-size:13px}.pill{font-size:11px;padding:2px 9px;border-radius:20px;background:#f0f4f8;color:#53697c}.qtext{font-weight:700;padding:3px 16px 12px}.answer{margin:0 15px 13px;padding:12px 14px;border-radius:11px;background:#f0f8f4;border-right:4px solid var(--green);display:none}.answer.show{display:block}.answer b{color:#126746}.actions{padding:0 15px 14px;display:flex;gap:8px;flex-wrap:wrap}.btn{border:0;border-radius:9px;padding:8px 14px;font:700 13px 'Cairo';cursor:pointer}.showbtn{background:var(--pale);color:var(--blue)}.copybtn{background:#f0f3f6;color:#53697c}.empty{text-align:center;background:white;border:1px dashed #b9ccdc;border-radius:14px;padding:28px;color:var(--muted)}footer{text-align:center;color:#71869a;padding:20px;font-size:13px}.note{font-size:12px;color:#71869a;margin:8px 2px 18px}
-@media(max-width:720px){.filters{grid-template-columns:1fr 1fr}}@media(max-width:430px){.filters{grid-template-columns:1fr}.qtop{gap:6px}}
-</style></head>
+:root{
+--blue:#145da0;--blue2:#247bc1;--pale:#eaf4fc;
+--ink:#19324a;--muted:#64788b;--line:#d8e6f1;
+--bg:#f4f8fc;--green:#16845b
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',sans-serif;line-height:1.9}
+header{background:linear-gradient(135deg,#0d477d,#247bc1);color:white;text-align:center;padding:30px 16px 26px}
+header .tag{display:inline-block;background:#ffffff20;border:1px solid #ffffff45;padding:3px 13px;border-radius:30px;font-size:13px}
+header h1{font-size:clamp(23px,5vw,34px);margin:9px 0 2px;font-weight:800}
+header p{margin:3px 0;color:#e5f2ff}
+main{max-width:1050px;margin:22px auto;padding:0 14px}
+.intro,.filters{background:white;border:1px solid var(--line);border-radius:17px;padding:17px;margin-bottom:16px;box-shadow:0 5px 18px #163c5b0a}
+.intro h2{margin:0 0 5px;color:var(--blue);font-size:21px}
+.intro p{margin:0;color:var(--muted)}
+.filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:end}
+.field label{display:block;font-weight:700;font-size:13px;margin:0 0 4px}
+.field input,.field select{width:100%;padding:10px 11px;border:1px solid #cbdceb;border-radius:10px;background:#fff;font:inherit;font-size:14px;color:var(--ink);outline:none}
+.field input:focus,.field select:focus{border-color:var(--blue2);box-shadow:0 0 0 3px #247bc11a}
+.stats{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin:4px 2px 12px}
+.question{background:#fff;border:1px solid var(--line);border-radius:15px;margin:0 0 12px;overflow:hidden}
+.qtop{padding:13px 15px 7px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.qnum{background:var(--pale);color:var(--blue);border-radius:8px;padding:2px 9px;font-weight:800;font-size:13px}
+.pill{font-size:11px;padding:2px 9px;border-radius:20px;background:#f0f4f8;color:#53697c}
+.qtext{font-weight:700;padding:3px 16px 12px}
+.answer{margin:0 15px 13px;padding:12px 14px;border-radius:11px;background:#f0f8f4;border-right:4px solid var(--green);display:none}
+.answer.show{display:block}
+.answer b{color:#126746}
+.actions{padding:0 15px 14px;display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:9px;padding:8px 14px;font:700 13px 'Cairo';cursor:pointer}
+.showbtn{background:var(--pale);color:var(--blue)}
+.copybtn{background:#f0f3f6;color:#53697c}
+.empty{text-align:center;background:white;border:1px dashed #b9ccdc;border-radius:14px;padding:28px;color:var(--muted)}
+footer{text-align:center;color:#71869a;padding:20px;font-size:13px}
+.note{font-size:12px;color:#71869a;margin:8px 2px 18px}
+@media(max-width:720px){.filters{grid-template-columns:1fr 1fr}}
+@media(max-width:430px){.filters{grid-template-columns:1fr}.qtop{gap:6px}}
+</style>
+</head>
+
 <body>
-<header><span class="tag">المنهاج السوري · الصف العاشر</span><h1>📚 بنك الأسئلة الشامل</h1><p>منصة المعلوماتية للجميع</p><p>مرجع للمراجعة والفهم والتحضير للامتحان</p></header>
+
+<header>
+<span class="tag">المنهاج السوري · الصف العاشر</span>
+<h1>📚 بنك الأسئلة الشامل</h1>
+<p>منصة المعلوماتية للجميع</p>
+<p>مرجع للمراجعة والفهم والتحضير للامتحان</p>
+</header>
+
 <main>
-<section class="intro"><h2>تعلّم وراجع بثقة</h2><p>اختر الوحدة أو الدرس، وابحث عن السؤال الذي تريده. حاول الإجابة أولاً، ثم اضغط «عرض الإجابة» للاطلاع على الإجابة النموذجية والتوضيح. هذا القسم مرجع تعليمي وليس اختباراً ولا يتضمن علامات أو مؤقتاً.</p></section>
-<section class="filters">
- <div class="field"><label for="unitFilter">الوحدة</label><select id="unitFilter"><option value="all">جميع الوحدات</option></select></div>
- <div class="field"><label for="lessonFilter">الدرس</label><select id="lessonFilter"><option value="all">جميع الدروس</option></select></div>
- <div class="field"><label for="levelFilter">مستوى السؤال</label><select id="levelFilter"><option value="all">كل المستويات</option><option>سهل</option><option>متوسط</option><option>متقدم</option></select></div>
- <div class="field"><label for="typeFilter">نوع السؤال</label><select id="typeFilter"><option value="all">كل الأنواع</option><option>تعريف</option><option>علّل</option><option>اذكر</option><option>قارن</option><option>تطبيق</option><option>صح أو خطأ</option></select></div>
- <div class="field" style="grid-column:1/-1"><label for="searchBox">🔎 البحث في الأسئلة والإجابات</label><input id="searchBox" type="search" placeholder="اكتب كلمة أو جزءاً من السؤال..."></div>
+
+<section class="intro">
+<h2>تعلّم وراجع بثقة</h2>
+<p>اختر الوحدة أو الدرس، وابحث عن السؤال الذي تريده. حاول الإجابة أولاً، ثم اضغط «عرض الإجابة» للاطلاع على الإجابة النموذجية والتوضيح. هذا القسم مرجع تعليمي وليس اختباراً ولا يتضمن علامات أو مؤقتاً.</p>
 </section>
-<div class="stats"><span id="count">جارٍ تحميل الأسئلة...</span><button class="btn copybtn" id="resetBtn" type="button">إعادة ضبط التصفية</button></div>
+
+<section class="filters">
+
+<div class="field">
+<label for="unitFilter">الوحدة</label>
+<select id="unitFilter">
+<option value="all">جميع الوحدات</option>
+</select>
+</div>
+
+<div class="field">
+<label for="lessonFilter">الدرس</label>
+<select id="lessonFilter">
+<option value="all">جميع الدروس</option>
+</select>
+</div>
+
+<div class="field">
+<label for="levelFilter">مستوى السؤال</label>
+<select id="levelFilter">
+<option value="all">كل المستويات</option>
+<option>سهل</option>
+<option>متوسط</option>
+<option>متقدم</option>
+</select>
+</div>
+
+<div class="field">
+<label for="typeFilter">نوع السؤال</label>
+<select id="typeFilter">
+<option value="all">كل الأنواع</option>
+<option>تعريف</option>
+<option>علّل</option>
+<option>اذكر</option>
+<option>قارن</option>
+<option>تطبيق</option>
+<option>صح أو خطأ</option>
+</select>
+</div>
+
+<div class="field" style="grid-column:1/-1">
+<label for="searchBox">🔎 البحث في الأسئلة والإجابات</label>
+<input id="searchBox" type="search" placeholder="اكتب كلمة أو جزءاً من السؤال...">
+</div>
+
+</section>
+
+<div class="stats">
+<span id="count">جارٍ تحميل الأسئلة...</span>
+<button class="btn copybtn" id="resetBtn" type="button">إعادة ضبط التصفية</button>
+</div>
+
 <section id="questions"></section>
+
 <p class="note">ملاحظة: تمت صياغة الأسئلة وفق موضوعات الكتاب والملفات التعليمية المرفوعة للمنصة. يمكن إضافة أسئلة تفصيلية أخرى أو تعديل الصياغة مع استكمال مراجعة بقية صفحات الدروس.</p>
-</main><footer>إعداد المدرّسة سوليناز زفنكي · منصة المعلوماتية للجميع</footer>
+
+</main>
+
+<footer>إعداد المدرّسة سوليناز زفنكي · منصة المعلوماتية للجميع</footer>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
- 
+
+// تعريف الوحدات والدروس
 const units=[
- {id:1,name:'الوحدة الأولى: قواعد المعطيات – Access',lessons:['مفهوم قاعدة المعطيات','Microsoft Access ومكونات القاعدة','الجداول والحقول والسجلات','المفتاح الأساسي والمفتاح الأجنبي','العلاقات والاستعلامات']},
- {id:2,name:'الوحدة الثانية: بناء برنامج بلغة C#',lessons:['مدخل إلى البرمجة بلغة C#','بنى الاختيار والحلقات والتوابع','الخوارزميات العودية']},
- {id:3,name:'الوحدة الثالثة: واجهات المستخدم الرسومية GUI',lessons:['مفهوم الواجهات الرسومية','الأدوات وخصائصها (1)','الأدوات وخصائصها (2)','الرسائل']},
- {id:4,name:'الوحدة الرابعة: الأجهزة الذكية وتطبيقاتها',lessons:['أنظمة تشغيل الأجهزة الذكية','تطبيقات الأجهزة الذكية','بناء تطبيقات الموبايل (1)','بناء تطبيقات الموبايل (2)']},
- {id:5,name:'الوحدة الخامسة: الشبكات والتجارة الإلكترونية واعتبارات الأمان',lessons:['الشبكات','التجارة الإلكترونية','اعتبارات الأمان (1)','اعتبارات الأمان (2)']}
+{id:1,name:'الوحدة الأولى: قواعد المعطيات – Access',lessons:['مفهوم قاعدة المعطيات','Microsoft Access ومكونات القاعدة','الجداول والحقول والسجلات','المفتاح الأساسي والمفتاح الأجنبي','العلاقات والاستعلامات']},
+{id:2,name:'الوحدة الثانية: بناء برنامج بلغة C#',lessons:['مدخل إلى البرمجة بلغة C#','بنى الاختيار والحلقات والتوابع','الخوارزميات العودية']},
+{id:3,name:'الوحدة الثالثة: واجهات المستخدم الرسومية GUI',lessons:['مفهوم الواجهات الرسومية','الأدوات وخصائصها (1)','الأدوات وخصائصها (2)','الرسائل']},
+{id:4,name:'الوحدة الرابعة: الأجهزة الذكية وتطبيقاتها',lessons:['أنظمة تشغيل الأجهزة الذكية','تطبيقات الأجهزة الذكية','بناء تطبيقات الموبايل (1)','بناء تطبيقات الموبايل (2)']},
+{id:5,name:'الوحدة الخامسة: الشبكات والتجارة الإلكترونية واعتبارات الأمان',lessons:['الشبكات','التجارة الإلكترونية','اعتبارات الأمان (1)','اعتبارات الأمان (2)']}
 ];
-// كل عنصر: الوحدة، الدرس، المستوى، النوع، السؤال، الإجابة النموذجية
+
+// كل سؤال: الوحدة، الدرس، المستوى، النوع، السؤال، الإجابة النموذجية
 const bank=[
+
 [1,0,'سهل','تعريف','ما المقصود بقاعدة المعطيات؟','هي مجموعة من المعطيات المرتبطة ببعضها والمخزنة بطريقة منظمة، بما يسمح بالوصول إلى المعلومات والبحث فيها واسترجاعها بسهولة.'],
 [1,0,'سهل','اذكر','اذكر فائدتين من فوائد استخدام قواعد المعطيات.','تنظيم البيانات وتخزينها، وتسريع البحث والاسترجاع، وتقليل الجهد والوقت في التعامل مع المعلومات.'],
 [1,0,'متوسط','تطبيق','أدخل طالب رقم اكتتابه في موقع النتائج فظهرت بياناته وعلاماته. ما الفكرة التي يوضحها المثال؟','يوضح تخزين البيانات بصورة منظمة ضمن قاعدة معطيات، ثم استرجاع السجلات المرتبطة برقم الاكتتاب عند البحث.'],
@@ -104,125 +203,216 @@ const bank=[
 [5,3,'متوسط','علّل','ما علاقة التشفير بالتوقيع الرقمي؟','يستخدم التوقيع الرقمي عمليات التشفير ومفاتيح رقمية مرتبطة للتحقق من صحة التوقيع وهوية صاحبه وسلامة المحتوى.'],
 [5,3,'سهل','تعريف','ما جدار النار Firewall؟','نظام يوفر حماية للشبكة، ويراقب حركة البيانات وينظم الاتصالات وفق قواعد محددة.'],
 [5,3,'متوسط','علّل','لماذا لا يكفي وجود جدار النار وحده لحماية الحاسوب من جميع المخاطر؟','لأن جدار النار لا يزيل جميع المخاطر؛ لذلك يجب استخدام وسائل حماية أخرى وتحديث البرامج والحذر عند تصفح الإنترنت وفتح الملفات.']
+
 ];
+
+// إعداد الاتصال بقاعدة البيانات
 const SUPABASE_URL = "https://fivmbweptbwvsyvyohgv.supabase.co";
 const SUPABASE_KEY = "sb_publishable_q_xHARbKvcgnSbcirTGtAw_l6dlsgtA";
 
 const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
+SUPABASE_URL,
+SUPABASE_KEY
 );
- const $=id=>document.getElementById(id);const unitSel=$('unitFilter'),lessonSel=$('lessonFilter');
-units.forEach(u=>{const o=document.createElement('option');o.value=u.id;o.textContent=u.name;unitSel.appendChild(o)});
-function updateLessons(){const id=unitSel.value;lessonSel.innerHTML='<option value="all">جميع الدروس</option>';units.filter(u=>id==='all'||String(u.id)===id).forEach(u=>u.lessons.forEach((l,i)=>{const o=document.createElement('option');o.value=u.id+'-'+i;o.textContent=(id==='all'?'و'+u.id+' – ':'')+l;lessonSel.appendChild(o)}));}
-function render(){const u=unitSel.value,l=lessonSel.value,lev=$('levelFilter').value,t=$('typeFilter').value,s=$('searchBox').value.trim().toLowerCase();const found=bank.filter(q=>{const lesson=q[0]+'-'+q[1];return(u==='all'||String(q[0])===u)&&(l==='all'||lesson===l)&&(lev==='all'||q[2]===lev)&&(t==='all'||q[3]===t)&&(!s||(q[4]+' '+q[5]).toLowerCase().includes(s))});$('count').textContent='عدد الأسئلة المعروضة: '+found.length+' من أصل '+bank.length+' سؤالاً';const root=$('questions');root.innerHTML='';if(!found.length){root.innerHTML='<div class="empty">لا توجد أسئلة تطابق خيارات البحث. جرّب تغيير التصفية.</div>';return}found.forEach((q,i)=>{const udata=units.find(x=>x.id===q[0]);const el=document.createElement('article');el.className='question';el.innerHTML=`<div class="qtop"><span class="qnum">سؤال ${i+1}</span><span class="pill">${udata.name}</span><span class="pill">${udata.lessons[q[1]]}</span><span class="pill">${q[2]}</span><span class="pill">${q[3]}</span></div><div class="qtext">${q[4]}</div><div class="answer"><b>الإجابة النموذجية:</b><div>${q[5]}</div></div><div class="actions"><button class="btn showbtn" type="button">عرض الإجابة</button><button class="btn copybtn" type="button">إخفاء الإجابة</button></div>`;const a=el.querySelector('.answer'),bs=el.querySelectorAll('button');bs[0].onclick=()=>a.classList.add('show');bs[1].onclick=()=>a.classList.remove('show');root.appendChild(el)})}
-[unitSel,lessonSel,$('levelFilter'),$('typeFilter')].forEach(x=>x.addEventListener('change',()=>{if(x===unitSel)async function loadQuestions() {alert('بدأ تحميل الأسئلة');
-  const { data, error } = await supabaseClient
-    .from('questions')
-    .select('*')
-    .order('id');
 
-  if (error) {
-    console.error(error);
-    updateLessons();
-    render();
-    alert('تعذر الاتصال بقاعدة البيانات. ستظهر الأسئلة الحالية.');
-    return;
-  }
+// اختصارات العناصر
+const $ = id => document.getElementById(id);
+const unitSel = $('unitFilter');
+const lessonSel = $('lessonFilter');
 
-  if (data && data.length > 0) {
-    const remoteQuestions = data.map(r => {
-      const unit = units.find(u => u.id === Number(r.unit));
-      const lessonIndex = unit
-        ? unit.lessons.findIndex(l => l === r.lesson)
-        : -1;
-
-      return [
-        Number(r.unit),
-        lessonIndex,
-        r.level || '',
-        r.type || '',
-        r.question || '',
-        r.answer || ''
-      ];
-    }).filter(q => q[1] >= 0);
-
-    remoteQuestions.forEach(q => {
-      const exists = bank.some(old =>
-        old[0] === q[0] &&
-        old[1] === q[1] &&
-        old[4] === q[4]
-      );
-
-      if (!exists) bank.push(q);
-    });
-  }
-
-  updateLessons();
-  render();
-}
-
-loadQuestions();}));$('searchBox').addEventListener('input',render);$('resetBtn').onclick=()=>[unitSel,lessonSel,$('levelFilter'),$('typeFilter')].forEach(x=>{
-  x.addEventListener('change',()=>{
-    if(x===unitSel) updateLessons();
-    render();
-  });
+// تعبئة قائمة الوحدات
+units.forEach(u=>{
+const option=document.createElement('option');
+option.value=u.id;
+option.textContent=u.name;
+unitSel.appendChild(option);
 });
 
-$('searchBox').addEventListener('input',render);
+// تحديث قائمة الدروس
+function updateLessons(){
+const id=unitSel.value;
+lessonSel.innerHTML='<option value="all">جميع الدروس</option>';
 
-$('resetBtn').onclick=()=>{
-  unitSel.value='all';
-  updateLessons();
-  lessonSel.value='all';
-  $('levelFilter').value='all';
-  $('typeFilter').value='all';
-  $('searchBox').value='';
-  render();
-};
-
-async function loadQuestions() {
-  alert('بدأ تحميل الأسئلة');
-
-  const {data,error} = await supabaseClient
-    .from('questions')
-    .select('*')
-    .order('id');
-
-  if(error) {
-    console.error(error);
-    updateLessons();
-    render();
-    alert('تعذر الاتصال بقاعدة البيانات. الأسئلة المحلية محفوظة.');
-    return;
-  }
-
-  if(data && data.length) {
-    data.forEach(r=>{
-      const unit=units.find(u=>u.id===Number(r.unit));
-      const lessonIndex=unit ? unit.lessons.findIndex(l=>l===r.lesson) : -1;
-
-      if(lessonIndex<0) return;
-
-      const q=[
-        Number(r.unit),lessonIndex,
-        r.level||'',r.type||'',
-        r.question||'',r.answer||''
-      ];
-
-      const exists=bank.some(old=>old[0]===q[0] && old[1]===q[1] && old[4]===q[4]);
-
-      if(!exists) bank.push(q);
-    });
-  }
-
-  updateLessons();
-  render();
+units
+.filter(u=>id==='all'||String(u.id)===id)
+.forEach(u=>{
+u.lessons.forEach((lesson,index)=>{
+const option=document.createElement('option');
+option.value=u.id+'-'+index;
+option.textContent=(id==='all'?'و'+u.id+' – ':'')+lesson;
+lessonSel.appendChild(option);
+});
+});
 }
 
+// عرض الأسئلة
+function render(){
+
+const selectedUnit=unitSel.value;
+const selectedLesson=lessonSel.value;
+const selectedLevel=$('levelFilter').value;
+const selectedType=$('typeFilter').value;
+const search=$('searchBox').value.trim().toLowerCase();
+
+const found=bank.filter(q=>{
+const lesson=q[0]+'-'+q[1];
+
+return (
+(selectedUnit==='all'||String(q[0])===selectedUnit) &&
+(selectedLesson==='all'||lesson===selectedLesson) &&
+(selectedLevel==='all'||q[2]===selectedLevel) &&
+(selectedType==='all'||q[3]===selectedType) &&
+(!search||(q[4]+' '+q[5]).toLowerCase().includes(search))
+);
+});
+
+$('count').textContent='عدد الأسئلة المعروضة: '+found.length+' من أصل '+bank.length+' سؤالاً';
+
+const root=$('questions');
+root.innerHTML='';
+
+if(!found.length){
+root.innerHTML='<div class="empty">لا توجد أسئلة تطابق خيارات البحث. جرّب تغيير التصفية.</div>';
+return;
+}
+
+found.forEach((q,i)=>{
+
+const unitData=units.find(x=>x.id===q[0]);
+
+if(!unitData || !unitData.lessons[q[1]]) return;
+
+const el=document.createElement('article');
+el.className='question';
+
+el.innerHTML=`
+<div class="qtop">
+<span class="qnum">سؤال ${i+1}</span>
+<span class="pill">${unitData.name}</span>
+<span class="pill">${unitData.lessons[q[1]]}</span>
+<span class="pill">${q[2]}</span>
+<span class="pill">${q[3]}</span>
+</div>
+
+<div class="qtext"></div>
+
+<div class="answer">
+<b>الإجابة النموذجية:</b>
+<div class="answerText"></div>
+</div>
+
+<div class="actions">
+<button class="btn showbtn" type="button">عرض الإجابة</button>
+<button class="btn copybtn" type="button">إخفاء الإجابة</button>
+</div>
+`;
+
+el.querySelector('.qtext').textContent=q[4];
+el.querySelector('.answerText').textContent=q[5];
+
+const answer=el.querySelector('.answer');
+const buttons=el.querySelectorAll('button');
+
+buttons[0].onclick=()=>answer.classList.add('show');
+buttons[1].onclick=()=>answer.classList.remove('show');
+
+root.appendChild(el);
+
+});
+
+}
+
+// تشغيل التصفية
+[unitSel,lessonSel,$('levelFilter'),$('typeFilter')].forEach(element=>{
+element.addEventListener('change',()=>{
+if(element===unitSel){
+updateLessons();
+}
+render();
+});
+});
+
+// البحث
+$('searchBox').addEventListener('input',render);
+
+// إعادة ضبط التصفية
+$('resetBtn').onclick=()=>{
+unitSel.value='all';
+updateLessons();
+lessonSel.value='all';
+$('levelFilter').value='all';
+$('typeFilter').value='all';
+$('searchBox').value='';
+render();
+};
+
+// تحميل الأسئلة من Supabase
+async function loadQuestions(){
+
+try{
+
+const {data,error}=await supabaseClient
+.from('questions')
+.select('*')
+.order('id');
+
+if(error){
+console.error('Supabase error:',error);
+return;
+}
+
+if(data && data.length>0){
+
+data.forEach(r=>{
+
+const unit=units.find(u=>u.id===Number(r.unit));
+
+if(!unit) return;
+
+const lessonIndex=unit.lessons.findIndex(
+lesson=>lesson.trim()===String(r.lesson||'').trim()
+);
+
+if(lessonIndex<0) return;
+
+const question=[
+Number(r.unit),
+lessonIndex,
+r.level||'',
+r.type||'',
+r.question||'',
+r.answer||''
+];
+
+const exists=bank.some(old=>
+old[0]===question[0] &&
+old[1]===question[1] &&
+old[4]===question[4]
+);
+
+if(!exists){
+bank.push(question);
+}
+
+});
+
+}
+
+render();
+
+}catch(error){
+console.error('Loading error:',error);
+}
+
+}
+
+// عرض الأسئلة المحلية فوراً
 updateLessons();
 render();
+
+// ثم محاولة تحميل أسئلة قاعدة البيانات
 loadQuestions();
+
 </script>
 </body>
 </html>
