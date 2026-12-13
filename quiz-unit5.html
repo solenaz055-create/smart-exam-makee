@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -5,105 +6,339 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>تحدي الوحدة الخامسة | منصة المعلوماتية للجميع</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:'Cairo',Tahoma,sans-serif;background:linear-gradient(135deg,#eef4fc,#f8fbff);color:#24324a;min-height:100vh}
-header{background:linear-gradient(135deg,#142c55,#2866a5);color:#fff;text-align:center;padding:26px 15px 30px}
-header .tag{display:inline-block;background:#ffffff20;border:1px solid #ffffff45;border-radius:30px;padding:5px 15px;font-size:13px}
-header h1{font-size:clamp(23px,5vw,36px);margin:10px 0 3px;font-weight:800}
+body{
+margin:0;
+font-family:'Cairo',Tahoma,sans-serif;
+background:linear-gradient(135deg,#eef4fc,#f8fbff);
+color:#24324a;
+min-height:100vh
+}
+header{
+background:linear-gradient(120deg,#1456a0,#247bd1);
+color:#fff;
+text-align:center;
+padding:26px 15px 30px
+}
+header .tag{
+display:inline-block;
+background:#ffffff20;
+border:1px solid #ffffff45;
+border-radius:30px;
+padding:5px 15px;
+font-size:13px
+}
+header h1{
+font-size:clamp(23px,5vw,36px);
+margin:10px 0 3px;
+font-weight:800
+}
 header p{margin:4px 0;color:#e3efff}
 main{width:min(900px,94%);margin:24px auto 40px}
-.panel{background:#fff;border-radius:20px;padding:24px;box-shadow:0 7px 25px #173b7012;margin-bottom:18px}
+.panel{
+background:#fff;
+border-radius:20px;
+padding:24px;
+box-shadow:0 7px 25px #173b7012;
+margin-bottom:18px
+}
 h2{color:#194b83;margin:0 0 12px}
 .intro{text-align:center}
 .intro p{line-height:2}
-.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}
-.level{border:1px solid #dce6f3;background:#f8fbff;border-radius:15px;padding:17px 10px;text-align:center}
-.level .num{width:42px;height:42px;display:grid;place-items:center;margin:0 auto 8px;background:#e4efff;color:#175a98;border-radius:50%;font-weight:800}
-.level h3{margin:5px 0;color:#245b91;font-size:16px}
-.level p{font-size:12px;color:#63748b;margin:4px 0 10px}
-button{font-family:inherit;cursor:pointer;border:0}
-.primary,.secondary,.answer{border-radius:11px;padding:11px 18px;font-weight:700;transition:.2s}
-.primary{background:linear-gradient(135deg,#173b70,#2866a5);color:#fff}
-.primary:hover{background:#21834f;transform:translateY(-1px)}
+
+.levels{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:13px;
+margin:22px 0
+}
+.level{
+border:2px solid transparent;
+border-radius:17px;
+padding:18px 13px;
+text-align:center;
+background:#fff;
+box-shadow:0 4px 15px #173b7010;
+display:flex;
+flex-direction:column;
+align-items:center
+}
+.level.easy{border-color:#269b72;background:#f0faf5}
+.level.medium{border-color:#e4a52c;background:#fffaf0}
+.level.hard{border-color:#d75b65;background:#fff5f5}
+
+.level h3{
+margin:5px 0;
+font-size:19px
+}
+.level.easy h3{color:#21865f}
+.level.medium h3{color:#bd8317}
+.level.hard h3{color:#c34d58}
+
+.level p{
+font-size:13px;
+color:#63748b;
+margin:5px 0 12px
+}
+.level .level-icon{
+width:48px;
+height:48px;
+display:grid;
+place-items:center;
+border-radius:50%;
+font-size:23px;
+font-weight:800;
+margin-bottom:7px
+}
+.easy .level-icon{background:#d9f3e6;color:#21865f}
+.medium .level-icon{background:#fff0c9;color:#bd8317}
+.hard .level-icon{background:#ffe0e2;color:#c34d58}
+
+.level-hint{
+font-size:12px;
+line-height:1.9;
+padding:9px;
+border-radius:10px;
+margin:5px 0 12px;
+width:100%;
+background:#fff;
+color:#58677b;
+border:1px solid #dce6f3
+}
+.easy .level-hint{border-color:#b9e5d0}
+.medium .level-hint{border-color:#f0d99e}
+
+button{
+font-family:inherit;
+cursor:pointer;
+border:0
+}
+.primary,.secondary,.answer{
+border-radius:11px;
+padding:11px 18px;
+font-weight:700;
+transition:.2s
+}
+.primary{
+background:linear-gradient(135deg,#1456a0,#247bd1);
+color:#fff
+}
+.primary:hover:not(:disabled){
+background:#21834f;
+transform:translateY(-1px)
+}
 .secondary{background:#edf4ff;color:#174e83}
-.level button{width:100%;font-size:13px}
+.level button{width:100%;font-size:13px;margin-top:auto}
 .level button:disabled{opacity:.45;cursor:not-allowed}
-.level-notice{background:#eef5ff;border:1px solid #c9dcf5;border-right:5px solid #2866a5;border-radius:12px;padding:14px;margin:15px 0;color:#24517f;font-size:14px;line-height:2;text-align:right}
-.progress-wrap{height:9px;background:#e9eff7;border-radius:20px;overflow:hidden;margin:12px 0 20px}
-.progress{height:100%;width:0;background:linear-gradient(90deg,#1d8b63,#36b37e);transition:.3s}
-.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#61738a;font-size:13px}
-.question{font-size:19px;font-weight:700;line-height:1.9;margin:18px 0}
+
+.level-notice{
+background:#eef5ff;
+border:1px solid #c9dcf5;
+border-right:5px solid #2866a5;
+border-radius:12px;
+padding:14px;
+margin:15px 0;
+color:#24517f;
+font-size:14px;
+line-height:2;
+text-align:right
+}
+
+.progress-wrap{
+height:9px;
+background:#e9eff7;
+border-radius:20px;
+overflow:hidden;
+margin:12px 0 20px
+}
+.progress{
+height:100%;
+width:0;
+background:linear-gradient(90deg,#269b72,#36b37e);
+transition:.3s
+}
+.meta{
+display:flex;
+justify-content:space-between;
+gap:10px;
+flex-wrap:wrap;
+color:#61738a;
+font-size:13px
+}
+.question{
+font-size:19px;
+font-weight:700;
+line-height:1.9;
+margin:18px 0
+}
 .answers{display:grid;gap:10px}
-.answer{width:100%;text-align:right;background:#f5f8fd;border:1px solid #dce6f3;color:#263c59;font-size:15px}
-.answer:hover:not(:disabled){background:#e8f1ff;border-color:#8fb7e7}
-.answer.correct{background:#e5f7ed;border-color:#4caf79;color:#17633a}
-.answer.wrong{background:#fff0ef;border-color:#e28b83;color:#9b3028}
-.feedback{display:none;margin-top:15px;padding:13px 15px;border-radius:12px;line-height:1.9}
+.answer{
+width:100%;
+text-align:right;
+background:#f5f8fd;
+border:1px solid #dce6f3;
+color:#263c59;
+font-size:15px
+}
+.answer:hover:not(:disabled){
+background:#e8f1ff;
+border-color:#8fb7e7
+}
+.answer.correct{
+background:#e5f7ed;
+border-color:#4caf79;
+color:#17633a
+}
+.answer.wrong{
+background:#fff0ef;
+border-color:#e28b83;
+color:#9b3028
+}
+.feedback{
+display:none;
+margin-top:15px;
+padding:13px 15px;
+border-radius:12px;
+line-height:1.9
+}
 .feedback.show{display:block}
 .feedback.good{background:#e8f7ee;color:#17633a}
 .feedback.bad{background:#fff2ef;color:#92382f}
-.actions{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+.actions{
+display:flex;
+justify-content:space-between;
+gap:10px;
+margin-top:20px;
+flex-wrap:wrap
+}
 .result{text-align:center}
-.score{font-size:42px;font-weight:800;color:#1766a8;margin:8px}
+.score{
+font-size:42px;
+font-weight:800;
+color:#1766a8;
+margin:8px
+}
 .small{font-size:13px;color:#6b7b90}
 .hidden{display:none!important}
-footer{text-align:center;color:#718096;padding:10px 15px 25px;font-size:13px}
+footer{
+text-align:center;
+color:#718096;
+padding:10px 15px 25px;
+font-size:13px
+}
+
 @media(max-width:600px){
 header{padding:20px 12px}
 .panel{padding:17px}
 .levels{grid-template-columns:1fr}
-.level{display:grid;grid-template-columns:48px 1fr;align-items:center;text-align:right;column-gap:10px}
-.level .num{grid-row:span 2;margin:0}
-.level h3{margin:0}
-.level p{margin:0 0 5px}
-.level button{grid-column:1/-1;margin-top:10px}
+.level{padding:16px}
 .question{font-size:17px}
 .answer{font-size:14px}
 }
 </style>
 </head>
+
 <body>
+
 <header>
 <span class="tag">المنهاج السوري · الصف العاشر</span>
 <h1>🏆 تحدي الوحدة الخامسة</h1>
 <p>التجارة الإلكترونية واعتبارات الأمان</p>
 <p>منصة المعلوماتية للجميع</p>
 </header>
+
 <main>
+
 <section id="home" class="panel intro">
 <h2>أهلاً بك في تحدّي الوحدة الخامسة</h2>
+
 <p>اختبر معلوماتك في التجارة الإلكترونية والتشفير والخصوصية والشهادات الرقمية وجدار النار.</p>
+
 <p><b>يتكوّن التحدّي من ثلاثة مستويات</b>، وفي كل مستوى خمسة أسئلة. اقرأ السؤال جيداً، واختر الإجابة الأنسب، ثم اطّلع على التصحيح والتوضيح.</p>
+
 <div class="levels">
-<div class="level"><div class="num">1</div><div><h3>المستوى الأساسي</h3><p>مفاهيم ومعلومات أساسية</p></div><button class="primary" onclick="startLevel(0)">ابدأ التحدّي</button></div>
-<div class="level"><div class="num">2</div><div><h3>المستوى المتوسط</h3><p>فهم وتطبيق المعلومات</p></div><button class="primary" id="levelBtn1" onclick="startLevel(1)" disabled>مغلق 🔒</button></div>
-<div class="level"><div class="num">3</div><div><h3>المستوى المتقدم</h3><p>تفكير وتحليل</p></div><button class="primary" id="levelBtn2" onclick="startLevel(2)" disabled>مغلق 🔒</button></div>
+
+<div class="level easy">
+<div class="level-icon">✓</div>
+<h3>المستوى السهل</h3>
+<p>مفاهيم ومعلومات أساسية</p>
+<div class="level-hint">
+📌 لن تنتقل إلى المستوى المتوسط إلا بعد الحصول على 3 إجابات صحيحة على الأقل من أصل 5.
 </div>
-<div class="level-notice"><strong>📌 تنبيه مهم:</strong> لا يُفتح المستوى الثاني أو الثالث إلا بعد الحصول على <strong>3 إجابات صحيحة على الأقل من أصل 5</strong> في المستوى السابق.</div>
+<button class="primary" onclick="startLevel(0)">ابدأ التحدّي</button>
+</div>
+
+<div class="level medium">
+<div class="level-icon">★</div>
+<h3>المستوى المتوسط</h3>
+<p>فهم وتطبيق المعلومات</p>
+<div class="level-hint">
+📌 لن تنتقل إلى المستوى الصعب إلا بعد الحصول على 3 إجابات صحيحة على الأقل من أصل 5.
+</div>
+<button class="primary" id="levelBtn1" onclick="startLevel(1)" disabled>مغلق 🔒</button>
+</div>
+
+<div class="level hard">
+<div class="level-icon">◆</div>
+<h3>المستوى الصعب</h3>
+<p>تفكير وتحليل</p>
+<button class="primary" id="levelBtn2" onclick="startLevel(2)" disabled>مغلق 🔒</button>
+</div>
+
+</div>
+
+<div class="level-notice">
+<strong>📌 تنبيه مهم:</strong>
+لا يُفتح المستوى المتوسط أو الصعب إلا بعد الحصول على
+<strong>3 إجابات صحيحة على الأقل من أصل 5</strong>
+في المستوى السابق.
+</div>
+
 <p class="small">إعداد المدرّسة: سوليناز زفنكي</p>
 </section>
+
 <section id="quiz" class="panel hidden">
-<div class="meta"><span id="levelName"></span><span id="counter"></span><span id="points">النتيجة: 0</span></div>
-<div class="progress-wrap"><div class="progress" id="progress"></div></div>
+<div class="meta">
+<span id="levelName"></span>
+<span id="counter"></span>
+<span id="points">النتيجة: 0</span>
+</div>
+
+<div class="progress-wrap">
+<div class="progress" id="progress"></div>
+</div>
+
 <div class="question" id="question"></div>
 <div class="answers" id="answers"></div>
 <div class="feedback" id="feedback"></div>
-<div class="actions"><button class="secondary" onclick="backHome()">العودة للمستويات</button><button class="primary" id="nextBtn" onclick="nextQuestion()" disabled>السؤال التالي</button></div>
+
+<div class="actions">
+<button class="secondary" onclick="backHome()">العودة للمستويات</button>
+<button class="primary" id="nextBtn" onclick="nextQuestion()" disabled>السؤال التالي</button>
+</div>
 </section>
+
 <section id="result" class="panel result hidden">
 <h2 id="resultTitle">انتهى التحدّي!</h2>
 <div class="score" id="score"></div>
 <p id="resultText"></p>
 <p class="small" id="resultNote"></p>
+
 <div class="actions" style="justify-content:center">
 <button class="secondary" onclick="backHome()">العودة إلى المستويات</button>
 <button class="primary" id="retryBtn" onclick="retryLevel()">إعادة المستوى</button>
 <button class="primary hidden" id="continueBtn" onclick="continueLevel()">المستوى التالي</button>
 </div>
 </section>
+
 </main>
-<footer>منصة المعلوماتية للجميع © 2026 · إعداد المدرّسة سوليناز زفنكي</footer>
+
+<footer>
+منصة المعلوماتية للجميع © 2026 · إعداد المدرّسة سوليناز زفنكي
+</footer>
+
 <script>
 const levels = [
 [
@@ -129,104 +364,155 @@ const levels = [
 ]
 ];
 
-let currentLevel=0,currentQuestion=0,score=0,answered=false,unlocked=0,lastScore=0;
+let currentLevel=0;
+let currentQuestion=0;
+let score=0;
+let answered=false;
+let unlocked=0;
+let lastScore=0;
 
 function show(id){
-  ["home","quiz","result"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==id));
+["home","quiz","result"].forEach(x=>{
+document.getElementById(x).classList.toggle("hidden",x!==id);
+});
 }
+
 function startLevel(n){
-  if(n>unlocked)return;
-  currentLevel=n;currentQuestion=0;score=0;
-  show("quiz");renderQuestion();
+if(n>unlocked)return;
+currentLevel=n;
+currentQuestion=0;
+score=0;
+show("quiz");
+renderQuestion();
 }
+
 function renderQuestion(){
-  const item=levels[currentLevel][currentQuestion];
-  answered=false;
-  document.getElementById("levelName").textContent=["المستوى الأساسي","المستوى المتوسط","المستوى المتقدم"][currentLevel];
-  document.getElementById("counter").textContent=`السؤال ${currentQuestion+1} من 5`;
-  document.getElementById("points").textContent=`النتيجة: ${score}`;
-  document.getElementById("progress").style.width=(currentQuestion/5*100)+"%";
-  document.getElementById("question").textContent=item.q;
-  const box=document.getElementById("answers");
-  box.innerHTML="";
-  item.a.forEach((answer,i)=>{
-    const btn=document.createElement("button");
-    btn.className="answer";
-    btn.textContent=answer;
-    btn.onclick=()=>chooseAnswer(i);
-    box.appendChild(btn);
-  });
-  const feedback=document.getElementById("feedback");
-  feedback.className="feedback";
-  feedback.textContent="";
-  const next=document.getElementById("nextBtn");
-  next.disabled=true;
-  next.textContent=currentQuestion===4?"عرض النتيجة":"السؤال التالي";
+const item=levels[currentLevel][currentQuestion];
+answered=false;
+
+document.getElementById("levelName").textContent=
+["المستوى السهل","المستوى المتوسط","المستوى الصعب"][currentLevel];
+
+document.getElementById("counter").textContent=
+`السؤال ${currentQuestion+1} من 5`;
+
+document.getElementById("points").textContent=`النتيجة: ${score}`;
+document.getElementById("progress").style.width=(currentQuestion/5*100)+"%";
+document.getElementById("question").textContent=item.q;
+
+const box=document.getElementById("answers");
+box.innerHTML="";
+
+item.a.forEach((answer,i)=>{
+const btn=document.createElement("button");
+btn.className="answer";
+btn.textContent=answer;
+btn.onclick=()=>chooseAnswer(i);
+box.appendChild(btn);
+});
+
+const feedback=document.getElementById("feedback");
+feedback.className="feedback";
+feedback.textContent="";
+
+const next=document.getElementById("nextBtn");
+next.disabled=true;
+next.textContent=currentQuestion===4?"عرض النتيجة":"السؤال التالي";
 }
+
 function chooseAnswer(index){
-  if(answered)return;
-  answered=true;
-  const item=levels[currentLevel][currentQuestion];
-  const buttons=document.querySelectorAll(".answer");
-  buttons.forEach((btn,i)=>{
-    btn.disabled=true;
-    if(i===item.c)btn.classList.add("correct");
-    if(i===index && index!==item.c)btn.classList.add("wrong");
-  });
-  const feedback=document.getElementById("feedback");
-  if(index===item.c){
-    score++;
-    feedback.className="feedback show good";
-    feedback.innerHTML="<strong>✓ إجابة صحيحة!</strong><br>"+item.e;
-  }else{
-    feedback.className="feedback show bad";
-    feedback.innerHTML="<strong>✗ إجابة غير صحيحة.</strong><br>الإجابة الصحيحة: <strong>"+item.a[item.c]+"</strong><br>"+item.e;
-  }
-  document.getElementById("points").textContent=`النتيجة: ${score}`;
-  document.getElementById("nextBtn").disabled=false;
+if(answered)return;
+answered=true;
+
+const item=levels[currentLevel][currentQuestion];
+const buttons=document.querySelectorAll(".answer");
+
+buttons.forEach((btn,i)=>{
+btn.disabled=true;
+if(i===item.c)btn.classList.add("correct");
+if(i===index && index!==item.c)btn.classList.add("wrong");
+});
+
+const feedback=document.getElementById("feedback");
+
+if(index===item.c){
+score++;
+feedback.className="feedback show good";
+feedback.innerHTML="<strong>✓ إجابة صحيحة!</strong><br>"+item.e;
+}else{
+feedback.className="feedback show bad";
+feedback.innerHTML="<strong>✗ إجابة غير صحيحة.</strong><br>الإجابة الصحيحة: <strong>"+item.a[item.c]+"</strong><br>"+item.e;
 }
+
+document.getElementById("points").textContent=`النتيجة: ${score}`;
+document.getElementById("nextBtn").disabled=false;
+}
+
 function nextQuestion(){
-  if(!answered)return;
-  if(currentQuestion<4){
-    currentQuestion++;
-    renderQuestion();
-  }else{
-    finishLevel();
-  }
+if(!answered)return;
+
+if(currentQuestion<4){
+currentQuestion++;
+renderQuestion();
+}else{
+finishLevel();
 }
+}
+
 function finishLevel(){
-  lastScore=score;
-  show("result");
-  document.getElementById("score").textContent=score+" / 5";
-  document.getElementById("resultTitle").textContent=score>=3?"أحسنت! 🎉":"حاول مرة أخرى 🌱";
-  document.getElementById("resultText").textContent=score>=3?
-    "اجتزت هذا المستوى بنجاح. لقد أجبت عن "+score+" أسئلة إجابة صحيحة من أصل خمسة.":
-    "حصلت على "+score+" إجابات صحيحة من أصل خمسة. تحتاج إلى 3 إجابات صحيحة على الأقل لفتح المستوى التالي.";
-  const note=document.getElementById("resultNote");
-  const next=document.getElementById("continueBtn");
-  const retry=document.getElementById("retryBtn");
-  if(score>=3){
-    if(currentLevel<2){
-      unlocked=Math.max(unlocked,currentLevel+1);
-      document.getElementById("levelBtn"+(currentLevel+1)).disabled=false;
-      document.getElementById("levelBtn"+(currentLevel+1)).textContent="ابدأ المستوى";
-      note.textContent="تم فتح المستوى التالي بنجاح!";
-      next.classList.remove("hidden");
-    }else{
-      note.textContent="رائع! لقد أكملت المستويات الثلاثة.";
-      next.classList.add("hidden");
-    }
-  }else{
-    note.textContent="أعد المحاولة لتحسين نتيجتك وفتح المستوى التالي.";
-    next.classList.add("hidden");
-  }
-  retry.textContent="إعادة المستوى";
+lastScore=score;
+show("result");
+
+document.getElementById("score").textContent=score+" / 5";
+
+document.getElementById("resultTitle").textContent=
+score>=3?"أحسنت! 🎉":"حاول مرة أخرى 🌱";
+
+document.getElementById("resultText").textContent=
+score>=3?
+"اجتزت هذا المستوى بنجاح. لقد أجبت عن "+score+" أسئلة إجابة صحيحة من أصل خمسة.":
+"حصلت على "+score+" إجابات صحيحة من أصل خمسة. تحتاج إلى 3 إجابات صحيحة على الأقل لفتح المستوى التالي.";
+
+const note=document.getElementById("resultNote");
+const next=document.getElementById("continueBtn");
+const retry=document.getElementById("retryBtn");
+
+if(score>=3){
+
+if(currentLevel<2){
+unlocked=Math.max(unlocked,currentLevel+1);
+
+document.getElementById("levelBtn"+(currentLevel+1)).disabled=false;
+document.getElementById("levelBtn"+(currentLevel+1)).textContent="ابدأ المستوى";
+
+note.textContent="تم فتح المستوى التالي بنجاح!";
+next.classList.remove("hidden");
+
+}else{
+note.textContent="رائع! لقد أكملت المستويات الثلاثة.";
+next.classList.add("hidden");
 }
+
+}else{
+note.textContent="أعد المحاولة لتحسين نتيجتك وفتح المستوى التالي.";
+next.classList.add("hidden");
+}
+
+retry.textContent="إعادة المستوى";
+}
+
 function continueLevel(){
-  if(currentLevel<2)startLevel(currentLevel+1);
+if(currentLevel<2)startLevel(currentLevel+1);
 }
-function retryLevel(){startLevel(currentLevel);}
-function backHome(){show("home");}
+
+function retryLevel(){
+startLevel(currentLevel);
+}
+
+function backHome(){
+show("home");
+}
 </script>
+
 </body>
 </html>
