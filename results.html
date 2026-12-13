@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -9,7 +10,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-<!-- مكتبة تصدير ملفات Excel -->
 <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
 
 <style>
@@ -470,7 +470,8 @@ footer {
     <div class="hint">
       الشفهي من 50، الوظائف من 50، المذاكرة من 100.
       درجة الأعمال من 200، وامتحان الفصل من 200، والمحصلة من 200.
-      تُحسب الدرجات تلقائياً. الحفظ التلقائي يبقى على هذا المتصفح والجهاز،
+      علامة النجاح 80 فأكثر. تُحسب الدرجات تلقائياً.
+      الحفظ التلقائي يبقى على هذا المتصفح والجهاز،
       ويمكنك تنزيل نسخة احتياطية أو تصدير السجل إلى Excel.
     </div>
 
@@ -480,12 +481,12 @@ footer {
         <span>عدد الطلاب</span>
       </div>
       <div class="summary-card">
-        <strong id="completedCount">0</strong>
-        <span>عدد المحصلات المكتملة</span>
+        <strong id="successCount">0</strong>
+        <span>عدد الناجحين</span>
       </div>
       <div class="summary-card">
-        <strong id="average">—</strong>
-        <span>متوسط المحصلات من 200</span>
+        <strong id="failedCount">0</strong>
+        <span>عدد الراسبين</span>
       </div>
     </div>
   </section>
@@ -667,31 +668,45 @@ function deleteStudent(id) {
   saveData(false);
 }
 
+/* إحصاءات الطلاب والنجاح والرسوب */
 function updateSummary() {
-  const completed = students.filter(s =>
+  const namedStudents = students.filter(s =>
+    s.name.trim() !== ""
+  );
+
+  const completed = namedStudents.filter(s =>
     s.oral !== "" &&
     s.jobs !== "" &&
     s.study !== "" &&
     s.exam !== ""
   );
 
-  const results = completed.map(s =>
-    (Number(s.oral) + Number(s.jobs) +
-     Number(s.study) + Number(s.exam)) / 2
-  );
+  let successful = 0;
+  let failed = 0;
 
-  const average = results.length
-    ? results.reduce((a, b) => a + b, 0) / results.length
-    : null;
+  completed.forEach(s => {
+    const work =
+      Number(s.oral) +
+      Number(s.jobs) +
+      Number(s.study);
+
+    const result = (work + Number(s.exam)) / 2;
+
+    if (result >= 80) {
+      successful++;
+    } else {
+      failed++;
+    }
+  });
 
   document.getElementById("studentCount").textContent =
-    students.filter(s => s.name.trim()).length;
+    namedStudents.length;
 
-  document.getElementById("completedCount").textContent =
-    completed.length;
+  document.getElementById("successCount").textContent =
+    successful;
 
-  document.getElementById("average").textContent =
-    average === null ? "—" : formatNumber(average);
+  document.getElementById("failedCount").textContent =
+    failed;
 }
 
 function saveData(showMessage = true) {
@@ -772,7 +787,6 @@ async function exportData() {
 }
 
 /* تصدير السجل إلى Excel */
-  
 function exportToExcel() {
   if (typeof XLSX === "undefined") {
     alert("تعذر تحميل مكتبة Excel. تأكدي من اتصال الإنترنت ثم حاولي مجدداً.");
