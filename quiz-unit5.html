@@ -9,19 +9,25 @@
 
 <style>
 *{box-sizing:border-box}
+
 body{
 margin:0;
+padding:20px;
 font-family:'Cairo',Tahoma,sans-serif;
-background:linear-gradient(135deg,#eef4fc,#f8fbff);
-color:#24324a;
+background:linear-gradient(135deg,#eaf2ff,#f7faff);
+color:#183153;
 min-height:100vh
 }
+
 header{
 background:linear-gradient(120deg,#1456a0,#247bd1);
 color:#fff;
 text-align:center;
-padding:26px 15px 30px
+padding:28px 15px;
+border-radius:22px;
+box-shadow:0 7px 25px #173b6012
 }
+
 header .tag{
 display:inline-block;
 background:#ffffff20;
@@ -30,20 +36,28 @@ border-radius:30px;
 padding:5px 15px;
 font-size:13px
 }
+
 header h1{
 font-size:clamp(23px,5vw,36px);
 margin:10px 0 3px;
 font-weight:800
 }
+
 header p{margin:4px 0;color:#e3efff}
-main{width:min(900px,94%);margin:24px auto 40px}
+
+main{
+width:min(900px,100%);
+margin:24px auto 40px
+}
+
 .panel{
 background:#fff;
 border-radius:20px;
 padding:24px;
-box-shadow:0 7px 25px #173b7012;
+box-shadow:0 7px 25px #173b6012;
 margin-bottom:18px
 }
+
 h2{color:#194b83;margin:0 0 12px}
 .intro{text-align:center}
 .intro p{line-height:2}
@@ -51,114 +65,112 @@ h2{color:#194b83;margin:0 0 12px}
 .levels{
 display:grid;
 grid-template-columns:repeat(3,1fr);
-gap:13px;
+gap:12px;
 margin:22px 0
 }
+
 .level{
-border:2px solid transparent;
-border-radius:17px;
-padding:18px 13px;
+border-radius:16px;
+padding:18px 12px;
 text-align:center;
-background:#fff;
-box-shadow:0 4px 15px #173b7010;
+color:#fff;
+box-shadow:0 5px 14px #173b6015;
 display:flex;
 flex-direction:column;
 align-items:center
 }
-.level.easy{border-color:#269b72;background:#f0faf5}
-.level.medium{border-color:#e4a52c;background:#fffaf0}
-.level.hard{border-color:#d75b65;background:#fff5f5}
+
+.level.easy{background:#269b72}
+.level.medium{background:#e4a52c}
+.level.hard{background:#d75b65}
+
+.level .num{
+width:44px;
+height:44px;
+display:grid;
+place-items:center;
+margin:0 auto 8px;
+background:#ffffff30;
+border:1px solid #ffffff70;
+color:#fff;
+border-radius:50%;
+font-weight:800;
+font-size:20px
+}
 
 .level h3{
 margin:5px 0;
-font-size:19px
+color:#fff;
+font-size:17px
 }
-.level.easy h3{color:#21865f}
-.level.medium h3{color:#bd8317}
-.level.hard h3{color:#c34d58}
 
 .level p{
-font-size:13px;
-color:#63748b;
-margin:5px 0 12px
-}
-.level .level-icon{
-width:48px;
-height:48px;
-display:grid;
-place-items:center;
-border-radius:50%;
-font-size:23px;
-font-weight:800;
-margin-bottom:7px
-}
-.easy .level-icon{background:#d9f3e6;color:#21865f}
-.medium .level-icon{background:#fff0c9;color:#bd8317}
-.hard .level-icon{background:#ffe0e2;color:#c34d58}
-
-.level-hint{
 font-size:12px;
-line-height:1.9;
-padding:9px;
-border-radius:10px;
-margin:5px 0 12px;
-width:100%;
-background:#fff;
-color:#58677b;
-border:1px solid #dce6f3
+color:#fff;
+margin:4px 0 14px
 }
-.easy .level-hint{border-color:#b9e5d0}
-.medium .level-hint{border-color:#f0d99e}
 
 button{
 font-family:inherit;
 cursor:pointer;
 border:0
 }
+
 .primary,.secondary,.answer{
-border-radius:11px;
-padding:11px 18px;
+border-radius:12px;
+padding:13px 18px;
 font-weight:700;
 transition:.2s
 }
+
 .primary{
-background:linear-gradient(135deg,#1456a0,#247bd1);
+background:linear-gradient(120deg,#1456a0,#247bd1);
 color:#fff
 }
+
 .primary:hover:not(:disabled){
 background:#21834f;
 transform:translateY(-1px)
 }
-.secondary{background:#edf4ff;color:#174e83}
-.level button{width:100%;font-size:13px;margin-top:auto}
-.level button:disabled{opacity:.45;cursor:not-allowed}
 
-.level-notice{
-background:#eef5ff;
-border:1px solid #c9dcf5;
-border-right:5px solid #2866a5;
-border-radius:12px;
-padding:14px;
-margin:15px 0;
+.secondary{
+background:#edf4ff;
+color:#174e83
+}
+
+.level button{
+width:100%;
+font-size:13px;
+background:#fff;
 color:#24517f;
-font-size:14px;
-line-height:2;
-text-align:right
+margin-top:auto
+}
+
+.level button:hover:not(:disabled){
+background:#eaf2ff;
+transform:translateY(-1px)
+}
+
+.level button:disabled{
+opacity:.55;
+cursor:not-allowed
 }
 
 .progress-wrap{
 height:9px;
-background:#e9eff7;
+background:#e6edf5;
 border-radius:20px;
 overflow:hidden;
 margin:12px 0 20px
 }
+
 .progress{
 height:100%;
 width:0;
-background:linear-gradient(90deg,#269b72,#36b37e);
+background:#269b72;
 transition:.3s
 }
+
 .meta{
 display:flex;
 justify-content:space-between;
@@ -167,35 +179,45 @@ flex-wrap:wrap;
 color:#61738a;
 font-size:13px
 }
+
 .question{
 font-size:19px;
 font-weight:700;
 line-height:1.9;
 margin:18px 0
 }
-.answers{display:grid;gap:10px}
+
+.answers{
+display:grid;
+gap:10px
+}
+
 .answer{
 width:100%;
 text-align:right;
-background:#f5f8fd;
+background:#f2f6fc;
 border:1px solid #dce6f3;
 color:#263c59;
 font-size:15px
 }
+
 .answer:hover:not(:disabled){
 background:#e8f1ff;
 border-color:#8fb7e7
 }
+
 .answer.correct{
-background:#e5f7ed;
-border-color:#4caf79;
+background:#e1f7e9;
+border-color:#32a56a;
 color:#17633a
 }
+
 .answer.wrong{
 background:#fff0ef;
-border-color:#e28b83;
+border-color:#df6961;
 color:#9b3028
 }
+
 .feedback{
 display:none;
 margin-top:15px;
@@ -203,9 +225,11 @@ padding:13px 15px;
 border-radius:12px;
 line-height:1.9
 }
+
 .feedback.show{display:block}
 .feedback.good{background:#e8f7ee;color:#17633a}
 .feedback.bad{background:#fff2ef;color:#92382f}
+
 .actions{
 display:flex;
 justify-content:space-between;
@@ -213,15 +237,19 @@ gap:10px;
 margin-top:20px;
 flex-wrap:wrap
 }
+
 .result{text-align:center}
+
 .score{
-font-size:42px;
+font-size:48px;
 font-weight:800;
 color:#1766a8;
 margin:8px
 }
+
 .small{font-size:13px;color:#6b7b90}
 .hidden{display:none!important}
+
 footer{
 text-align:center;
 color:#718096;
@@ -230,10 +258,11 @@ font-size:13px
 }
 
 @media(max-width:600px){
-header{padding:20px 12px}
+body{padding:12px}
+header{padding:22px 12px}
 .panel{padding:17px}
 .levels{grid-template-columns:1fr}
-.level{padding:16px}
+.level{padding:17px}
 .question{font-size:17px}
 .answer{font-size:14px}
 }
@@ -261,27 +290,21 @@ header{padding:20px 12px}
 <div class="levels">
 
 <div class="level easy">
-<div class="level-icon">✓</div>
+<div class="num">1</div>
 <h3>المستوى السهل</h3>
 <p>مفاهيم ومعلومات أساسية</p>
-<div class="level-hint">
-📌 لن تنتقل إلى المستوى المتوسط إلا بعد الحصول على 3 إجابات صحيحة على الأقل من أصل 5.
-</div>
 <button class="primary" onclick="startLevel(0)">ابدأ التحدّي</button>
 </div>
 
 <div class="level medium">
-<div class="level-icon">★</div>
+<div class="num">2</div>
 <h3>المستوى المتوسط</h3>
 <p>فهم وتطبيق المعلومات</p>
-<div class="level-hint">
-📌 لن تنتقل إلى المستوى الصعب إلا بعد الحصول على 3 إجابات صحيحة على الأقل من أصل 5.
-</div>
 <button class="primary" id="levelBtn1" onclick="startLevel(1)" disabled>مغلق 🔒</button>
 </div>
 
 <div class="level hard">
-<div class="level-icon">◆</div>
+<div class="num">3</div>
 <h3>المستوى الصعب</h3>
 <p>تفكير وتحليل</p>
 <button class="primary" id="levelBtn2" onclick="startLevel(2)" disabled>مغلق 🔒</button>
@@ -289,17 +312,11 @@ header{padding:20px 12px}
 
 </div>
 
-<div class="level-notice">
-<strong>📌 تنبيه مهم:</strong>
-لا يُفتح المستوى المتوسط أو الصعب إلا بعد الحصول على
-<strong>3 إجابات صحيحة على الأقل من أصل 5</strong>
-في المستوى السابق.
-</div>
-
 <p class="small">إعداد المدرّسة: سوليناز زفنكي</p>
 </section>
 
 <section id="quiz" class="panel hidden">
+
 <div class="meta">
 <span id="levelName"></span>
 <span id="counter"></span>
@@ -318,6 +335,7 @@ header{padding:20px 12px}
 <button class="secondary" onclick="backHome()">العودة للمستويات</button>
 <button class="primary" id="nextBtn" onclick="nextQuestion()" disabled>السؤال التالي</button>
 </div>
+
 </section>
 
 <section id="result" class="panel result hidden">
