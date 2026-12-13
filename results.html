@@ -772,29 +772,12 @@ async function exportData() {
 }
 
 /* تصدير السجل إلى Excel */
+  
 function exportToExcel() {
   if (typeof XLSX === "undefined") {
     alert("تعذر تحميل مكتبة Excel. تأكدي من اتصال الإنترنت ثم حاولي مجدداً.");
     return;
   }
-
-  const metaLabels = {
-    school: "اسم المدرسة",
-    grade: "الصف",
-    section: "الشعبة",
-    subject: "المادة",
-    teacher: "اسم المدرّس",
-    semester: "الفصل الدراسي",
-    year: "العام الدراسي"
-  };
-
-  const metaData = [
-    ["بيانات سجل محصلات الطلاب"],
-    ...metaIds.map(id => [
-      metaLabels[id],
-      document.getElementById(id).value
-    ])
-  ];
 
   const studentData = [
     [
@@ -842,14 +825,7 @@ function exportToExcel() {
     });
 
   const workbook = XLSX.utils.book_new();
-
-  const metaSheet = XLSX.utils.aoa_to_sheet(metaData);
   const studentsSheet = XLSX.utils.aoa_to_sheet(studentData);
-
-  metaSheet["!cols"] = [
-    { wch: 22 },
-    { wch: 30 }
-  ];
 
   studentsSheet["!cols"] = [
     { wch: 10 },
@@ -868,28 +844,11 @@ function exportToExcel() {
 
   XLSX.utils.book_append_sheet(
     workbook,
-    metaSheet,
-    "بيانات المدرسة"
-  );
-
-  XLSX.utils.book_append_sheet(
-    workbook,
     studentsSheet,
     "محصلات الطلاب"
   );
 
-  const school = document.getElementById("school").value.trim();
-  const grade = document.getElementById("grade").value.trim();
-  const section = document.getElementById("section").value.trim();
-
-  const safeName = [school, grade, section]
-    .filter(Boolean)
-    .join("-")
-    .replace(/[\\/:*?"<>|]/g, "-");
-
-  const filename = safeName
-    ? `محصلات الطلاب-${safeName}.xlsx`
-    : "سجل محصلات الطلاب.xlsx";
+  const filename = "سجل محصلات الطلاب.xlsx";
 
   try {
     XLSX.writeFile(workbook, filename);
