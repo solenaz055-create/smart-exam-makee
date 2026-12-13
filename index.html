@@ -915,6 +915,7 @@ function openLesson(n, i) {
 
   }
 
+
   /* الوحدة الثانية */
 
   else if (n === 2) {
@@ -923,10 +924,15 @@ function openLesson(n, i) {
 
       const file = unitFiles[2][i];
 
+      // معالجة خاصة للدرس الثاني فقط
+      const pdfUrl = i === 1
+        ? "https://raw.githubusercontent.com/solenaz055-create/smart-exam-makee/main/csharp2.pdf"
+        : file;
+
       content =
-        '<iframe src="' + file + '" title="ملف الدرس"></iframe>' +
-        '<p><a href="' + file + '" target="_blank" rel="noopener">📖 فتح الدرس في نافذة جديدة</a></p>' +
-        '<p><a href="' + file + '" download>⬇ تحميل الدرس PDF</a></p>';
+        '<iframe src="' + pdfUrl + '" title="ملف الدرس"></iframe>' +
+        '<p><a href="' + pdfUrl + '" target="_blank" rel="noopener">📖 فتح الدرس في نافذة جديدة</a></p>' +
+        '<p><a href="' + pdfUrl + '" download>⬇ تحميل الدرس PDF</a></p>';
 
     } else {
 
