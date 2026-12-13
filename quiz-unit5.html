@@ -5,266 +5,306 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>تحدي الوحدة الخامسة | منصة المعلوماتية للجميع</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-*{box-sizing:border-box}
-
-body{
-margin:0;
-padding:20px;
-font-family:'Cairo',Tahoma,sans-serif;
-background:linear-gradient(135deg,#eaf2ff,#f7faff);
-color:#183153;
-min-height:100vh
+* {
+    box-sizing: border-box;
 }
 
-header{
-background:linear-gradient(120deg,#1456a0,#247bd1);
-color:#fff;
-text-align:center;
-padding:28px 15px;
-border-radius:22px;
-box-shadow:0 7px 25px #173b6012
+body {
+    margin: 0;
+    font-family: 'Cairo', sans-serif;
+    background: linear-gradient(135deg, #edf5ff, #f8fbff);
+    color: #24364b;
+    min-height: 100vh;
 }
 
-header .tag{
-display:inline-block;
-background:#ffffff20;
-border:1px solid #ffffff45;
-border-radius:30px;
-padding:5px 15px;
-font-size:13px
+header {
+    background: linear-gradient(120deg, #1456a0, #247bd1);
+    color: white;
+    text-align: center;
+    padding: 28px 15px;
+    border-radius: 0 0 25px 25px;
+    box-shadow: 0 5px 15px #174b7a25;
 }
 
-header h1{
-font-size:clamp(23px,5vw,36px);
-margin:10px 0 3px;
-font-weight:800
+header h1 {
+    margin: 0 0 8px;
+    font-size: 25px;
+    font-weight: 800;
 }
 
-header p{margin:4px 0;color:#e3efff}
-
-main{
-width:min(900px,100%);
-margin:24px auto 40px
+header p {
+    margin: 5px 0;
+    font-size: 14px;
 }
 
-.panel{
-background:#fff;
-border-radius:20px;
-padding:24px;
-box-shadow:0 7px 25px #173b6012;
-margin-bottom:18px
+.container {
+    width: 92%;
+    max-width: 850px;
+    margin: 25px auto;
 }
 
-h2{color:#194b83;margin:0 0 12px}
-.intro{text-align:center}
-.intro p{line-height:2}
-
-.levels{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:12px;
-margin:22px 0
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px #1b4d7a12;
+    margin-bottom: 20px;
 }
 
-.level{
-border-radius:16px;
-padding:18px 12px;
-text-align:center;
-color:#fff;
-box-shadow:0 5px 14px #173b6015;
-display:flex;
-flex-direction:column;
-align-items:center
+.intro {
+    text-align: center;
 }
 
-.level.easy{background:#269b72}
-.level.medium{background:#e4a52c}
-.level.hard{background:#d75b65}
-
-.level .num{
-width:44px;
-height:44px;
-display:grid;
-place-items:center;
-margin:0 auto 8px;
-background:#ffffff30;
-border:1px solid #ffffff70;
-color:#fff;
-border-radius:50%;
-font-weight:800;
-font-size:20px
+.intro h2 {
+    color: #1766b1;
+    margin-top: 0;
 }
 
-.level h3{
-margin:5px 0;
-color:#fff;
-font-size:17px
+.levels {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 22px;
 }
 
-.level p{
-font-size:12px;
-color:#fff;
-margin:4px 0 14px
+.level-wrap {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
 }
 
-button{
-font-family:inherit;
-cursor:pointer;
-border:0
+.level {
+    border-radius: 17px;
+    padding: 17px 10px;
+    text-align: center;
+    color: white;
+    min-height: 190px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
 }
 
-.primary,.secondary,.answer{
-border-radius:12px;
-padding:13px 18px;
-font-weight:700;
-transition:.2s
+.level.easy {
+    background: #269b72;
 }
 
-.primary{
-background:linear-gradient(120deg,#1456a0,#247bd1);
-color:#fff
+.level.medium {
+    background: #e4a52c;
 }
 
-.primary:hover:not(:disabled){
-background:#21834f;
-transform:translateY(-1px)
+.level.hard {
+    background: #d75b65;
 }
 
-.secondary{
-background:#edf4ff;
-color:#174e83
+.level .num {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #ffffff35;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    font-weight: 800;
+    margin-bottom: 8px;
 }
 
-.level button{
-width:100%;
-font-size:13px;
-background:#fff;
-color:#24517f;
-margin-top:auto
+.level h3 {
+    margin: 4px 0;
+    font-size: 17px;
 }
 
-.level button:hover:not(:disabled){
-background:#eaf2ff;
-transform:translateY(-1px)
+.level p {
+    font-size: 12px;
+    margin: 5px 0 13px;
 }
 
-.level button:disabled{
-opacity:.55;
-cursor:not-allowed
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 17px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: 0.2s;
 }
 
-.progress-wrap{
-height:9px;
-background:#e6edf5;
-border-radius:20px;
-overflow:hidden;
-margin:12px 0 20px
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
 }
 
-.progress{
-height:100%;
-width:0;
-background:#269b72;
-transition:.3s
+.primary {
+    background: #1766b1;
+    color: white;
 }
 
-.meta{
-display:flex;
-justify-content:space-between;
-gap:10px;
-flex-wrap:wrap;
-color:#61738a;
-font-size:13px
+.level button {
+    background: white;
+    color: #195b9b;
+    width: 100%;
+    max-width: 150px;
 }
 
-.question{
-font-size:19px;
-font-weight:700;
-line-height:1.9;
-margin:18px 0
+button:not(:disabled):hover {
+    transform: translateY(-2px);
+    filter: brightness(1.04);
 }
 
-.answers{
-display:grid;
-gap:10px
+.level-hint {
+    font-size: 12px;
+    line-height: 1.8;
+    color: #63748b;
+    background: #f5f8fd;
+    border-radius: 10px;
+    padding: 9px;
+    margin-top: 10px;
+    text-align: center;
 }
 
-.answer{
-width:100%;
-text-align:right;
-background:#f2f6fc;
-border:1px solid #dce6f3;
-color:#263c59;
-font-size:15px
+.hidden {
+    display: none !important;
 }
 
-.answer:hover:not(:disabled){
-background:#e8f1ff;
-border-color:#8fb7e7
+.quiz-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+    color: #1766b1;
+    font-weight: 700;
 }
 
-.answer.correct{
-background:#e1f7e9;
-border-color:#32a56a;
-color:#17633a
+.progress {
+    width: 100%;
+    height: 9px;
+    background: #e6edf5;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 12px 0 22px;
 }
 
-.answer.wrong{
-background:#fff0ef;
-border-color:#df6961;
-color:#9b3028
+.progress-bar {
+    height: 100%;
+    width: 0;
+    background: #269b72;
+    border-radius: 20px;
+    transition: width 0.3s;
 }
 
-.feedback{
-display:none;
-margin-top:15px;
-padding:13px 15px;
-border-radius:12px;
-line-height:1.9
+.question {
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.8;
+    margin: 15px 0 20px;
+    color: #203d5c;
 }
 
-.feedback.show{display:block}
-.feedback.good{background:#e8f7ee;color:#17633a}
-.feedback.bad{background:#fff2ef;color:#92382f}
-
-.actions{
-display:flex;
-justify-content:space-between;
-gap:10px;
-margin-top:20px;
-flex-wrap:wrap
+.answers {
+    display: grid;
+    gap: 11px;
 }
 
-.result{text-align:center}
-
-.score{
-font-size:48px;
-font-weight:800;
-color:#1766a8;
-margin:8px
+.answer {
+    background: #f2f7fc;
+    color: #29445f;
+    text-align: right;
+    width: 100%;
+    padding: 13px 15px;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
 }
 
-.small{font-size:13px;color:#6b7b90}
-.hidden{display:none!important}
-
-footer{
-text-align:center;
-color:#718096;
-padding:10px 15px 25px;
-font-size:13px
+.answer:hover:not(:disabled) {
+    background: #e5f1ff;
+    border-color: #9cc8f1;
 }
 
-@media(max-width:600px){
-body{padding:12px}
-header{padding:22px 12px}
-.panel{padding:17px}
-.levels{grid-template-columns:1fr}
-.level{padding:17px}
-.question{font-size:17px}
-.answer{font-size:14px}
+.answer.correct {
+    background: #e5f7ed;
+    border-color: #269b72;
+    color: #167347;
+}
+
+.answer.wrong {
+    background: #fff0f0;
+    border-color: #d75b65;
+    color: #b52e3b;
+}
+
+.explanation {
+    margin-top: 17px;
+    padding: 13px;
+    background: #eef6ff;
+    border-right: 4px solid #247bd1;
+    border-radius: 10px;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.result {
+    text-align: center;
+}
+
+.result h2 {
+    color: #1766b1;
+}
+
+.score {
+    font-size: 38px;
+    font-weight: 800;
+    color: #269b72;
+    margin: 10px 0;
+}
+
+.result-message {
+    line-height: 1.9;
+    color: #52677e;
+}
+
+footer {
+    text-align: center;
+    padding: 22px 10px;
+    color: #718198;
+    font-size: 12px;
+}
+
+@media (max-width: 650px) {
+    .levels {
+        grid-template-columns: 1fr;
+    }
+
+    .level {
+        min-height: 165px;
+    }
+
+    header h1 {
+        font-size: 21px;
+    }
+
+    .question {
+        font-size: 17px;
+    }
 }
 </style>
 </head>
@@ -272,263 +312,411 @@ header{padding:22px 12px}
 <body>
 
 <header>
-<span class="tag">المنهاج السوري · الصف العاشر</span>
-<h1>🏆 تحدي الوحدة الخامسة</h1>
-<p>التجارة الإلكترونية واعتبارات الأمان</p>
-<p>منصة المعلوماتية للجميع</p>
+    <h1>تحدي الوحدة الخامسة</h1>
+    <p>التجارة الإلكترونية واعتبارات الأمان</p>
+    <p>الصف العاشر - المنهاج السوري</p>
 </header>
 
-<main>
+<main class="container">
 
-<section id="home" class="panel intro">
-<h2>أهلاً بك في تحدّي الوحدة الخامسة</h2>
+    <section class="card intro" id="home">
+        <h2>هل أنت مستعد للتحدّي؟</h2>
+        <p>اختبر معلوماتك في التجارة الإلكترونية واعتبارات الأمان من خلال ثلاثة مستويات متدرجة.</p>
 
-<p>اختبر معلوماتك في التجارة الإلكترونية والتشفير والخصوصية والشهادات الرقمية وجدار النار.</p>
+        <div class="levels">
 
-<p><b>يتكوّن التحدّي من ثلاثة مستويات</b>، وفي كل مستوى خمسة أسئلة. اقرأ السؤال جيداً، واختر الإجابة الأنسب، ثم اطّلع على التصحيح والتوضيح.</p>
+            <div class="level-wrap">
+                <div class="level easy">
+                    <div class="num">1</div>
+                    <h3>المستوى السهل</h3>
+                    <p>مفاهيم ومعلومات أساسية</p>
+                    <button onclick="startLevel(0)">ابدأ التحدّي</button>
+                </div>
+                <div class="level-hint">
+                    📌 لن تنتقل إلى المستوى المتوسط إلا بعد الحصول على 3 إجابات صحيحة على الأقل من أصل 5.
+                </div>
+            </div>
 
-<div class="levels">
+            <div class="level-wrap">
+                <div class="level medium">
+                    <div class="num">2</div>
+                    <h3>المستوى المتوسط</h3>
+                    <p>فهم وتطبيق المعلومات</p>
+                    <button id="levelBtn1" onclick="startLevel(1)" disabled>مغلق 🔒</button>
+                </div>
+                <div class="level-hint">
+                    📌 لن تنتقل إلى المستوى الصعب إلا بعد الحصول على 3 إجابات صحيحة على الأقل من أصل 5.
+                </div>
+            </div>
 
-<div class="level easy">
-<div class="num">1</div>
-<h3>المستوى السهل</h3>
-<p>مفاهيم ومعلومات أساسية</p>
-<button class="primary" onclick="startLevel(0)">ابدأ التحدّي</button>
-</div>
+            <div class="level-wrap">
+                <div class="level hard">
+                    <div class="num">3</div>
+                    <h3>المستوى الصعب</h3>
+                    <p>تفكير وتحليل</p>
+                    <button id="levelBtn2" onclick="startLevel(2)" disabled>مغلق 🔒</button>
+                </div>
+            </div>
 
-<div class="level medium">
-<div class="num">2</div>
-<h3>المستوى المتوسط</h3>
-<p>فهم وتطبيق المعلومات</p>
-<button class="primary" id="levelBtn1" onclick="startLevel(1)" disabled>مغلق 🔒</button>
-</div>
+        </div>
+    </section>
 
-<div class="level hard">
-<div class="num">3</div>
-<h3>المستوى الصعب</h3>
-<p>تفكير وتحليل</p>
-<button class="primary" id="levelBtn2" onclick="startLevel(2)" disabled>مغلق 🔒</button>
-</div>
+    <section class="card hidden" id="quiz">
+        <div class="quiz-top">
+            <span id="levelTitle"></span>
+            <span id="questionCount"></span>
+        </div>
 
-</div>
+        <div class="progress">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
 
-<p class="small">إعداد المدرّسة: سوليناز زفنكي</p>
-</section>
+        <div class="question" id="questionText"></div>
 
-<section id="quiz" class="panel hidden">
+        <div class="answers" id="answers"></div>
 
-<div class="meta">
-<span id="levelName"></span>
-<span id="counter"></span>
-<span id="points">النتيجة: 0</span>
-</div>
+        <div class="explanation hidden" id="explanation"></div>
 
-<div class="progress-wrap">
-<div class="progress" id="progress"></div>
-</div>
+        <div class="actions">
+            <button class="primary hidden" id="nextBtn" onclick="nextQuestion()">السؤال التالي</button>
+        </div>
+    </section>
 
-<div class="question" id="question"></div>
-<div class="answers" id="answers"></div>
-<div class="feedback" id="feedback"></div>
-
-<div class="actions">
-<button class="secondary" onclick="backHome()">العودة للمستويات</button>
-<button class="primary" id="nextBtn" onclick="nextQuestion()" disabled>السؤال التالي</button>
-</div>
-
-</section>
-
-<section id="result" class="panel result hidden">
-<h2 id="resultTitle">انتهى التحدّي!</h2>
-<div class="score" id="score"></div>
-<p id="resultText"></p>
-<p class="small" id="resultNote"></p>
-
-<div class="actions" style="justify-content:center">
-<button class="secondary" onclick="backHome()">العودة إلى المستويات</button>
-<button class="primary" id="retryBtn" onclick="retryLevel()">إعادة المستوى</button>
-<button class="primary hidden" id="continueBtn" onclick="continueLevel()">المستوى التالي</button>
-</div>
-</section>
+    <section class="card result hidden" id="result">
+        <h2>انتهى التحدّي!</h2>
+        <div class="score" id="score"></div>
+        <p class="result-message" id="resultMessage"></p>
+        <div class="actions" id="resultActions"></div>
+    </section>
 
 </main>
 
 <footer>
-منصة المعلوماتية للجميع © 2026 · إعداد المدرّسة سوليناز زفنكي
+    منصة المعلوماتية للجميع © 2026
+    <br>
+    إعداد المدرّسة سوليناز زفنكي
 </footer>
 
 <script>
-const levels = [
-[
-{q:"ما المقصود بالتجارة الإلكترونية؟",a:["بيع وشراء المنتجات والخدمات عبر الإنترنت","إصلاح الحواسيب عن بُعد فقط","كتابة المستندات وتخزينها","تبادل الملفات داخل شبكة محلية فقط"],c:0,e:"التجارة الإلكترونية تشمل بيع وشراء المنتجات والخدمات والمعلومات عبر الإنترنت."},
-{q:"ما المقصود بالتعامل B2C؟",a:["تعامل شركة مع شركة","تعامل شركة مع مستهلك","تعامل مستهلك مع مستهلك","تعامل حكومي مع شركة"],c:1,e:"B2C تعني تعامل شركة مع مستهلك، مثل متجر إلكتروني يبيع منتجاً لفرد."},
-{q:"أي مما يأتي مثال على بطاقة دفع إلكترونية؟",a:["بطاقة ائتمان","دفتر ملاحظات","بطاقة مكتبة","بطاقة تعريف ورقية"],c:0,e:"بطاقة الائتمان وسيلة دفع إلكترونية تُستخدم في عمليات الشراء وفق شروط الجهة المصدرة."},
-{q:"ما الهدف الأساسي من التشفير؟",a:["زيادة حجم الملفات","حماية المعلومات من الوصول غير المصرح به","حذف المعلومات القديمة","تسريع الطباعة"],c:1,e:"يحوّل التشفير البيانات إلى صيغة غير مفهومة لمن لا يملك وسيلة فك التشفير المناسبة."},
-{q:"ما وظيفة جدار النار Firewall؟",a:["تنظيم حركة الاتصال وحماية الشبكة","تصميم صفحات الويب","زيادة سعة القرص الصلب","تشغيل الطابعة"],c:0,e:"جدار النار يراقب حركة مرور البيانات ويسمح أو يمنع الاتصالات وفق قواعد أمنية."}
-],
-[
-{q:"ما المقصود بالتعامل B2B في التجارة الإلكترونية؟",a:["تعامل شركة مع شركة أخرى","تعامل شركة مع مستهلك","تعامل مستهلك مع مستهلك","تعامل مستهلك مع جهة حكومية"],c:0,e:"B2B اختصار Business to Business، أي تعامل تجاري بين شركتين."},
-{q:"شخص يبيع هاتفاً مستعملاً لشخص آخر عبر منصة إلكترونية. ما نوع التعامل؟",a:["B2B","B2C","C2C","G2B"],c:2,e:"C2C يعني تعامل مستهلك مع مستهلك، مثل بيع شخص لآخر عبر منصة إلكترونية."},
-{q:"ما الذي يميز بطاقة Debit Card عن بطاقة Credit Card؟",a:["تُخصم قيمة الشراء عادة من رصيد الحساب المرتبط بها","لا يمكن استخدامها للشراء","تُستخدم للاتصال بالإنترنت فقط","لا تحتاج إلى حساب أو جهة إصدار"],c:0,e:"بطاقة الخصم المباشر Debit Card تخصم قيمة العملية من رصيد الحساب المرتبط بها."},
-{q:"ما المقصود بالتجارة الإلكترونية الجزئية؟",a:["أن تتم جميع مراحل التجارة رقمياً","أن يتم جزء من العملية إلكترونياً وجزء آخر بصورة تقليدية","أن تتم التجارة دون وجود مشترٍ","أن تقتصر العملية على الإعلان"],c:1,e:"في التجارة الجزئية يكون بعض عناصر العملية رقمياً، بينما تبقى عناصر أخرى مادية، مثل شراء كتاب ورقي من متجر إلكتروني."},
-{q:"ما فائدة الشهادة الرقمية؟",a:["التحقق من هوية جهة أو موقع إلكتروني","زيادة سرعة المعالج","ضغط الملفات","حذف الفيروسات تلقائياً"],c:0,e:"تساعد الشهادة الرقمية على التحقق من هوية الجهة المرتبطة بها، وتُستخدم ضمن اتصالات رقمية موثوقة."}
-],
-[
-{q:"في خوارزمية قيصر، إذا أُزيحت الحروف ثلاث مراتب إلى الأمام، فما تشفير الحرف A؟",a:["B","C","D","E"],c:2,e:"عند إزاحة الحروف ثلاث مراتب إلى الأمام يصبح A هو D."},
-{q:"ما الخاصية التي يهدف التوقيع الرقمي إلى دعمها؟",a:["التحقق من هوية الموقّع وسلامة المحتوى","تغيير ألوان المستند","إخفاء حجم الملف","منع فتح المستند نهائياً"],c:0,e:"يساعد التوقيع الرقمي على التحقق من هوية الموقّع وكشف أي تغيير يطرأ على المحتوى بعد توقيعه."},
-{q:"لماذا يُستخدم مفتاحان في نظام التشفير غير المتماثل؟",a:["مفتاح عام ومفتاح خاص مترابطان","مفتاحان متطابقان دائماً","مفتاح للصور وآخر للصوت فقط","لتجنب استخدام أي خوارزمية"],c:0,e:"يعتمد التشفير غير المتماثل على زوج من المفاتيح: عام يمكن مشاركته وخاص يجب الحفاظ على سريته."},
-{q:"وصلتك رسالة تطلب بيانات بطاقتك عبر رابط مجهول يشبه موقع مصرفك. ما التصرف الأكثر أماناً؟",a:["إدخال البيانات بسرعة","إرسال الرابط للأصدقاء","عدم فتح الرابط والتحقق من الموقع عبر عنوانه الرسمي","إعادة إرسال كلمة المرور"],c:2,e:"قد تكون الرسالة محاولة تصيّد. لا تدخل بياناتك عبر روابط مجهولة، واستخدم العنوان الرسمي للمؤسسة."},
-{q:"أي عبارة تصف جدار النار وصفاً دقيقاً؟",a:["يوفر طبقة حماية لكنه لا يغني عن بقية إجراءات الأمان","يمنع كل الهجمات دون استثناء","يستبدل برامج الحماية والتحديثات","يشفّر جميع ملفات الجهاز تلقائياً"],c:0,e:"جدار النار طبقة مهمة من الحماية، لكنه لا يمنع جميع المخاطر بمفرده؛ ويجب دعمه بالتحديثات وكلمات المرور الآمنة والوعي الأمني."}
-]
+const questions = [
+
+    // المستوى السهل
+    [
+        {
+            q: "ما المقصود بالتجارة الإلكترونية؟",
+            a: [
+                "بيع وشراء السلع والخدمات عبر الإنترنت",
+                "تبادل الملفات بين الحواسيب فقط",
+                "إصلاح أجهزة الحاسوب",
+                "إنشاء البرامج الحاسوبية"
+            ],
+            correct: 0,
+            explanation: "التجارة الإلكترونية هي عملية بيع وشراء السلع والخدمات وتبادل المعلومات عبر الشبكات الإلكترونية."
+        },
+        {
+            q: "ماذا يرمز الاختصار B2C؟",
+            a: [
+                "من شركة إلى مستهلك",
+                "من مستهلك إلى مستهلك",
+                "من شركة إلى شركة",
+                "من حكومة إلى شركة"
+            ],
+            correct: 0,
+            explanation: "B2C تعني Business to Consumer، أي التعامل التجاري بين الشركة والمستهلك."
+        },
+        {
+            q: "ما الغرض الأساسي من استخدام بطاقة الائتمان في التجارة الإلكترونية؟",
+            a: [
+                "الدفع مقابل المشتريات",
+                "تخزين الملفات",
+                "تسريع الإنترنت",
+                "حماية الشاشة"
+            ],
+            correct: 0,
+            explanation: "تُستخدم بطاقة الائتمان وسيلةً للدفع الإلكتروني مقابل السلع والخدمات."
+        },
+        {
+            q: "ما الهدف من التشفير؟",
+            a: [
+                "حماية البيانات من الاطلاع غير المصرح به",
+                "زيادة حجم الملفات",
+                "حذف البيانات تلقائياً",
+                "إيقاف الاتصال بالإنترنت"
+            ],
+            correct: 0,
+            explanation: "يحوّل التشفير البيانات إلى صيغة غير مفهومة لمن لا يمتلك مفتاح فك التشفير."
+        },
+        {
+            q: "ما وظيفة جدار النار (Firewall)؟",
+            a: [
+                "مراقبة حركة البيانات والتحكم بها لحماية الشبكة",
+                "زيادة سرعة الطباعة",
+                "إنشاء صفحات الويب",
+                "ضغط الملفات"
+            ],
+            correct: 0,
+            explanation: "جدار النار يراقب حركة البيانات الداخلة والخارجة ويمنع الاتصالات غير المسموح بها."
+        }
+    ],
+
+    // المستوى المتوسط
+    [
+        {
+            q: "ماذا يعني الاختصار B2B في التجارة الإلكترونية؟",
+            a: [
+                "التعامل التجاري بين شركة وشركة",
+                "التعامل بين الشركة والمستهلك",
+                "التعامل بين مستهلكين",
+                "التعامل بين الحكومة والمستهلك"
+            ],
+            correct: 0,
+            explanation: "B2B تعني Business to Business، أي التعاملات التجارية بين الشركات."
+        },
+        {
+            q: "ما المقصود بنموذج C2C؟",
+            a: [
+                "التعامل التجاري بين مستهلك ومستهلك",
+                "التعامل بين شركتين",
+                "التعامل بين شركة وحكومة",
+                "التعامل بين شركة ومستهلك"
+            ],
+            correct: 0,
+            explanation: "C2C تعني Consumer to Consumer، أي البيع والشراء بين المستهلكين."
+        },
+        {
+            q: "ما الفرق الأساسي بين بطاقة الائتمان Credit وبطاقة الخصم Debit؟",
+            a: [
+                "الائتمان تتيح الدفع من رصيد ائتماني، والخصم تسحب من الحساب مباشرة",
+                "كلاهما لا يستخدم في الدفع",
+                "بطاقة الخصم تمنح قرضاً دائماً",
+                "بطاقة الائتمان تستخدم للسحب فقط"
+            ],
+            correct: 0,
+            explanation: "بطاقة الخصم تخصم المبلغ من الحساب المصرفي، بينما تتيح بطاقة الائتمان استخدام حد ائتماني وفق شروط المصرف."
+        },
+        {
+            q: "ما المقصود بالتجارة الإلكترونية الجزئية؟",
+            a: [
+                "تتم بعض مراحل العملية التجارية إلكترونياً وبعضها واقعياً",
+                "تتم جميع مراحل التجارة دون الإنترنت",
+                "تقتصر على تبادل الرسائل",
+                "تتم حصراً داخل المتاجر التقليدية"
+            ],
+            correct: 0,
+            explanation: "في التجارة الإلكترونية الجزئية يجتمع الجانب الإلكتروني مع الجانب المادي أو التقليدي في بعض مراحل العملية."
+        },
+        {
+            q: "ما وظيفة الشهادة الرقمية؟",
+            a: [
+                "تأكيد هوية جهة أو شخص إلكترونياً",
+                "زيادة مساحة التخزين",
+                "إصلاح أعطال الشبكة",
+                "حذف الفيروسات تلقائياً"
+            ],
+            correct: 0,
+            explanation: "تساعد الشهادة الرقمية على التحقق من الهوية الإلكترونية وترتبط بآليات التشفير والمفاتيح الرقمية."
+        }
+    ],
+
+    // المستوى الصعب
+    [
+        {
+            q: "إذا استخدمنا تشفير قيصر بإزاحة 3 أحرف، فما الحرف الذي ينتج عن تشفير A؟",
+            a: [
+                "D",
+                "B",
+                "C",
+                "E"
+            ],
+            correct: 0,
+            explanation: "في تشفير قيصر بإزاحة 3، ينتقل الحرف A ثلاث مراتب ليصبح D."
+        },
+        {
+            q: "ما الغرض الأساسي من التوقيع الرقمي؟",
+            a: [
+                "التحقق من هوية المرسل وسلامة الرسالة",
+                "زيادة سرعة نقل البيانات",
+                "إخفاء حجم الملف",
+                "منع تشغيل البرامج"
+            ],
+            correct: 0,
+            explanation: "يساعد التوقيع الرقمي على التحقق من هوية الموقّع والتأكد من أن المحتوى لم يتغير بعد توقيعه."
+        },
+        {
+            q: "في نظام التشفير بالمفتاحين العام والخاص، أي مفتاح يُستخدم عادةً للتحقق من التوقيع الرقمي؟",
+            a: [
+                "المفتاح العام",
+                "المفتاح الخاص",
+                "كلمة مرور المستخدم",
+                "مفتاح الشبكة اللاسلكية"
+            ],
+            correct: 0,
+            explanation: "يُستخدم المفتاح العام المرتبط بالموقّع للتحقق من صحة التوقيع الرقمي."
+        },
+        {
+            q: "ما المقصود بالتصيد الإلكتروني (Phishing)؟",
+            a: [
+                "محاولة خداع المستخدم للحصول على بياناته الحساسة",
+                "تشفير الملفات لحمايتها",
+                "إنشاء نسخة احتياطية",
+                "تحديث نظام التشغيل"
+            ],
+            correct: 0,
+            explanation: "التصيد الإلكتروني أسلوب احتيالي ينتحل فيه المهاجم صفة جهة موثوقة لخداع المستخدم والحصول على معلوماته."
+        },
+        {
+            q: "لماذا لا يُعد جدار النار وحده حماية كافية للشبكة؟",
+            a: [
+                "لأنه لا يمنع جميع أنواع التهديدات والهجمات",
+                "لأنه لا يستطيع مراقبة حركة البيانات",
+                "لأنه يمنع استخدام كلمات المرور",
+                "لأنه يلغي الحاجة إلى الاتصال بالشبكة"
+            ],
+            correct: 0,
+            explanation: "جدار النار طبقة مهمة من الحماية، لكنه لا يغني عن تحديث البرامج ومكافحة البرمجيات الضارة وكلمات المرور الآمنة ووعي المستخدم."
+        }
+    ]
 ];
 
-let currentLevel=0;
-let currentQuestion=0;
-let score=0;
-let answered=false;
-let unlocked=0;
-let lastScore=0;
+let currentLevel = 0;
+let currentQuestion = 0;
+let correctAnswers = 0;
+let unlocked = 1;
+let answered = false;
 
-function show(id){
-["home","quiz","result"].forEach(x=>{
-document.getElementById(x).classList.toggle("hidden",x!==id);
-});
+function startLevel(level) {
+    if (level >= unlocked) return;
+
+    currentLevel = level;
+    currentQuestion = 0;
+    correctAnswers = 0;
+
+    document.getElementById("home").classList.add("hidden");
+    document.getElementById("result").classList.add("hidden");
+    document.getElementById("quiz").classList.remove("hidden");
+
+    const names = ["المستوى السهل", "المستوى المتوسط", "المستوى الصعب"];
+    document.getElementById("levelTitle").textContent = names[level];
+
+    showQuestion();
 }
 
-function startLevel(n){
-if(n>unlocked)return;
-currentLevel=n;
-currentQuestion=0;
-score=0;
-show("quiz");
-renderQuestion();
+function showQuestion() {
+    answered = false;
+
+    const q = questions[currentLevel][currentQuestion];
+
+    document.getElementById("questionCount").textContent =
+        `السؤال ${currentQuestion + 1} من 5`;
+
+    document.getElementById("progressBar").style.width =
+        `${(currentQuestion / 5) * 100}%`;
+
+    document.getElementById("questionText").textContent = q.q;
+
+    const answersDiv = document.getElementById("answers");
+    answersDiv.innerHTML = "";
+
+    q.a.forEach((answer, index) => {
+        const btn = document.createElement("button");
+        btn.className = "answer";
+        btn.textContent = answer;
+        btn.onclick = () => checkAnswer(index, btn);
+        answersDiv.appendChild(btn);
+    });
+
+    document.getElementById("explanation").classList.add("hidden");
+    document.getElementById("nextBtn").classList.add("hidden");
 }
 
-function renderQuestion(){
-const item=levels[currentLevel][currentQuestion];
-answered=false;
+function checkAnswer(selected, button) {
+    if (answered) return;
+    answered = true;
 
-document.getElementById("levelName").textContent=
-["المستوى السهل","المستوى المتوسط","المستوى الصعب"][currentLevel];
+    const q = questions[currentLevel][currentQuestion];
+    const buttons = document.querySelectorAll(".answer");
 
-document.getElementById("counter").textContent=
-`السؤال ${currentQuestion+1} من 5`;
+    buttons.forEach(btn => btn.disabled = true);
 
-document.getElementById("points").textContent=`النتيجة: ${score}`;
-document.getElementById("progress").style.width=(currentQuestion/5*100)+"%";
-document.getElementById("question").textContent=item.q;
+    if (selected === q.correct) {
+        correctAnswers++;
+        button.classList.add("correct");
+    } else {
+        button.classList.add("wrong");
+        buttons[q.correct].classList.add("correct");
+    }
 
-const box=document.getElementById("answers");
-box.innerHTML="";
+    document.getElementById("explanation").textContent =
+        (selected === q.correct ? "إجابة صحيحة! " : "إجابة غير صحيحة. ") + q.explanation;
 
-item.a.forEach((answer,i)=>{
-const btn=document.createElement("button");
-btn.className="answer";
-btn.textContent=answer;
-btn.onclick=()=>chooseAnswer(i);
-box.appendChild(btn);
-});
-
-const feedback=document.getElementById("feedback");
-feedback.className="feedback";
-feedback.textContent="";
-
-const next=document.getElementById("nextBtn");
-next.disabled=true;
-next.textContent=currentQuestion===4?"عرض النتيجة":"السؤال التالي";
+    document.getElementById("explanation").classList.remove("hidden");
+    document.getElementById("nextBtn").classList.remove("hidden");
+    document.getElementById("nextBtn").textContent =
+        currentQuestion === 4 ? "عرض النتيجة" : "السؤال التالي";
 }
 
-function chooseAnswer(index){
-if(answered)return;
-answered=true;
-
-const item=levels[currentLevel][currentQuestion];
-const buttons=document.querySelectorAll(".answer");
-
-buttons.forEach((btn,i)=>{
-btn.disabled=true;
-if(i===item.c)btn.classList.add("correct");
-if(i===index && index!==item.c)btn.classList.add("wrong");
-});
-
-const feedback=document.getElementById("feedback");
-
-if(index===item.c){
-score++;
-feedback.className="feedback show good";
-feedback.innerHTML="<strong>✓ إجابة صحيحة!</strong><br>"+item.e;
-}else{
-feedback.className="feedback show bad";
-feedback.innerHTML="<strong>✗ إجابة غير صحيحة.</strong><br>الإجابة الصحيحة: <strong>"+item.a[item.c]+"</strong><br>"+item.e;
+function nextQuestion() {
+    if (currentQuestion < 4) {
+        currentQuestion++;
+        showQuestion();
+    } else {
+        showResult();
+    }
 }
 
-document.getElementById("points").textContent=`النتيجة: ${score}`;
-document.getElementById("nextBtn").disabled=false;
-}
+function showResult() {
+    document.getElementById("quiz").classList.add("hidden");
+    document.getElementById("result").classList.remove("hidden");
 
-function nextQuestion(){
-if(!answered)return;
+    document.getElementById("score").textContent =
+        `${correctAnswers} / 5`;
 
-if(currentQuestion<4){
-currentQuestion++;
-renderQuestion();
-}else{
-finishLevel();
-}
-}
+    let message = "";
 
-function finishLevel(){
-lastScore=score;
-show("result");
+    if (correctAnswers >= 3) {
+        message = "أحسنت! لقد حققت الدرجة المطلوبة لاجتياز هذا المستوى.";
 
-document.getElementById("score").textContent=score+" / 5";
+        if (currentLevel < 2) {
+            unlocked = Math.max(unlocked, currentLevel + 2);
+            document.getElementById(`levelBtn${currentLevel + 1}`).disabled = false;
+            document.getElementById(`levelBtn${currentLevel + 1}`).textContent =
+                "ابدأ التحدّي";
 
-document.getElementById("resultTitle").textContent=
-score>=3?"أحسنت! 🎉":"حاول مرة أخرى 🌱";
+            message += " أصبح المستوى التالي مفتوحاً أمامك.";
+        } else {
+            message += " لقد أكملت جميع مستويات التحدّي بنجاح!";
+        }
+    } else {
+        message = "لم تحصل على الدرجة المطلوبة للانتقال إلى المستوى التالي. حاول مجدداً وراجع إجاباتك.";
+    }
 
-document.getElementById("resultText").textContent=
-score>=3?
-"اجتزت هذا المستوى بنجاح. لقد أجبت عن "+score+" أسئلة إجابة صحيحة من أصل خمسة.":
-"حصلت على "+score+" إجابات صحيحة من أصل خمسة. تحتاج إلى 3 إجابات صحيحة على الأقل لفتح المستوى التالي.";
+    document.getElementById("resultMessage").textContent = message;
 
-const note=document.getElementById("resultNote");
-const next=document.getElementById("continueBtn");
-const retry=document.getElementById("retryBtn");
+    const actions = document.getElementById("resultActions");
+    actions.innerHTML = "";
 
-if(score>=3){
+    const retry = document.createElement("button");
+    retry.className = "primary";
+    retry.textContent = "إعادة المستوى";
+    retry.onclick = () => startLevel(currentLevel);
+    actions.appendChild(retry);
 
-if(currentLevel<2){
-unlocked=Math.max(unlocked,currentLevel+1);
+    if (correctAnswers >= 3 && currentLevel < 2) {
+        const next = document.createElement("button");
+        next.className = "primary";
+        next.textContent = "المستوى التالي";
+        next.onclick = () => startLevel(currentLevel + 1);
+        actions.appendChild(next);
+    }
 
-document.getElementById("levelBtn"+(currentLevel+1)).disabled=false;
-document.getElementById("levelBtn"+(currentLevel+1)).textContent="ابدأ المستوى";
-
-note.textContent="تم فتح المستوى التالي بنجاح!";
-next.classList.remove("hidden");
-
-}else{
-note.textContent="رائع! لقد أكملت المستويات الثلاثة.";
-next.classList.add("hidden");
-}
-
-}else{
-note.textContent="أعد المحاولة لتحسين نتيجتك وفتح المستوى التالي.";
-next.classList.add("hidden");
-}
-
-retry.textContent="إعادة المستوى";
-}
-
-function continueLevel(){
-if(currentLevel<2)startLevel(currentLevel+1);
-}
-
-function retryLevel(){
-startLevel(currentLevel);
-}
-
-function backHome(){
-show("home");
+    const home = document.createElement("button");
+    home.className = "primary";
+    home.textContent = "العودة للمستويات";
+    home.onclick = () => {
+        document.getElementById("result").classList.add("hidden");
+        document.getElementById("home").classList.remove("hidden");
+    };
+    actions.appendChild(home);
 }
 </script>
 
