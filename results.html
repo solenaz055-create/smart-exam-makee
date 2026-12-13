@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سجل محصلات الطلاب | منصة المعلوماتية للجميع</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --blue: #174b80;
+  --blue2: #2676bd;
+  --gold: #c9a64c;
+  --bg: #f1f5fb;
+  --green: #16835d;
+  --red: #bd4141;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: #26384d;
+  font-family: 'Cairo', sans-serif;
+}
+
+header {
+  background: linear-gradient(135deg, #123b70, #2676bd);
+  color: white;
+  text-align: center;
+  padding: 27px 12px;
+  border-bottom: 5px solid var(--gold);
+}
+
+header h1 {
+  margin: 0 0 5px;
+  font-size: 25px;
+}
+
+header p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.container {
+  width: 96%;
+  max-width: 1250px;
+  margin: 22px auto;
+}
+
+.panel {
+  background: white;
+  padding: 18px;
+  border-radius: 14px;
+  margin-bottom: 18px;
+  box-shadow: 0 3px 14px #183b6010;
+  border: 1px solid #e1e9f2;
+}
+
+.panel-title {
+  color: var(--blue);
+  font-size: 18px;
+  font-weight: 800;
+  margin: 0 0 15px;
+  border-right: 4px solid var(--gold);
+  padding-right: 10px;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 5px;
+  color: #42566e;
+}
+
+.field input, .field select {
+  width: 100%;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #cbd7e5;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  background: #fbfdff;
+  color: #26384d;
+}
+
+.field input:focus, .field select:focus {
+  outline: 2px solid #9bc7ed;
+  border-color: var(--blue2);
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border-radius: 10px;
+  border: 1px solid #d5dfeb;
+}
+
+table {
+  width: 100%;
+  min-width: 950px;
+  border-collapse: collapse;
+  text-align: center;
+  background: white;
+  font-size: 13px;
+}
+
+th, td {
+  border: 1px solid #d5dfeb;
+  padding: 8px 6px;
+}
+
+th {
+  background: var(--blue);
+  color: white;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+th small {
+  display: block;
+  font-size: 10px;
+  font-weight: 500;
+  color: #e4edf8;
+}
+
+tbody tr:nth-child(even) {
+  background: #f4f8fc;
+}
+
+td input {
+  width: 100%;
+  min-width: 65px;
+  padding: 8px 4px;
+  text-align: center;
+  border: 1px solid #d6e0eb;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 13px;
+  background: white;
+}
+
+td input.student-name {
+  min-width: 150px;
+  text-align: right;
+}
+
+td input:focus {
+  outline: 2px solid #a8cdec;
+}
+
+.work-total {
+  color: var(--blue);
+  font-weight: 800;
+  background: #e9f2fb;
+}
+
+.final-total {
+  color: var(--green);
+  font-weight: 800;
+  background: #e5f5ed;
+  font-size: 15px;
+}
+
+.delete-btn {
+  background: #fff0f0;
+  color: var(--red);
+  border: 1px solid #efcaca;
+  border-radius: 6px;
+  padding: 6px 9px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin: 18px 0;
+}
+
+button {
+  border: none;
+  border-radius: 9px;
+  padding: 11px 18px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s;
+}
+
+button:hover { filter: brightness(.94); }
+
+.primary {
+  background: var(--blue2);
+  color: white;
+}
+
+.green {
+  background: var(--green);
+  color: white;
+}
+
+.gold {
+  background: #bd9740;
+  color: white;
+}
+
+.gray {
+  background: #e6edf5;
+  color: var(--blue);
+}
+
+.danger {
+  background: #fff0f0;
+  color: var(--red);
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.summary-card {
+  background: #f0f6fc;
+  border: 1px solid #d9e7f5;
+  padding: 13px;
+  text-align: center;
+  border-radius: 10px;
+}
+
+.summary-card strong {
+  display: block;
+  color: var(--blue);
+  font-size: 23px;
+}
+
+.summary-card span {
+  font-size: 12px;
+  color: #52657b;
+}
+
+.hint {
+  color: #60738a;
+  font-size: 12px;
+  line-height: 1.9;
+  margin-top: 12px;
+}
+
+footer {
+  background: linear-gradient(135deg, #123b70, #2676bd);
+  color: white;
+  text-align: center;
+  padding: 19px 10px;
+  border-top: 4px solid var(--gold);
+  font-size: 13px;
+}
+
+.signature {
+  display: none;
+}
+
+@media(max-width:700px) {
+  .info-grid { grid-template-columns: repeat(2, 1fr); }
+  .summary { grid-template-columns: 1fr; }
+  header h1 { font-size: 21px; }
+  .panel { padding: 13px; }
+}
+
+@media(max-width:400px) {
+  .info-grid { grid-template-columns: 1fr; }
+}
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 10mm;
+  }
+
+  body {
+    background: white;
+    color: black;
+    font-size: 11px;
+  }
+
+  header {
+    background: white !important;
+    color: #123b70 !important;
+    border-bottom: 2px solid #bd9740;
+    padding: 8px;
+  }
+
+  header h1 { font-size: 19px; }
+
+  .container {
+    width: 100%;
+    max-width: none;
+    margin: 8px auto;
+  }
+
+  .panel {
+    box-shadow: none;
+    border: none;
+    padding: 5px 0;
+    margin-bottom: 8px;
+  }
+
+  .panel-title { font-size: 14px; }
+
+  .buttons, .delete-column, footer, .hint {
+    display: none !important;
+  }
+
+  .info-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+
+  .field label {
+    font-size: 10px;
+    margin-bottom: 2px;
+  }
+
+  .field input, .field select {
+    border: none;
+    border-bottom: 1px dotted #777;
+    border-radius: 0;
+    padding: 3px;
+    font-size: 11px;
+    background: white;
+    color: black;
+    appearance: none;
+  }
+
+  .table-wrap {
+    overflow: visible;
+    border: none;
+  }
+
+  table {
+    min-width: 0;
+    font-size: 10px;
+  }
+
+  th, td {
+    padding: 5px 3px;
+    border: 1px solid #888;
+  }
+
+  th {
+    background: #e7edf4 !important;
+    color: #123b70 !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  td input {
+    min-width: 0;
+    border: none;
+    border-radius: 0;
+    padding: 3px 1px;
+    background: transparent;
+    color: black;
+    font-size: 10px;
+  }
+
+  td input.student-name {
+    min-width: 0;
+  }
+
+  .work-total, .final-total {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .summary {
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 8px;
+  }
+
+  .summary-card {
+    padding: 5px;
+    border: 1px solid #aaa;
+  }
+
+  .summary-card strong { font-size: 15px; }
+  .summary-card span { font-size: 10px; }
+
+  .signature {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 25px;
+    font-size: 11px;
+    page-break-inside: avoid;
+  }
+
+  tr {
+    page-break-inside: avoid;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>📊 سجل محصلات الطلاب</h1>
+  <p>منصة المعلوماتية للجميع</p>
+  <p>كشف درجات الأعمال وامتحان الفصل</p>
+</header>
+
+<main class="container">
+
+  <section class="panel">
+    <h2 class="panel-title">🏫 بيانات المدرسة والسجل</h2>
+
+    <div class="info-grid">
+      <div class="field">
+        <label>اسم المدرسة</label>
+        <input id="school" placeholder="اسم المدرسة">
+      </div>
+
+      <div class="field">
+        <label>الصف</label>
+        <input id="grade" placeholder="مثلاً: العاشر">
+      </div>
+
+      <div class="field">
+        <label>الشعبة</label>
+        <input id="section" placeholder="مثلاً: أ">
+      </div>
+
+      <div class="field">
+        <label>المادة</label>
+        <input id="subject" placeholder="اسم المادة">
+      </div>
+
+      <div class="field">
+        <label>اسم المدرّس</label>
+        <input id="teacher" placeholder="اسم المدرّس">
+      </div>
+
+      <div class="field">
+        <label>الفصل الدراسي</label>
+        <select id="semester">
+          <option value="">اختاري الفصل</option>
+          <option>الفصل الأول</option>
+          <option>الفصل الثاني</option>
+          <option>الفصلان الدراسيان</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>العام الدراسي</label>
+        <input id="year" value="2026–2027">
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2 class="panel-title">📝 جدول محصلات الطلاب</h2>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>التسلسل</th>
+            <th>اسم الطالب الثلاثي</th>
+            <th>شفهي<small>25 درجة</small></th>
+            <th>وظائف<small>25 درجة</small></th>
+            <th>مذاكرة<small>50 درجة</small></th>
+            <th>درجة الأعمال<small>100 درجة</small></th>
+            <th>امتحان الفصل<small>100 درجة</small></th>
+            <th>محصلة الفصل<small>100 درجة</small></th>
+            <th class="delete-column">حذف</th>
+          </tr>
+        </thead>
+        <tbody id="students"></tbody>
+      </table>
+    </div>
+
+    <div class="buttons">
+      <button class="primary" onclick="addStudent()">＋ إضافة طالب</button>
+      <button class="green" onclick="saveData()">💾 حفظ البيانات</button>
+      <button class="gold" onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
+      <button class="gray" onclick="location.href='index.html'">🏠 العودة للمنصة</button>
+    </div>
+
+    <div class="hint">
+      أدخلي درجات الطلاب ضمن الحدود المحددة. تُحسب درجة الأعمال والمحصلة تلقائياً.
+      البيانات المحفوظة تبقى على هذا المتصفح والجهاز.
+    </div>
+
+    <div class="summary">
+      <div class="summary-card">
+        <strong id="studentCount">0</strong>
+        <span>عدد الطلاب</span>
+      </div>
+      <div class="summary-card">
+        <strong id="completedCount">0</strong>
+        <span>عدد المحصلات المكتملة</span>
+      </div>
+      <div class="summary-card">
+        <strong id="average">—</strong>
+        <span>متوسط المحصلات</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="signature">
+    <div>توقيع المدرّس: ................................</div>
+    <div>توقيع الإدارة: ................................</div>
+  </div>
+
+</main>
+
+<footer>
+  منصة المعلوماتية للجميع<br>
+  إعداد المدرّسة سوليناز زفنكي
+</footer>
+
+<script>
+const STORAGE_KEY = "schoolStudentResults2026";
+const studentsBody = document.getElementById("students");
+
+const metaIds = [
+  "school", "grade", "section", "subject",
+  "teacher", "semester", "year"
+];
+
+let students = [];
+let nextId = 1;
+
+function makeStudent(data = {}) {
+  return {
+    id: nextId++,
+    name: data.name || "",
+    oral: data.oral ?? "",
+    jobs: data.jobs ?? "",
+    study: data.study ?? "",
+    exam: data.exam ?? ""
+  };
+}
+
+function addStudent(data = {}) {
+  const student = makeStudent(data);
+  students.push(student);
+  renderStudents();
+  saveData(false);
+}
+
+function renderStudents() {
+  studentsBody.innerHTML = "";
+
+  students.forEach((s, index) => {
+    const row = document.createElement("tr");
+
+    row.innerHTML = `
+      <td>${index + 1}</td>
+      <td>
+        <input class="student-name" type="text"
+          placeholder="اسم الطالب"
+          value="${escapeAttr(s.name)}"
+          oninput="updateStudent(${s.id}, 'name', this.value)">
+      </td>
+
+      <td>
+        <input type="number" min="0" max="25" step="0.5"
+          value="${s.oral}"
+          oninput="updateStudent(${s.id}, 'oral', this.value)">
+      </td>
+
+      <td>
+        <input type="number" min="0" max="25" step="0.5"
+          value="${s.jobs}"
+          oninput="updateStudent(${s.id}, 'jobs', this.value)">
+      </td>
+
+      <td>
+        <input type="number" min="0" max="50" step="0.5"
+          value="${s.study}"
+          oninput="updateStudent(${s.id}, 'study', this.value)">
+      </td>
+
+      <td class="work-total" id="work-${s.id}">—</td>
+
+      <td>
+        <input type="number" min="0" max="100" step="0.5"
+          value="${s.exam}"
+          oninput="updateStudent(${s.id}, 'exam', this.value)">
+      </td>
+
+      <td class="final-total" id="final-${s.id}">—</td>
+
+      <td class="delete-column">
+        <button class="delete-btn" onclick="deleteStudent(${s.id})">✕</button>
+      </td>
+    `;
+
+    studentsBody.appendChild(row);
+    calculateStudent(s.id);
+  });
+
+  updateSummary();
+}
+
+function escapeAttr(value) {
+  return String(value).replace(/[&<>"']/g, function(char) {
+    return {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[char];
+  });
+}
+
+function updateStudent(id, field, value) {
+  const student = students.find(s => s.id === id);
+  if (!student) return;
+
+  if (field !== "name" && value !== "") {
+    let number = Number(value);
+
+    const limits = {
+      oral: 25,
+      jobs: 25,
+      study: 50,
+      exam: 100
+    };
+
+    number = Math.max(0, Math.min(limits[field], number));
+    student[field] = number;
+  } else {
+    student[field] = value;
+  }
+
+  calculateStudent(id);
+  updateSummary();
+  saveData(false);
+}
+
+function calculateStudent(id) {
+  const s = students.find(item => item.id === id);
+  if (!s) return;
+
+  const workCell = document.getElementById("work-" + id);
+  const finalCell = document.getElementById("final-" + id);
+
+  const workFields = [s.oral, s.jobs, s.study];
+  const examPresent = s.exam !== "";
+
+  const workComplete = workFields.every(v => v !== "");
+  const work = workComplete
+    ? Number(s.oral) + Number(s.jobs) + Number(s.study)
+    : null;
+
+  if (workCell) {
+    workCell.textContent = work === null ? "—" : formatNumber(work);
+  }
+
+  if (finalCell) {
+    if (work !== null && examPresent) {
+      const result = (work + Number(s.exam)) / 2;
+      finalCell.textContent = formatNumber(result);
+    } else {
+      finalCell.textContent = "—";
+    }
+  }
+}
+
+function formatNumber(number) {
+  return Number.isInteger(number)
+    ? number
+    : number.toFixed(2).replace(/0+$/, "").replace(/\.$/, "");
+}
+
+function deleteStudent(id) {
+  if (!confirm("هل تريدين حذف هذا الطالب من السجل؟")) return;
+
+  students = students.filter(s => s.id !== id);
+  renderStudents();
+  saveData(false);
+}
+
+function updateSummary() {
+  const completed = students.filter(s =>
+    s.oral !== "" &&
+    s.jobs !== "" &&
+    s.study !== "" &&
+    s.exam !== ""
+  );
+
+  const results = completed.map(s =>
+    (Number(s.oral) + Number(s.jobs) +
+     Number(s.study) + Number(s.exam)) / 2
+  );
+
+  const average = results.length
+    ? results.reduce((a, b) => a + b, 0) / results.length
+    : null;
+
+  document.getElementById("studentCount").textContent =
+    students.filter(s => s.name.trim()).length;
+
+  document.getElementById("completedCount").textContent =
+    completed.length;
+
+  document.getElementById("average").textContent =
+    average === null ? "—" : formatNumber(average);
+}
+
+function saveData(showMessage = true) {
+  const data = {
+    meta: {},
+    students: students.map(({id, ...rest}) => rest)
+  };
+
+  metaIds.forEach(id => {
+    data.meta[id] = document.getElementById(id).value;
+  });
+
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    if (showMessage) alert("تم حفظ بيانات السجل بنجاح 💙");
+  } catch (error) {
+    if (showMessage) alert("تعذر حفظ البيانات في هذا المتصفح.");
+  }
+}
+
+function loadData() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+
+    if (saved) {
+      const data = JSON.parse(saved);
+
+      if (data.meta) {
+        metaIds.forEach(id => {
+          document.getElementById(id).value =
+            data.meta[id] ?? document.getElementById(id).value;
+        });
+      }
+
+      if (Array.isArray(data.students)) {
+        students = data.students.map(makeStudent);
+      }
+    }
+  } catch (error) {
+    students = [];
+  }
+
+  if (students.length === 0) {
+    addStudent();
+  } else {
+    renderStudents();
+  }
+}
+
+metaIds.forEach(id => {
+  document.getElementById(id).addEventListener("input", () => saveData(false));
+  document.getElementById(id).addEventListener("change", () => saveData(false));
+});
+
+window.addEventListener("beforeprint", () => {
+  document.querySelectorAll("#students tr").forEach(row => {
+    const name = row.querySelector(".student-name").value.trim();
+    row.style.display = name ? "" : "none";
+  });
+});
+
+window.addEventListener("afterprint", () => {
+  document.querySelectorAll("#students tr").forEach(row => {
+    row.style.display = "";
+  });
+});
+
+loadData();
+</script>
+
+</body>
+</html>
