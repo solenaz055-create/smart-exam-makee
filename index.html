@@ -918,6 +918,8 @@ function openLesson(n, i) {
 
   /* الوحدة الثانية */
 
+  /* الوحدة الثانية */
+
   else if (n === 2) {
 
     if (i < 4) {
@@ -925,14 +927,13 @@ function openLesson(n, i) {
       const file = unitFiles[2][i];
 
       const pdfUrl = i === 1
-        ? "https://docs.google.com/gview?embedded=1&url=" +
-          encodeURIComponent("https://raw.githubusercontent.com/solenaz055-create/smart-exam-makee/main/csharp2.pdf")
+        ? "https://solenaz055-create.github.io/smart-exam-makee/csharp2.pdf"
         : file;
 
       content =
         '<iframe src="' + pdfUrl + '" title="ملف الدرس"></iframe>' +
-        '<p><a href="' + file + '" target="_blank" rel="noopener">📖 فتح الدرس في نافذة جديدة</a></p>' +
-        '<p><a href="' + file + '" download>⬇ تحميل الدرس PDF</a></p>';
+        '<p><a href="' + pdfUrl + '" target="_blank" rel="noopener">📖 فتح الدرس في نافذة جديدة</a></p>' +
+        '<p><a href="' + pdfUrl + '" download>⬇ تحميل الدرس PDF</a></p>';
 
     } else {
 
@@ -946,6 +947,7 @@ function openLesson(n, i) {
     }
 
   }
+
 
 
   /* الوحدة الثالثة */
