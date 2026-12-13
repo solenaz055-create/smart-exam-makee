@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مغامرة قواعد المعطيات | منصة المعلوماتية للجميع</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+ --blue:#1455a0;--blue2:#2677c9;--pale:#eef6ff;
+ --gold:#f0b429;--green:#16845b;--red:#c74343;
+ --ink:#18324d;--muted:#718196;--line:#dce8f4;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:#f2f7fc;color:var(--ink);
+ font-family:'Cairo',sans-serif;line-height:1.8;
+}
+header{
+ background:linear-gradient(130deg,#103d78,#2677c9);
+ color:white;text-align:center;padding:27px 15px 32px;
+}
+.tag{
+ display:inline-block;padding:4px 14px;border-radius:30px;
+ background:#ffffff20;border:1px solid #ffffff50;font-size:13px;
+}
+header h1{font-size:clamp(24px,5vw,36px);margin:10px 0 0}
+header p{margin:3px;color:#e5f1ff}
+main{width:min(900px,94%);margin:22px auto 45px}
+.panel{
+ background:white;border:1px solid var(--line);border-radius:18px;
+ padding:20px;margin-bottom:16px;
+ box-shadow:0 6px 20px #163c6410;
+}
+h2{color:var(--blue);margin:0 0 10px}
+button,input{font:inherit}
+input{
+ width:100%;padding:12px;border:1px solid #cbd9e8;
+ border-radius:11px;margin:8px 0 14px;
+}
+.btn{
+ border:0;border-radius:12px;padding:11px 20px;
+ background:var(--blue);color:white;font-weight:800;
+ cursor:pointer;
+}
+.btn:hover{filter:brightness(1.08)}
+.btn.gold{background:var(--gold);color:#25364a}
+.btn.light{background:#edf5ff;color:var(--blue);border:1px solid #cbdced}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.center{text-align:center}
+.hidden{display:none!important}
+.stats{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:10px;margin:15px 0;
+}
+.stat{
+ background:#f0f6fd;border-radius:13px;padding:12px;text-align:center;
+}
+.stat strong{display:block;color:var(--blue);font-size:23px}
+.stat span{font-size:13px;color:var(--muted)}
+.map{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+ gap:12px;margin-top:18px;
+}
+.level{
+ border:1px solid var(--line);border-radius:15px;padding:15px;
+ background:#fff;text-align:center;cursor:pointer;
+}
+.level:hover{border-color:var(--blue2);transform:translateY(-2px)}
+.level.locked{opacity:.5;cursor:not-allowed;background:#f4f6f8}
+.level.done{border:2px solid var(--green);background:#effaf5}
+.level .emoji{font-size:30px}
+.level b{display:block;color:var(--blue)}
+.level small{color:var(--muted)}
+.progress{
+ height:10px;background:#e6edf5;border-radius:20px;overflow:hidden;
+ margin:12px 0;
+}
+.progress div{height:100%;background:var(--green);width:0;transition:.3s}
+.question{
+ font-size:19px;font-weight:800;margin:18px 0;
+}
+.option{
+ display:block;width:100%;text-align:right;padding:13px 15px;
+ margin:9px 0;border:1px solid #d5e2ef;border-radius:12px;
+ background:white;color:var(--ink);cursor:pointer;
+}
+.option:hover:not(:disabled){background:var(--pale);border-color:var(--blue2)}
+.option.correct{background:#e8f7ef;border-color:var(--green);color:#126b49}
+.option.wrong{background:#fff0f0;border-color:var(--red);color:#a52e2e}
+.feedback{
+ padding:13px;border-radius:12px;margin:14px 0;
+ background:#f0f6fd;border-right:4px solid var(--blue);
+}
+.feedback.good{background:#effaf5;border-color:var(--green)}
+.feedback.bad{background:#fff3f3;border-color:var(--red)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
+.certificate{
+ border:5px double var(--gold);padding:25px;text-align:center;
+ border-radius:15px;background:#fffdf5;
+}
+.certificate h2{color:#1455a0;font-size:28px}
+@media(max-width:500px){
+ .panel{padding:15px}.stats{gap:6px}
+ .stat{padding:9px 4px}.stat strong{font-size:20px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <span class="tag">المنهاج السوري · الصف العاشر</span>
+ <h1>🎮 مغامرة قواعد المعطيات</h1>
+ <p>منصة المعلوماتية للجميع</p>
+ <p>هل أنت مستعد لتصبح خبير قواعد المعطيات؟</p>
+</header>
+
+<main>
+<section class="panel center" id="welcome">
+ <div style="font-size:55px">🏫</div>
+ <h2>مهمة بناء قاعدة بيانات المدرسة</h2>
+ <p>تحتاج المدرسة إلى قاعدة بيانات لتنظيم معلومات طلابها.
+ عليك اجتياز خمس مراحل لبناء قاعدة بيانات ناجحة!</p>
+ <label for="playerName"><b>اكتب اسمك لخوض المغامرة:</b></label>
+ <input id="playerName" maxlength="35" placeholder="اسم الطالب">
+ <button class="btn gold" onclick="startGame()">🚀 ابدأ المغامرة</button>
+</section>
+
+<section id="game" class="hidden">
+ <div class="panel">
+  <div class="stats">
+   <div class="stat"><strong id="points">0</strong><span>⭐ النقاط</span></div>
+   <div class="stat"><strong id="stageNumber">0 / 5</strong><span>🏆 المراحل</span></div>
+   <div class="stat"><strong id="stars">0</strong><span>🌟 النجوم</span></div>
+  </div>
+  <h2>خريطة المغامرة</h2>
+  <p>اجتز كل مرحلة لفتح المرحلة التالية.</p>
+  <div class="map" id="map"></div>
+ </div>
+ <section class="panel hidden" id="challenge">
+  <div id="stageTitle"></div>
+  <div class="progress"><div id="bar"></div></div>
+  <div id="questionArea"></div>
+  <div id="feedback" class="hidden feedback"></div>
+  <div class="center">
+   <button id="nextBtn" class="btn hidden" onclick="nextQuestion()">السؤال التالي ←</button>
+   <button id="retryBtn" class="btn gold hidden" onclick="retryStage()">إعادة المرحلة ↻</button>
+   <button class="btn light" onclick="backToMap()">العودة إلى الخريطة</button>
+  </div>
+ </section>
+</section>
+
+<section id="finish" class="panel hidden">
+ <div class="certificate">
+  <div style="font-size:55px">🏆</div>
+  <h2>شهادة خبير قواعد المعطيات</h2>
+  <p>تشهد منصة المعلوماتية للجميع بأن الطالب/ة</p>
+  <h2 id="certificateName"></h2>
+  <p>قد أتم مغامرة قواعد المعطيات بنجاح واجتاز مراحلها الخمس.</p>
+  <h2 id="certificatePoints"></h2>
+  <p>أحسنت! أنت الآن خبير قواعد المعطيات ⭐</p>
+  <p>إعداد المدرّسة سوليناز زفنكي</p>
+ </div>
+ <div class="center" style="margin-top:18px">
+  <button class="btn" onclick="window.print()">🖨️ طباعة الشهادة</button>
+  <button class="btn light" onclick="resetGame()">بدء مغامرة جديدة</button>
+ </div>
+</section>
+</main>
+
+<footer>إعداد المدرّسة سوليناز زفنكي · منصة المعلوماتية للجميع</footer>
+
+<script>
+const stages=[
+{
+ title:"المرحلة الأولى: اكتشف عالم قواعد المعطيات",
+ emoji:"🔍",
+ questions:[
+  {
+   q:"ما المقصود بقاعدة المعطيات؟",
+   a:["مجموعة من الصور فقط","مجموعة معطيات مترابطة مخزنة بطريقة منظمة","برنامج للرسم","مجموعة من الألعاب"],
+   c:1,
+   why:"قاعدة المعطيات مجموعة من المعطيات المترابطة والمنظمة، تسهّل الوصول إلى المعلومات واسترجاعها."
+  },
+  {
+   q:"أي برنامج نستخدمه في هذه الوحدة لإنشاء قواعد المعطيات؟",
+   a:["Microsoft Word","Microsoft Paint","Microsoft Access","PowerPoint"],
+   c:2,
+   why:"Microsoft Access برنامج يستخدم لإنشاء قواعد المعطيات وإدارتها."
+  },
+  {
+   q:"ما الفائدة الأساسية من تنظيم البيانات في قاعدة معطيات؟",
+   a:["زيادة حجم الملفات","تسهيل البحث والاسترجاع","منع إدخال البيانات","تحويل البيانات إلى صور"],
+   c:1,
+   why:"تنظيم البيانات يجعل البحث عنها واسترجاعها والاستفادة منها أسهل وأسرع."
+  }
+ ]
+},
+{
+ title:"المرحلة الثانية: ابنِ الجداول",
+ emoji:"🏗️",
+ questions:[
+  {
+   q:"ممّ يتألف الجدول في قاعدة المعطيات؟",
+   a:["من صفحات فقط","من حقول وسجلات","من صور وأصوات","من برامج مستقلة"],
+   c:1,
+   why:"يتألف الجدول من حقول تمثل الأعمدة وسجلات تمثل الصفوف."
+  },
+  {
+   q:"في جدول الطلاب، ماذا يمثل حقل اسم الطالب؟",
+   a:["نوعاً من البيانات","سجلاً كاملاً","جدولاً آخر","علاقة بين جدولين"],
+   c:0,
+   why:"الحقل يمثل نوعاً محدداً من البيانات، مثل الاسم أو العمر أو رقم الطالب."
+  },
+  {
+   q:"أين نجد بيانات طالب واحد كاملة في الجدول؟",
+   a:["في سجل واحد","في اسم الجدول فقط","في عنوان قاعدة البيانات","في اسم البرنامج"],
+   c:0,
+   why:"السجل هو صف يضم مجموعة القيم التي تصف طالباً واحداً."
+  }
+ ]
+},
+{
+ title:"المرحلة الثالثة: سر المفتاح الأساسي",
+ emoji:"🔑",
+ questions:[
+  {
+   q:"ما وظيفة المفتاح الأساسي؟",
+   a:["تغيير لون الجدول","تمييز كل سجل عن غيره","حذف جميع السجلات","إنشاء تقرير"],
+   c:1,
+   why:"المفتاح الأساسي يميز كل سجل في الجدول تمييزاً فريداً."
+  },
+  {
+   q:"أي حقل هو الأنسب غالباً ليكون مفتاحاً أساسياً في جدول الطلاب؟",
+   a:["اسم الطالب","لون الطالب المفضل","رقم الطالب الفريد","اسم المدينة"],
+   c:2,
+   why:"رقم الطالب الفريد لا يتكرر، لذلك يصلح لتمييز كل سجل."
+  },
+  {
+   q:"هل يجوز تكرار قيمة المفتاح الأساسي في سجلين من الجدول نفسه؟",
+   a:["نعم دائماً","لا","نعم إذا كان الجدول كبيراً","لا نعرف"],
+   c:1,
+   why:"يجب ألا تتكرر قيمة المفتاح الأساسي حتى يميز كل سجل عن الآخر."
+  }
+ ]
+},
+{
+ title:"المرحلة الرابعة: اربط الجداول",
+ emoji:"🔗",
+ questions:[
+  {
+   q:"لماذا ننشئ علاقة بين جدول الطلاب وجدول الصفوف؟",
+   a:["لربط البيانات المتعلقة ببعضها","لتغيير نوع الخط","لحذف أحد الجدولين","لإخفاء البيانات"],
+   c:0,
+   why:"العلاقة تسمح بربط البيانات ذات الصلة والاستفادة منها معاً."
+  },
+  {
+   q:"ما الفائدة من استخدام العلاقات بين الجداول؟",
+   a:["زيادة تكرار البيانات","منع البحث","تقليل تكرار البيانات وربط المعلومات","حذف المفاتيح"],
+   c:2,
+   why:"العلاقات تساعد على تنظيم البيانات وتقليل التكرار وإظهار المعلومات المترابطة."
+  },
+  {
+   q:"قاعدة المعطيات العلائقية تتكون أساساً من:",
+   a:["جداول مترابطة","صور منفصلة","ملفات صوتية","مجلدات فقط"],
+   c:0,
+   why:"قاعدة المعطيات العلائقية تتكون من جداول ترتبط فيما بينها بعلاقات."
+  }
+ ]
+},
+{
+ title:"المرحلة الخامسة: تحدي الاستعلامات",
+ emoji:"🧩",
+ questions:[
+  {
+   q:"ما الاستعلام في قاعدة المعطيات؟",
+   a:["وسيلة لاستخراج بيانات محددة وفق شروط","صورة داخل الجدول","اسم قاعدة المعطيات","نوع من الطابعات"],
+   c:0,
+   why:"الاستعلام يستخرج بيانات محددة من جدول أو أكثر وفق شروط معينة."
+  },
+  {
+   q:"تريد المدرسة عرض أسماء الطلاب في الصف العاشر فقط. ما الأداة الأنسب؟",
+   a:["الاستعلام","المفتاح الأساسي","اسم الجدول","لون النموذج"],
+   c:0,
+   why:"يمكن استخدام الاستعلام لتحديد السجلات التي تحقق شرط الصف العاشر."
+  },
+  {
+   q:"هل يمكن للاستعلام استخراج بيانات من أكثر من جدول مترابط؟",
+   a:["لا يمكن أبداً","نعم","فقط إذا حذفنا الجداول","فقط عند إغلاق Access"],
+   c:1,
+   why:"يمكن للاستعلام عرض بيانات مترابطة من عدة جداول عند وجود العلاقات المناسبة."
+  }
+ ]
+}
+];
+
+let player="";
+let currentStage=0;
+let questionIndex=0;
+let score=0;
+let stars=0;
+let completed=[];
+let correctCount=0;
+let answered=false;
+
+function saveGame(){
+ localStorage.setItem("databaseAdventure2026",JSON.stringify({
+  player,score,stars,completed
+ }));
+}
+
+function loadGame(){
+ try{
+  const data=JSON.parse(localStorage.getItem("databaseAdventure2026"));
+  if(data){
+   player=data.player||"";
+   score=data.score||0;
+   stars=data.stars||0;
+   completed=data.completed||[];
+  }
+ }catch(e){}
+}
+
+function startGame(){
+ const name=document.getElementById("playerName").value.trim();
+ if(!name){alert("اكتب اسمك أولاً لخوض المغامرة.");return}
+ player=name;
+ loadGame();
+ if(!player)player=name;
+ document.getElementById("welcome").classList.add("hidden");
+ document.getElementById("game").classList.remove("hidden");
+ renderMap();
+}
+
+function renderMap(){
+ document.getElementById("points").textContent=score;
+ document.getElementById("stars").textContent=stars;
+ document.getElementById("stageNumber").textContent=completed.length+" / 5";
+ const map=document.getElementById("map");
+ map.innerHTML="";
+ stages.forEach((s,i)=>{
+  const unlocked=i===0||completed.includes(i-1);
+  const done=completed.includes(i);
+  const card=document.createElement("div");
+  card.className="level "+(done?"done":unlocked?"":"locked");
+  card.innerHTML=`<div class="emoji">${done?"🏆":unlocked?s.emoji:"🔒"}</div>
+   <b>المرحلة ${i+1}</b><small>${s.title.split(":")[1]}</small>
+   <div>${done?"مكتملة ✓":unlocked?"ابدأ التحدي":"مغلقة"}</div>`;
+  if(unlocked)card.onclick=()=>beginStage(i);
+  map.appendChild(card);
+ });
+ if(completed.length===5){
+  document.getElementById("game").classList.add("hidden");
+  document.getElementById("finish").classList.remove("hidden");
+  document.getElementById("certificateName").textContent=player;
+  document.getElementById("certificatePoints").textContent="النقاط: "+score;
+ }
+}
+
+function beginStage(i){
+ currentStage=i;
+ questionIndex=0;
+ correctCount=0;
+ document.getElementById("challenge").classList.remove("hidden");
+ showQuestion();
+ document.getElementById("challenge").scrollIntoView({behavior:"smooth"});
+}
+
+function showQuestion(){
+ answered=false;
+ const stage=stages[currentStage];
+ const q=stage.questions[questionIndex];
+ document.getElementById("stageTitle").innerHTML=
+  `<h2>${stage.emoji} ${stage.title}</h2><p>السؤال ${questionIndex+1} من 3</p>`;
+ document.getElementById("bar").style.width=(questionIndex/3*100)+"%";
+ document.getElementById("feedback").className="hidden feedback";
+ document.getElementById("nextBtn").classList.add("hidden");
+ document.getElementById("retryBtn").classList.add("hidden");
+ let html=`<div class="question">${q.q}</div>`;
+ q.a.forEach((option,i)=>{
+  html+=`<button class="option" onclick="answerQuestion(${i})">${["أ","ب","ج","د"][i]}. ${option}</button>`;
+ });
+ document.getElementById("questionArea").innerHTML=html;
+}
+
+function answerQuestion(choice){
+ if(answered)return;
+ answered=true;
+ const q=stages[currentStage].questions[questionIndex];
+ const buttons=document.querySelectorAll(".option");
+ buttons.forEach((b,i)=>{
+  b.disabled=true;
+  if(i===q.c)b.classList.add("correct");
+  if(i===choice&&choice!==q.c)b.classList.add("wrong");
+ });
+ const good=choice===q.c;
+ const box=document.getElementById("feedback");
+ box.classList.remove("hidden");
+ box.classList.add(good?"good":"bad");
+ if(good){
+  correctCount++;
+  score+=10;
+  box.innerHTML="🎉 إجابة صحيحة! +10 نقاط<br>"+q.why;
+ }else{
+  box.innerHTML="💡 ليست الإجابة الصحيحة هذه المرة.<br>الإجابة الصحيحة: <b>"+q.a[q.c]+"</b><br>"+q.why;
+ }
+ document.getElementById("points").textContent=score;
+ if(questionIndex===2){
+  if(correctCount>=2){
+   if(!completed.includes(currentStage)){
+    completed.push(currentStage);
+    stars++;
+   }
+   box.innerHTML+="<br><br>🌟 أحسنت! اجتزت المرحلة بنجاح.";
+   document.getElementById("nextBtn").textContent=
+    currentStage===4?"عرض شهادة الإنجاز 🏆":"العودة إلى خريطة المراحل";
+   document.getElementById("nextBtn").classList.remove("hidden");
+   document.getElementById("nextBtn").onclick=()=>{
+    saveGame();
+    document.getElementById("challenge").classList.add("hidden");
+    renderMap();
+   };
+  }else{
+   box.innerHTML+="<br><br>لم تجتز المرحلة بعد. تحتاج إلى إجابتين صحيحتين على الأقل.";
+   document.getElementById("retryBtn").classList.remove("hidden");
+  }
+ }else{
+  document.getElementById("nextBtn").textContent="السؤال التالي ←";
+  document.getElementById("nextBtn").onclick=nextQuestion;
+  document.getElementById("nextBtn").classList.remove("hidden");
+ }
+}
+
+function nextQuestion(){
+ questionIndex++;
+ showQuestion();
+}
+
+function retryStage(){
+ questionIndex=0;
+ correctCount=0;
+ showQuestion();
+}
+
+function backToMap(){
+ document.getElementById("challenge").classList.add("hidden");
+ renderMap();
+}
+
+function resetGame(){
+ if(!confirm("هل تريد بدء مغامرة جديدة ومسح التقدم السابق؟"))return;
+ localStorage.removeItem("databaseAdventure2026");
+ location.reload();
+}
+
+loadGame();
+</script>
+</body>
+</html>
