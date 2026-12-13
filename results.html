@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -18,7 +19,6 @@
   --green: #16835d;
   --red: #bd4141;
 }
-
 * { box-sizing: border-box; }
 
 body {
@@ -35,16 +35,8 @@ header {
   padding: 27px 12px;
   border-bottom: 5px solid var(--gold);
 }
-
-header h1 {
-  margin: 0 0 5px;
-  font-size: 25px;
-}
-
-header p {
-  margin: 0;
-  font-size: 14px;
-}
+header h1 { margin: 0 0 5px; font-size: 25px; }
+header p { margin: 0; font-size: 14px; }
 
 .container {
   width: 96%;
@@ -135,9 +127,7 @@ th small {
   color: #e4edf8;
 }
 
-tbody tr:nth-child(even) {
-  background: #f4f8fc;
-}
+tbody tr:nth-child(even) { background: #f4f8fc; }
 
 td input {
   width: 100%;
@@ -156,9 +146,7 @@ td input.student-name {
   text-align: right;
 }
 
-td input:focus {
-  outline: 2px solid #a8cdec;
-}
+td input:focus { outline: 2px solid #a8cdec; }
 
 .work-total {
   color: var(--blue);
@@ -204,30 +192,10 @@ button {
 
 button:hover { filter: brightness(.94); }
 
-.primary {
-  background: var(--blue2);
-  color: white;
-}
-
-.green {
-  background: var(--green);
-  color: white;
-}
-
-.gold {
-  background: #bd9740;
-  color: white;
-}
-
-.gray {
-  background: #e6edf5;
-  color: var(--blue);
-}
-
-.danger {
-  background: #fff0f0;
-  color: var(--red);
-}
+.primary { background: var(--blue2); color: white; }
+.green { background: var(--green); color: white; }
+.gold { background: #bd9740; color: white; }
+.gray { background: #e6edf5; color: var(--blue); }
 
 .summary {
   display: grid;
@@ -271,9 +239,7 @@ footer {
   font-size: 13px;
 }
 
-.signature {
-  display: none;
-}
+.signature { display: none; }
 
 @media(max-width:700px) {
   .info-grid { grid-template-columns: repeat(2, 1fr); }
@@ -379,9 +345,7 @@ footer {
     font-size: 10px;
   }
 
-  td input.student-name {
-    min-width: 0;
-  }
+  td input.student-name { min-width: 0; }
 
   .work-total, .final-total {
     print-color-adjust: exact;
@@ -409,9 +373,7 @@ footer {
     page-break-inside: avoid;
   }
 
-  tr {
-    page-break-inside: avoid;
-  }
+  tr { page-break-inside: avoid; }
 }
 </style>
 </head>
@@ -481,12 +443,12 @@ footer {
           <tr>
             <th>التسلسل</th>
             <th>اسم الطالب الثلاثي</th>
-            <th>شفهي<small>25 درجة</small></th>
-            <th>وظائف<small>25 درجة</small></th>
-            <th>مذاكرة<small>50 درجة</small></th>
-            <th>درجة الأعمال<small>100 درجة</small></th>
-            <th>امتحان الفصل<small>100 درجة</small></th>
-            <th>محصلة الفصل<small>100 درجة</small></th>
+            <th>شفهي<small>50 درجة</small></th>
+            <th>وظائف<small>50 درجة</small></th>
+            <th>مذاكرة<small>100 درجة</small></th>
+            <th>درجة الأعمال<small>200 درجة</small></th>
+            <th>امتحان الفصل<small>200 درجة</small></th>
+            <th>محصلة الفصل<small>200 درجة</small></th>
             <th class="delete-column">حذف</th>
           </tr>
         </thead>
@@ -496,15 +458,17 @@ footer {
 
     <div class="buttons">
       <button class="primary" onclick="addStudent()">＋ إضافة طالب</button>
-      <button class="green" onclick="saveData()">💾 حفظ البيانات</button>
-     <button class="gold" onclick="previewResults()">👁️ معاينة </button>
+      <button class="green" onclick="exportData()">💾 حفظ نسخة على الهاتف</button>
+      <button class="gold" onclick="previewResults()">👁️ معاينة</button>
       <button class="gold" onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
       <button class="gray" onclick="location.href='index.html'">🏠 العودة للمنصة</button>
     </div>
 
     <div class="hint">
-      أدخلي درجات الطلاب ضمن الحدود المحددة. تُحسب درجة الأعمال والمحصلة تلقائياً.
-      البيانات المحفوظة تبقى على هذا المتصفح والجهاز.
+      الشفهي من 50، الوظائف من 50، المذاكرة من 100.
+      درجة الأعمال من 200، وامتحان الفصل من 200، والمحصلة من 200.
+      تُحسب الدرجات تلقائياً. الحفظ التلقائي يبقى على هذا المتصفح والجهاز،
+      ويمكنك تنزيل نسخة احتياطية من زر الحفظ.
     </div>
 
     <div class="summary">
@@ -518,7 +482,7 @@ footer {
       </div>
       <div class="summary-card">
         <strong id="average">—</strong>
-        <span>متوسط المحصلات</span>
+        <span>متوسط المحصلات من 200</span>
       </div>
     </div>
   </section>
@@ -581,19 +545,19 @@ function renderStudents() {
       </td>
 
       <td>
-        <input type="number" min="0" max="25" step="0.5"
+        <input type="number" min="0" max="50" step="0.5"
           value="${s.oral}"
           oninput="updateStudent(${s.id}, 'oral', this.value)">
       </td>
 
       <td>
-        <input type="number" min="0" max="25" step="0.5"
+        <input type="number" min="0" max="50" step="0.5"
           value="${s.jobs}"
           oninput="updateStudent(${s.id}, 'jobs', this.value)">
       </td>
 
       <td>
-        <input type="number" min="0" max="50" step="0.5"
+        <input type="number" min="0" max="100" step="0.5"
           value="${s.study}"
           oninput="updateStudent(${s.id}, 'study', this.value)">
       </td>
@@ -601,7 +565,7 @@ function renderStudents() {
       <td class="work-total" id="work-${s.id}">—</td>
 
       <td>
-        <input type="number" min="0" max="100" step="0.5"
+        <input type="number" min="0" max="200" step="0.5"
           value="${s.exam}"
           oninput="updateStudent(${s.id}, 'exam', this.value)">
       </td>
@@ -640,10 +604,10 @@ function updateStudent(id, field, value) {
     let number = Number(value);
 
     const limits = {
-      oral: 25,
-      jobs: 25,
-      study: 50,
-      exam: 100
+      oral: 50,
+      jobs: 50,
+      study: 100,
+      exam: 200
     };
 
     number = Math.max(0, Math.min(limits[field], number));
@@ -739,11 +703,71 @@ function saveData(showMessage = true) {
 
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-    if (showMessage) alert("تم حفظ بيانات السجل بنجاح 💙");
+    if (showMessage) {
+      alert("تم حفظ البيانات داخل المتصفح بنجاح 💙");
+    }
   } catch (error) {
-    if (showMessage) alert("تعذر حفظ البيانات في هذا المتصفح.");
+    if (showMessage) {
+      alert("تعذر حفظ البيانات في هذا المتصفح.");
+    }
   }
 }
+
+async function exportData() {
+  const data = {
+    version: 2,
+    scale: "200",
+    savedAt: new Date().toISOString(),
+    meta: {},
+    students: students.map(({id, ...rest}) => rest)
+  };
+
+  metaIds.forEach(id => {
+    data.meta[id] = document.getElementById(id).value;
+  });
+
+  const content = JSON.stringify(data, null, 2);
+  const blob = new Blob([content], {
+    type: "application/json;charset=utf-8"
+  });
+
+  const filename = "سجل محصلات الطلاب.json";
+
+  try {
+    if ("showSaveFilePicker" in window) {
+      const handle = await window.showSaveFilePicker({
+        suggestedName: filename,
+        types: [{
+          description: "ملف سجل المحصلات",
+          accept: { "application/json": [".json"] }
+        }]
+      });
+
+      const writable = await handle.createWritable();
+      await writable.write(blob);
+      await writable.close();
+
+      alert("تم حفظ نسخة السجل في المكان الذي اخترته بنجاح 💙");
+      return;
+    }
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+
+    alert("تم تجهيز نسخة السجل للتنزيل. يمكنك العثور عليها في مجلد التنزيلات في هاتفك.");
+  } catch (error) {
+    if (error.name === "AbortError") return;
+    alert("تعذر إنشاء النسخة الاحتياطية. حاولي مرة أخرى.");
+  }
+}
+
 function previewResults() {
   const w = window.open("", "_blank");
 
@@ -761,6 +785,7 @@ function previewResults() {
 
   const rows = students.filter(s => s.name.trim()).map((s, i) => {
     const complete = [s.oral, s.jobs, s.study, s.exam].every(v => v !== "");
+
     const work = complete
       ? Number(s.oral) + Number(s.jobs) + Number(s.study)
       : "—";
@@ -866,12 +891,12 @@ function previewResults() {
           <tr>
             <th>التسلسل</th>
             <th>اسم الطالب</th>
-            <th>شفهي<br>25</th>
-            <th>وظائف<br>25</th>
-            <th>مذاكرة<br>50</th>
-            <th>درجة الأعمال<br>100</th>
-            <th>امتحان الفصل<br>100</th>
-            <th>المحصلة<br>100</th>
+            <th>شفهي<br>50</th>
+            <th>وظائف<br>50</th>
+            <th>مذاكرة<br>100</th>
+            <th>درجة الأعمال<br>200</th>
+            <th>امتحان الفصل<br>200</th>
+            <th>المحصلة<br>200</th>
           </tr>
         </thead>
         <tbody>
@@ -894,6 +919,7 @@ function previewResults() {
   `);
   w.document.close();
 }
+
 function loadData() {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
