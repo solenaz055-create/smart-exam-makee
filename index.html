@@ -1056,11 +1056,15 @@ h2 { color: #194b83; margin-top: 0; }
 /* الترويسة المبسطة */
 .main-nav {
   display: flex;
-  flex-direction: row-reverse;
+  direction: rtl;
+  flex-direction: row;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
+  width: 100%;
+  padding: 16px 22px;
+  background: linear-gradient(135deg, #123b70, #2476dc);
+  border-radius: 0 0 20px 20px;
+  box-sizing: border-box;
 }
 
 .nav-brand {
@@ -1070,22 +1074,19 @@ h2 { color: #194b83; margin-top: 0; }
   color: white;
   font-size: 19px;
   font-weight: bold;
+  white-space: nowrap;
 }
 
 .nav-brand-icon {
   font-size: 27px;
+  flex-shrink: 0;
 }
 
-@media (max-width: 520px) {
-  .nav-brand {
-    font-size: 16px;
-  }
-}
-  #homeReturn {
+#homeReturn {
   display: none;
   background: #16b98a;
   color: white;
-  border: 1px solid rgba(255,255,255,0.3);
+  border: none;
   border-radius: 12px;
   padding: 9px 15px;
   font-family: inherit;
@@ -1093,19 +1094,28 @@ h2 { color: #194b83; margin-top: 0; }
   font-weight: bold;
   cursor: pointer;
   white-space: nowrap;
-  box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+  flex-shrink: 0;
 }
 
-#homeReturn:hover {
-  background: #109b73;
-}
+@media (max-width: 520px) {
+  .main-nav {
+    padding: 12px;
+    gap: 8px;
+  }
 
-.main-nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
+  .nav-brand {
+    font-size: 14px;
+    gap: 6px;
+  }
+
+  .nav-brand-icon {
+    font-size: 23px;
+  }
+
+  #homeReturn {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
 }
 </style>
 </head>
@@ -1136,6 +1146,7 @@ h2 { color: #194b83; margin-top: 0; }
 <!-- ===== الرئيسية الجديدة ===== -->
 
 <nav class="main-nav">
+
   <div class="nav-brand">
     <span class="nav-brand-icon">💻</span>
     <span>معاً نصنع الفرق</span>
@@ -1144,6 +1155,7 @@ h2 { color: #194b83; margin-top: 0; }
   <button id="homeReturn" onclick="showPage('home')">
     🏠 الرئيسية
   </button>
+
 </nav>
 <div id="home" class="page">
 
