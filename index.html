@@ -1053,7 +1053,35 @@ h2 { color: #194b83; margin-top: 0; }
     padding: 13px 18px;
   }
 }
+/* الترويسة المبسطة */
+.main-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 20px;
+  background: linear-gradient(135deg, #123b70, #2476dc);
+  border-radius: 0 0 20px 20px;
+  box-shadow: 0 5px 18px rgba(18, 59, 112, 0.16);
+}
 
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: white;
+  font-size: 19px;
+  font-weight: bold;
+}
+
+.nav-brand-icon {
+  font-size: 27px;
+}
+
+@media (max-width: 520px) {
+  .nav-brand {
+    font-size: 16px;
+  }
+}
 </style>
 </head>
 
@@ -1075,15 +1103,11 @@ h2 { color: #194b83; margin-top: 0; }
 
 <!-- ===== القائمة الرئيسية ===== -->
 
-<nav>
-  <button class="active" data-page="home" onclick="showPage('home',this)">🏠 الرئيسية</button>
-  <button data-page="book" onclick="showPage('book',this)">📖 الكتاب المدرسي</button>
-  <button data-page="units" onclick="showPage('units',this)">📚 الوحدات والدروس</button>
-  <button onclick="window.location.href='plan.html'">📋 الخطة الدرسية</button>
-  <button onclick="window.location.href='results.html'">📊 محصلات الطلاب</button>
-  <button data-page="tests" onclick="showPage('tests',this)">📝 الاختبارات</button>
-  <button onclick="window.location.href='question-bank.html'">📚 بنك الأسئلة الشامل</button>
-  <button data-page="about" onclick="showPage('about',this)">ℹ️ عن المنصة</button>
+<nav class="main-nav">
+  <div class="nav-brand">
+    <span class="nav-brand-icon">💻</span>
+    <span>منصة المعلوماتية للجميع</span>
+  </div>
 </nav>
 
 <main>
