@@ -637,6 +637,290 @@ footer p {
   }
 }
 
+/* =================================
+   ABOUT PAGE - PREMIUM DESIGN
+================================= */
+
+#about {
+  direction: rtl;
+  color: #23364d;
+  padding-bottom: 25px;
+}
+
+/* الواجهة الرئيسية */
+
+#about .about-hero {
+  background: linear-gradient(135deg, #102b50, #1765a5);
+  color: white;
+  border-radius: 22px;
+  padding: 35px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  overflow: hidden;
+  margin-bottom: 25px;
+  min-height: 235px;
+}
+
+#about .about-hero-content {
+  max-width: 650px;
+  flex: 1;
+}
+
+#about .about-label {
+  display: inline-block;
+  background: rgba(255,255,255,.13);
+  color: #bce6ff;
+  padding: 7px 16px;
+  border-radius: 30px;
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+#about .about-hero h1 {
+  font-size: 34px;
+  margin: 8px 0 12px;
+  color: white;
+}
+
+#about .about-hero h3 {
+  color: #c9e8ff;
+  font-size: 19px;
+}
+
+#about .about-hero p {
+  line-height: 2;
+  color: #e2efff;
+}
+
+/* الأيقونة ثلاثية الأبعاد */
+
+#about .about-symbol {
+  width: 235px;
+  max-width: 38%;
+  flex-shrink: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+#about .about-symbol img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 18px;
+}
+
+/* الأقسام */
+
+#about .about-intro,
+#about .about-values,
+#about .about-vision {
+  background: white;
+  border: 1px solid #e3ebf4;
+  border-radius: 18px;
+  padding: 25px;
+  margin-bottom: 20px;
+}
+
+/* عناوين الأقسام */
+
+#about .about-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 18px;
+}
+
+#about .about-heading span {
+  background: #e7f2fc;
+  color: #1765a5;
+  padding: 9px 13px;
+  border-radius: 10px;
+  font-weight: bold;
+}
+
+#about .about-heading h2 {
+  color: #153c65;
+  font-size: 23px;
+  margin: 0;
+}
+
+/* النصوص */
+
+#about .about-intro > p,
+#about .about-vision p {
+  line-height: 2.1;
+  color: #52657a;
+  font-size: 15px;
+}
+
+/* بطاقات الخدمات */
+
+#about .about-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+#about .about-card {
+  background: #f5f9fd;
+  border: 1px solid #e2edf7;
+  border-radius: 15px;
+  padding: 20px 15px;
+  text-align: center;
+}
+
+#about .about-icon {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 13px;
+  border-radius: 14px;
+  background: #e0efff;
+  color: #1765a5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 25px;
+}
+
+#about .about-card h3 {
+  color: #174b7a;
+  font-size: 16px;
+}
+
+#about .about-card p {
+  color: #687b8f;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+/* الرؤية والرسالة */
+
+#about .about-vision h3 {
+  color: #1765a5;
+  font-size: 20px;
+  margin: 15px 0;
+}
+
+/* إعداد المنصة */
+
+#about .about-teacher {
+  background: linear-gradient(135deg, #edf5fc, #ffffff);
+  border: 1px solid #dceaf7;
+  border-radius: 20px;
+  padding: 30px 20px;
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+#about .about-teacher .about-label {
+  background: #dceeff;
+  color: #1765a5;
+}
+
+#about .about-teacher h2 {
+  color: #153c65;
+  font-size: 22px;
+}
+
+#about .teacher-name {
+  color: #1765a5;
+  font-size: 25px;
+  font-weight: bold;
+  margin: 15px 0;
+}
+
+#about .about-teacher p,
+#about .teacher-school {
+  color: #60758b;
+  line-height: 2;
+}
+
+#about .teacher-school {
+  font-weight: bold;
+}
+
+/* الخاتمة */
+
+#about .about-footer {
+  background: linear-gradient(135deg, #102b50, #1765a5);
+  color: white;
+  text-align: center;
+  padding: 30px 15px;
+  border-radius: 18px;
+}
+
+#about .about-footer h2 {
+  color: white;
+  font-size: 21px;
+}
+
+#about .about-footer p {
+  color: #c9e8ff;
+  margin-bottom: 0;
+}
+
+/* الهواتف والأجهزة الصغيرة */
+
+@media (max-width: 700px) {
+
+  #about .about-hero {
+    padding: 25px 18px;
+    min-height: 190px;
+    gap: 10px;
+  }
+
+  #about .about-hero h1 {
+    font-size: 25px;
+  }
+
+  #about .about-hero h3 {
+    font-size: 15px;
+  }
+
+  #about .about-hero p {
+    font-size: 12px;
+  }
+
+  #about .about-symbol {
+    display: block;
+    width: 125px;
+    max-width: 35%;
+  }
+
+  #about .about-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  #about .about-heading h2 {
+    font-size: 20px;
+  }
+
+  #about .teacher-name {
+    font-size: 21px;
+  }
+
+}
+
+@media (max-width: 380px) {
+
+  #about .about-symbol {
+    width: 100px;
+  }
+
+  #about .about-cards {
+    grid-template-columns: 1fr;
+  }
+
+  #about .about-hero h1 {
+    font-size: 22px;
+  }
+
+}
+
 </style>
 </head>
 
@@ -885,7 +1169,9 @@ footer p {
 
 <div id="about" class="page hidden">
 
+  <!-- الواجهة الرئيسية -->
   <section class="about-hero">
+
     <div class="about-hero-content">
       <span class="about-label">منصة تعليمية رقمية</span>
 
@@ -899,10 +1185,16 @@ footer p {
       </p>
     </div>
 
-    <div class="about-symbol">⌘</div>
+    <div class="about-symbol">
+      <img src="about-icon.png"
+           alt="قبعة التخرج والحاسوب - منصة المعلوماتية للجميع">
+    </div>
+
   </section>
 
+  <!-- من نحن -->
   <section class="about-intro">
+
     <div class="about-heading">
       <span>01</span>
       <h2>من نحن؟</h2>
@@ -914,8 +1206,10 @@ footer p {
       تهدف إلى تقديم المحتوى التعليمي بأسلوب منظم
       يجمع بين الشرح والتطبيق والتقييم.
     </p>
+
   </section>
 
+  <!-- خدمات المنصة -->
   <section class="about-values">
 
     <div class="about-heading">
@@ -952,7 +1246,9 @@ footer p {
     </div>
   </section>
 
+  <!-- الرؤية والرسالة -->
   <section class="about-vision">
+
     <div class="about-heading">
       <span>03</span>
       <h2>رؤيتنا ورسالتنا</h2>
@@ -970,11 +1266,11 @@ footer p {
       نسعى إلى جعل التعلم تجربة ممتعة وفاعلة،
       تشجع الطالب على الاستكشاف والتجربة والتطبيق.
     </p>
+
   </section>
 
+  <!-- إعداد المنصة -->
   <section class="about-teacher">
-
-    <div class="about-teacher-line"></div>
 
     <span class="about-label">بصمة تعليمية</span>
 
@@ -992,9 +1288,17 @@ footer p {
 
   </section>
 
+  <!-- خاتمة -->
+  <section class="about-footer">
 
+    <h2>المعرفة تبدأ بخطوة… والإبداع لا حدود له</h2>
+
+    <p>المعلوماتية للجميع | نتعلم لنبدع</p>
+
+  </section>
 
 </div>
+
 
 
 </main>
