@@ -851,6 +851,209 @@ h2 { color: #194b83; margin-top: 0; }
   #about .about-cards { grid-template-columns: 1fr; }
   #about .about-symbol { width: 85px; }
 }
+
+/* ===== الهوية البصرية المطورة للصفحة الرئيسية ===== */
+
+.home-hero {
+  min-height: 390px;
+  padding: 48px 45px;
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 85% 15%, #ffffff18, transparent 30%),
+    linear-gradient(125deg,#0b2344,#155b96 65%,#2584b8);
+  box-shadow: 0 18px 40px #102b5030;
+}
+
+.hero-content h2 {
+  font-size: 39px;
+  line-height: 1.65;
+  letter-spacing: -.5px;
+}
+
+.hero-label {
+  background: #ffffff16;
+  border-color: #ffffff35;
+  padding: 8px 18px;
+}
+
+.hero-button {
+  padding: 14px 30px;
+  border-radius: 14px;
+  box-shadow: 0 7px 20px #061b3540;
+}
+
+.hero-art {
+  min-height: 260px;
+}
+
+.art-screen {
+  width: 265px;
+  height: 190px;
+  border: 9px solid #d5e5f5;
+  border-radius: 19px;
+  box-shadow: 0 20px 35px #061b3550;
+}
+
+.art-cap {
+  font-size: 64px;
+  top: -5px;
+  right: -5px;
+}
+
+.art-book {
+  font-size: 53px;
+}
+
+.art-globe {
+  font-size: 45px;
+}
+
+.section-heading {
+  margin: 40px 0 25px;
+}
+
+.section-heading h2 {
+  font-size: 28px;
+}
+
+.section-heading p {
+  font-size: 14px;
+}
+
+.home-cards {
+  gap: 20px;
+}
+
+.home-card {
+  position: relative;
+  overflow: hidden;
+  padding: 28px 17px;
+  border-radius: 21px;
+  box-shadow: 0 7px 22px #173b7010;
+}
+
+.home-card::before {
+  content: "";
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: #eaf3fc55;
+  top: -55px;
+  left: -45px;
+}
+
+.home-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px #173b7020;
+}
+
+.home-card-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 21px;
+  font-size: 34px;
+  box-shadow: 0 5px 12px #173b7010;
+}
+
+.home-card h3 {
+  font-size: 17px;
+  margin-top: 12px;
+}
+
+.home-card p {
+  font-size: 13px;
+  line-height: 2;
+}
+
+.quick-access {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.quick-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 10px;
+  border: 1px solid #e0eaf4;
+  border-radius: 15px;
+  background: white;
+  color: #194f80;
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: 0 4px 14px #173b7009;
+  transition: .25s;
+  cursor: pointer;
+}
+
+.quick-item:hover {
+  background: #eaf5ff;
+  transform: translateY(-4px);
+  border-color: #b7d6ef;
+}
+
+.quick-icon {
+  font-size: 24px;
+}
+
+.stats-strip {
+  padding: 27px 18px;
+  border-radius: 22px;
+  background: linear-gradient(120deg,#e8f3ff,#f5fbff);
+  box-shadow: inset 0 0 0 1px #dceaf7;
+}
+
+.stat-number {
+  font-size: 32px;
+}
+
+.stat-label {
+  font-size: 13px;
+}
+
+@media(max-width:600px) {
+  .home-hero {
+    padding: 30px 17px;
+    min-height: auto;
+  }
+
+  .hero-content h2 {
+    font-size: 27px;
+  }
+
+  .hero-art {
+    min-height: 195px;
+  }
+
+  .art-screen {
+    width: 210px;
+    height: 150px;
+  }
+
+  .home-card {
+    padding: 19px 10px;
+  }
+
+  .home-card-icon {
+    width: 58px;
+    height: 58px;
+  }
+
+  .quick-access {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .quick-item {
+    justify-content: flex-start;
+    padding: 13px 18px;
+  }
+}
+
 </style>
 </head>
 
@@ -889,23 +1092,28 @@ h2 { color: #194b83; margin-top: 0; }
 
 <div id="home" class="page">
 
+<div id="home" class="page">
+
   <section class="home-hero">
+
     <div class="hero-content">
-      <span class="hero-label">💡 منصة تعليمية رقمية متكاملة</span>
+      <span class="hero-label">✨ بوابتك إلى عالم المعرفة الرقمية</span>
 
       <h2>
-        رحلتك في عالم<br>
-        <span>المعلوماتية</span> تبدأ من هنا
+        تعلّم، اكتشف،<br>
+        واصنع مستقبلك في
+        <span>عالم المعلوماتية</span>
       </h2>
 
       <p>
-        اكتشف المعرفة، تعلّم البرمجة، وطوّر مهاراتك الرقمية.
-        مساحة تعليمية تجمع بين الدروس والتطبيق والاختبارات
-        لتجعل رحلة التعلم أكثر متعة وإبداعاً.
+        مرحباً بك في منصة المعلوماتية للجميع،
+        رحلتك التعليمية نحو المعرفة والبرمجة
+        والمهارات الرقمية تبدأ من هنا.
       </p>
 
-      <button class="hero-button" onclick="showPage('units')">
-        ابدأ رحلتك الآن ←
+      <button class="hero-button"
+        onclick="showPage('units')">
+        🚀 اكتشف الدروس الآن
       </button>
     </div>
 
@@ -921,11 +1129,12 @@ h2 { color: #194b83; margin-top: 0; }
       <div class="art-book">📚</div>
       <div class="art-globe">🌐</div>
     </div>
+
   </section>
 
   <div class="section-heading">
     <h2>اكتشف عالم منصتنا</h2>
-    <p>كل ما تحتاجه للتعلم والمراجعة في مكان واحد</p>
+    <p>رحلتك التعليمية تجمع المعرفة والتطبيق والإبداع</p>
   </div>
 
   <div class="home-cards">
@@ -933,30 +1142,58 @@ h2 { color: #194b83; margin-top: 0; }
     <div class="home-card" onclick="showPage('units')">
       <div class="home-card-icon">📚</div>
       <h3>الوحدات والدروس</h3>
-      <p>تصفّح وحدات المنهاج ودروسها وتعلّم خطوة بخطوة.</p>
+      <p>اكتشف وحدات المنهاج ودروسها التعليمية.</p>
     </div>
 
     <div class="home-card" onclick="showPage('tests')">
       <div class="home-card-icon">🏆</div>
-      <h3>اختبر معلوماتك</h3>
-      <p>خض التحديات التفاعلية واكتشف مستوى تقدمك.</p>
+      <h3>الاختبارات والتحديات</h3>
+      <p>اختبر معلوماتك وتقدم عبر مستويات التحدي.</p>
     </div>
 
     <div class="home-card" onclick="showPage('book')">
       <div class="home-card-icon">📖</div>
       <h3>المكتبة التعليمية</h3>
-      <p>افتح الكتاب المدرسي واطّلع على المصادر التعليمية.</p>
+      <p>الكتاب المدرسي والمصادر التعليمية.</p>
     </div>
 
     <div class="home-card" onclick="showPage('about')">
       <div class="home-card-icon">💻</div>
       <h3>عن المنصة</h3>
-      <p>تعرّف على المنصة ورسالتها وأهدافها التعليمية.</p>
+      <p>تعرّف على رسالتنا وأهدافنا التعليمية.</p>
+    </div>
+
+  </div>
+
+  <div class="section-heading">
+    <h2>الوصول السريع</h2>
+    <p>خدمات تعليمية إضافية بين يديك</p>
+  </div>
+
+  <div class="quick-access">
+
+    <div class="quick-item"
+      onclick="window.location.href='plan.html'">
+      <span class="quick-icon">📋</span>
+      الخطة الدرسية
+    </div>
+
+    <div class="quick-item"
+      onclick="window.location.href='results.html'">
+      <span class="quick-icon">📊</span>
+      محصلات الطلاب
+    </div>
+
+    <div class="quick-item"
+      onclick="window.location.href='question-bank.html'">
+      <span class="quick-icon">🧠</span>
+      بنك الأسئلة الشامل
     </div>
 
   </div>
 
   <div class="stats-strip">
+
     <div class="stat-item">
       <span class="stat-number">5</span>
       <span class="stat-label">وحدات دراسية</span>
@@ -974,11 +1211,13 @@ h2 { color: #194b83; margin-top: 0; }
 
     <div class="stat-item">
       <span class="stat-number">∞</span>
-      <span class="stat-label">فرص للتعلّم والإبداع</span>
+      <span class="stat-label">فرص للتعلم والإبداع</span>
     </div>
+
   </div>
 
 </div>
+
 
 <!-- ===== الوحدات والدروس ===== -->
 
