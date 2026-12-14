@@ -1084,21 +1084,25 @@ h2 { color: #194b83; margin-top: 0; }
 }
   #homeReturn {
   display: none;
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  z-index: 9999;
+  position: relative;
+  margin: 15px 25px 5px auto;
   background: linear-gradient(135deg, #123b70, #2476dc);
   color: white;
   border: none;
-  border-radius: 30px;
-  padding: 12px 20px;
+  border-radius: 12px;
+  padding: 10px 18px;
   font-family: inherit;
   font-size: 14px;
   font-weight: bold;
   cursor: pointer;
-  box-shadow: 0 5px 15px rgba(18, 59, 112, 0.25);
-  }
+  box-shadow: 0 4px 12px rgba(18, 59, 112, 0.15);
+  transition: 0.3s;
+}
+
+#homeReturn:hover {
+  background: linear-gradient(135deg, #16a77e, #16b98a);
+  transform: translateY(-2px);
+}
 </style>
 </head>
 
