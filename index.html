@@ -1056,12 +1056,11 @@ h2 { color: #194b83; margin-top: 0; }
 /* الترويسة المبسطة */
 .main-nav {
   display: flex;
+  flex-direction: row-reverse;
   align-items: center;
-  justify-content: center;
-  padding: 16px 20px;
-  background: linear-gradient(135deg, #123b70, #2476dc);
-  border-radius: 0 0 20px 20px;
-  box-shadow: 0 5px 18px rgba(18, 59, 112, 0.16);
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
 .nav-brand {
