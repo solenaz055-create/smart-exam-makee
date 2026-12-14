@@ -1054,69 +1054,20 @@ h2 { color: #194b83; margin-top: 0; }
   }
 }
 /* الترويسة المبسطة */
-.main-nav {
-  display: flex;
-  direction: rtl;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  padding: 16px 22px;
-  background: linear-gradient(135deg, #123b70, #2476dc);
-  border-radius: 0 0 20px 20px;
-  box-sizing: border-box;
-}
+<nav class="main-nav">
+  <div class="nav-group">
 
-.nav-brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: white;
-  font-size: 19px;
-  font-weight: bold;
-  white-space: nowrap;
-}
+    <div class="nav-brand">
+      <span class="nav-brand-icon">💻</span>
+      <span>منصة المعلوماتية للجميع</span>
+    </div>
 
-.nav-brand-icon {
-  font-size: 27px;
-  flex-shrink: 0;
-}
+    <button id="homeReturn" onclick="showPage('home')">
+      🏠 الرئيسية
+    </button>
 
-#homeReturn {
-  display: none;
-  background: #16b98a;
-  color: white;
-  border: none;
-  border-radius: 12px;
-  padding: 9px 15px;
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: bold;
-  cursor: pointer;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-@media (max-width: 520px) {
-  .main-nav {
-    padding: 12px;
-    gap: 8px;
-  }
-
-  .nav-brand {
-    font-size: 14px;
-    gap: 6px;
-  }
-
-  .nav-brand-icon {
-    font-size: 23px;
-  }
-
-  #homeReturn {
-    padding: 8px 10px;
-    font-size: 12px;
-  }
-}
+  </div>
+</nav>
 </style>
 </head>
 
