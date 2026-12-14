@@ -1084,24 +1084,29 @@ h2 { color: #194b83; margin-top: 0; }
 }
   #homeReturn {
   display: none;
-  position: relative;
-  margin: 15px 25px 5px auto;
-  background: linear-gradient(135deg, #123b70, #2476dc);
+  background: #16b98a;
   color: white;
-  border: none;
+  border: 1px solid rgba(255,255,255,0.3);
   border-radius: 12px;
-  padding: 10px 18px;
+  padding: 9px 15px;
   font-family: inherit;
   font-size: 14px;
   font-weight: bold;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(18, 59, 112, 0.15);
-  transition: 0.3s;
+  white-space: nowrap;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.12);
 }
 
 #homeReturn:hover {
-  background: linear-gradient(135deg, #16a77e, #16b98a);
-  transform: translateY(-2px);
+  background: #109b73;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 </style>
 </head>
@@ -1126,18 +1131,21 @@ h2 { color: #194b83; margin-top: 0; }
 
 <!-- ===== القائمة الرئيسية ===== -->
 
-<nav class="main-nav">
-  <div class="nav-brand">
-    <span class="nav-brand-icon">💻</span>
-    <span>منصة المعلوماتية للجميع</span>
-  </div>
-</nav>
 
 <main>
 
 <!-- ===== الرئيسية الجديدة ===== -->
 
+<nav class="main-nav">
+  <div class="nav-brand">
+    <span class="nav-brand-icon">💻</span>
+    <span>معاً نصنع الفرق  </span>
+  </div>
 
+  <button id="homeReturn" onclick="showPage('home')">
+    🏠 الرئيسية
+  </button>
+</nav>
 <div id="home" class="page">
 
   <section class="home-hero">
