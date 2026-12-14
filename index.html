@@ -1082,11 +1082,30 @@ h2 { color: #194b83; margin-top: 0; }
     font-size: 16px;
   }
 }
+  #homeReturn {
+  display: none;
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 9999;
+  background: linear-gradient(135deg, #123b70, #2476dc);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 12px 20px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(18, 59, 112, 0.25);
+  }
 </style>
 </head>
 
 <body>
-
+<button id="homeReturn" onclick="showPage('home')">
+  🏠 الرئيسية
+</button>
 <!-- ===== الترويسة ===== -->
 
 <header class="main-header">
@@ -1631,8 +1650,10 @@ function showPage(id, btn) {
   }
 
   window.scrollTo(0, 0);
-}
 
+document.getElementById("homeReturn").style.display =
+  page === "home" ? "none" : "block";
+}
 /* ===== عرض الوحدة ===== */
 
 function openUnit(n) {
