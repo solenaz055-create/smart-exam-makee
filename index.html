@@ -10,7 +10,14 @@
 <meta name="description" content="منصة تعليمية لمادة المعلوماتية للصف العاشر - المنهاج السوري">
 <meta name="robots" content="index, follow">
 
+<!-- تحسين زمن الاتصال المسبق بالخطوط -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<!-- تحميل مسبق للشعار والبانر الرئيسي لتسريع الظهور الأول -->
+<link rel="preload" as="image" href="logo.png" fetchpriority="high">
+<link rel="preload" as="image" href="hero-bg.jpg" fetchpriority="high">
 
 <style>
 :root {
@@ -151,6 +158,7 @@ a {
 .platform-logo {
   width: 76px;
   height: 76px;
+  aspect-ratio: 1 / 1;
   object-fit: contain;
   filter: drop-shadow(0 3px 6px rgba(0,0,0,0.3));
 }
@@ -175,10 +183,22 @@ main {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  background: url('hero-bg.jpg') center top / cover no-repeat;
+  background-color: #dcebfa;
   border-bottom: 3px solid #ffffff;
   box-shadow: 0 8px 25px rgba(13, 43, 82, 0.12);
   overflow: hidden;
+  contain: layout style paint;
+}
+
+.hero-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  z-index: 0;
+  pointer-events: none;
 }
 
 .hero-grid {
@@ -714,6 +734,9 @@ main {
 
 #about .about-symbol img {
   width: 200px;
+  height: 150px;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
   border-radius: 16px;
 }
 
@@ -954,7 +977,9 @@ main {
     margin: 0 -12px 18px;
     padding: 14px 14px 12px;
     min-height: 200px;
-    background: url('hero-bg.jpg') left top / cover no-repeat;
+  }
+  .hero-bg-img {
+    object-position: left top;
   }
   .hero-text-box {
     max-width: 68%;
@@ -1068,7 +1093,16 @@ main {
       <p>معاً نحو مستقبل رقمي متميز</p>
     </div>
     <div class="brand-logo-wrap">
-      <img src="logo.png" alt="شعار منصة المعلوماتية للجميع" class="platform-logo">
+      <!-- شعار المنصة: تحميل فوري وأولوية عالية في الشريط العلوي -->
+      <img
+        src="logo.png"
+        alt="شعار منصة المعلوماتية للجميع"
+        class="platform-logo"
+        width="76"
+        height="76"
+        decoding="sync"
+        fetchpriority="high"
+      >
     </div>
   </div>
 </header>
@@ -1080,6 +1114,16 @@ main {
 
   <!-- البانر الترحيبي بصورة الخلفية JPG -->
   <section class="hero-banner">
+    <img
+      src="hero-bg.jpg"
+      alt=""
+      aria-hidden="true"
+      class="hero-bg-img"
+      width="1440"
+      height="360"
+      decoding="sync"
+      fetchpriority="high"
+    >
     <div class="hero-grid">
       <div class="hero-text-box">
         <h2>
@@ -1198,7 +1242,6 @@ main {
   <div class="section" id="unitsSection">
     <div class="section-header-row">
       <h2>الوحدات الدراسية</h2>
-      <button class="action action-secondary" onclick="showPage('home')">العودة إلى الرئيسية</button>
     </div>
 
     <div class="grid">
@@ -1262,7 +1305,6 @@ main {
   <div class="section">
     <div class="section-header-row">
       <h2>📖 الكتاب المدرسي والمكتبة التعليمية</h2>
-      <button class="action action-secondary" onclick="showPage('home')">العودة إلى الرئيسية</button>
     </div>
     <p style="margin-bottom: 18px;">كتاب تكنولوجيا المعلومات والاتصالات للصف العاشر - المنهاج السوري</p>
 
@@ -1331,7 +1373,16 @@ main {
     </div>
 
     <div class="about-symbol">
-      <img src="about-icon.webp" alt="قبعة التخرج والحاسوب - منصة المعلوماتية للجميع">
+      <!-- تحميل كسول لصورة صفحة عن المنصة لأنها مخفية افتراضياً ولا تظهر إلا عند فتح التبويب -->
+      <img
+        id="aboutImg"
+        src="about-icon.webp"
+        alt="قبعة التخرج والحاسوب - منصة المعلوماتية للجميع"
+        width="200"
+        height="150"
+        loading="lazy"
+        decoding="async"
+      >
     </div>
   </section>
 
@@ -1561,6 +1612,14 @@ function showPage(id, btn) {
   });
 
   document.getElementById(id).classList.remove("hidden");
+
+  // عند فتح صفحة "عن المنصة"، نضمن تحميل صورة about-icon.webp فوراً إذا كانت مؤجلة
+  if (id === "about") {
+    const aboutImg = document.getElementById("aboutImg");
+    if (aboutImg) {
+      aboutImg.loading = "eager";
+    }
+  }
 
   document.getElementById("lessons").classList.add("hidden");
   document.getElementById("lessonView").classList.add("hidden");
