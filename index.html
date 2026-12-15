@@ -1063,9 +1063,9 @@ main {
 
 <body>
 
-<!-- ===== الشريط العلوي المتكامل ===== -->
+<!-- ===== الشريط العلوي المتكامل (ظاهر في جميع الصفحات) ===== -->
 <header class="top-navbar">
-  <nav class="nav-links">
+  <nav class="nav-links" aria-label="التنقل الرئيسي">
     <button class="nav-btn active" data-page="home" onclick="showPage('home', this)">
       <span class="btn-icon">🏠</span>
       <span>الصفحة الرئيسية</span>
@@ -1079,16 +1079,6 @@ main {
     <button class="nav-btn" data-page="plan" onclick="showPage('plan', this)">
       <span class="btn-icon">📋</span>
       <span>الخطة الدرسية</span>
-    </button>
-
-    <button class="nav-btn" data-page="question-bank" onclick="showPage('question-bank', this)">
-      <span class="btn-icon">🧠</span>
-      <span>بنك الأسئلة</span>
-    </button>
-
-    <button class="nav-btn" data-page="results" onclick="showPage('results', this)">
-      <span class="btn-icon">📊</span>
-      <span>محصلات الطلاب</span>
     </button>
 
     <button class="nav-btn" data-page="about" onclick="showPage('about', this)">
@@ -1719,8 +1709,13 @@ function buildPdfViewer(fileUrl, isPreviewOnly = false) {
   );
 }
 
-/* ===== التنقل بين الصفحات ===== */
+/* ===== التنقل بين الصفحات مع إبقاء الشريط العلوي ظاهراً دائماً ===== */
 function showPage(id, btn) {
+  const navbar = document.querySelector(".top-navbar");
+  if (navbar) {
+    navbar.classList.remove("hidden");
+  }
+
   document.querySelectorAll(".page").forEach(page => {
     page.classList.add("hidden");
   });
