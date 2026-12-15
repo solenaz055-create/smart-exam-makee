@@ -1281,7 +1281,6 @@ main {
   <div class="section" style="text-align:center">
     <div class="section-header-row">
       <h2>الاختبارات التفاعلية</h2>
-      <button class="action action-secondary" onclick="showPage('home')">العودة إلى الرئيسية</button>
     </div>
 
     <div class="card">
@@ -1641,6 +1640,14 @@ function backUnits() {
   document.getElementById("unitsSection").classList.remove("hidden");
   window.scrollTo(0, 0);
 }
+
+/* ===== دعم فتح صفحة محددة عبر الهاش (#book أو #about) عند القدوم من صفحة خارجية ===== */
+window.addEventListener("DOMContentLoaded", () => {
+  const hashPage = window.location.hash.replace("#", "");
+  if (hashPage && document.getElementById(hashPage)) {
+    showPage(hashPage);
+  }
+});
 
 </script>
 
