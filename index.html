@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -15,569 +14,773 @@
 
 <style>
 :root {
-  --navy: #102b50;
-  --blue: #1765a5;
-  --blue2: #287dbb;
-  --green: #28a745;
-  --light: #f2f7fc;
-  --text: #263b52;
-  --muted: #718399;
-  --border: #e2ebf4;
+  --navy-dark: #073373;
+  --blue-main: #0f56b3;
+  --blue-bright: #1976d2;
+  --green-main: #22b14c;
+  --green-dark: #168a38;
+  --gold: #f5b400;
+  --bg-page: #f0f6fc;
+  --text-dark: #0d2b52;
+  --text-muted: #4b6584;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+}
 
 body {
-  margin: 0;
   font-family: 'Cairo', Tahoma, Arial, sans-serif;
-  background: var(--light);
-  color: var(--text);
-  line-height: 1.8;
+  background-color: var(--bg-page);
+  color: var(--text-dark);
+  line-height: 1.7;
+  overflow-x: hidden;
 }
 
-button, a { font-family: inherit; }
-button { cursor: pointer; }
-a { text-decoration: none; }
-.hidden { display: none !important; }
-.page { min-height: 200px; }
-
-/* ===== الترويسة ===== */
-
-.main-header {
-  position: relative;
-  min-height: 145px;
-  padding: 20px 150px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(120deg, #102746, #174f83, #287dbb);
-  color: white;
-  overflow: hidden;
+button, a {
+  font-family: inherit;
 }
 
-.main-header::before,
-.main-header::after {
-  content: "";
-  position: absolute;
-  border: 1px solid rgba(255,255,255,.09);
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.main-header::before {
-  width: 280px;
-  height: 280px;
-  left: -90px;
-  top: -150px;
-}
-
-.main-header::after {
-  width: 180px;
-  height: 180px;
-  right: 12%;
-  bottom: -135px;
-}
-
-.header-text {
-  text-align: center;
-  position: relative;
-  z-index: 1;
-}
-
-.header-text h1 {
-  font-size: 34px;
-  font-weight: 900;
-  margin: 0;
-}
-
-.header-text p {
-  margin: 3px 0;
-  font-size: 15px;
-}
-
-.teacher { color: #d3eaff; }
-
-.logo-container {
-  position: absolute;
-  right: 24px;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 2;
-}
-
-.platform-logo {
-  width: 105px;
-  height: 105px;
-  object-fit: contain;
-}
-
-/* ===== التنقل ===== */
-
-nav {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 9px;
-  padding: 13px 10px;
-  margin: 12px auto 20px;
-  max-width: 1200px;
-}
-
-nav button {
-  background: blues;
-  color: #214e78;
-  border: 1px solid #e1eaf3;
-  border-radius: 25px;
-  padding: 9px 17px;
-  font-size: 13px;
-  font-weight: 800;
-  box-shadow: 0 3px 10px #173b7010;
-  transition: .25s;
-}
-
-nav button:hover,
-nav button.active {
-  color: white;
-  background: linear-gradient(135deg, #1765a5, #28a745);
-  border-color: transparent;
-  transform: translateY(-2px);
-}
-
-/* ===== الحاوية ===== */
-
-main {
-  max-width: 1160px;
-  margin: 20px auto 40px;
-  padding: 0 18px;
-}
-
-/* ===== الواجهة الرئيسية الجديدة ===== */
-
-.home-hero {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1.2fr .8fr;
-  align-items: center;
-  gap: 25px;
-  padding: 48px 45px;
-  min-height: 350px;
-  border-radius: 25px;
-  overflow: hidden;
-  background: linear-gradient(120deg, #102b50, #1765a5 70%, #247cb4);
-  color: white;
-  box-shadow: 0 12px 30px #173b7020;
-  margin-bottom: 27px;
-}
-
-.home-hero::before {
-  content: "";
-  position: absolute;
-  width: 330px;
-  height: 330px;
-  border: 1px solid #ffffff20;
-  border-radius: 50%;
-  left: -100px;
-  top: -170px;
-}
-
-.home-hero::after {
-  content: "";
-  position: absolute;
-  width: 230px;
-  height: 230px;
-  border: 1px solid #ffffff18;
-  border-radius: 50%;
-  right: 42%;
-  bottom: -170px;
-}
-
-.hero-content {
-  position: relative;
-  z-index: 2;
-}
-
-.hero-label {
-  display: inline-block;
-  padding: 6px 15px;
-  border-radius: 25px;
-  background: #ffffff19;
-  border: 1px solid #ffffff28;
-  color: #d5edff;
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.hero-content h2 {
-  color: white;
-  font-size: 35px;
-  line-height: 1.5;
-  margin: 15px 0 10px;
-  font-weight: 900;
-}
-
-.hero-content h2 span {
-  color: #8de0a1;
-}
-
-.hero-content p {
-  color: #e0efff;
-  font-size: 15px;
-  line-height: 2.1;
-  max-width: 590px;
-  margin: 0 0 22px;
-}
-
-.hero-button {
-  display: inline-block;
-  background: linear-gradient(135deg, #31b65a, #239647);
-  color: white;
-  padding: 12px 26px;
-  border: 0;
-  border-radius: 12px;
-  font-size: 14px;
-  font-weight: 900;
-  box-shadow: 0 5px 15px #071e352b;
-  transition: .25s;
-}
-
-.hero-button:hover {
-  transform: translateY(-3px);
-  background: #36c365;
-}
-
-/* الرسم التقني */
-
-.hero-art {
-  position: relative;
-  z-index: 2;
-  min-height: 235px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.art-screen {
-  width: 245px;
-  height: 175px;
-  background: linear-gradient(145deg, #ffffff, #eaf3fc);
-  border: 8px solid #c8d8e9;
-  border-radius: 15px;
-  box-shadow: 0 15px 30px #061b343d;
-  transform: perspective(600px) rotateY(-8deg) rotateX(3deg);
-  padding: 17px;
-  position: relative;
-}
-
-.art-screen::after {
-  content: "";
-  position: absolute;
-  width: 275px;
-  height: 9px;
-  background: #b7c9dc;
-  bottom: -17px;
-  left: -23px;
-  border-radius: 50%;
-}
-
-.screen-top {
-  height: 9px;
-  width: 75px;
-  background: #d7e4f1;
-  border-radius: 8px;
-  margin-bottom: 15px;
-}
-
-.code-line {
-  height: 7px;
-  border-radius: 8px;
-  margin: 11px 0;
-  background: #c6d9eb;
-}
-
-.code-line:nth-child(2) { width: 85%; background: #54b77a; }
-.code-line:nth-child(3) { width: 65%; }
-.code-line:nth-child(4) { width: 78%; background: #79a8d4; }
-.code-line:nth-child(5) { width: 50%; }
-
-.art-cap {
-  position: absolute;
-  top: 5px;
-  right: 5px;
-  font-size: 55px;
-  filter: drop-shadow(0 6px 5px #061b3440);
-  transform: rotate(12deg);
-}
-
-.art-book {
-  position: absolute;
-  bottom: 3px;
-  left: 3px;
-  font-size: 47px;
-  filter: drop-shadow(0 6px 5px #061b3440);
-}
-
-.art-globe {
-  position: absolute;
-  bottom: 8px;
-  right: 4px;
-  font-size: 40px;
-  filter: drop-shadow(0 5px 4px #061b3440);
-}
-
-/* ===== عنوان الأقسام ===== */
-
-.section-heading {
-  text-align: center;
-  margin: 32px 0 20px;
-}
-
-.section-heading h2 {
-  color: var(--navy);
-  font-size: 25px;
-  margin: 0 0 5px;
-  font-weight: 900;
-}
-
-.section-heading p {
-  color: var(--muted);
-  font-size: 13px;
-  margin: 0;
-}
-
-/* ===== البطاقات الرئيسية ===== */
-
-.home-cards {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 17px;
-  margin-bottom: 28px;
-}
-
-.home-card {
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  padding: 24px 16px;
-  text-align: center;
-  box-shadow: 0 5px 18px #173b7009;
-  transition: .3s;
+button {
   cursor: pointer;
 }
 
-.home-card:hover {
-  transform: translateY(-7px);
-  box-shadow: 0 12px 25px #173b7018;
-  border-color: #b9d8f0;
+a {
+  text-decoration: none;
 }
 
-.home-card-icon {
-  width: 65px;
-  height: 65px;
+.hidden {
+  display: none !important;
+}
+
+/* ===== الشريط العلوي المتكامل (Header & Nav) ===== */
+.top-navbar {
+  background: linear-gradient(90deg, #073270 0%, #0e52ab 50%, #083980 100%);
+  color: white;
+  padding: 12px 35px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  box-shadow: 0 4px 15px rgba(7, 50, 112, 0.25);
+  position: relative;
+  z-index: 100;
+}
+
+/* أزرار التنقل في اليمين */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.2), 0 3px 8px rgba(0, 0, 0, 0.15);
+  transition: all 0.25s ease;
+}
+
+.nav-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+  transform: translateY(-2px);
+}
+
+.nav-btn.active {
+  background: linear-gradient(180deg, #2ecc71 0%, #1e9e49 100%);
+  border-color: #6ee79b;
+  box-shadow: 0 4px 12px rgba(34, 177, 76, 0.45);
+}
+
+.nav-btn .btn-icon {
+  font-size: 16px;
+}
+
+/* الشعار والعنوان في اليسار */
+.brand-area {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding-right: 18px;
+  border-right: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.brand-titles {
+  text-align: right;
+}
+
+.brand-titles h1 {
+  font-size: 20px;
+  font-weight: 900;
+  color: #ffffff;
+  line-height: 1.3;
+}
+
+.brand-titles p {
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffd54f;
+  margin-top: 2px;
+}
+
+.brand-logo-wrap {
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.platform-logo {
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 6px rgba(0,0,0,0.3));
+}
+
+/* ===== الحاوية الرئيسية ===== */
+main {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 20px 30px;
+}
+
+.page {
+  min-height: 400px;
+}
+
+/* ===== القسم الترحيبي (Hero Banner) ===== */
+.hero-banner {
+  position: relative;
+  margin: 0 -20px 28px;
+  padding: 35px 50px 25px;
+  background:
+    radial-gradient(circle at 20% 40%, rgba(25, 118, 210, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 80% 30%, rgba(255, 255, 255, 0.95) 0%, transparent 55%),
+    linear-gradient(135deg, #cde4fa 0%, #eaf4fe 45%, #d6e9fb 100%);
+  border-bottom: 3px solid #ffffff;
+  box-shadow: 0 8px 25px rgba(13, 43, 82, 0.08);
+  overflow: hidden;
+}
+
+/* خطوط دوائر تقنية خفيفة في الخلفية */
+.hero-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(#1976d2 1px, transparent 1px);
+  background-size: 28px 28px;
+  opacity: 0.06;
+  pointer-events: none;
+}
+
+.hero-grid {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 20px;
+  position: relative;
+  z-index: 2;
+}
+
+/* الجانب الأيمن: النص والزر */
+.hero-text-box {
+  text-align: center;
+  padding: 10px;
+}
+
+.hero-text-box h2 {
+  font-size: 42px;
+  font-weight: 900;
+  line-height: 1.3;
+  color: #093570;
+  margin-bottom: 8px;
+  text-shadow: 0 2px 4px rgba(255, 255, 255, 0.8);
+}
+
+.hero-text-box h2 span {
+  display: inline-block;
+  color: #178a3c;
+  position: relative;
+  padding-bottom: 10px;
+}
+
+/* القوس الأصفر أسفل "تبدأ من هنا" */
+.hero-text-box h2 span::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: -10%;
+  right: -10%;
+  height: 12px;
+  border-top: 4px solid var(--gold);
+  border-radius: 50% 50% 0 0;
+}
+
+.hero-subtitle {
+  font-size: 20px;
+  font-weight: 800;
+  color: #123c73;
+  margin: 12px 0 22px;
+}
+
+.hero-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: linear-gradient(180deg, #32c85e 0%, #17913d 100%);
+  color: #ffffff;
+  font-size: 19px;
+  font-weight: 800;
+  padding: 12px 36px;
+  border: 2px solid #7cf09e;
+  border-radius: 50px;
+  box-shadow: 0 8px 20px rgba(23, 145, 61, 0.35), inset 0 2px 2px rgba(255,255,255,0.4);
+  transition: all 0.25s ease;
+}
+
+.hero-cta-btn:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 12px 25px rgba(23, 145, 61, 0.45);
+}
+
+/* شارة "معاً نصنع الفرق" في أقصى اليمين */
+.hero-side-badge {
+  position: absolute;
+  right: 15px;
+  bottom: 18px;
+  text-align: center;
+  color: #0b3975;
+  font-weight: 900;
+  font-size: 19px;
+  line-height: 1.3;
+  z-index: 3;
+}
+
+.hero-side-badge span {
+  display: block;
+  font-size: 22px;
+  color: #114b96;
+}
+
+/* الجانب الأيسر: الرسم التقني المركب */
+.hero-visual-scene {
+  position: relative;
+  height: 270px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* الكرة الأرضية المضيئة */
+.scene-globe {
+  position: absolute;
+  top: 5px;
+  left: 35px;
+  width: 175px;
+  height: 175px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #5ec2ff, #1565c0 65%, #0a336e);
+  box-shadow: 0 0 35px rgba(33, 150, 243, 0.55), inset -12px -12px 25px rgba(5, 25, 60, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 95px;
+  opacity: 0.92;
+  z-index: 1;
+}
+
+/* الحاسوب المحمول */
+.scene-laptop {
+  position: relative;
+  z-index: 3;
+  width: 220px;
+  height: 145px;
+  background: linear-gradient(145deg, #0d47a1, #1976d2);
+  border: 6px solid #cfd8dc;
+  border-radius: 14px 14px 4px 4px;
+  box-shadow: 0 15px 30px rgba(7, 32, 74, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateX(-15px) translateY(10px);
+}
+
+.scene-laptop-code {
+  color: #ffffff;
+  font-size: 46px;
+  font-weight: 900;
+  font-family: monospace;
+  text-shadow: 0 0 15px rgba(255, 255, 255, 0.7);
+  letter-spacing: 2px;
+}
+
+.scene-laptop::after {
+  content: "";
+  position: absolute;
+  bottom: -14px;
+  left: -24px;
+  right: -24px;
+  height: 11px;
+  background: linear-gradient(90deg, #b0bec5, #eceff1, #b0bec5);
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+}
+
+/* قبعة التخرج فوق اللابتوب */
+.scene-grad-cap {
+  position: absolute;
+  top: -42px;
+  right: -18px;
+  font-size: 68px;
+  transform: rotate(12deg);
+  filter: drop-shadow(0 8px 10px rgba(0,0,0,0.3));
+  z-index: 4;
+}
+
+/* الكتب الملونة على يسار اللابتوب */
+.scene-books {
+  position: absolute;
+  bottom: 22px;
+  right: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 4;
+}
+
+.book-bar {
+  width: 115px;
+  height: 22px;
+  border-radius: 6px 12px 12px 6px;
+  border: 2px solid #ffffff;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+.book-blue-1 { background: linear-gradient(90deg, #1565c0, #42a5f5); transform: translateX(6px); }
+.book-green { background: linear-gradient(90deg, #2e7d32, #66bb6a); }
+.book-blue-2 { background: linear-gradient(90deg, #0d47a1, #1e88e5); width: 125px; }
+
+/* حامل الأقلام */
+.scene-pencils {
+  position: absolute;
+  bottom: 24px;
+  left: 18px;
+  font-size: 48px;
+  z-index: 4;
+  filter: drop-shadow(0 5px 8px rgba(0,0,0,0.25));
+}
+
+/* نقاط السلايدر السفلية */
+.hero-dots {
   display: flex;
   justify-content: center;
-  align-items: center;
-  margin: 0 auto 13px;
-  border-radius: 18px;
-  font-size: 31px;
-  background: #eaf3fc;
+  gap: 8px;
+  margin-top: 15px;
+  position: relative;
+  z-index: 3;
 }
 
-.home-card:nth-child(2) .home-card-icon {
-  background: #e8f8ed;
+.hero-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #b0c9e6;
+  transition: 0.3s;
 }
 
-.home-card:nth-child(3) .home-card-icon {
-  background: #fff4e6;
+.hero-dot.active {
+  background: #0d47a1;
+  transform: scale(1.2);
 }
 
-.home-card:nth-child(4) .home-card-icon {
-  background: #f1edff;
-}
-
-.home-card h3 {
-  color: #174b7a;
-  font-size: 17px;
-  margin: 5px 0;
-}
-
-.home-card p {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.9;
-  margin: 5px 0 0;
-}
-
-/* ===== الإحصائيات ===== */
-
-.stats-strip {
+/* ===== البطاقات الأربع الرئيسية ===== */
+.feature-cards-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  padding: 23px;
-  border-radius: 20px;
-  background: linear-gradient(120deg, #e8f2fc, #f8fbff);
-  border: 1px solid #dceaf7;
-  margin: 28px 0;
+  gap: 20px;
+  margin-bottom: 24px;
 }
 
-.stat-item {
+.feature-card {
+  border-radius: 22px;
+  padding: 26px 18px 22px;
   text-align: center;
-  border-left: 1px solid #d4e2f0;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 22px rgba(13, 43, 82, 0.08);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
 }
 
-.stat-item:last-child { border-left: 0; }
+.feature-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 14px 30px rgba(13, 43, 82, 0.15);
+}
 
-.stat-number {
-  display: block;
-  color: #1765a5;
-  font-size: 27px;
+/* ألوان البطاقات الأربعة مطابقة للصورة */
+.card-blue {
+  background: linear-gradient(180deg, #eef6ff 0%, #d4e8fd 100%);
+  border: 2px solid #90caf9;
+}
+
+.card-green {
+  background: linear-gradient(180deg, #edfaf2 0%, #d0f2de 100%);
+  border: 2px solid #81c784;
+}
+
+.card-orange {
+  background: linear-gradient(180deg, #fff8ee 0%, #fce8cc 100%);
+  border: 2px solid #ffcc80;
+}
+
+.card-purple {
+  background: linear-gradient(180deg, #f5f0ff 0%, #e4d8fc 100%);
+  border: 2px solid #b39ddb;
+}
+
+.feature-icon-box {
+  width: 82px;
+  height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 52px;
+  margin-bottom: 10px;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.15));
+  transition: transform 0.3s ease;
+}
+
+.feature-card:hover .feature-icon-box {
+  transform: scale(1.08);
+}
+
+.feature-card h3 {
+  font-size: 21px;
+  font-weight: 900;
+  color: #092c5c;
+  margin-bottom: 4px;
+}
+
+.feature-card p {
+  font-size: 14px;
+  font-weight: 600;
+  color: #3b5370;
+  margin-bottom: 18px;
+}
+
+/* أزرار البطاقات */
+.card-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 85%;
+  padding: 9px 16px;
+  border-radius: 50px;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 800;
+  border: 1px solid rgba(255,255,255,0.4);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.18);
+  transition: 0.25s;
+}
+
+.card-pill-btn .arrow-circle {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
   font-weight: 900;
 }
 
-.stat-label {
-  color: #667b90;
-  font-size: 12px;
+.btn-blue { background: linear-gradient(180deg, #1e88e5, #0d47a1); }
+.btn-blue .arrow-circle { color: #0d47a1; }
+
+.btn-green { background: linear-gradient(180deg, #2ecc71, #168a38); }
+.btn-green .arrow-circle { color: #168a38; }
+
+.btn-orange { background: linear-gradient(180deg, #f57c00, #c64b00); }
+.btn-orange .arrow-circle { color: #c64b00; }
+
+.btn-purple { background: linear-gradient(180deg, #673ab7, #3b1c8c); }
+.btn-purple .arrow-circle { color: #3b1c8c; }
+
+/* ===== شريط الإحصائيات الموحد ===== */
+.unified-stats-bar {
+  background: linear-gradient(180deg, #ffffff 0%, #e8f2fc 100%);
+  border: 2px solid #c5ddf5;
+  border-radius: 22px;
+  padding: 16px 25px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: center;
+  box-shadow: 0 6px 18px rgba(13, 43, 82, 0.06);
+  margin-bottom: 25px;
+}
+
+.stat-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 6px 12px;
+  border-left: 2px solid #c9dff5;
+}
+
+.stat-cell:last-child {
+  border-left: none;
+}
+
+.stat-badge-icon {
+  font-size: 36px;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.12));
+}
+
+.stat-info {
+  text-align: right;
+}
+
+.stat-num {
+  display: block;
+  font-size: 24px;
+  font-weight: 900;
+  color: #093570;
+  line-height: 1.1;
+}
+
+.stat-txt {
+  display: block;
+  font-size: 14px;
   font-weight: 700;
+  color: #365275;
 }
 
-/* ===== صندوق ترحيبي ===== */
+.stat-excellence {
+  font-size: 20px;
+  font-weight: 900;
+  color: #093570;
+  position: relative;
+  padding-bottom: 6px;
+}
 
-.welcome,
+.stat-excellence::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  border-radius: 4px;
+}
+
+/* ===== شريط الخدمات الإضافية السريعة ===== */
+.extra-tools-bar {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
+.extra-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  color: #0e4a94;
+  border: 1px solid #c5ddf5;
+  padding: 10px 22px;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 800;
+  box-shadow: 0 3px 10px rgba(13, 43, 82, 0.06);
+  transition: 0.25s;
+}
+
+.extra-tool-btn:hover {
+  background: #0e52ab;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* ===== الصفحات الداخلية (الوحدات، الدروس، الاختبارات، الكتاب، عن المنصة) ===== */
 .section {
-  background: white;
-  border-radius: 17px;
-  padding: 23px;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 28px;
+  margin-top: 25px;
   margin-bottom: 20px;
-  box-shadow: 0 4px 16px #0000000c;
+  box-shadow: 0 6px 20px rgba(13, 43, 82, 0.07);
+  border: 1px solid #dceaf7;
 }
 
-h2 { color: #194b83; margin-top: 0; }
-
-/* ===== بطاقات الوحدات ===== */
+.section h2 {
+  color: #093570;
+  font-size: 26px;
+  font-weight: 900;
+  margin-bottom: 18px;
+}
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 15px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
 }
 
 .unit {
-  border: 1px solid #dce6f3;
-  border-radius: 14px;
-  padding: 18px;
-  background: #fbfdff;
-  transition: .3s;
+  border: 1px solid #d4e4f5;
+  border-radius: 16px;
+  padding: 20px;
+  background: #f8fbff;
+  transition: 0.3s;
+  text-align: center;
 }
 
 .unit:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 6px 17px #00000012;
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(13, 43, 82, 0.12);
 }
 
-.unit h3 { color: #245b91; margin-top: 0; }
-.unit button { width: 100%; margin-top: 9px; }
+.unit h3 {
+  color: #0e52ab;
+  font-size: 19px;
+  margin-bottom: 8px;
+}
+
+.unit p {
+  color: #3b5370;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.unit button {
+  width: 100%;
+  margin-top: 8px;
+}
 
 .action {
-  background: linear-gradient(135deg, #173b70, #2866a5);
+  background: linear-gradient(135deg, #0b3c7d, #1976d2);
   color: white;
   border: 0;
-  padding: 11px 18px;
-  border-radius: 9px;
-  font-weight: bold;
+  padding: 11px 20px;
+  border-radius: 12px;
+  font-weight: 800;
   font-size: 14px;
-  transition: .3s;
+  transition: 0.25s;
 }
 
-.action:hover { background: #28a745; }
-
-/* ===== الدروس ===== */
+.action:hover {
+  background: linear-gradient(135deg, #1e9e49, #2ecc71);
+  transform: translateY(-2px);
+}
 
 .lesson {
-  padding: 14px;
+  padding: 10px 0;
   border-bottom: 1px solid #e6edf5;
 }
 
 .lesson button {
-  border: 0;
-  background: #edf4ff;
-  color: #174e83;
-  padding: 13px;
-  border-radius: 9px;
+  border: 1px solid #d6e6f7;
+  background: #f0f7ff;
+  color: #0b3c7d;
+  padding: 14px 18px;
+  border-radius: 12px;
   width: 100%;
   text-align: right;
-  font-size: 15px;
-  transition: .3s;
+  font-size: 16px;
+  font-weight: 700;
+  transition: 0.25s;
 }
 
-.lesson button:hover { background: #dcecff; }
+.lesson button:hover {
+  background: #dcecff;
+  padding-right: 24px;
+}
 
 #lessonContent {
   line-height: 2;
   font-size: 16px;
-  overflow-wrap: anywhere;
+  margin: 15px 0;
 }
 
 #lessonContent iframe {
   width: 100%;
-  max-width: 100%;
   height: 600px;
-  border: 0;
-  border-radius: 10px;
+  border: 1px solid #d4e4f5;
+  border-radius: 12px;
   background: #f3f6fc;
 }
 
 #lessonContent a {
   display: inline-block;
-  margin: 8px 4px;
-  color: #1766b1;
-  font-weight: bold;
+  margin: 8px 6px;
+  color: #0e52ab;
+  font-weight: 800;
 }
-
-/* ===== الاختبارات ===== */
-
-.question {
-  padding: 15px;
-  border: 1px solid #e0e8f2;
-  border-radius: 10px;
-  margin: 12px 0;
-}
-
-.question label { display: block; padding: 7px; }
 
 .card {
-  background: #fbfdff;
-  border: 1px solid #dce6f3;
-  border-radius: 15px;
-  padding: 20px;
-  margin: 15px 0;
+  background: #f8fbff;
+  border: 1px solid #d4e4f5;
+  border-radius: 18px;
+  padding: 24px;
+  margin: 16px 0;
   text-align: center;
+}
+
+.card p {
+  margin-bottom: 15px;
+  color: #4b6584;
 }
 
 .quiz-link {
   display: inline-block;
-  background: #1766b1;
+  background: linear-gradient(180deg, #2ecc71, #168a38);
   color: white;
-  padding: 12px 25px;
-  border-radius: 12px;
-  font-weight: bold;
-  transition: .3s;
+  padding: 12px 28px;
+  border-radius: 50px;
+  font-weight: 800;
+  box-shadow: 0 5px 15px rgba(22, 138, 56, 0.3);
+  transition: 0.25s;
 }
 
-.quiz-link:hover { background: #28a745; }
+.quiz-link:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(180deg, #1e88e5, #0d47a1);
+}
 
 /* ===== صفحة عن المنصة ===== */
-
-#about {
-  direction: rtl;
-  color: #23364d;
-  padding-bottom: 25px;
-}
-
 #about .about-hero {
-  background: linear-gradient(135deg, #102b50, #1765a5);
+  background: linear-gradient(135deg, #073270, #0e52ab);
   color: white;
   border-radius: 22px;
   padding: 35px 30px;
@@ -585,52 +788,42 @@ h2 { color: #194b83; margin-top: 0; }
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  overflow: hidden;
+  margin-top: 25px;
   margin-bottom: 25px;
-  min-height: 235px;
 }
-
-#about .about-hero-content { max-width: 650px; flex: 1; }
 
 #about .about-label {
   display: inline-block;
-  background: rgba(255,255,255,.13);
-  color: #bce6ff;
-  padding: 7px 16px;
+  background: rgba(255,255,255,0.15);
+  color: #ffd54f;
+  padding: 6px 16px;
   border-radius: 30px;
   font-size: 13px;
-  margin-bottom: 15px;
+  font-weight: 700;
+  margin-bottom: 12px;
 }
 
 #about .about-hero h1 {
-  font-size: 34px;
-  margin: 8px 0 12px;
-  color: white;
+  font-size: 32px;
+  margin-bottom: 8px;
 }
 
-#about .about-hero h3 { color: #c9e8ff; font-size: 19px; }
-
-#about .about-hero p { line-height: 2; color: #e2efff; }
-
-#about .about-symbol {
-  width: 235px;
-  max-width: 38%;
-  flex-shrink: 0;
+#about .about-hero h3 {
+  color: #bce6ff;
+  font-size: 18px;
+  margin-bottom: 10px;
 }
 
 #about .about-symbol img {
-  display: block;
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-  border-radius: 18px;
+  width: 200px;
+  border-radius: 16px;
 }
 
 #about .about-intro,
 #about .about-values,
 #about .about-vision {
   background: white;
-  border: 1px solid #e3ebf4;
+  border: 1px solid #dceaf7;
   border-radius: 18px;
   padding: 25px;
   margin-bottom: 20px;
@@ -639,29 +832,16 @@ h2 { color: #194b83; margin-top: 0; }
 #about .about-heading {
   display: flex;
   align-items: center;
-  gap: 13px;
-  margin-bottom: 18px;
+  gap: 12px;
+  margin-bottom: 14px;
 }
 
 #about .about-heading span {
-  background: #e7f2fc;
-  color: #1765a5;
-  padding: 9px 13px;
+  background: #e3f0fc;
+  color: #0e52ab;
+  padding: 6px 12px;
   border-radius: 10px;
-  font-weight: bold;
-}
-
-#about .about-heading h2 {
-  color: #153c65;
-  font-size: 23px;
-  margin: 0;
-}
-
-#about .about-intro > p,
-#about .about-vision p {
-  line-height: 2.1;
-  color: #52657a;
-  font-size: 15px;
+  font-weight: 900;
 }
 
 #about .about-cards {
@@ -672,588 +852,428 @@ h2 { color: #194b83; margin-top: 0; }
 
 #about .about-card {
   background: #f5f9fd;
-  border: 1px solid #e2edf7;
+  border: 1px solid #dceaf7;
   border-radius: 15px;
   padding: 20px 15px;
   text-align: center;
 }
 
 #about .about-icon {
-  width: 52px;
-  height: 52px;
-  margin: 0 auto 13px;
+  width: 50px;
+  height: 50px;
+  margin: 0 auto 12px;
   border-radius: 14px;
-  background: #e0efff;
-  color: #1765a5;
+  background: #dceeff;
+  color: #0e52ab;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 25px;
-}
-
-#about .about-card h3 { color: #174b7a; font-size: 16px; }
-
-#about .about-card p {
-  color: #687b8f;
-  font-size: 13px;
-  line-height: 1.9;
-}
-
-#about .about-vision h3 {
-  color: #1765a5;
-  font-size: 20px;
-  margin: 15px 0;
+  font-size: 24px;
 }
 
 #about .about-teacher {
-  background: linear-gradient(135deg, #edf5fc, #ffffff);
-  border: 1px solid #dceaf7;
+  background: linear-gradient(135deg, #eaf4fe, #ffffff);
+  border: 1px solid #c5ddf5;
   border-radius: 20px;
-  padding: 30px 20px;
+  padding: 28px 20px;
   text-align: center;
-  margin-bottom: 22px;
 }
 
 #about .about-teacher .about-label {
   background: #dceeff;
-  color: #1765a5;
+  color: #0e52ab;
 }
-
-#about .about-teacher h2 { color: #153c65; font-size: 22px; }
 
 #about .teacher-name {
-  color: #1765a5;
-  font-size: 25px;
-  font-weight: bold;
-  margin: 15px 0;
+  color: #0e52ab;
+  font-size: 24px;
+  font-weight: 900;
+  margin: 10px 0;
 }
 
-#about .about-teacher p,
-#about .teacher-school {
-  color: #60758b;
-  line-height: 2;
-}
-
-#about .teacher-school { font-weight: bold; }
-
-/* ===== التذييل ===== */
-
+/* ===== التذييل السفلي المتكامل (Footer) ===== */
 .main-footer {
-  text-align: center;
-  padding: 28px 10px;
-  background: linear-gradient(135deg, #123b70, #1769aa);
-  color: white;
-  margin-top: 35px;
+  background: linear-gradient(90deg, #073270 0%, #0e52ab 50%, #073270 100%);
+  color: #ffffff;
+  padding: 18px 35px;
+  margin-top: 30px;
+  border-top: 3px solid #2979ff;
 }
 
-.main-footer h3 {
-  font-size: 22px;
-  margin: 0 0 18px;
-  font-weight: 800;
-}
-
-.footer-social {
+.footer-container {
+  max-width: 1240px;
+  margin: 0 auto;
   display: flex;
-  justify-content: center;
   align-items: center;
-  gap: 25px;
-  margin-bottom: 20px;
-}
-
-.footer-social a {
-  display: flex;
-  width: 52px;
-  height: 52px;
-  align-items: center;
-  justify-content: center;
-  transition: .3s;
-}
-
-.footer-social svg { width: 48px; height: 48px; }
-.footer-social a:hover { transform: scale(1.2); }
-.main-footer p { margin: 6px 0; font-size: 14px; }
-
-/* ===== الهواتف ===== */
-
-@media (max-width: 800px) {
-  .home-cards { grid-template-columns: repeat(2, 1fr); }
-  .home-hero { padding: 35px 25px; }
-  .hero-content h2 { font-size: 29px; }
-  .art-screen { width: 205px; }
-  .stats-strip { grid-template-columns: repeat(2, 1fr); }
-  .stat-item:nth-child(2) { border-left: 0; }
-  #about .about-cards { grid-template-columns: repeat(2, 1fr); }
-}
-
-@media (max-width: 600px) {
-  .main-header {
-    min-height: 110px;
-    padding: 12px 75px;
-  }
-
-  .header-text h1 { font-size: 22px; }
-  .header-text p { font-size: 10px; }
-
-  .logo-container { right: 8px; }
-  .platform-logo { width: 62px; height: 62px; }
-
-  nav { gap: 6px; padding: 8px; margin: 10px 5px; }
-  nav button { padding: 8px 11px; font-size: 11px; }
-
-  main { margin: 15px auto; padding: 0 10px; }
-
-  .home-hero {
-    grid-template-columns: 1fr;
-    padding: 28px 20px;
-    text-align: center;
-    border-radius: 18px;
-  }
-
-  .hero-content h2 { font-size: 26px; }
-  .hero-content p { font-size: 13px; }
-  .hero-art { min-height: 185px; }
-  .art-screen { width: 205px; height: 145px; }
-
-  .home-cards { gap: 10px; }
-  .home-card { padding: 17px 10px; }
-  .home-card-icon { width: 55px; height: 55px; font-size: 26px; }
-  .home-card h3 { font-size: 14px; }
-  .home-card p { font-size: 11px; }
-
-  .section-heading h2 { font-size: 21px; }
-
-  .welcome, .section { padding: 16px; border-radius: 12px; }
-  .grid { grid-template-columns: 1fr; }
-  .unit { padding: 15px; }
-  #lessonContent iframe { height: 450px; }
-  .card { padding: 15px; }
-
-  #about .about-hero {
-    padding: 25px 18px;
-    min-height: 190px;
-    gap: 10px;
-  }
-
-  #about .about-hero h1 { font-size: 23px; }
-  #about .about-hero h3 { font-size: 14px; }
-  #about .about-hero p { font-size: 12px; }
-  #about .about-symbol { display: block; width: 105px; max-width: 35%; }
-  #about .about-heading h2 { font-size: 19px; }
-  #about .teacher-name { font-size: 21px; }
-
-  .footer-social { gap: 15px; }
-  .footer-social a { width: 43px; height: 43px; }
-  .footer-social svg { width: 41px; height: 41px; }
-}
-
-@media (max-width: 380px) {
-  .home-cards { grid-template-columns: 1fr; }
-  #about .about-cards { grid-template-columns: 1fr; }
-  #about .about-symbol { width: 85px; }
-}
-
-/* ===== الهوية البصرية المطورة للصفحة الرئيسية ===== */
-
-.home-hero {
-  min-height: 390px;
-  padding: 48px 45px;
-  border-radius: 28px;
-  background:
-    radial-gradient(circle at 85% 15%, #ffffff18, transparent 30%),
-    linear-gradient(125deg,#0b2344,#155b96 65%,#2584b8);
-  box-shadow: 0 18px 40px #102b5030;
-}
-
-.hero-content h2 {
-  font-size: 39px;
-  line-height: 1.65;
-  letter-spacing: -.5px;
-}
-
-.hero-label {
-  background: #ffffff16;
-  border-color: #ffffff35;
-  padding: 8px 18px;
-}
-
-.hero-button {
-  padding: 14px 30px;
-  border-radius: 14px;
-  box-shadow: 0 7px 20px #061b3540;
-}
-
-.hero-art {
-  min-height: 260px;
-}
-
-.art-screen {
-  width: 265px;
-  height: 190px;
-  border: 9px solid #d5e5f5;
-  border-radius: 19px;
-  box-shadow: 0 20px 35px #061b3550;
-}
-
-.art-cap {
-  font-size: 64px;
-  top: -5px;
-  right: -5px;
-}
-
-.art-book {
-  font-size: 53px;
-}
-
-.art-globe {
-  font-size: 45px;
-}
-
-.section-heading {
-  margin: 40px 0 25px;
-}
-
-.section-heading h2 {
-  font-size: 28px;
-}
-
-.section-heading p {
-  font-size: 14px;
-}
-
-.home-cards {
+  justify-content: space-between;
+  flex-wrap: wrap;
   gap: 20px;
 }
 
-.home-card {
-  position: relative;
-  overflow: hidden;
-  padding: 28px 17px;
-  border-radius: 21px;
-  box-shadow: 0 7px 22px #173b7010;
+/* أيقونات التواصل في اليمين */
+.footer-social {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
-.home-card::before {
-  content: "";
-  position: absolute;
-  width: 100px;
-  height: 100px;
+.footer-social a {
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
-  background: #eaf3fc55;
-  top: -55px;
-  left: -45px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+  transition: transform 0.25s ease;
 }
 
-.home-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 15px 30px #173b7020;
+.footer-social a:hover {
+  transform: scale(1.15);
 }
 
-.home-card-icon {
-  width: 72px;
-  height: 72px;
-  border-radius: 21px;
-  font-size: 34px;
-  box-shadow: 0 5px 12px #173b7010;
+.footer-social svg {
+  width: 24px;
+  height: 24px;
 }
 
-.home-card h3 {
-  font-size: 17px;
-  margin-top: 12px;
+/* النص الأوسط مع النجمة الذهبية */
+.footer-center {
+  text-align: center;
+  flex: 1;
 }
 
-.home-card p {
-  font-size: 13px;
-  line-height: 2;
+.footer-center p {
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 6px;
 }
 
-.quick-access {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 15px;
-  margin: 25px 0;
-}
-
-.quick-item {
+.footer-star-line {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  padding: 16px 10px;
-  border: 1px solid #e0eaf4;
-  border-radius: 15px;
-  background: white;
-  color: #194f80;
-  font-size: 13px;
+}
+
+.footer-star-line::before,
+.footer-star-line::after {
+  content: "";
+  width: 90px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.footer-star {
+  color: var(--gold);
+  font-size: 16px;
+}
+
+/* بيانات المدرّسة في اليسار */
+.footer-teacher-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: right;
+}
+
+.footer-pen-icon {
+  font-size: 28px;
+  color: #ffffff;
+  transform: rotate(-15deg);
+}
+
+.footer-teacher-info h4 {
+  font-size: 16px;
   font-weight: 800;
-  box-shadow: 0 4px 14px #173b7009;
-  transition: .25s;
-  cursor: pointer;
+  color: #ffffff;
 }
 
-.quick-item:hover {
-  background: #eaf5ff;
-  transform: translateY(-4px);
-  border-color: #b7d6ef;
-}
-
-.quick-icon {
-  font-size: 24px;
-}
-
-.stats-strip {
-  padding: 27px 18px;
-  border-radius: 22px;
-  background: linear-gradient(120deg,#e8f3ff,#f5fbff);
-  box-shadow: inset 0 0 0 1px #dceaf7;
-}
-
-.stat-number {
-  font-size: 32px;
-}
-
-.stat-label {
+.footer-teacher-info span {
   font-size: 13px;
+  color: #cfe4ff;
+  font-weight: 600;
 }
 
-@media(max-width:600px) {
-  .home-hero {
-    padding: 30px 17px;
-    min-height: auto;
+/* ===== التجاوب مع الشاشات المتوسطة والهواتف ===== */
+@media (max-width: 992px) {
+  .top-navbar {
+    flex-direction: column;
+    padding: 15px 20px;
   }
-
-  .hero-content h2 {
-    font-size: 27px;
+  .brand-area {
+    border-right: none;
+    padding-right: 0;
   }
-
-  .hero-art {
-    min-height: 195px;
-  }
-
-  .art-screen {
-    width: 210px;
-    height: 150px;
-  }
-
-  .home-card {
-    padding: 19px 10px;
-  }
-
-  .home-card-icon {
-    width: 58px;
-    height: 58px;
-  }
-
-  .quick-access {
+  .hero-grid {
     grid-template-columns: 1fr;
-    gap: 9px;
+    text-align: center;
   }
-
-  .quick-item {
-    justify-content: flex-start;
-    padding: 13px 18px;
+  .hero-side-badge {
+    position: static;
+    margin-top: 15px;
+  }
+  .feature-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .unified-stats-bar {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+  .stat-cell:nth-child(2) {
+    border-left: none;
+  }
+  #about .about-cards {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
-/* الترويسة المبسطة */
-<nav class="main-nav">
-  <div class="nav-group">
 
-    <div class="nav-brand">
-      <span class="nav-brand-icon">💻</span>
-      <span>منصة المعلوماتية للجميع</span>
-    </div>
-
-    <button id="homeReturn" onclick="showPage('home')">
-      🏠 الرئيسية
-    </button>
-
-  </div>
-</nav>
+@media (max-width: 600px) {
+  .nav-links {
+    justify-content: center;
+  }
+  .nav-btn {
+    padding: 7px 13px;
+    font-size: 12px;
+  }
+  .hero-banner {
+    padding: 25px 15px;
+  }
+  .hero-text-box h2 {
+    font-size: 28px;
+  }
+  .hero-subtitle {
+    font-size: 16px;
+  }
+  .scene-laptop {
+    width: 185px;
+    height: 125px;
+  }
+  .feature-cards-grid,
+  .unified-stats-bar,
+  #about .about-cards {
+    grid-template-columns: 1fr;
+  }
+  .stat-cell {
+    border-left: none;
+    border-bottom: 1px solid #d4e4f5;
+    padding-bottom: 12px;
+  }
+  .stat-cell:last-child {
+    border-bottom: none;
+  }
+  .footer-container {
+    flex-direction: column;
+    text-align: center;
+  }
+  .footer-teacher-info {
+    justify-content: center;
+    text-align: center;
+  }
+}
 </style>
 </head>
 
 <body>
 
-<!-- ===== الترويسة ===== -->
+<!-- ===== الشريط العلوي المتكامل ===== -->
+<header class="top-navbar">
+  <!-- أزرار التنقل -->
+  <nav class="nav-links">
+    <button class="nav-btn active" data-page="home" onclick="showPage('home', this)">
+      <span class="btn-icon">🏠</span>
+      <span>الرئيسية</span>
+    </button>
 
-<header class="main-header">
-  <div class="header-text">
-    <h1>منصة المعلوماتية للجميع</h1>
-    <p>المنهاج السوري - الصف العاشر</p>
-    <p class="teacher">إعداد المدرّسة: سوليناز زفنكي</p>
-  </div>
+    <button class="nav-btn" data-page="units" onclick="showPage('units', this)">
+      <span class="btn-icon">📖</span>
+      <span>الوحدات والدروس</span>
+    </button>
 
-  <div class="logo-container">
-    <img src="logo.png" alt="شعار المنصة" class="platform-logo">
+    <button class="nav-btn" data-page="tests" onclick="showPage('tests', this)">
+      <span class="btn-icon">📝</span>
+      <span>الاختبارات</span>
+    </button>
+
+    <button class="nav-btn" data-page="book" onclick="showPage('book', this)">
+      <span class="btn-icon">📚</span>
+      <span>الكتاب المدرسي</span>
+    </button>
+  </nav>
+
+  <!-- اسم المنصة والشعار -->
+  <div class="brand-area">
+    <div class="brand-titles">
+      <h1>منصة المعلوماتية للجميع</h1>
+      <p>معاً نحو مستقبل رقمي متميز</p>
+    </div>
+    <div class="brand-logo-wrap">
+      <img src="logo.png" alt="شعار منصة المعلوماتية للجميع" class="platform-logo">
+    </div>
   </div>
 </header>
 
-<!-- ===== القائمة الرئيسية ===== -->
-
-
 <main>
 
-<!-- ===== الرئيسية الجديدة ===== -->
-
-<nav class="main-nav">
-<h3><button  id="homeReturn" onclick="showPage('home') " >
- 
-
-    🏠 الرئيسية
-  </button></h3>
-  <div class="nav-brand">
-    <h2>💻معاً نصنع الفرق</h2>
-  
-  </div>
-
-
-
-</nav>
+<!-- ===== الصفحة الرئيسية ===== -->
 <div id="home" class="page">
 
-  <section class="home-hero">
+  <!-- البانر الترحيبي العلوي -->
+  <section class="hero-banner">
+    <div class="hero-grid">
+      <!-- النص الترحيبي وزر الانطلاق -->
+      <div class="hero-text-box">
+        <h2>
+          رحلتك في عالم المعلوماتية<br>
+          <span>تبدأ من هنا</span>
+        </h2>
+        <p class="hero-subtitle">تعلّم .. اختبر .. وحقق أهدافك</p>
+        <button class="hero-cta-btn" onclick="showPage('units')">
+          <span>🚀</span>
+          <span>ابدأ رحلتك الآن »</span>
+        </button>
+      </div>
 
-    <div class="hero-content">
-      <span class="hero-label">✨ بوابتك إلى عالم المعرفة الرقمية</span>
-<h2>
-  رحلتك في عالم<br>
-  المعلوماتية تبدأ من هنا
-</h2>
+      <!-- المشهد التقني البصري -->
+      <div class="hero-visual-scene" aria-hidden="true">
+        <div class="scene-globe">🌐</div>
 
-<p>
-  اكتشف المعرفة، وطوّر مهاراتك الرقمية،
-  وانطلق في عالم البرمجة والتكنولوجيا
-  من خلال تجربة تعليمية ممتعة وتفاعلية.
-</p>
+        <div class="scene-books">
+          <div class="book-bar book-blue-1"></div>
+          <div class="book-bar book-green"></div>
+          <div class="book-bar book-blue-2"></div>
+        </div>
 
-<button class="hero-button"
-  onclick="showPage('units')">
-  🚀 ابدأ رحلتك
-</button>
+        <div class="scene-laptop">
+          <div class="scene-grad-cap">🎓</div>
+          <div class="scene-laptop-code">&lt;/&gt;</div>
+        </div>
+
+        <div class="scene-pencils">✏️</div>
+      </div>
     </div>
 
-    <div class="hero-art" aria-hidden="true">
-      <div class="art-screen">
-        <div class="screen-top"></div>
-        <div class="code-line"></div>
-        <div class="code-line"></div>
-        <div class="code-line"></div>
-        <div class="code-line"></div>
+    <div class="hero-side-badge">
+      معاً
+      <span>نصنع الفرق</span>
+    </div>
+
+    <div class="hero-dots" aria-hidden="true">
+      <span class="hero-dot active"></span>
+      <span class="hero-dot"></span>
+      <span class="hero-dot"></span>
+    </div>
+  </section>
+
+  <!-- البطاقات الأربع الرئيسية -->
+  <section class="feature-cards-grid">
+
+    <!-- 1. الوحدات والدروس -->
+    <div class="feature-card card-blue" onclick="showPage('units')">
+      <div>
+        <div class="feature-icon-box">📖</div>
+        <h3>الوحدات والدروس</h3>
+        <p>تعلّم الدروس بالترتيب</p>
       </div>
-      <div class="art-cap">🎓</div>
-      <div class="art-book">📚</div>
-      <div class="art-globe">🌐</div>
+      <span class="card-pill-btn btn-blue">
+        <span>ابدأ التعلّم</span>
+        <span class="arrow-circle">←</span>
+      </span>
+    </div>
+
+    <!-- 2. اختبر معلوماتك -->
+    <div class="feature-card card-green" onclick="showPage('tests')">
+      <div>
+        <div class="feature-icon-box">📋</div>
+        <h3>اختبر معلوماتك</h3>
+        <p>تحديات واختبارات تفاعلية</p>
+      </div>
+      <span class="card-pill-btn btn-green">
+        <span>ابدأ الاختبار</span>
+        <span class="arrow-circle">←</span>
+      </span>
+    </div>
+
+    <!-- 3. عن المنصة -->
+    <div class="feature-card card-orange" onclick="showPage('about')">
+      <div>
+        <div class="feature-icon-box">🎓</div>
+        <h3>عن المنصة</h3>
+        <p>تعرّف إلى رسالتنا التعليمية</p>
+      </div>
+      <span class="card-pill-btn btn-orange">
+        <span>معلومات أكثر</span>
+        <span class="arrow-circle">←</span>
+      </span>
+    </div>
+
+    <!-- 4. المكتبة التعليمية -->
+    <div class="feature-card card-purple" onclick="showPage('book')">
+      <div>
+        <div class="feature-icon-box">📚</div>
+        <h3>المكتبة التعليمية</h3>
+        <p>مصادر وملفات تعليمية مفيدة</p>
+      </div>
+      <span class="card-pill-btn btn-purple">
+        <span>استكشف المكتبة</span>
+        <span class="arrow-circle">←</span>
+      </span>
     </div>
 
   </section>
 
-  <div class="section-heading">
-    <h2>اكتشف عالم منصتنا</h2>
-    <p>رحلتك التعليمية تجمع المعرفة والتطبيق والإبداع</p>
-  </div>
-
-  <div class="home-cards">
-<div class="home-card" onclick="showPage('home')">
-  <div class="home-card-icon green-icon">
-    <span>🏠</span>
-  </div>
-  <h3>الصفحة الرئيسية</h3>
-  <p>العودة إلى الواجهة الرئيسية للمنصة.</p>
-  <div class="card-link">العودة للرئيسية <span>←</span></div>
-</div>
-  <div class="home-card" onclick="showPage('units')">
-    <div class="home-card-icon">
-      <span>📚</span>
-    </div>
-    <h3>الوحدات والدروس</h3>
-    <p>اكتشف وحدات المنهاج ودروسها التعليمية، وتعلّم خطوة بخطوة.</p>
-    <div class="card-link">استكشف الدروس <span>←</span></div>
-  </div>
-
-  <div class="home-card" onclick="showPage('tests')">
-    <div class="home-card-icon green-icon">
-      <span>🏆</span>
-    </div>
-    <h3>الاختبارات والتحديات</h3>
-    <p>اختبر معلوماتك، واكتشف مستواك عبر تحديات تفاعلية ممتعة.</p>
-    <div class="card-link">ابدأ التحدي <span>←</span></div>
-  </div>
-
-  <div class="home-card" onclick="showPage('book')">
-    <div class="home-card-icon">
-      <span>📖</span>
-    </div>
-    <h3>المكتبة التعليمية</h3>
-    <p>الكتاب المدرسي والمصادر التعليمية في مكان واحد.</p>
-    <div class="card-link">تصفح المكتبة <span>←</span></div>
-  </div>
-
-  <div class="home-card" onclick="showPage('about')">
-    <div class="home-card-icon green-icon">
-      <span>💻</span>
-    </div>
-    <h3>عن المنصة</h3>
-    <p>تعرّف على رسالة المنصة وأهدافها التعليمية.</p>
-    <div class="card-link">اكتشف المزيد <span>←</span></div>
-  </div>
-
-  </div>
-
-  <div class="section-heading">
-    <h2>الوصول السريع</h2>
-    <p>خدمات تعليمية إضافية بين يديك</p>
-  </div>
-
-  <div class="quick-access">
-
-    <div class="quick-item"
-      onclick="window.location.href='plan.html'">
-      <span class="quick-icon">📋</span>
-      الخطة الدرسية
+  <!-- شريط الإحصائيات الموحد -->
+  <section class="unified-stats-bar">
+    <div class="stat-cell">
+      <span class="stat-badge-icon">📘</span>
+      <div class="stat-info">
+        <span class="stat-num">5</span>
+        <span class="stat-txt">وحدات تعليمية</span>
+      </div>
     </div>
 
-    <div class="quick-item"
-      onclick="window.location.href='results.html'">
-      <span class="quick-icon">📊</span>
-      محصلات الطلاب
+    <div class="stat-cell">
+      <span class="stat-badge-icon">📄</span>
+      <div class="stat-info">
+        <span class="stat-num">+50</span>
+        <span class="stat-txt">درس تعليمي</span>
+      </div>
     </div>
 
-    <div class="quick-item"
-      onclick="window.location.href='question-bank.html'">
-      <span class="quick-icon">🧠</span>
-      بنك الأسئلة الشامل
+    <div class="stat-cell">
+      <span class="stat-badge-icon">✅</span>
+      <div class="stat-info">
+        <span class="stat-num">+20</span>
+        <span class="stat-txt">اختبار تفاعلي</span>
+      </div>
     </div>
 
-  </div>
-
-  <div class="stats-strip">
-
-    <div class="stat-item">
-      <span class="stat-number">5</span>
-      <span class="stat-label">وحدات دراسية</span>
+    <div class="stat-cell">
+      <span class="stat-badge-icon">👥</span>
+      <div class="stat-info">
+        <span class="stat-excellence">معاً نحو التميز</span>
+      </div>
     </div>
+  </section>
 
-    <div class="stat-item">
-      <span class="stat-number">21</span>
-      <span class="stat-label">درساً تعليمياً</span>
-    </div>
-
-    <div class="stat-item">
-      <span class="stat-number">5</span>
-      <span class="stat-label">اختبارات تفاعلية</span>
-    </div>
-
-    <div class="stat-item">
-      <span class="stat-number">∞</span>
-      <span class="stat-label">فرص للتعلم والإبداع</span>
-    </div>
-
+  <!-- روابط الوصول السريع الإضافية -->
+  <div class="extra-tools-bar">
+    <button class="extra-tool-btn" onclick="window.location.href='plan.html'">
+      <span>📋</span> الخطة الدرسية
+    </button>
+    <button class="extra-tool-btn" onclick="window.location.href='results.html'">
+      <span>📊</span> محصلات الطلاب
+    </button>
+    <button class="extra-tool-btn" onclick="window.location.href='question-bank.html'">
+      <span>🧠</span> بنك الأسئلة الشامل
+    </button>
   </div>
 
 </div>
-
 
 <!-- ===== الوحدات والدروس ===== -->
-
 <div id="units" class="page hidden">
 
   <div class="section" id="unitsSection">
@@ -1270,7 +1290,7 @@ h2 { color: #194b83; margin-top: 0; }
 
       <div class="unit">
         <h3>الوحدة الثانية</h3>
-        <p>بناء برنامج بلغة البرمجة C#</p>
+        <p>💻 بناء برنامج بلغة البرمجة C#</p>
         <button class="action" onclick="openUnit(2)">عرض الدروس</button>
         <button class="action" onclick="openExternal('https://drive.google.com/drive/folders/0B-vo3mMTMgIkLVdqcDZkd09nUzA?resourcekey=0-HW49BP3pbwNRW6DdtCjVNg')">دليل المعلم</button>
       </div>
@@ -1302,23 +1322,24 @@ h2 { color: #194b83; margin-top: 0; }
   <div id="lessons" class="section hidden">
     <h2 id="unitTitle"></h2>
     <div id="lessonList"></div>
+    <br>
     <button class="action" onclick="backUnits()">العودة إلى الوحدات</button>
   </div>
 
   <div id="lessonView" class="section hidden">
     <h2 id="lessonTitle"></h2>
     <div id="lessonContent"></div>
+    <br>
     <button class="action" onclick="backLessons()">العودة إلى الدروس</button>
   </div>
 
 </div>
 
-<!-- ===== الكتاب المدرسي ===== -->
-
+<!-- ===== الكتاب المدرسي والمكتبة ===== -->
 <div id="book" class="page hidden">
   <div class="section">
-    <h2>📖 الكتاب المدرسي</h2>
-    <p>كتاب تكنولوجيا المعلومات والاتصالات للصف العاشر - المنهاج السوري</p>
+    <h2>📖 الكتاب المدرسي والمكتبة التعليمية</h2>
+    <p style="margin-bottom: 18px;">كتاب تكنولوجيا المعلومات والاتصالات للصف العاشر - المنهاج السوري</p>
 
     <a href="https://drive.google.com/file/d/1375CIW0LJg9RbAvRylNHx-sBNcs78zUq/view?usp=drivesdk" target="_blank" rel="noopener">
       <button class="action">📖 فتح الكتاب</button>
@@ -1331,7 +1352,6 @@ h2 { color: #194b83; margin-top: 0; }
 </div>
 
 <!-- ===== الاختبارات ===== -->
-
 <div id="tests" class="page hidden">
   <div class="section" style="text-align:center">
 
@@ -1369,7 +1389,6 @@ h2 { color: #194b83; margin-top: 0; }
 </div>
 
 <!-- ===== عن المنصة ===== -->
-
 <div id="about" class="page hidden">
 
   <section class="about-hero">
@@ -1466,54 +1485,67 @@ h2 { color: #194b83; margin-top: 0; }
 
 </main>
 
-<!-- ===== التذييل ===== -->
-
+<!-- ===== التذييل السفلي المتكامل ===== -->
 <footer class="main-footer">
-  <h3>للتواصل معنا</h3>
+  <div class="footer-container">
 
-  <div class="footer-social">
+    <!-- أيقونات التواصل -->
+    <div class="footer-social">
+      <a href="https://t.me/solenazzavnk" target="_blank" rel="noopener" title="Telegram">
+        <svg viewBox="0 0 48 48">
+          <circle cx="24" cy="24" r="24" fill="#27A7E7"/>
+          <path fill="#fff" d="M10 23l25-10c1-.5 2 0 1.5 2l-4 20c-.3 1.5-1.2 1.8-2.4 1l-7-5-3.5 3.5c-.5.5-1 .5-1.2-.5l.5-7 13-12c.5-.5-.2-.8-.8-.4L15 25l-5-1.5c-1-.3-1-1 .1-1.5z"/>
+        </svg>
+      </a>
 
-    <a href="mailto:solenaz055@gmail.com" title="البريد الإلكتروني">
-      <svg viewBox="0 0 48 48">
-        <path fill="#EA4335" d="M5 12l19 15 19-15v-3H5z"/>
-        <path fill="#4285F4" d="M5 12v26h12V21z"/>
-        <path fill="#34A853" d="M43 12v26H31V21z"/>
-        <path fill="#C5221F" d="M5 38l14-14-14-12z"/>
-        <path fill="#FBBC04" d="M43 38L29 24l14-12z"/>
-      </svg>
-    </a>
+      <a href="https://www.facebook.com/share/1Cbpb46nkN/" target="_blank" rel="noopener" title="Facebook">
+        <svg viewBox="0 0 48 48">
+          <circle cx="24" cy="24" r="24" fill="#1877F2"/>
+          <path fill="#fff" d="M27 42V26h6l1-7h-7v-4c0-2 1-3 3-3h4V6h-6c-7 0-9 4-9 9v4h-5v7h5v16z"/>
+        </svg>
+      </a>
 
-    <a href="https://wa.me/963951668765" target="_blank" rel="noopener" title="WhatsApp">
-      <svg viewBox="0 0 48 48">
-        <path fill="#25D366" d="M24 3A20 20 0 0 0 7 34l-3 11 11-3A20 20 0 1 0 24 3z"/>
-        <path fill="#fff" d="M33 28c-1-.5-4-2-5-2s-1.5 2-2 2-4-2-6-5c-.5-1 1-1.5 1-2.5s-1.5-4-2.5-4-3 1-3 4 3 7 7 10 9 4 11 2 2-4 1-4z"/>
-      </svg>
-    </a>
+      <a href="https://wa.me/963951668765" target="_blank" rel="noopener" title="WhatsApp">
+        <svg viewBox="0 0 48 48">
+          <circle cx="24" cy="24" r="24" fill="#25D366"/>
+          <path fill="#fff" d="M33 28c-1-.5-4-2-5-2s-1.5 2-2 2-4-2-6-5c-.5-1 1-1.5 1-2.5s-1.5-4-2.5-4-3 1-3 4 3 7 7 10 9 4 11 2 2-4 1-4z"/>
+        </svg>
+      </a>
 
-    <a href="https://www.facebook.com/share/1Cbpb46nkN/" target="_blank" rel="noopener" title="Facebook">
-      <svg viewBox="0 0 48 48">
-        <circle cx="24" cy="24" r="22" fill="#1877F2"/>
-        <path fill="#fff" d="M27 42V26h6l1-7h-7v-4c0-2 1-3 3-3h4V6h-6c-7 0-9 4-9 9v4h-5v7h5v16z"/>
-      </svg>
-    </a>
+      <a href="mailto:solenaz055@gmail.com" title="البريد الإلكتروني">
+        <svg viewBox="0 0 48 48">
+          <path fill="#EA4335" d="M6 13l18 14 18-14v-3H6z"/>
+          <path fill="#4285F4" d="M6 13v24h10V21z"/>
+          <path fill="#34A853" d="M42 13v24H32V21z"/>
+          <path fill="#C5221F" d="M6 37l12-13-12-11z"/>
+          <path fill="#FBBC04" d="M42 37L30 24l12-11z"/>
+        </svg>
+      </a>
+    </div>
 
-    <a href="https://t.me/solenazzavnk" target="_blank" rel="noopener" title="Telegram">
-      <svg viewBox="0 0 48 48">
-        <circle cx="24" cy="24" r="22" fill="#27A7E7"/>
-        <path fill="#fff" d="M10 23l25-10c1-.5 2 0 1.5 2l-4 20c-.3 1.5-1.2 1.8-2.4 1l-7-5-3.5 3.5c-.5.5-1 .5-1.2-.5l.5-7 13-12c.5-.5-.2-.8-.8-.4L15 25l-5-1.5c-1-.3-1-1 .1-1.5z"/>
-      </svg>
-    </a>
+    <!-- الوصف الأوسط والنجمة -->
+    <div class="footer-center">
+      <p>منصة تعليمية خاصة بمادة المعلوماتية للصف العاشر في المنهاج السوري</p>
+      <div class="footer-star-line">
+        <span class="footer-star">★</span>
+      </div>
+    </div>
+
+    <!-- بيانات الإعداد -->
+    <div class="footer-teacher-info">
+      <span class="footer-pen-icon">✒️</span>
+      <div>
+        <h4>إعداد المدرّسة سوليناز زفنكي</h4>
+        <span>ثانوية القادسية بالقامشلي</span>
+      </div>
+    </div>
 
   </div>
-
-  <p>منصة المعلوماتية للجميع</p>
-  <p>جميع الحقوق محفوظة © 2026</p>
 </footer>
 
 <script>
 
 /* ===== بيانات الدروس ===== */
-
 const lessons = {
   1: [
     ["مقدمة في قواعد المعطيات",""],
@@ -1553,7 +1585,6 @@ const lessons = {
 };
 
 /* ===== ملفات الدروس ===== */
-
 const unitFiles = {
   1: [
     "lesson1.pdf",
@@ -1591,7 +1622,6 @@ const unitFiles = {
 };
 
 /* ===== الروابط الخارجية ===== */
-
 function openFile(file) {
   window.open(file, "_blank");
 }
@@ -1601,7 +1631,6 @@ function openExternal(url) {
 }
 
 /* ===== التنقل بين الصفحات ===== */
-
 function showPage(id, btn) {
   document.querySelectorAll(".page").forEach(page => {
     page.classList.add("hidden");
@@ -1613,23 +1642,20 @@ function showPage(id, btn) {
   document.getElementById("lessonView").classList.add("hidden");
   document.getElementById("unitsSection").classList.remove("hidden");
 
-  document.querySelectorAll("nav button").forEach(button => {
+  document.querySelectorAll(".nav-btn").forEach(button => {
     button.classList.remove("active");
   });
 
-  const activeButton = btn || document.querySelector('nav button[data-page="' + id + '"]');
+  const activeButton = btn || document.querySelector('.nav-btn[data-page="' + id + '"]');
 
   if (activeButton) {
     activeButton.classList.add("active");
   }
 
   window.scrollTo(0, 0);
-
-  document.getElementById("homeReturn").style.display =
-    id === "home" ? "none" : "block";
 }
-/* ===== عرض الوحدة ===== */
 
+/* ===== عرض الوحدة ===== */
 function openUnit(n) {
   if (!lessons[n]) {
     alert("هذه الوحدة غير متاحة حالياً.");
@@ -1655,7 +1681,6 @@ function openUnit(n) {
 }
 
 /* ===== عرض الدرس ===== */
-
 function openLesson(n, i) {
   document.getElementById("lessons").classList.add("hidden");
   document.getElementById("lessonView").classList.remove("hidden");
@@ -1739,7 +1764,6 @@ function openLesson(n, i) {
 }
 
 /* ===== العودة إلى الدروس ===== */
-
 function backLessons() {
   document.getElementById("lessonView").classList.add("hidden");
   document.getElementById("lessons").classList.remove("hidden");
@@ -1747,7 +1771,6 @@ function backLessons() {
 }
 
 /* ===== العودة إلى الوحدات ===== */
-
 function backUnits() {
   document.getElementById("lessons").classList.add("hidden");
   document.getElementById("lessonView").classList.add("hidden");
