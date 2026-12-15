@@ -1076,10 +1076,20 @@ main {
       <span>الكتاب المدرسي</span>
     </button>
 
-    <a class="nav-btn" href="plan.html">
+    <button class="nav-btn" data-page="plan" onclick="showPage('plan', this)">
       <span class="btn-icon">📋</span>
       <span>الخطة الدرسية</span>
-    </a>
+    </button>
+
+    <button class="nav-btn" data-page="question-bank" onclick="showPage('question-bank', this)">
+      <span class="btn-icon">🧠</span>
+      <span>بنك الأسئلة</span>
+    </button>
+
+    <button class="nav-btn" data-page="results" onclick="showPage('results', this)">
+      <span class="btn-icon">📊</span>
+      <span>محصلات الطلاب</span>
+    </button>
 
     <button class="nav-btn" data-page="about" onclick="showPage('about', this)">
       <span class="btn-icon">🎓</span>
@@ -1174,7 +1184,7 @@ main {
       </span>
     </div>
 
-    <div class="feature-card card-orange" onclick="window.location.href='question-bank.html'">
+    <div class="feature-card card-orange" onclick="showPage('question-bank')">
       <div>
         <div class="feature-icon-box">🧠</div>
         <h3>بنك الأسئلة الشامل</h3>
@@ -1186,7 +1196,7 @@ main {
       </span>
     </div>
 
-    <div class="feature-card card-purple" onclick="window.location.href='results.html'">
+    <div class="feature-card card-purple" onclick="showPage('results')">
       <div>
         <div class="feature-icon-box">📊</div>
         <h3>محصلات الطلاب</h3>
@@ -1462,6 +1472,110 @@ main {
 
 </div>
 
+<!-- ===== الخطة الدرسية ===== -->
+<div id="plan" class="page hidden">
+  <div class="section">
+    <div class="section-header-row">
+      <h2>📋 الخطة الدرسية – الصف العاشر</h2>
+    </div>
+    <p style="margin-bottom: 18px; color: var(--text-muted);">توزيع الوحدات والدروس والفترات الزمنية لمادة المعلوماتية وفق المنهاج السوري، مع إمكانية فتح صفحة الخطة الكاملة.</p>
+
+    <div class="grid" style="margin-bottom: 20px;">
+      <div class="unit">
+        <h3>الوحدة الأولى</h3>
+        <p>🗄️ قواعد المعطيات (4 دروس)</p>
+        <button class="action" onclick="showPage('units'); openUnit(1);">الانتقال إلى الدروس</button>
+      </div>
+      <div class="unit">
+        <h3>الوحدة الثانية</h3>
+        <p>💻 بناء برنامج بلغة C# (5 دروس)</p>
+        <button class="action" onclick="showPage('units'); openUnit(2);">الانتقال إلى الدروس</button>
+      </div>
+      <div class="unit">
+        <h3>الوحدة الثالثة</h3>
+        <p>📱 الأجهزة الذكية (4 دروس)</p>
+        <button class="action" onclick="showPage('units'); openUnit(3);">الانتقال إلى الدروس</button>
+      </div>
+      <div class="unit">
+        <h3>الوحدة الرابعة</h3>
+        <p>🌐 الشبكات (4 دروس)</p>
+        <button class="action" onclick="showPage('units'); openUnit(4);">الانتقال إلى الدروس</button>
+      </div>
+      <div class="unit">
+        <h3>الوحدة الخامسة</h3>
+        <p>🛒🔐 التجارة الإلكترونية والأمان (4 دروس)</p>
+        <button class="action" onclick="showPage('units'); openUnit(5);">الانتقال إلى الدروس</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>📄 عرض صفحة الخطة الدرسية الكاملة</h3>
+      <p>يمكنكِ أيضاً فتح ملف الخطة الدرسية المستقل (plan.html) في نافذة جديدة.</p>
+      <a class="quiz-link" href="plan.html" target="_blank" rel="noopener">فتح الخطة الدرسية الكاملة</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== بنك الأسئلة الشامل ===== -->
+<div id="question-bank" class="page hidden">
+  <div class="section">
+    <div class="section-header-row">
+      <h2>🧠 بنك الأسئلة الشامل</h2>
+    </div>
+    <p style="margin-bottom: 18px; color: var(--text-muted);">مجموعة شاملة من الأسئلة والتدريبات لجميع وحدات المنهاج الدراسي للصف العاشر.</p>
+
+    <div class="grid" style="margin-bottom: 20px;">
+      <div class="unit">
+        <h3>أسئلة الوحدة الأولى</h3>
+        <p>🗄️ قواعد المعطيات</p>
+        <a class="quiz-link" href="quiz-unit1.html" target="_blank" rel="noopener">اختبار الوحدة 1</a>
+      </div>
+      <div class="unit">
+        <h3>أسئلة الوحدة الثانية</h3>
+        <p>💻 البرمجة بلغة C#</p>
+        <a class="quiz-link" href="quiz2.html" target="_blank" rel="noopener">اختبار الوحدة 2</a>
+      </div>
+      <div class="unit">
+        <h3>أسئلة الوحدة الثالثة</h3>
+        <p>📱 الأجهزة الذكية</p>
+        <a class="quiz-link" href="quiz3.html" target="_blank" rel="noopener">اختبار الوحدة 3</a>
+      </div>
+      <div class="unit">
+        <h3>أسئلة الوحدة الرابعة</h3>
+        <p>🌐 الشبكات</p>
+        <a class="quiz-link" href="quiz-unit4.html" target="_blank" rel="noopener">اختبار الوحدة 4</a>
+      </div>
+      <div class="unit">
+        <h3>أسئلة الوحدة الخامسة</h3>
+        <p>🛒🔐 التجارة الإلكترونية والأمان</p>
+        <a class="quiz-link" href="quiz-unit5.html" target="_blank" rel="noopener">اختبار الوحدة 5</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>📚 تصفّح بنك الأسئلة الشامل الكامل</h3>
+      <p>افتحي صفحة بنك الأسئلة الكاملة (question-bank.html) للاطلاع على جميع الأسئلة المصنّفة.</p>
+      <a class="quiz-link" href="question-bank.html" target="_blank" rel="noopener">فتح بنك الأسئلة الشامل</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== محصلات الطلاب ===== -->
+<div id="results" class="page hidden">
+  <div class="section">
+    <div class="section-header-row">
+      <h2>📊 محصلات الطلاب</h2>
+    </div>
+    <p style="margin-bottom: 18px; color: var(--text-muted);">متابعة درجات الطلاب ونتائج الاختبارات التفاعلية وتقييم التقدم الدراسي.</p>
+
+    <div class="card">
+      <h3>📈 سجل الدرجات والنتائج</h3>
+      <p>يمكنكِ فتح صفحة محصلات الطلاب الكاملة (results.html) لعرض تفاصيل الدرجات والتقارير.</p>
+      <a class="quiz-link" href="results.html" target="_blank" rel="noopener">فتح محصلات الطلاب</a>
+    </div>
+  </div>
+</div>
+
 </main>
 
 <!-- ===== التذييل السفلي المتكامل ===== -->
@@ -1700,7 +1814,7 @@ function backUnits() {
   window.scrollTo(0, 0);
 }
 
-/* ===== دعم فتح صفحة محددة عبر الهاش (#book أو #about) عند القدوم من صفحة خارجية ===== */
+/* ===== دعم فتح صفحة محددة عبر الهاش عند القدوم من صفحة خارجية ===== */
 window.addEventListener("DOMContentLoaded", () => {
   const hashPage = window.location.hash.replace("#", "");
   if (hashPage && document.getElementById(hashPage)) {
