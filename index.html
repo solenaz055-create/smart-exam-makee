@@ -1656,13 +1656,18 @@ function openExternal(url) {
   window.open(url, "_blank", "noopener");
 }
 
-/* ===== بناء واجهة عرض ملف PDF المحسّنة ===== */
-function buildPdfViewer(fileUrl, isPreviewOnly = false) {
+/* ===== بناء واجهة عرض ملف الدرس مباشرة في المنصة (بنفس أسلوب الدرس الثاني في الوحدة الثانية) ===== */
+function buildPdfViewer(fileUrl, isPreviewOnly = true) {
   const isHttpUrl = /^https?:\/\//i.test(fileUrl);
-  const isGooglePreview = fileUrl.includes("drive.google.com") && fileUrl.includes("/preview");
-  const embedSrc = isHttpUrl && !isGooglePreview
-    ? "https://docs.google.com/gview?embedded=true&url=" + encodeURIComponent(fileUrl)
-    : fileUrl;
+  const resolvedUrl = isHttpUrl
+    ? fileUrl
+    : new URL(fileUrl, window.location.href).href;
+  const isGooglePreview = resolvedUrl.includes("drive.google.com") && resolvedUrl.includes("/preview");
+  const embedSrc = isGooglePreview
+    ? resolvedUrl
+    : (window.location.protocol === "file:"
+        ? fileUrl
+        : "https://docs.google.com/gview?embedded=true&url=" + encodeURIComponent(resolvedUrl));
 
   let buttonsHtml =
     '<a class="pdf-action-btn" href="' + fileUrl + '" target="_blank" rel="noopener">📖 فتح في نافذة جديدة</a>';
@@ -1675,9 +1680,9 @@ function buildPdfViewer(fileUrl, isPreviewOnly = false) {
   return (
     '<div class="pdf-toolbar">' + buttonsHtml + '</div>' +
     '<div class="pdf-frame-wrap">' +
-      '<iframe src="' + embedSrc + '" title="معاينة ملف الدرس" loading="lazy"></iframe>' +
+      '<iframe src="' + embedSrc + '" title="معاينة ملف الدرس" loading="eager"></iframe>' +
     '</div>' +
-    '<p class="pdf-mobile-hint">💡 إذا لم يظهر الملف بوضوح على هاتفك، اضغط على <strong>"فتح في نافذة جديدة"</strong> أو <strong>"تحميل ملف PDF"</strong> لقراءته مباشرة.</p>'
+    '<p class="pdf-mobile-hint">💡 إذا لم يظهر الملف بوضوح على هاتفك، اضغط على <strong>"فتح في نافذة جديدة"</strong> لقراءته مباشرة.</p>'
   );
 }
 
@@ -1744,7 +1749,7 @@ function openUnit(n) {
   window.scrollTo(0, 0);
 }
 
-/* ===== عرض الدرس ===== */
+/* ===== عرض الدرس مباشرة داخل إطار المعاينة في المنصة ===== */
 function openLesson(n, i) {
   document.getElementById("lessons").classList.add("hidden");
   document.getElementById("lessonView").classList.remove("hidden");
