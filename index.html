@@ -411,7 +411,7 @@ main {
   grid-template-columns: repeat(4, 1fr);
   align-items: center;
   box-shadow: 0 6px 18px rgba(13, 43, 82, 0.06);
-  margin-bottom: 25px;
+  margin-bottom: 10px;
 }
 
 .stat-cell {
@@ -469,36 +469,6 @@ main {
   height: 4px;
   background: linear-gradient(90deg, transparent, var(--gold), transparent);
   border-radius: 4px;
-}
-
-/* ===== شريط الخدمات الإضافية السريعة ===== */
-.extra-tools-bar {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 14px;
-  margin-bottom: 10px;
-}
-
-.extra-tool-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: #ffffff;
-  color: #0e4a94;
-  border: 1px solid #c5ddf5;
-  padding: 10px 22px;
-  border-radius: 50px;
-  font-size: 14px;
-  font-weight: 800;
-  box-shadow: 0 3px 10px rgba(13, 43, 82, 0.06);
-  transition: 0.25s;
-}
-
-.extra-tool-btn:hover {
-  background: #0e52ab;
-  color: #ffffff;
-  transform: translateY(-2px);
 }
 
 /* ===== الصفحات الداخلية ===== */
@@ -1081,6 +1051,11 @@ main {
       <span>الكتاب المدرسي</span>
     </button>
 
+    <a class="nav-btn" href="plan.html">
+      <span class="btn-icon">📋</span>
+      <span>الخطة الدرسية</span>
+    </a>
+
     <button class="nav-btn" data-page="about" onclick="showPage('about', this)">
       <span class="btn-icon">🎓</span>
       <span>عن المنصة</span>
@@ -1214,13 +1189,6 @@ main {
       </div>
     </div>
   </section>
-
-  <!-- روابط الوصول السريع الإضافية -->
-  <div class="extra-tools-bar">
-    <button class="extra-tool-btn" onclick="window.location.href='plan.html'">
-      <span>📋</span> الخطة الدرسية
-    </button>
-  </div>
 
 </div>
 
