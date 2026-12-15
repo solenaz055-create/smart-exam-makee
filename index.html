@@ -1098,8 +1098,8 @@ main {
         src="logo.png"
         alt="شعار منصة المعلوماتية للجميع"
         class="platform-logo"
-        width="85"
-        height="85"
+        width="76"
+        height="76"
         decoding="sync"
         fetchpriority="high"
       >
@@ -1468,40 +1468,12 @@ main {
     <div class="section-header-row">
       <h2>📋 الخطة الدرسية – الصف العاشر</h2>
     </div>
-    <p style="margin-bottom: 18px; color: var(--text-muted);">توزيع الوحدات والدروس والفترات الزمنية لمادة المعلوماتية وفق المنهاج السوري، مع إمكانية فتح صفحة الخطة الكاملة.</p>
-
-    <div class="grid" style="margin-bottom: 20px;">
-      <div class="unit">
-        <h3>الوحدة الأولى</h3>
-        <p>🗄️ قواعد المعطيات (4 دروس)</p>
-        <button class="action" onclick="showPage('units'); openUnit(1);">الانتقال إلى الدروس</button>
-      </div>
-      <div class="unit">
-        <h3>الوحدة الثانية</h3>
-        <p>💻 بناء برنامج بلغة C# (5 دروس)</p>
-        <button class="action" onclick="showPage('units'); openUnit(2);">الانتقال إلى الدروس</button>
-      </div>
-      <div class="unit">
-        <h3>الوحدة الثالثة</h3>
-        <p>📱 الأجهزة الذكية (4 دروس)</p>
-        <button class="action" onclick="showPage('units'); openUnit(3);">الانتقال إلى الدروس</button>
-      </div>
-      <div class="unit">
-        <h3>الوحدة الرابعة</h3>
-        <p>🌐 الشبكات (4 دروس)</p>
-        <button class="action" onclick="showPage('units'); openUnit(4);">الانتقال إلى الدروس</button>
-      </div>
-      <div class="unit">
-        <h3>الوحدة الخامسة</h3>
-        <p>🛒🔐 التجارة الإلكترونية والأمان (4 دروس)</p>
-        <button class="action" onclick="showPage('units'); openUnit(5);">الانتقال إلى الدروس</button>
-      </div>
-    </div>
+    <p style="margin-bottom: 18px; color: var(--text-muted);">الخطة الدرسية لمادة المعلوماتية للصف العاشر وفق المنهاج السوري.</p>
 
     <div class="card">
-      <h3>📄 عرض صفحة الخطة الدرسية الكاملة</h3>
-      <p>يمكنكِ أيضاً فتح ملف الخطة الدرسية المستقل  في نافذة جديدة.</p>
-      <a class="quiz-link" href="plan.html" target="_blank" rel="noopener">فتح الخطة الدرسية الكاملة</a>
+      <h3>📄 عرض صفحة الخطة الدرسية</h3>
+      <p>افتحي الخطة الدرسية المعتمدة لمادة المعلوماتية.</p>
+      <a class="quiz-link" href="plan.html" target="_blank" rel="noopener">فتح الخطة الدرسية</a>
     </div>
   </div>
 </div>
@@ -1544,7 +1516,7 @@ main {
 
     <div class="card">
       <h3>📚 تصفّح بنك الأسئلة الشامل الكامل</h3>
-      <p> افتح صفحة بنك الأسئلة الكاملة للاطلاع على جميع الأسئلة المصنّفة</p>
+      <p>افتحي صفحة بنك الأسئلة الكاملة (question-bank.html) للاطلاع على جميع الأسئلة المصنّفة.</p>
       <a class="quiz-link" href="question-bank.html" target="_blank" rel="noopener">فتح بنك الأسئلة الشامل</a>
     </div>
   </div>
@@ -1784,10 +1756,8 @@ function openLesson(n, i) {
 
   if (!file) {
     content = "<p>سيضاف هذا الدرس قريباً إن شاء الله.</p>";
-  } else if (n === 2 && i === 4) {
-    content = buildPdfViewer(file, true);
   } else {
-    content = buildPdfViewer(file, false);
+    content = buildPdfViewer(file, true);
   }
 
   document.getElementById("lessonContent").innerHTML = content;
