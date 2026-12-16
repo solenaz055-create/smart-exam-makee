@@ -758,6 +758,176 @@ main {
   border-right: 3px solid var(--blue-bright);
 }
 
+.tests-hero-banner {
+  text-align: center;
+  padding: 10px 12px 24px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid #e2edf8;
+}
+
+.tests-hero-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 28px;
+  font-weight: 900;
+  color: #092c5c;
+  margin-bottom: 6px;
+}
+
+.tests-hero-subtitle {
+  font-size: 14px;
+  font-weight: 700;
+  color: #4b6584;
+  margin: 0;
+}
+
+.quiz-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  text-align: right;
+}
+
+.quiz-bento-card {
+  border-radius: 20px;
+  padding: 22px 20px 20px;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  box-shadow: 0 10px 24px rgba(9, 44, 92, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.quiz-bento-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 32px rgba(9, 44, 92, 0.22);
+}
+
+.quiz-card-u1 {
+  background: linear-gradient(145deg, #14539a 0%, #0b2f5c 100%);
+}
+
+.quiz-card-u2 {
+  background: linear-gradient(145deg, #187a5e 0%, #0e4a39 100%);
+}
+
+.quiz-card-u3 {
+  background: linear-gradient(145deg, #5c329c 0%, #34195e 100%);
+}
+
+.quiz-card-u4 {
+  background: linear-gradient(145deg, #0e6b8a 0%, #083e52 100%);
+}
+
+.quiz-card-u5 {
+  background: linear-gradient(145deg, #b85b14 0%, #6e3307 100%);
+}
+
+.quiz-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.quiz-unit-pill {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.quiz-illustration-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.16);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35);
+}
+
+.quiz-bento-card h3 {
+  font-size: 19px;
+  font-weight: 900;
+  color: #ffffff;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.quiz-meta-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.quiz-chip {
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.22);
+  color: #f4f9ff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.quiz-bento-card p {
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.65;
+  margin: 0;
+}
+
+.quiz-start-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.quiz-start-btn:hover {
+  background: rgba(255, 255, 255, 0.26);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 992px) {
+  .quiz-bento-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .quiz-bento-grid {
+    grid-template-columns: 1fr;
+  }
+  .tests-hero-title {
+    font-size: 22px;
+  }
+}
+
 .card {
   background: #f8fbff;
   border: 1px solid #d4e4f5;
@@ -1499,41 +1669,116 @@ main {
 
 <!-- ===== الاختبارات ===== -->
 <div id="tests" class="page hidden">
-  <div class="section" style="text-align:center">
-    <div class="section-header-row">
-      <h2>الاختبارات التفاعلية</h2>
+  <div class="section">
+    <div class="tests-hero-banner">
+      <h2 class="tests-hero-title">
+        <span>🏆</span>
+        <span>الاختبارات التفاعلية والمسابقات الرقمية</span>
+      </h2>
+      <p class="tests-hero-subtitle">اختبر معلوماتك وتحدّ الذكاء في وحدات المنهاج عبر 3 مستويات تفاعلية (مبتدئ • متوسط • محترف)</p>
     </div>
 
-    <div class="card">
-      <h2>🏆 تحدي قواعد المعطيات</h2>
-      <p>اختبر معلوماتك في الوحدة الأولى عبر ثلاثة مستويات من التحدي.</p>
-      <a class="quiz-link" href="quiz-unit1-v2.html" target="_blank" rel="noopener">ابدأ التحدي الآن</a>
-    </div>
+    <div class="quiz-bento-grid">
+      <div class="quiz-bento-card quiz-card-u1">
+        <div>
+          <div class="quiz-card-top">
+            <span class="quiz-unit-pill">الوحدة الأولى • قواعد المعطيات</span>
+            <span class="quiz-illustration-badge" aria-hidden="true">🗄️</span>
+          </div>
+          <h3 style="margin-top: 12px;">تحدي قواعد المعطيات (MS Access)</h3>
+          <div class="quiz-meta-chips" style="margin-top: 10px; margin-bottom: 10px;">
+            <span class="quiz-chip">15 سؤالاً</span>
+            <span class="quiz-chip">3 مستويات</span>
+            <span class="quiz-chip">شهادة تميز</span>
+          </div>
+          <p>مفاهيم الجداول، المفاتيح الأساسية والأجنبية، العلاقات والاستعلامات.</p>
+        </div>
+        <a class="quiz-start-btn" href="quiz-unit1-v2.html" target="_blank" rel="noopener">
+          <span>ابدأ التحدي الآن</span>
+          <span>←</span>
+        </a>
+      </div>
 
-    <div class="card">
-      <h2>🏆 تحدي البرمجة بلغة C#</h2>
-      <p>اختبر معلوماتك في البرمجة عبر ثلاثة مستويات من التحدي.</p>
-      <a class="quiz-link" href="quiz2-v2.html" target="_blank" rel="noopener">ابدأ اختبار الوحدة الثانية</a>
-    </div>
+      <div class="quiz-bento-card quiz-card-u2">
+        <div>
+          <div class="quiz-card-top">
+            <span class="quiz-unit-pill">الوحدة الثانية • البرمجة بلغة C#</span>
+            <span class="quiz-illustration-badge" aria-hidden="true">💻</span>
+          </div>
+          <h3 style="margin-top: 12px;">تحدي البرمجة والخوارزميات</h3>
+          <div class="quiz-meta-chips" style="margin-top: 10px; margin-bottom: 10px;">
+            <span class="quiz-chip">15 سؤالاً</span>
+            <span class="quiz-chip">3 مستويات</span>
+            <span class="quiz-chip">شهادة تميز</span>
+          </div>
+          <p>التعليمات الشرطية، الحلقات، التوابع العودية وواجهات GUI.</p>
+        </div>
+        <a class="quiz-start-btn" href="quiz2-v2.html" target="_blank" rel="noopener">
+          <span>ابدأ التحدي الآن</span>
+          <span>←</span>
+        </a>
+      </div>
 
-    <div class="card">
-      <h2>🏆 تحدي الأجهزة الذكية</h2>
-      <p>اختبر معلوماتك في الأجهزة الذكية وأنظمة تشغيلها وتطبيقاتها عبر ثلاثة مستويات.</p>
-      <a class="quiz-link" href="quiz3-v2.html" target="_blank" rel="noopener">ابدأ اختبار الوحدة الثالثة</a>
-    </div>
+      <div class="quiz-bento-card quiz-card-u3">
+        <div>
+          <div class="quiz-card-top">
+            <span class="quiz-unit-pill">الوحدة الثالثة • الأجهزة الذكية</span>
+            <span class="quiz-illustration-badge" aria-hidden="true">📱</span>
+          </div>
+          <h3 style="margin-top: 12px;">تحدي الأجهزة الذكية وتطبيقاتها</h3>
+          <div class="quiz-meta-chips" style="margin-top: 10px; margin-bottom: 10px;">
+            <span class="quiz-chip">15 سؤالاً</span>
+            <span class="quiz-chip">3 مستويات</span>
+            <span class="quiz-chip">شهادة تميز</span>
+          </div>
+          <p>أنظمة التشغيل، الحساسات وتصميم التطبيقات عبر App Inventor.</p>
+        </div>
+        <a class="quiz-start-btn" href="quiz3-v2.html" target="_blank" rel="noopener">
+          <span>ابدأ التحدي الآن</span>
+          <span>←</span>
+        </a>
+      </div>
 
-    <div class="card">
-      <h2>🏆 تحدي الشبكات</h2>
-      <p>اختبر معلوماتك في الشبكات عبر ثلاثة مستويات.</p>
-      <a class="quiz-link" href="quiz-unit4-v2.html" target="_blank" rel="noopener">ابدأ اختبار الوحدة الرابعة</a>
-    </div>
+      <div class="quiz-bento-card quiz-card-u4">
+        <div>
+          <div class="quiz-card-top">
+            <span class="quiz-unit-pill">الوحدة الرابعة • الشبكات الحاسوبية</span>
+            <span class="quiz-illustration-badge" aria-hidden="true">🌐</span>
+          </div>
+          <h3 style="margin-top: 12px;">تحدي شبكات الحاسوب والاتصالات</h3>
+          <div class="quiz-meta-chips" style="margin-top: 10px; margin-bottom: 10px;">
+            <span class="quiz-chip">15 سؤالاً</span>
+            <span class="quiz-chip">3 مستويات</span>
+            <span class="quiz-chip">شهادة تميز</span>
+          </div>
+          <p>مشاركة الموارد، بروتوكول IP، المبدّلات والموجّهات.</p>
+        </div>
+        <a class="quiz-start-btn" href="quiz-unit4-v2.html" target="_blank" rel="noopener">
+          <span>ابدأ التحدي الآن</span>
+          <span>←</span>
+        </a>
+      </div>
 
-    <div class="card">
-      <h2>🏆 تحدي التجارة الإلكترونية واعتبارات الأمان</h2>
-      <p>اختبر معلوماتك في الوحدة الخامسة عبر ثلاثة مستويات.</p>
-      <a class="quiz-link" href="quiz-unit5-v2.html" target="_blank" rel="noopener">ابدأ اختبار الوحدة الخامسة</a>
+      <div class="quiz-bento-card quiz-card-u5">
+        <div>
+          <div class="quiz-card-top">
+            <span class="quiz-unit-pill">الوحدة الخامسة • التجارة الإلكترونية والأمان</span>
+            <span class="quiz-illustration-badge" aria-hidden="true">🛒🔐</span>
+          </div>
+          <h3 style="margin-top: 12px;">تحدي التجارة واعتبارات الأمان</h3>
+          <div class="quiz-meta-chips" style="margin-top: 10px; margin-bottom: 10px;">
+            <span class="quiz-chip">15 سؤالاً</span>
+            <span class="quiz-chip">3 مستويات</span>
+            <span class="quiz-chip">شهادة تميز</span>
+          </div>
+          <p>أنماط البيع، التشفير وحماية البيانات والأمان الرقمي.</p>
+        </div>
+        <a class="quiz-start-btn" href="quiz-unit5-v2.html" target="_blank" rel="noopener">
+          <span>ابدأ التحدي الآن</span>
+          <span>←</span>
+        </a>
+      </div>
     </div>
-
   </div>
 </div>
 
