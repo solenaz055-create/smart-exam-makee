@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -5,517 +6,756 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>تحدي قواعد المعطيات - الوحدة الأولى</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
 <style>
-  :root {
-    --navy-deep: #0a1128;
-    --royal-blue: #1e40af;
-    --blue-mid: #1d4ed8;
-    --cyan: #06b6d4;
-    --cyan-soft: #ecfeff;
-    --emerald: #10b981;
-    --emerald-soft: #d1fae5;
-    --rose: #ef4444;
-    --rose-soft: #fee2e2;
-    --bg-page: #edf4fc;
-    --panel: #f7faff;
-    --text-dark: #0d2b52;
-    --text-muted: #4b6584;
-    --border-soft: #d5e3f4;
+:root {
+  --navy-deep: #0a1128;
+  --royal-blue: #1e40af;
+  --blue-mid: #1d4ed8;
+  --cyan: #06b6d4;
+  --cyan-soft: #ecfeff;
+  --emerald: #10b981;
+  --emerald-soft: #d1fae5;
+  --rose: #ef4444;
+  --rose-soft: #fee2e2;
+  --bg-page: #edf4fc;
+  --panel: #f7faff;
+  --text-dark: #0d2b52;
+  --text-muted: #4b6584;
+  --border-soft: #d5e3f4;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Cairo', Tahoma, sans-serif;
+  background: var(--bg-page);
+  color: var(--text-dark);
+  padding: 20px 14px 36px;
+  line-height: 1.7;
+}
+
+.wrap {
+  max-width: 1020px;
+  margin: 0 auto;
+}
+
+/* الرأس: الغامق من اليمين إلى الفاتح يساراً */
+.top-banner {
+  background: linear-gradient(
+    to left,
+    var(--navy-deep) 0%,
+    var(--royal-blue) 65%,
+    #0284c7 100%
+  );
+  color: #fff;
+  border-radius: 20px;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  box-shadow: 0 10px 24px rgba(10, 17, 40, 0.16);
+  border-bottom: 3px solid var(--cyan);
+}
+
+.banner-title {
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.banner-sub {
+  font-size: 13px;
+  color: #bae6fd;
+  font-weight: 600;
+}
+
+.banner-tag {
+  background: rgba(6, 182, 212, 0.2);
+  border: 1px solid rgba(103, 232, 249, 0.5);
+  color: #cffafe;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+
+.crumb-bar {
+  background: #fff;
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 10px 18px;
+  margin: 14px 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--text-muted);
+  box-shadow: 0 4px 12px rgba(13, 43, 82, 0.04);
+}
+
+.crumb-bar strong {
+  color: var(--navy-deep);
+}
+
+/* توزيع العمودين: الخارطة يساراً والسؤال يميناً */
+.two-col {
+  display: grid;
+  direction: ltr;
+  grid-template-columns: 310px minmax(0, 1fr);
+  grid-template-areas: "side main";
+  gap: 18px;
+  align-items: start;
+}
+
+.two-col > div {
+  grid-area: main;
+  direction: rtl;
+  min-width: 0;
+}
+
+.two-col > aside {
+  grid-area: side;
+  direction: rtl;
+  min-width: 0;
+}
+
+.main-card {
+  background: #fff;
+  border: 1px solid var(--border-soft);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+}
+
+.card-accent {
+  height: 5px;
+  background: linear-gradient(
+    to left,
+    var(--navy-deep),
+    var(--royal-blue),
+    var(--cyan)
+  );
+}
+
+.card-body {
+  padding: 22px 24px;
+}
+
+.q-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.q-badge {
+  background: linear-gradient(
+    to left,
+    var(--royal-blue),
+    var(--cyan)
+  );
+  color: #fff;
+  font-weight: 900;
+  font-size: 13.5px;
+  padding: 4px 12px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.q-text {
+  font-size: 17.5px;
+  font-weight: 800;
+  color: var(--navy-deep);
+}
+
+.opts {
+  display: grid;
+  gap: 10px;
+}
+
+.opt-btn {
+  width: 100%;
+  text-align: right;
+  padding: 12px 15px;
+  border-radius: 13px;
+  border: 1.5px solid var(--border-soft);
+  background: var(--panel);
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--text-dark);
+  cursor: pointer;
+  transition: all 0.18s ease;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.opt-btn:hover:not(:disabled) {
+  border-color: var(--cyan);
+  background: var(--cyan-soft);
+  transform: translateX(-3px);
+}
+
+.opt-btn:disabled {
+  cursor: default;
+}
+
+.opt-letter {
+  width: 27px;
+  height: 27px;
+  border-radius: 8px;
+  background: #e2ecf8;
+  color: var(--navy-deep);
+  font-size: 13px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.opt-btn.selected {
+  background: #e0f2fe;
+  border-color: var(--blue-mid);
+  color: var(--navy-deep);
+}
+
+.opt-btn.selected .opt-letter {
+  background: linear-gradient(
+    to left,
+    var(--royal-blue),
+    var(--cyan)
+  );
+  color: #fff;
+}
+
+.opt-btn.correct {
+  background: var(--emerald-soft);
+  border-color: var(--emerald);
+  color: #064e3b;
+}
+
+.opt-btn.correct .opt-letter {
+  background: var(--emerald);
+  color: #fff;
+}
+
+.opt-btn.wrong {
+  background: var(--rose-soft);
+  border-color: var(--rose);
+  color: #7f1d1d;
+}
+
+.opt-btn.wrong .opt-letter {
+  background: var(--rose);
+  color: #fff;
+}
+
+.explain-box {
+  margin-top: 14px;
+  padding: 12px 15px;
+  border-radius: 12px;
+  background: var(--cyan-soft);
+  border-right: 4px solid var(--cyan);
+  color: #0e3a4a;
+  font-size: 13.5px;
+  font-weight: 700;
+  display: none;
+}
+
+.explain-box.show {
+  display: block;
+}
+
+.q-nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid #e6eef8;
+}
+
+.footer-bar {
+  background: #fff;
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  padding: 13px 18px;
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.04);
+}
+
+.btn {
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: 0;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: linear-gradient(
+    to left,
+    var(--navy-deep),
+    var(--royal-blue),
+    var(--cyan)
+  );
+  color: #fff;
+}
+
+.btn-submit {
+  background: linear-gradient(
+    to left,
+    #059669,
+    var(--emerald)
+  );
+  color: #fff;
+}
+
+.btn-ghost {
+  background: var(--panel);
+  color: var(--navy-deep);
+  border: 1.5px solid var(--border-soft);
+}
+
+.side-stack {
+  display: grid;
+  gap: 14px;
+}
+
+.side-card {
+  background: #fff;
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  padding: 15px;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.04);
+}
+
+.side-label {
+  font-size: 12.5px;
+  font-weight: 900;
+  color: var(--text-muted);
+  margin-bottom: 9px;
+}
+
+.timer-box {
+  background: linear-gradient(
+    to left,
+    var(--navy-deep),
+    #132957
+  );
+  color: #fff;
+  border-radius: 12px;
+  padding: 11px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid rgba(6, 182, 212, 0.45);
+}
+
+.timer-box.warn {
+  background: linear-gradient(to left, #78350f, #b45309);
+  border-color: #fbbf24;
+}
+
+.timer-box.danger {
+  background: linear-gradient(to left, #7f1d1d, #dc2626);
+  border-color: #fca5a5;
+}
+
+.timer-val {
+  font-size: 19px;
+  font-weight: 900;
+  color: #67e8f9;
+}
+
+.lvl-list {
+  display: grid;
+  gap: 8px;
+}
+
+.lvl-btn {
+  width: 100%;
+  text-align: right;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border-soft);
+  background: var(--panel);
+  color: var(--navy-deep);
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 13.5px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.18s ease;
+}
+
+.lvl-btn:hover {
+  border-color: var(--cyan);
+  background: var(--cyan-soft);
+}
+
+.lvl-btn.active {
+  background: linear-gradient(
+    to left,
+    var(--navy-deep),
+    var(--royal-blue),
+    #0284c7
+  );
+  color: #fff;
+  border-color: transparent;
+}
+
+.lvl-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #94a3b8;
+}
+
+.lvl-btn.active .lvl-dot {
+  background: var(--cyan);
+  box-shadow: 0 0 8px var(--cyan);
+}
+
+.q-map {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.map-dot {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid #cbd5e1;
+  background: #fff;
+  color: var(--navy-deep);
+  font-family: inherit;
+  font-weight: 900;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.map-dot.answered {
+  background: #cffafe;
+  border-color: var(--cyan);
+  color: #0e4a60;
+}
+
+.map-dot.current {
+  background: linear-gradient(
+    to left,
+    var(--navy-deep),
+    var(--royal-blue),
+    var(--cyan)
+  );
+  color: #fff;
+  border-color: transparent;
+}
+
+.map-dot.correct-dot {
+  background: var(--emerald);
+  color: #fff;
+  border-color: var(--emerald);
+}
+
+.map-dot.wrong-dot {
+  background: var(--rose);
+  color: #fff;
+  border-color: var(--rose);
+}
+
+.prog-track {
+  height: 8px;
+  background: #e2ecf8;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.prog-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(
+    to left,
+    var(--navy-deep),
+    var(--royal-blue),
+    var(--cyan),
+    var(--emerald)
+  );
+  transition: width 0.25s ease;
+}
+
+.prog-text {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--text-muted);
+  margin-top: 7px;
+}
+
+.points-box {
+  background: var(--panel);
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  padding: 10px 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--navy-deep);
+}
+
+.points-box span:last-child {
+  color: #0284c7;
+  font-weight: 900;
+}
+
+.result-banner {
+  margin-top: 16px;
+  background: linear-gradient(
+    to left,
+    #ecfdf5,
+    var(--emerald-soft)
+  );
+  border: 1.5px solid var(--emerald);
+  color: #064e3b;
+  border-radius: 16px;
+  padding: 16px 20px;
+  display: none;
+}
+
+.result-main {
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.result-sub {
+  font-size: 13.5px;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+/* الهاتف */
+@media (max-width: 860px) {
+  .two-col {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "main"
+      "side";
   }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  .side-stack {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
   body {
-    font-family: 'Cairo', Tahoma, sans-serif;
-    background: var(--bg-page);
-    color: var(--text-dark);
-    padding: 20px 14px 36px;
-    line-height: 1.7;
+    padding: 10px 8px 25px;
   }
-
-  .wrap { max-width: 1020px; margin: 0 auto; }
 
   .top-banner {
-    background: linear-gradient(135deg, var(--navy-deep) 0%, var(--royal-blue) 65%, #0284c7 100%);
-    color: #fff;
-    border-radius: 20px;
-    padding: 18px 24px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 12px;
-    box-shadow: 0 10px 24px rgba(10, 17, 40, 0.16);
-    border-bottom: 3px solid var(--cyan);
-  }
-  .banner-title { font-size: 22px; font-weight: 900; }
-  .banner-sub { font-size: 13px; color: #bae6fd; font-weight: 600; }
-  .banner-tag {
-    background: rgba(6, 182, 212, 0.2);
-    border: 1px solid rgba(103, 232, 249, 0.5);
-    color: #cffafe;
-    padding: 6px 14px;
-    border-radius: 999px;
-    font-size: 12.5px;
-    font-weight: 800;
+    padding: 16px;
   }
 
-  .crumb-bar {
-    background: #fff;
-    border: 1px solid var(--border-soft);
-    border-radius: 14px;
-    padding: 10px 18px;
-    margin: 14px 0 18px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 8px;
-    font-size: 13.5px;
-    font-weight: 800;
-    color: var(--text-muted);
-    box-shadow: 0 4px 12px rgba(13, 43, 82, 0.04);
-  }
-  .crumb-bar strong { color: var(--navy-deep); }
-
-  .two-col {
-    display: grid;
-    grid-template-columns: 1fr 310px;
-    gap: 18px;
-    align-items: start;
-  }
-  @media (max-width: 860px) {
-    .two-col { grid-template-columns: 1fr; }
+  .banner-title {
+    font-size: 19px;
   }
 
-  .main-card {
-    background: #fff;
-    border: 1px solid var(--border-soft);
-    border-radius: 20px;
-    overflow: hidden;
-    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+  .card-body {
+    padding: 17px 14px;
   }
-  .card-accent {
-    height: 5px;
-    background: linear-gradient(90deg, var(--royal-blue), var(--cyan), var(--emerald));
-  }
-  .card-body { padding: 22px 24px; }
 
-  .q-head {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    margin-bottom: 16px;
-  }
-  .q-badge {
-    background: linear-gradient(135deg, var(--royal-blue), var(--cyan));
-    color: #fff;
-    font-weight: 900;
-    font-size: 13.5px;
-    padding: 4px 12px;
-    border-radius: 10px;
-    flex-shrink: 0;
-    margin-top: 2px;
-  }
   .q-text {
-    font-size: 17.5px;
-    font-weight: 800;
-    color: var(--navy-deep);
+    font-size: 15.5px;
   }
 
-  .opts { display: grid; gap: 10px; }
   .opt-btn {
-    width: 100%;
-    text-align: right;
-    padding: 12px 15px;
-    border-radius: 13px;
-    border: 1.5px solid var(--border-soft);
-    background: var(--panel);
-    font-family: inherit;
-    font-weight: 700;
-    font-size: 15px;
-    color: var(--text-dark);
-    cursor: pointer;
-    transition: all 0.18s ease;
-    display: flex;
-    align-items: center;
-    gap: 11px;
-  }
-  .opt-btn:hover:not(:disabled) {
-    border-color: var(--cyan);
-    background: var(--cyan-soft);
-    transform: translateX(-3px);
-  }
-  .opt-btn:disabled { cursor: default; }
-
-  .opt-letter {
-    width: 27px;
-    height: 27px;
-    border-radius: 8px;
-    background: #e2ecf8;
-    color: var(--navy-deep);
-    font-size: 13px;
-    font-weight: 900;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-
-  .opt-btn.selected {
-    background: #e0f2fe;
-    border-color: var(--blue-mid);
-    color: var(--navy-deep);
-  }
-  .opt-btn.selected .opt-letter {
-    background: linear-gradient(135deg, var(--royal-blue), var(--cyan));
-    color: #fff;
-  }
-
-  .opt-btn.correct {
-    background: var(--emerald-soft);
-    border-color: var(--emerald);
-    color: #064e3b;
-  }
-  .opt-btn.correct .opt-letter {
-    background: var(--emerald);
-    color: #fff;
-  }
-
-  .opt-btn.wrong {
-    background: var(--rose-soft);
-    border-color: var(--rose);
-    color: #7f1d1d;
-  }
-  .opt-btn.wrong .opt-letter {
-    background: var(--rose);
-    color: #fff;
-  }
-
-  .explain-box {
-    margin-top: 14px;
-    padding: 12px 15px;
-    border-radius: 12px;
-    background: var(--cyan-soft);
-    border-right: 4px solid var(--cyan);
-    color: #0e3a4a;
     font-size: 13.5px;
-    font-weight: 700;
-    display: none;
-  }
-  .explain-box.show { display: block; }
-
-  .q-nav-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-top: 20px;
-    padding-top: 14px;
-    border-top: 1px solid #e6eef8;
+    padding: 11px;
   }
 
   .footer-bar {
-    background: #fff;
-    border: 1px solid var(--border-soft);
-    border-radius: 16px;
-    padding: 13px 18px;
-    margin-top: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 10px;
-    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.04);
+    padding: 11px;
   }
 
-  .btn {
-    padding: 10px 18px;
-    border-radius: 12px;
-    border: 0;
-    font-family: inherit;
-    font-weight: 800;
-    font-size: 14px;
-    cursor: pointer;
-    transition: all 0.18s ease;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .btn:hover:not(:disabled) { transform: translateY(-1px); }
-  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-
-  .btn-primary {
-    background: linear-gradient(135deg, var(--royal-blue), var(--cyan));
-    color: #fff;
-  }
-  .btn-submit {
-    background: linear-gradient(135deg, #059669, var(--emerald));
-    color: #fff;
-  }
-  .btn-ghost {
-    background: var(--panel);
-    color: var(--navy-deep);
-    border: 1.5px solid var(--border-soft);
-  }
-
-  .side-stack { display: grid; gap: 14px; }
-  .side-card {
-    background: #fff;
-    border: 1px solid var(--border-soft);
-    border-radius: 16px;
-    padding: 15px;
-    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.04);
-  }
-  .side-label {
-    font-size: 12.5px;
-    font-weight: 900;
-    color: var(--text-muted);
-    margin-bottom: 9px;
-  }
-
-  .timer-box {
-    background: linear-gradient(135deg, var(--navy-deep), #132957);
-    color: #fff;
-    border-radius: 12px;
-    padding: 11px 15px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border: 1px solid rgba(6, 182, 212, 0.45);
-  }
-  .timer-box.warn {
-    background: linear-gradient(135deg, #78350f, #b45309);
-    border-color: #fbbf24;
-  }
-  .timer-box.danger {
-    background: linear-gradient(135deg, #7f1d1d, #dc2626);
-    border-color: #fca5a5;
-  }
-  .timer-val {
-    font-size: 19px;
-    font-weight: 900;
-    color: #67e8f9;
-  }
-
-  .lvl-list { display: grid; gap: 8px; }
-  .lvl-btn {
+  .footer-bar .btn {
     width: 100%;
-    text-align: right;
+    justify-content: center;
+  }
+
+  .crumb-bar {
     padding: 10px 12px;
-    border-radius: 12px;
-    border: 1.5px solid var(--border-soft);
-    background: var(--panel);
-    color: var(--navy-deep);
-    font-family: inherit;
-    font-weight: 800;
-    font-size: 13.5px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    transition: all 0.18s ease;
   }
-  .lvl-btn:hover {
-    border-color: var(--cyan);
-    background: var(--cyan-soft);
-  }
-  .lvl-btn.active {
-    background: linear-gradient(135deg, var(--royal-blue), #0284c7);
-    color: #fff;
-    border-color: transparent;
-  }
-  .lvl-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #94a3b8;
-  }
-  .lvl-btn.active .lvl-dot {
-    background: var(--cyan);
-    box-shadow: 0 0 8px var(--cyan);
-  }
-
-  .q-map {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 12px;
-  }
-  .map-dot {
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    border: 1.5px solid #cbd5e1;
-    background: #fff;
-    color: var(--navy-deep);
-    font-family: inherit;
-    font-weight: 900;
-    font-size: 13px;
-    cursor: pointer;
-    transition: all 0.15s ease;
-  }
-  .map-dot.answered {
-    background: #cffafe;
-    border-color: var(--cyan);
-    color: #0e4a60;
-  }
-  .map-dot.current {
-    background: linear-gradient(135deg, var(--royal-blue), var(--cyan));
-    color: #fff;
-    border-color: transparent;
-  }
-  .map-dot.correct-dot {
-    background: var(--emerald);
-    color: #fff;
-    border-color: var(--emerald);
-  }
-  .map-dot.wrong-dot {
-    background: var(--rose);
-    color: #fff;
-    border-color: var(--rose);
-  }
-
-  .prog-track {
-    height: 8px;
-    background: #e2ecf8;
-    border-radius: 999px;
-    overflow: hidden;
-  }
-  .prog-fill {
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(90deg, var(--cyan), var(--emerald));
-    transition: width 0.25s ease;
-  }
-  .prog-text {
-    font-size: 12px;
-    font-weight: 800;
-    color: var(--text-muted);
-    margin-top: 7px;
-  }
-
-  .points-box {
-    background: var(--panel);
-    border: 1px solid var(--border-soft);
-    border-radius: 12px;
-    padding: 10px 13px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 13.5px;
-    font-weight: 800;
-    color: var(--navy-deep);
-  }
-  .points-box span:last-child {
-    color: #0284c7;
-    font-weight: 900;
-  }
-
-  .result-banner {
-    margin-top: 16px;
-    background: linear-gradient(135deg, #ecfdf5, var(--emerald-soft));
-    border: 1.5px solid var(--emerald);
-    color: #064e3b;
-    border-radius: 16px;
-    padding: 16px 20px;
-    display: none;
-  }
-  .result-main { font-size: 18px; font-weight: 900; }
-  .result-sub { font-size: 13.5px; font-weight: 700; margin-top: 4px; }
+}
 </style>
 </head>
+
 <body>
 <div class="wrap">
-  <header class="top-banner">
-    <div>
-      <div class="banner-title">🏆 تحدي قواعد المعطيات (الوحدة الأولى)</div>
-      <div class="banner-sub">تُخلط الأسئلة وخياراتها عشوائياً في كل محاولة مع مؤقت زمني لكل مستوى</div>
-    </div>
-    <div class="banner-tag">منصة المعلوماتية للجميع • الصف العاشر</div>
-  </header>
 
-  <div class="crumb-bar">
-    <div>
-      <span id="crumbLevel">المستوى 1: المفاهيم الأساسية</span>
-      <span> › </span>
-      <strong id="crumbQuestion">السؤال 1 من 3</strong>
+<header class="top-banner">
+  <div>
+    <div class="banner-title">🏆 تحدي قواعد المعطيات (الوحدة الأولى)</div>
+    <div class="banner-sub">
+      تُخلط الأسئلة وخياراتها عشوائياً في كل محاولة مع مؤقت زمني لكل مستوى
     </div>
-    <div id="crumbStatus">حالة الإجابة: لم تُجب بعد</div>
+  </div>
+  <div class="banner-tag">منصة المعلوماتية للجميع • الصف العاشر</div>
+</header>
+
+<div class="crumb-bar">
+  <div>
+    <span id="crumbLevel">المستوى 1: المفاهيم الأساسية</span>
+    <span> › </span>
+    <strong id="crumbQuestion">السؤال 1 من 3</strong>
+  </div>
+  <div id="crumbStatus">حالة الإجابة: لم تُجب بعد</div>
+</div>
+
+<div class="two-col">
+
+  <!-- منطقة السؤال والإجابات: اليمين -->
+  <div>
+    <div class="main-card">
+      <div class="card-accent"></div>
+
+      <div class="card-body">
+        <div class="q-head">
+          <span id="qBadge" class="q-badge">س1</span>
+          <h2 id="qText" class="q-text"></h2>
+        </div>
+
+        <div id="optsContainer" class="opts"></div>
+
+        <div id="explainBox" class="explain-box"></div>
+
+        <div class="q-nav-row">
+          <button id="prevBtn" type="button" class="btn btn-ghost"
+            onclick="moveQuestion(-1)">
+            ← السابق
+          </button>
+
+          <button id="nextBtn" type="button" class="btn btn-primary"
+            onclick="moveQuestion(1)">
+            التالي →
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bar">
+      <button type="button" class="btn btn-ghost"
+        onclick="reshuffleQuiz()">
+        🔀 إعادة خلط وترتيب الاختبار
+      </button>
+
+      <button id="submitBtn" type="button" class="btn btn-submit"
+        onclick="submitQuiz()">
+        ✓ احتساب النتيجة
+      </button>
+    </div>
+
+    <div id="resultBox" class="result-banner">
+      <div id="resultMain" class="result-main"></div>
+      <div id="resultSub" class="result-sub"></div>
+    </div>
   </div>
 
-  <div class="two-col">
-    <div>
-      <div class="main-card">
-        <div class="card-accent"></div>
-        <div class="card-body">
-          <div class="q-head">
-            <span id="qBadge" class="q-badge">س1</span>
-            <h2 id="qText" class="q-text"></h2>
-          </div>
-          <div id="optsContainer" class="opts"></div>
-          <div id="explainBox" class="explain-box"></div>
+  <!-- العمود الجانبي: اليسار -->
+  <aside class="side-stack">
 
-          <div class="q-nav-row">
-            <button id="prevBtn" type="button" class="btn btn-ghost" onclick="moveQuestion(-1)">← السابق</button>
-            <button id="nextBtn" type="button" class="btn btn-primary" onclick="moveQuestion(1)">التالي →</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="footer-bar">
-        <button type="button" class="btn btn-ghost" onclick="reshuffleQuiz()">🔀 إعادة خلط وترتيب الاختبار</button>
-        <button id="submitBtn" type="button" class="btn btn-submit" onclick="submitQuiz()">✓ احتساب النتيجة</button>
-      </div>
-
-      <div id="resultBox" class="result-banner">
-        <div id="resultMain" class="result-main"></div>
-        <div id="resultSub" class="result-sub"></div>
+    <div class="side-card">
+      <div id="timerBox" class="timer-box">
+        <span>⏱️ الوقت المتبقي</span>
+        <span id="timerVal" class="timer-val">03:00</span>
       </div>
     </div>
 
-    <aside class="side-stack">
-      <div class="side-card">
-        <div id="timerBox" class="timer-box">
-          <span>⏱️ الوقت المتبقي</span>
-          <span id="timerVal" class="timer-val">03:00</span>
-        </div>
+    <div class="side-card">
+      <div class="side-label">المستويات</div>
+
+      <div class="lvl-list">
+        <button type="button" class="lvl-btn active"
+          onclick="setLevel(1, this)">
+          <span>المستوى 1: المفاهيم الأساسية</span>
+          <span class="lvl-dot"></span>
+        </button>
+
+        <button type="button" class="lvl-btn"
+          onclick="setLevel(2, this)">
+          <span>المستوى 2: الجداول والمفاتيح</span>
+          <span class="lvl-dot"></span>
+        </button>
+
+        <button type="button" class="lvl-btn"
+          onclick="setLevel(3, this)">
+          <span>المستوى 3: العلاقات والتطبيق</span>
+          <span class="lvl-dot"></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="side-card">
+      <div class="side-label">خارطة الأسئلة</div>
+
+      <div id="questionMap" class="q-map"></div>
+
+      <div class="prog-track">
+        <div id="progFill" class="prog-fill"></div>
       </div>
 
-      <div class="side-card">
-        <div class="side-label">المستويات</div>
-        <div class="lvl-list">
-          <button type="button" class="lvl-btn active" onclick="setLevel(1, this)">
-            <span>المستوى 1: المفاهيم الأساسية</span>
-            <span class="lvl-dot"></span>
-          </button>
-          <button type="button" class="lvl-btn" onclick="setLevel(2, this)">
-            <span>المستوى 2: الجداول والمفاتيح</span>
-            <span class="lvl-dot"></span>
-          </button>
-          <button type="button" class="lvl-btn" onclick="setLevel(3, this)">
-            <span>المستوى 3: العلاقات والتطبيق</span>
-            <span class="lvl-dot"></span>
-          </button>
-        </div>
+      <div id="progText" class="prog-text">
+        التقدم: 0 من 3 أسئلة مجابة
       </div>
+    </div>
 
-      <div class="side-card">
-        <div class="side-label">خارطة الأسئلة</div>
-        <div id="questionMap" class="q-map"></div>
-        <div class="prog-track">
-          <div id="progFill" class="prog-fill"></div>
-        </div>
-        <div id="progText" class="prog-text">التقدم: 0 من 3 أسئلة مجابة</div>
+    <div class="side-card">
+      <div class="points-box">
+        <span>النقاط</span>
+        <span id="pointsVal">0 نقطة</span>
       </div>
+    </div>
 
-      <div class="side-card">
-        <div class="points-box">
-          <span>النقاط</span>
-          <span id="pointsVal">0 نقطة</span>
-        </div>
-      </div>
-    </aside>
-  </div>
+  </aside>
+</div>
 </div>
 
 <script>
@@ -529,59 +769,106 @@ const quizData = {
   1: [
     {
       q: "ما الفرق الأساسي بين المعطيات والمعلومات؟",
-      options: ["المعطيات خام غير معالجة والمعلومات منظمة وذات معنى", "المعلومات أرقام فقط والمعطيات نصوص فقط", "لا يوجد فرق بينهما", "المعطيات هي التقارير النهائية فقط"],
+      options: [
+        "المعطيات خام غير معالجة والمعلومات منظمة وذات معنى",
+        "المعلومات أرقام فقط والمعطيات نصوص فقط",
+        "لا يوجد فرق بينهما",
+        "المعطيات هي التقارير النهائية فقط"
+      ],
       answer: "المعطيات خام غير معالجة والمعلومات منظمة وذات معنى",
       explain: "المعطيات هي مواد خام (أرقام، نصوص، رموز)، وعند معالجتها وتنظيمها تصبح معلومات مفيدة."
     },
     {
       q: "أي من التالي يُعد من مكونات قاعدة المعطيات في Microsoft Access؟",
-      options: ["الجداول والاستعلامات والنماذج والتقارير", "المتصفحات فقط", "برامج الرسم فقط", "أجهزة الطباعة فقط"],
+      options: [
+        "الجداول والاستعلامات والنماذج والتقارير",
+        "المتصفحات فقط",
+        "برامج الرسم فقط",
+        "أجهزة الطباعة فقط"
+      ],
       answer: "الجداول والاستعلامات والنماذج والتقارير",
       explain: "الكائنات الأساسية في Access هي الجداول لتخزين البيانات، والاستعلامات للبحث والفرز، والنماذج للإدخال، والتقارير للطباعة."
     },
     {
       q: "ماذا يمثل الصف (السجل) داخل جدول قاعدة المعطيات؟",
-      options: ["مجموعة بيانات مترابطة تعود لعنصر أو كيان واحد", "نوع خط الكتابة", "إعدادات الطابعة", "مساحة القرص الفارغة"],
+      options: [
+        "مجموعة بيانات مترابطة تعود لعنصر أو كيان واحد",
+        "نوع خط الكتابة",
+        "إعدادات الطابعة",
+        "مساحة القرص الفارغة"
+      ],
       answer: "مجموعة بيانات مترابطة تعود لعنصر أو كيان واحد",
       explain: "كل صف (Record) يجمع كافة الحقول الخاصة بكائن واحد مثل طالب واحد أو منتج واحد."
     }
   ],
+
   2: [
     {
       q: "ما الصفة الأساسية للمفتاح الأساسي (Primary Key)؟",
-      options: ["يميز كل سجل بشكل فريد ولا يقبل التكرار أو الفراغ", "يُسمح بتكرار قيمته في كل السجلات", "يُستخدم للزينة فقط", "يُحذف تلقائياً عند حفظ الجدول"],
+      options: [
+        "يميز كل سجل بشكل فريد ولا يقبل التكرار أو الفراغ",
+        "يُسمح بتكرار قيمته في كل السجلات",
+        "يُستخدم للزينة فقط",
+        "يُحذف تلقائياً عند حفظ الجدول"
+      ],
       answer: "يميز كل سجل بشكل فريد ولا يقبل التكرار أو الفراغ",
       explain: "المفتاح الأساسي يضمن عدم تكرار السجل ووجود قيمة معرّفة لكل سجل."
     },
     {
       q: "ما وظيفة المفتاح الأجنبي (Foreign Key)؟",
-      options: ["ربط جدول بجدول آخر عبر الإشارة إلى مفتاحه الأساسي", "تشفير شاشة النظام", "تسريع المعالج", "إغلاق قاعدة المعطيات"],
+      options: [
+        "ربط جدول بجدول آخر عبر الإشارة إلى مفتاحه الأساسي",
+        "تشفير شاشة النظام",
+        "تسريع المعالج",
+        "إغلاق قاعدة المعطيات"
+      ],
       answer: "ربط جدول بجدول آخر عبر الإشارة إلى مفتاحه الأساسي",
       explain: "المفتاح الأجنبي ينشئ الصلة بين الجداول عبر مطابقة قيم المفتاح الأساسي في الجدول المرتبط."
     },
     {
       q: "ما فائدة تحديد نوع البيانات المناسب لكل حقل عند تصميم الجدول؟",
-      options: ["التحقق من صحة الإدخال وتنظيم التخزين بكفاءة", "زيادة حجم قاعدة البيانات بلا سبب", "تعطيل البحث", "حذف السجلات تلقائياً"],
+      options: [
+        "التحقق من صحة الإدخال وتنظيم التخزين بكفاءة",
+        "زيادة حجم قاعدة البيانات بلا سبب",
+        "تعطيل البحث",
+        "حذف السجلات تلقائياً"
+      ],
       answer: "التحقق من صحة الإدخال وتنظيم التخزين بكفاءة",
       explain: "تحديد النوع (نص، رقم، تاريخ...) يمنع إدخال بيانات خاطئة ويوفر مساحة التخزين."
     }
   ],
+
   3: [
     {
       q: "في العلاقة (واحد إلى متعدد 1:N)، أين يوضع المفتاح الأجنبي؟",
-      options: ["في الجدول الممثل للطرف المتعدد (N)", "في شريط العنوان", "في ملف خارجي غير مرتبط", "لا حاجة لمفتاح أجنبي مطلقاً"],
+      options: [
+        "في الجدول الممثل للطرف المتعدد (N)",
+        "في شريط العنوان",
+        "في ملف خارجي غير مرتبط",
+        "لا حاجة لمفتاح أجنبي مطلقاً"
+      ],
       answer: "في الجدول الممثل للطرف المتعدد (N)",
       explain: "يُرحّل المفتاح الأساسي من طرف (1) ليصبح مفتاحاً أجنبياً في جدول الطرف (N) لتجنب التكرار."
     },
     {
       q: "كيف تُعالج علاقة (متعدد إلى متعدد M:N) في قواعد المعطيات العلائقية؟",
-      options: ["بتقسيمها إلى علاقتين (1:N) عبر جدول وسيط", "بدمج كل البيانات في حقل واحد", "بإلغاء الجداول", "بتحويلها إلى ملف صوتي"],
+      options: [
+        "بتقسيمها إلى علاقتين (1:N) عبر جدول وسيط",
+        "بدمج كل البيانات في حقل واحد",
+        "بإلغاء الجداول",
+        "بتحويلها إلى ملف صوتي"
+      ],
       answer: "بتقسيمها إلى علاقتين (1:N) عبر جدول وسيط",
       explain: "نُنشئ جدول ربط (وسيط) يحتوي على مفاتيح أجنبية من كلا الجدولين."
     },
     {
       q: "ما أثر فرض التكامل المرجعي (Referential Integrity) بين جدولين مرتبطين؟",
-      options: ["منع وجود سجل تابع يشير إلى مفتاح غير موجود في الجدول الأساسي", "السماح بربط سجلات وهمية عشوائياً", "حذف جميع الجداول عند التعديل", "إيقاف الفرز والاستعلام"],
+      options: [
+        "منع وجود سجل تابع يشير إلى مفتاح غير موجود في الجدول الأساسي",
+        "السماح بربط سجلات وهمية عشوائياً",
+        "حذف جميع الجداول عند التعديل",
+        "إيقاف الفرز والاستعلام"
+      ],
       answer: "منع وجود سجل تابع يشير إلى مفتاح غير موجود في الجدول الأساسي",
       explain: "التكامل المرجعي يحافظ على تناسق الروابط بين الجداول ويمنع السجلات اليتيمة."
     }
@@ -610,19 +897,29 @@ function formatTime(sec) {
 function updateTimerDisplay() {
   const box = document.getElementById('timerBox');
   const val = document.getElementById('timerVal');
+
   if (!box || !val) return;
+
   val.textContent = formatTime(remainingSeconds);
   box.classList.remove('warn', 'danger');
-  if (remainingSeconds <= 20) box.classList.add('danger');
-  else if (remainingSeconds <= 45) box.classList.add('warn');
+
+  if (remainingSeconds <= 20) {
+    box.classList.add('danger');
+  } else if (remainingSeconds <= 45) {
+    box.classList.add('warn');
+  }
 }
 
 function startTimer() {
   clearInterval(timerInterval);
+
   remainingSeconds = DEFAULT_SECONDS;
   isSubmitted = false;
+
   const submitBtn = document.getElementById('submitBtn');
+
   if (submitBtn) submitBtn.disabled = false;
+
   updateTimerDisplay();
 
   timerInterval = setInterval(() => {
@@ -630,8 +927,10 @@ function startTimer() {
       clearInterval(timerInterval);
       return;
     }
+
     remainingSeconds--;
     updateTimerDisplay();
+
     if (remainingSeconds <= 0) {
       clearInterval(timerInterval);
       submitQuiz(true);
@@ -641,25 +940,38 @@ function startTimer() {
 
 function shuffleArray(arr) {
   const copy = arr.slice();
+
   for (let i = copy.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [copy[i], copy[j]] = [copy[j], copy[i]];
   }
+
   return copy;
 }
 
 function setLevel(lvl, btn) {
   currentLevel = lvl;
-  document.querySelectorAll('.lvl-btn').forEach(b => b.classList.remove('active'));
+
+  document.querySelectorAll('.lvl-btn').forEach(b => {
+    b.classList.remove('active');
+  });
+
   if (btn) btn.classList.add('active');
+
   reshuffleQuiz();
 }
 
 function reshuffleQuiz() {
-  Object.keys(userSelections).forEach(k => delete userSelections[k]);
+  clearInterval(timerInterval);
+
+  Object.keys(userSelections).forEach(k => {
+    delete userSelections[k];
+  });
+
   currentIndex = 0;
-  const res = document.getElementById('resultBox');
-  res.style.display = 'none';
+
+  document.getElementById('resultBox').style.display = 'none';
+
   renderedQuestions = shuffleArray(quizData[currentLevel]).map((item, idx) => ({
     id: idx,
     q: item.q,
@@ -667,12 +979,14 @@ function reshuffleQuiz() {
     explain: item.explain,
     options: shuffleArray(item.options)
   }));
+
   renderQuiz();
   startTimer();
 }
 
 function moveQuestion(delta) {
   const next = currentIndex + delta;
+
   if (next >= 0 && next < renderedQuestions.length) {
     currentIndex = next;
     renderQuiz();
@@ -688,38 +1002,59 @@ function goToQuestion(idx) {
 
 function pickOption(oIdx) {
   if (isSubmitted) return;
+
   const question = renderedQuestions[currentIndex];
+
   if (!question || !question.options[oIdx]) return;
+
   userSelections[question.id] = question.options[oIdx];
+
   renderQuiz();
 }
 
 function renderQuiz() {
   if (!renderedQuestions.length) return;
+
   const total = renderedQuestions.length;
   const item = renderedQuestions[currentIndex];
   const chosen = userSelections[item.id];
 
-  document.getElementById('crumbLevel').textContent = levelNames[currentLevel];
-  document.getElementById('crumbQuestion').textContent = 'السؤال ' + (currentIndex + 1) + ' من ' + total;
-  document.getElementById('crumbStatus').textContent = isSubmitted
-    ? (chosen === item.answer ? 'حالة الإجابة: صحيحة ✓' : 'حالة الإجابة: غير صحيحة ✕')
-    : (chosen ? 'حالة الإجابة: تم الاختيار' : 'حالة الإجابة: لم تُجب بعد');
+  document.getElementById('crumbLevel').textContent =
+    levelNames[currentLevel];
 
-  document.getElementById('qBadge').textContent = 'س' + (currentIndex + 1);
+  document.getElementById('crumbQuestion').textContent =
+    'السؤال ' + (currentIndex + 1) + ' من ' + total;
+
+  document.getElementById('crumbStatus').textContent =
+    isSubmitted
+      ? (chosen === item.answer
+          ? 'حالة الإجابة: صحيحة ✓'
+          : 'حالة الإجابة: غير صحيحة ✕')
+      : (chosen
+          ? 'حالة الإجابة: تم الاختيار'
+          : 'حالة الإجابة: لم تُجب بعد');
+
+  document.getElementById('qBadge').textContent =
+    'س' + (currentIndex + 1);
+
   document.getElementById('qText').textContent = item.q;
 
   const optsEl = document.getElementById('optsContainer');
   optsEl.innerHTML = '';
+
   item.options.forEach((opt, oIdx) => {
     const btn = document.createElement('button');
+
     btn.type = 'button';
     btn.className = 'opt-btn';
     btn.disabled = isSubmitted;
 
     if (isSubmitted) {
-      if (opt === item.answer) btn.classList.add('correct');
-      else if (opt === chosen) btn.classList.add('wrong');
+      if (opt === item.answer) {
+        btn.classList.add('correct');
+      } else if (opt === chosen) {
+        btn.classList.add('wrong');
+      }
     } else if (opt === chosen) {
       btn.classList.add('selected');
     }
@@ -733,11 +1068,14 @@ function renderQuiz() {
 
     btn.appendChild(letter);
     btn.appendChild(label);
+
     btn.addEventListener('click', () => pickOption(oIdx));
+
     optsEl.appendChild(btn);
   });
 
   const explainEl = document.getElementById('explainBox');
+
   if (isSubmitted) {
     explainEl.textContent = '💡 توضيح: ' + item.explain;
     explainEl.classList.add('show');
@@ -746,40 +1084,61 @@ function renderQuiz() {
     explainEl.classList.remove('show');
   }
 
-  document.getElementById('prevBtn').disabled = currentIndex === 0;
-  document.getElementById('nextBtn').disabled = currentIndex === total - 1;
+  document.getElementById('prevBtn').disabled =
+    currentIndex === 0;
+
+  document.getElementById('nextBtn').disabled =
+    currentIndex === total - 1;
 
   const mapEl = document.getElementById('questionMap');
   mapEl.innerHTML = '';
+
   let answeredCount = 0;
   let correctCount = 0;
 
   renderedQuestions.forEach((qItem, idx) => {
     const sel = userSelections[qItem.id];
+
     if (sel) answeredCount++;
     if (sel === qItem.answer) correctCount++;
 
     const dot = document.createElement('button');
+
     dot.type = 'button';
     dot.className = 'map-dot';
     dot.textContent = idx + 1;
 
     if (isSubmitted) {
-      if (sel === qItem.answer) dot.classList.add('correct-dot');
-      else if (sel) dot.classList.add('wrong-dot');
+      if (sel === qItem.answer) {
+        dot.classList.add('correct-dot');
+      } else if (sel) {
+        dot.classList.add('wrong-dot');
+      }
     } else {
       if (sel) dot.classList.add('answered');
     }
-    if (idx === currentIndex) dot.classList.add('current');
+
+    if (idx === currentIndex) {
+      dot.classList.add('current');
+    }
 
     dot.addEventListener('click', () => goToQuestion(idx));
+
     mapEl.appendChild(dot);
   });
 
-  const pct = total ? Math.round((answeredCount / total) * 100) : 0;
-  document.getElementById('progFill').style.width = pct + '%';
-  document.getElementById('progText').textContent = 'التقدم: ' + answeredCount + ' من ' + total + ' أسئلة مجابة';
-  document.getElementById('pointsVal').textContent = (isSubmitted ? correctCount * 100 : answeredCount * 100) + ' نقطة';
+  const pct = total
+    ? Math.round((answeredCount / total) * 100)
+    : 0;
+
+  document.getElementById('progFill').style.width =
+    pct + '%';
+
+  document.getElementById('progText').textContent =
+    'التقدم: ' + answeredCount + ' من ' + total + ' أسئلة مجابة';
+
+  document.getElementById('pointsVal').textContent =
+    (isSubmitted ? correctCount * 100 : answeredCount * 100) + ' نقطة';
 }
 
 function saveAttemptToLocal(score, total, pct) {
@@ -787,45 +1146,64 @@ function saveAttemptToLocal(score, total, pct) {
     const raw = localStorage.getItem(RESULTS_STORAGE_KEY);
     const list = raw ? JSON.parse(raw) : [];
     const safeList = Array.isArray(list) ? list : [];
+
     safeList.unshift({
       title: 'قواعد المعطيات — ' + levelNames[currentLevel],
       score: score + '/' + total + ' (' + pct + '%)',
       date: new Date().toLocaleDateString('ar-SY')
     });
-    localStorage.setItem(RESULTS_STORAGE_KEY, JSON.stringify(safeList.slice(0, 30)));
+
+    localStorage.setItem(
+      RESULTS_STORAGE_KEY,
+      JSON.stringify(safeList.slice(0, 30))
+    );
   } catch (e) {}
 }
 
 function submitQuiz(timeExpired = false) {
-  if (isSubmitted && !timeExpired) return;
+  if (isSubmitted) return;
+
   isSubmitted = true;
   clearInterval(timerInterval);
+
   const submitBtn = document.getElementById('submitBtn');
+
   if (submitBtn) submitBtn.disabled = true;
 
   let score = 0;
+
   renderedQuestions.forEach(item => {
-    if (userSelections[item.id] === item.answer) score++;
+    if (userSelections[item.id] === item.answer) {
+      score++;
+    }
   });
 
   const total = renderedQuestions.length;
   const pct = Math.round((score / total) * 100);
+
   saveAttemptToLocal(score, total, pct);
 
   const res = document.getElementById('resultBox');
   res.style.display = 'block';
+
   const prefix = timeExpired ? 'انتهى الوقت! — ' : '';
+
   document.getElementById('resultMain').textContent =
-    prefix + 'النتيجة: ' + score + ' من ' + total + ' (' + pct + '%) • ' + (score * 100) + ' نقطة';
+    prefix + 'النتيجة: ' + score + ' من ' + total +
+    ' (' + pct + '%) • ' + (score * 100) + ' نقطة';
+
   document.getElementById('resultSub').textContent =
-    pct >= 80 ? 'أداء متميز! يمكنك التنقل بين الأسئلة عبر الخارطة لقراءة الشروحات.' :
-    pct >= 50 ? 'جيد جداً! راجع الأسئلة الحمراء للتعرف على التوضيح الصحيح.' :
-    'محاولة جيدة — تصفح التوضيحات ثم اضغط على إعادة خلط وترتيب الاختبار للمحاولة مجدداً.';
+    pct >= 80
+      ? 'أداء متميز! يمكنك التنقل بين الأسئلة عبر الخارطة لقراءة الشروحات.'
+      : pct >= 50
+        ? 'جيد جداً! راجع الأسئلة الحمراء للتعرف على التوضيح الصحيح.'
+        : 'محاولة جيدة — تصفح التوضيحات ثم اضغط على إعادة خلط وترتيب الاختبار للمحاولة مجدداً.';
 
   renderQuiz();
 }
 
 reshuffleQuiz();
 </script>
+
 </body>
 </html>
