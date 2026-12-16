@@ -38,7 +38,7 @@ body{
 }
 
 .header{
-  background:linear-gradient(110deg,#075e70,#0b9da5,#55d6c5);
+  background:linear-gradient(to left,#075e70,#0b9da5,#55d6c5);
   color:#fff;
   padding:25px 28px;
 }
@@ -126,7 +126,7 @@ h1{font-size:23px;font-weight:900}
 }
 
 .lvl-btn.active{
-  background:linear-gradient(110deg,#075e70,#0b9da5,#35bfb5);
+  background:linear-gradient(to left,#075e70,#0b9da5,#55d6c5);
   color:#fff;
   border-color:transparent;
   box-shadow:0 4px 12px rgba(11,157,165,.22);
@@ -154,7 +154,7 @@ h1{font-size:23px;font-weight:900}
 .progress-fill{
   height:100%;
   width:0;
-  background:linear-gradient(90deg,#075e70,#0b9da5,#55d6c5);
+  background:linear-gradient(to left,#075e70,#0b9da5,#55d6c5);
   border-radius:20px;
   transition:width .3s;
 }
@@ -266,7 +266,7 @@ h1{font-size:23px;font-weight:900}
 }
 
 .map-btn.current{
-  background:linear-gradient(135deg,#0b9da5,#55cbbd);
+  background:linear-gradient(to left,#0b9da5,#55cbbd);
   color:#fff;
   border-color:transparent;
 }
@@ -278,7 +278,7 @@ h1{font-size:23px;font-weight:900}
 }
 
 .map-btn.current.answered{
-  background:linear-gradient(135deg,#075e70,#0b9da5);
+  background:linear-gradient(to left,#075e70,#0b9da5);
   color:#fff;
 }
 
@@ -323,7 +323,7 @@ h1{font-size:23px;font-weight:900}
 .btn:hover:not(:disabled){transform:translateY(-2px)}
 
 .btn-main{
-  background:linear-gradient(110deg,#075e70,#0b9da5,#36bfb5);
+  background:linear-gradient(to left,#075e70,#0b9da5,#36bfb5);
   color:#fff;
 }
 
@@ -418,7 +418,7 @@ h1{font-size:23px;font-weight:900}
     <div class="progress-area">
       <div class="progress-info">
         <span id="progressText">السؤال 1 من 3</span>
-        <span id="progressPercent">0%</span>
+        <span id="progressPercent">33%</span>
       </div>
       <div class="progress-track">
         <div id="progressFill" class="progress-fill"></div>
@@ -716,10 +716,11 @@ function renderQuiz(){
     });
   });
 
-  document.getElementById('prevBtn').disabled=currentIndex===0;
+  document.getElementById('prevBtn').disabled=
+    currentIndex===0 || isSubmitted;
 
   document.getElementById('nextBtn').disabled=
-    currentIndex===renderedQuestions.length-1;
+    currentIndex===renderedQuestions.length-1 || isSubmitted;
 
   updateInterface();
 }
@@ -753,7 +754,9 @@ function updateInterface(){
     if(index===currentIndex) cls+=' current';
 
     return `
-      <button class="${cls}" onclick="goToQuestion(${index})">
+      <button class="${cls}"
+        onclick="goToQuestion(${index})"
+        ${isSubmitted?'disabled':''}>
         ${index+1}
       </button>
     `;
@@ -771,6 +774,7 @@ function calculateScore(){
 }
 
 function goToQuestion(index){
+  if(isSubmitted) return;
   if(index<0||index>=renderedQuestions.length) return;
 
   currentIndex=index;
@@ -778,6 +782,8 @@ function goToQuestion(index){
 }
 
 function moveQuestion(direction){
+  if(isSubmitted) return;
+
   const next=currentIndex+direction;
 
   if(next<0||next>=renderedQuestions.length) return;
