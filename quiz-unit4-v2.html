@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -11,827 +10,811 @@
 *{box-sizing:border-box;margin:0;padding:0}
 
 :root{
-  --dark:#075e70;
-  --main:#0b9da5;
-  --light:#55d6c5;
-  --pale:#eaf9f8;
-  --border:#c7e9e6;
-  --text:#164b55;
+ --dark:#075e70;
+ --main:#0b9da5;
+ --light:#55d6c5;
+ --pale:#eaf9f8;
+ --border:#c7e9e6;
+ --text:#164b55;
 }
 
 body{
-  font-family:'Cairo',Tahoma,sans-serif;
-  background:#edf8f7;
-  color:var(--text);
-  padding:22px 14px;
-  line-height:1.8;
+ font-family:'Cairo',Tahoma,sans-serif;
+ background:#edf8f7;
+ color:var(--text);
+ padding:14px;
+ line-height:1.7;
+ min-height:100vh;
 }
 
-.wrap{
-  max-width:900px;
-  margin:auto;
-  background:#fff;
-  border-radius:22px;
-  overflow:hidden;
-  box-shadow:0 10px 35px rgba(7,94,112,.10);
-  border:1px solid var(--border);
-}
+.page{max-width:1050px;margin:auto}
 
 .header{
-  background:linear-gradient(to left,#075e70,#0b9da5,#55d6c5);
-  color:#fff;
-  padding:25px 28px;
+ background:linear-gradient(110deg,#55cbbd,#0b9da5,#075e70);
+ color:white;padding:17px 20px;border-radius:16px;
+ display:flex;align-items:center;justify-content:space-between;
+ gap:12px;box-shadow:0 5px 14px #075e7026;margin-bottom:12px;
 }
 
-.header-top{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  gap:12px;
+.header h1{font-size:19px;font-weight:900}
+.header p{font-size:11px;color:#e7ffff;margin-top:3px}
+
+.header-tag{
+ background:#ffffff25;border:1px solid #ffffff55;
+ border-radius:30px;padding:6px 12px;font-size:10px;
+ white-space:nowrap;
 }
 
-h1{font-size:23px;font-weight:900}
-
-.header p{
-  margin-top:7px;
-  font-size:13px;
-  color:#e7ffff;
+.info-bar{
+ background:white;border:1px solid var(--border);
+ border-radius:12px;padding:9px 13px;margin-bottom:12px;
+ display:flex;justify-content:space-between;align-items:center;
+ gap:8px;font-size:11px;font-weight:800;color:#52657b;
 }
 
-.timer-badge{
-  background:rgba(255,255,255,.18);
-  border:1px solid rgba(255,255,255,.4);
-  padding:7px 15px;
-  border-radius:50px;
-  font-weight:900;
-  font-size:14px;
-  white-space:nowrap;
+.info-bar strong{color:var(--dark)}
+
+.quiz-layout{
+ display:grid;
+ grid-template-columns:220px minmax(0,1fr);
+ gap:13px;
+ align-items:start;
 }
 
-.timer-badge.warn{
-  background:#fff0c2;
-  color:#8a5200;
-  border-color:#ffd36b;
+.sidebar{
+ display:flex;
+ flex-direction:column;
+ gap:11px;
 }
 
-.timer-badge.danger{
-  background:#fee2e2;
-  color:#991b1b;
-  border-color:#fca5a5;
+.side-card,.main-card,.bottom-actions{
+ background:white;
+ border:1px solid var(--border);
+ border-radius:15px;
+ padding:13px;
+ box-shadow:0 3px 12px #075e7008;
 }
 
-.content{padding:25px}
-
-.info-strip{
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-  margin-bottom:22px;
+.timer-card{
+ background:linear-gradient(110deg,#075e70,#0b9da5);
+ color:white;border-radius:11px;padding:12px;
+ display:flex;justify-content:space-between;align-items:center;
+ font-size:12px;font-weight:800;
 }
 
-.info-item{
-  background:var(--pale);
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:7px 13px;
-  font-size:13px;
-  font-weight:800;
-  color:var(--dark);
+.timer-value{
+ color:#d5fffa;font-size:17px;direction:ltr;font-weight:900;
 }
 
-.levels{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:10px;
-  margin-bottom:22px;
+.timer-card.warn{
+ background:linear-gradient(110deg,#8b4b08,#c47b15);
 }
+
+.timer-card.danger{
+ background:linear-gradient(110deg,#831d2b,#c52e43);
+}
+
+.side-title{
+ font-size:11px;font-weight:900;
+ color:#68798c;margin-bottom:9px;
+}
+
+.levels{display:grid;gap:7px}
 
 .lvl-btn{
-  border:1px solid var(--border);
-  background:#f3fbfa;
-  color:var(--dark);
-  border-radius:13px;
-  padding:11px 8px;
-  font-family:inherit;
-  font-size:13px;
-  font-weight:800;
-  cursor:pointer;
-  transition:.2s;
+ width:100%;border:1px solid var(--border);
+ background:#f3fbfa;border-radius:9px;
+ padding:9px 8px;text-align:right;
+ font-family:inherit;font-size:11px;font-weight:800;
+ color:var(--dark);cursor:pointer;transition:.2s;
 }
 
-.lvl-btn:hover{
-  background:#dff5f2;
-  transform:translateY(-2px);
+.lvl-btn:hover:not(.active){
+ background:#e2f5f2;
 }
 
 .lvl-btn.active{
-  background:linear-gradient(to left,#075e70,#0b9da5,#55d6c5);
-  color:#fff;
-  border-color:transparent;
-  box-shadow:0 4px 12px rgba(11,157,165,.22);
+ background:linear-gradient(110deg,#075e70,#0b9da5,#55d6c5);
+ border-color:transparent;color:white;
+ box-shadow:0 3px 8px #0b9da533;
 }
 
-.progress-area{margin-bottom:20px}
+.lvl-btn:disabled{opacity:.5;cursor:not-allowed}
 
-.progress-info{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  font-size:13px;
-  font-weight:800;
-  margin-bottom:7px;
-  color:var(--dark);
+.question-map{
+ display:flex;justify-content:space-around;
+ gap:8px;margin:13px 0 10px;
+}
+
+.map-btn{
+ width:34px;height:34px;border-radius:50%;
+ border:1px solid #cce5e2;background:white;color:#39727a;
+ font-family:inherit;font-size:12px;font-weight:900;
+ cursor:pointer;
+}
+
+.map-btn.current{
+ background:linear-gradient(135deg,#075e70,#0b9da5);
+ color:white;border-color:transparent;
+}
+
+.map-btn.answered{
+ border-color:#19a76c;
+ box-shadow:inset 0 0 0 2px #d5f5e5;
+}
+
+.map-btn.current.answered{
+ background:linear-gradient(135deg,#075e70,#0b9da5);
+ color:white;
 }
 
 .progress-track{
-  height:10px;
-  background:#e2f1ef;
-  border-radius:20px;
-  overflow:hidden;
+ height:6px;background:#e2f1ef;
+ border-radius:20px;overflow:hidden;margin-top:10px;
 }
 
 .progress-fill{
-  height:100%;
-  width:0;
-  background:linear-gradient(to left,#075e70,#0b9da5,#55d6c5);
-  border-radius:20px;
-  transition:width .3s;
+ height:100%;width:0;
+ background:linear-gradient(90deg,#075e70,#0b9da5,#55d6c5);
+ transition:.3s;
 }
 
-.quiz-layout{
-  display:grid;
-  grid-template-columns:1fr 190px;
-  gap:18px;
-  align-items:start;
+.progress-text{
+ font-size:10px;color:#64748b;
+ text-align:center;margin-top:7px;
 }
 
-.q-box{
-  background:#f9fdfd;
-  border:1px solid var(--border);
-  border-radius:17px;
-  padding:21px;
-  min-height:310px;
+.score-card{
+ display:flex;justify-content:space-between;
+ align-items:center;font-size:12px;font-weight:900;
 }
 
-.q-number{
-  display:inline-block;
-  background:#d9f3ef;
-  color:#087b82;
-  padding:4px 13px;
-  border-radius:30px;
-  font-size:12px;
-  font-weight:900;
-  margin-bottom:12px;
+.score-value{color:#087f85}
+
+.main-card{
+ min-height:325px;padding:16px;
+ position:relative;overflow:hidden;
 }
 
-.q-title{
-  font-size:17px;
-  font-weight:900;
-  color:#124d57;
-  margin-bottom:20px;
+.main-card::before{
+ content:"";position:absolute;top:0;right:0;left:0;height:4px;
+ background:linear-gradient(90deg,#075e70,#0b9da5,#55d6c5);
 }
 
-.opts{display:grid;gap:10px}
+.question-heading{
+ display:flex;justify-content:space-between;
+ align-items:flex-start;gap:10px;margin:5px 0 18px;
+}
+
+.question-title{
+ font-size:14px;font-weight:900;
+ color:#124d57;line-height:1.9;
+}
+
+.question-number{
+ background:linear-gradient(135deg,#075e70,#0b9da5);
+ color:white;border-radius:9px;padding:4px 10px;
+ font-size:11px;font-weight:900;white-space:nowrap;
+}
+
+.opts{display:grid;gap:8px}
 
 .opt-btn{
-  width:100%;
-  text-align:right;
-  padding:12px 15px;
-  border-radius:12px;
-  border:1px solid #d5e9e7;
-  background:#fff;
-  font-family:inherit;
-  font-size:14px;
-  font-weight:700;
-  color:#28565d;
-  cursor:pointer;
-  transition:.2s;
+ width:100%;min-height:40px;padding:9px 13px;
+ border:1px solid #d5e9e7;background:#f9fdfd;
+ border-radius:11px;color:#28565d;text-align:right;
+ font-family:inherit;font-size:12px;font-weight:800;
+ cursor:pointer;transition:.2s;
 }
 
 .opt-btn:hover:not(:disabled){
-  background:#eaf9f7;
-  border-color:#0b9da5;
+ background:#eaf9f7;border-color:#0b9da5;
 }
 
 .opt-btn.selected{
-  background:#d9f3ef;
-  border:2px solid #0b9da5;
-  color:#075e70;
+ background:#d9f3ef;border-color:#0b9da5;
+ color:#075e70;
 }
 
 .opt-btn.correct{
-  background:#dcfce7;
-  border-color:#16a34a;
-  color:#14532d;
+ background:#dcfce7;border-color:#16a34a;
+ color:#14532d;
 }
 
 .opt-btn.wrong{
-  background:#fee2e2;
-  border-color:#dc2626;
-  color:#7f1d1d;
+ background:#fee2e2;border-color:#dc2626;
+ color:#7f1d1d;
 }
 
 .opt-btn:disabled{cursor:default}
 
-.sidebar{
-  background:#f1faf9;
-  border:1px solid var(--border);
-  border-radius:16px;
-  padding:15px;
+.navigation{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:10px;margin-top:17px;
+ padding-top:12px;border-top:1px solid #e4f1ef;
 }
 
-.sidebar-title{
-  font-size:14px;
-  font-weight:900;
-  color:var(--dark);
-  margin-bottom:12px;
+.nav-btn{
+ border:0;border-radius:10px;padding:9px 16px;
+ font-family:inherit;font-size:12px;font-weight:900;
+ cursor:pointer;
 }
 
-.question-map{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:8px;
+.next-btn{
+ background:linear-gradient(110deg,#075e70,#0b9da5);
+ color:white;
 }
 
-.map-btn{
-  height:39px;
-  border:1px solid #cce5e2;
-  border-radius:10px;
-  background:#fff;
-  color:#39727a;
-  font-family:inherit;
-  font-weight:900;
-  cursor:pointer;
+.prev-btn{
+ background:#f3fbfa;color:#38636a;
+ border:1px solid var(--border);
 }
 
-.map-btn.current{
-  background:linear-gradient(to left,#0b9da5,#55cbbd);
-  color:#fff;
-  border-color:transparent;
+.nav-btn:disabled{opacity:.4;cursor:not-allowed}
+
+.bottom-actions{
+ margin-top:11px;display:flex;
+ justify-content:space-between;gap:10px;flex-wrap:wrap;
 }
 
-.map-btn.answered{
-  background:#d9f3ef;
-  border-color:#0b9da5;
-  color:#075e70;
+.action-btn{
+ border:0;border-radius:10px;padding:9px 13px;
+ font-family:inherit;font-size:11px;font-weight:900;
+ cursor:pointer;
 }
 
-.map-btn.current.answered{
-  background:linear-gradient(to left,#075e70,#0b9da5);
-  color:#fff;
+.submit-btn{
+ background:linear-gradient(110deg,#075e70,#0b9da5);
+ color:white;
 }
 
-.score-card{
-  margin-top:15px;
-  padding:11px;
-  background:#fff;
-  border:1px solid var(--border);
-  border-radius:12px;
-  text-align:center;
+.reset-btn{
+ background:#f3fbfa;border:1px solid var(--border);
+ color:#38636a;
 }
 
-.score-card small{
-  display:block;
-  color:#66878b;
-  font-weight:700;
-}
-
-.score-card strong{
-  color:#087f85;
-  font-size:21px;
-}
-
-.actions{
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-  margin-top:20px;
-}
-
-.btn{
-  padding:11px 19px;
-  border-radius:12px;
-  border:0;
-  font-family:inherit;
-  font-size:14px;
-  font-weight:900;
-  cursor:pointer;
-  transition:.2s;
-}
-
-.btn:hover:not(:disabled){transform:translateY(-2px)}
-
-.btn-main{
-  background:linear-gradient(to left,#075e70,#0b9da5,#36bfb5);
-  color:#fff;
-}
-
-.btn-sec{
-  background:#e8f6f4;
-  color:#075e70;
-  border:1px solid #c5e7e2;
-}
-
-.btn:disabled{
-  opacity:.5;
-  cursor:not-allowed;
-}
+.action-btn:disabled{opacity:.5;cursor:not-allowed}
 
 .result-box{
-  display:none;
-  margin-top:20px;
-  padding:20px;
-  border-radius:16px;
-  background:#eaf9f0;
-  border:1px solid #9cddb2;
-  color:#14532d;
-  text-align:center;
+ display:none;background:#eaf9f0;
+ border:1px solid #9cddb2;color:#14532d;
+ border-radius:13px;padding:15px;
+ margin-top:12px;text-align:center;
+ font-weight:900;font-size:14px;
 }
 
-.result-box h2{font-size:22px;margin-bottom:8px}
+.result-box h2{font-size:19px;margin-bottom:8px}
 
 .result-score{
-  font-size:30px;
-  font-weight:900;
-  margin:5px 0;
+ font-size:26px;font-weight:900;margin:5px 0;
 }
 
-.result-box p{font-size:14px;font-weight:700}
+.result-box p{font-size:12px;margin-top:5px}
 
 .footer-note{
-  text-align:center;
-  color:#719296;
-  font-size:12px;
-  padding:16px;
-  border-top:1px solid #e4f1ef;
+ text-align:center;color:#719296;
+ font-size:11px;padding:14px;
+ margin-top:10px;
 }
 
 @media(max-width:650px){
-  body{padding:10px 7px}
-  .header{padding:20px 16px}
-  h1{font-size:19px}
-  .content{padding:16px 12px}
-  .levels{grid-template-columns:1fr}
-  .lvl-btn{padding:10px}
-  .quiz-layout{grid-template-columns:1fr}
-  .sidebar{order:2}
-  .q-box{padding:16px;min-height:280px}
-  .q-title{font-size:15px}
-  .opt-btn{font-size:13px}
-  .actions .btn{flex:1}
+ body{padding:9px}
+ .header{padding:13px}
+ .header h1{font-size:15px}
+ .header-tag{font-size:9px;padding:5px 8px}
+ .quiz-layout{grid-template-columns:1fr}
+ .sidebar{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
+ }
+ .timer-side,.score-side{grid-column:1/-1}
+ .main-card{min-height:300px}
+ .question-title{font-size:13px}
+ .opt-btn{font-size:11px}
+}
+
+@media(max-width:380px){
+ .sidebar{grid-template-columns:1fr}
+ .timer-side,.score-side{grid-column:auto}
+ .header-tag{display:none}
 }
 </style>
 </head>
 
 <body>
-<div class="wrap">
+<div class="page">
 
-  <header class="header">
-    <div class="header-top">
-      <h1>🌐 تحدي الشبكات – الوحدة الرابعة</h1>
-      <div id="timerBadge" class="timer-badge">⏱️ 03:00</div>
-    </div>
-    <p>اختبر معلوماتك في الشبكات الحاسوبية، وتقدّم عبر المستويات الثلاثة!</p>
-  </header>
+<header class="header">
+ <div>
+  <h1>🌐 تحدي الشبكات – الوحدة الرابعة</h1>
+  <p>اختبر معلوماتك في الشبكات الحاسوبية، وتقدّم عبر المستويات الثلاثة!</p>
+ </div>
+ <div class="header-tag">منصة المعلوماتية للجميع • الصف العاشر</div>
+</header>
 
-  <main class="content">
+<div class="info-bar">
+ <span id="levelInfo">المستوى 1: أساسيات الشبكات</span>
+ <span id="questionInfo">السؤال 1 من 3</span>
+</div>
 
-    <div class="info-strip">
-      <div class="info-item">📚 الوحدة الرابعة: الشبكات</div>
-      <div class="info-item">🎯 3 مستويات</div>
-      <div class="info-item">⭐ 3 أسئلة في كل مستوى</div>
-    </div>
+<div class="quiz-layout">
 
-    <div class="levels">
-      <button class="lvl-btn active" onclick="setLevel(1,this)">
-        المستوى 1: أساسيات الشبكات
-      </button>
-      <button class="lvl-btn" onclick="setLevel(2,this)">
-        المستوى 2: المشاركة والاتصال
-      </button>
-      <button class="lvl-btn" onclick="setLevel(3,this)">
-        المستوى 3: عناوين الشبكة
-      </button>
-    </div>
+<!-- العمود الجانبي على اليمين -->
+<aside class="sidebar">
 
-    <div class="progress-area">
-      <div class="progress-info">
-        <span id="progressText">السؤال 1 من 3</span>
-        <span id="progressPercent">33%</span>
-      </div>
-      <div class="progress-track">
-        <div id="progressFill" class="progress-fill"></div>
-      </div>
-    </div>
-
-    <div class="quiz-layout">
-
-      <section class="q-box">
-        <div id="quizContainer"></div>
-
-        <div class="actions">
-          <button id="prevBtn" class="btn btn-sec" onclick="moveQuestion(-1)">
-            ◀ السابق
-          </button>
-          <button id="nextBtn" class="btn btn-main" onclick="moveQuestion(1)">
-            التالي ▶
-          </button>
-        </div>
-      </section>
-
-      <aside class="sidebar">
-        <div class="sidebar-title">🧭 خريطة الأسئلة</div>
-        <div id="questionMap" class="question-map"></div>
-
-        <div class="score-card">
-          <small>الأسئلة المجاب عنها</small>
-          <strong id="answeredCount">0 / 3</strong>
-        </div>
-
-        <div class="score-card">
-          <small>النقاط الحالية</small>
-          <strong id="pointsCount">0</strong>
-        </div>
-      </aside>
-
-    </div>
-
-    <div class="actions">
-      <button id="submitBtn" class="btn btn-main" onclick="submitQuiz()">
-        ✅ احتساب النتيجة
-      </button>
-      <button class="btn btn-sec" onclick="reshuffleQuiz()">
-        🔀 إعادة خلط الاختبار
-      </button>
-    </div>
-
-    <div id="resultBox" class="result-box"></div>
-
-  </main>
-
-  <div class="footer-note">
-    منصة المعلوماتية للجميع | تحدّاك أن تحقق العلامة الكاملة! 🌟
+ <div class="side-card timer-side">
+  <div class="timer-card" id="timerCard">
+   <span>⏱️ الوقت المتبقي</span>
+   <span class="timer-value" id="timerValue">03:00</span>
   </div>
+ </div>
+
+ <div class="side-card">
+  <div class="side-title">المستويات</div>
+  <div class="levels">
+   <button class="lvl-btn active" onclick="setLevel(1,this)">
+    المستوى 1: أساسيات الشبكات
+   </button>
+   <button class="lvl-btn" onclick="setLevel(2,this)">
+    المستوى 2: المشاركة والاتصال
+   </button>
+   <button class="lvl-btn" onclick="setLevel(3,this)">
+    المستوى 3: عناوين الشبكة
+   </button>
+  </div>
+ </div>
+
+ <div class="side-card">
+  <div class="side-title">خريطة الأسئلة</div>
+  <div class="question-map" id="questionMap"></div>
+
+  <div class="progress-track">
+   <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <div class="progress-text" id="progressText">
+   التقدم: 0 من 3 أسئلة مجابة
+  </div>
+ </div>
+
+ <div class="side-card score-side">
+  <div class="score-card">
+   <span>النقاط</span>
+   <span class="score-value" id="scoreValue">0 نقطة</span>
+  </div>
+ </div>
+
+</aside>
+
+<!-- الأسئلة على اليسار -->
+<main>
+
+ <div class="main-card">
+  <div id="quizContainer"></div>
+
+  <div class="navigation">
+   <button class="nav-btn prev-btn" id="prevBtn"
+    onclick="moveQuestion(-1)">
+    ← السابق
+   </button>
+
+   <button class="nav-btn next-btn" id="nextBtn"
+    onclick="moveQuestion(1)">
+    التالي ←
+   </button>
+  </div>
+ </div>
+
+ <div class="bottom-actions">
+  <button class="action-btn reset-btn" onclick="reshuffleQuiz()">
+   🔀 إعادة خلط وترتيب الاختبار
+  </button>
+
+  <button class="action-btn submit-btn" id="submitBtn"
+   onclick="submitQuiz()">
+   ✓ احتساب النتيجة
+  </button>
+ </div>
+
+ <div id="resultBox" class="result-box"></div>
+
+</main>
+
+</div>
+
+<div class="footer-note">
+ منصة المعلوماتية للجميع | تحدّاك أن تحقق العلامة الكاملة! 🌟
+</div>
 
 </div>
 
 <script>
 const quizData = {
-  1: [
-    {
-      q:"ما المقصود بالشبكة الحاسوبية؟",
-      options:[
-        "ربط جهازين أو أكثر لتبادل البيانات والموارد",
-        "تشغيل جهاز واحد دون اتصال",
-        "طباعة صفحة واحدة",
-        "تغيير لون خلفية الشاشة"
-      ],
-      answer:"ربط جهازين أو أكثر لتبادل البيانات والموارد"
-    },
-    {
-      q:"من فوائد إنشاء شبكة محلية:",
-      options:[
-        "مشاركة الملفات والطابعات والاتصال بالإنترنت",
-        "زيادة استهلاك الورق",
-        "عزل الأجهزة تماماً",
-        "منع تبادل المعلومات"
-      ],
-      answer:"مشاركة الملفات والطابعات والاتصال بالإنترنت"
-    },
-    {
-      q:"ماذا يمثل المورد (Resource) في بيئة الشبكات؟",
-      options:[
-        "أي ملف أو جهاز أو خدمة يمكن مشاركتها عبر الشبكة",
-        "مفتاح التشغيل الفيزيائي فقط",
-        "غطاء الجهاز الخارجي",
-        "بطاقة الضمان الورقية"
-      ],
-      answer:"أي ملف أو جهاز أو خدمة يمكن مشاركتها عبر الشبكة"
-    }
-  ],
+ 1: [
+  {
+   q:"ما المقصود بالشبكة الحاسوبية؟",
+   options:[
+    "ربط جهازين أو أكثر لتبادل البيانات والموارد",
+    "تشغيل جهاز واحد دون اتصال",
+    "طباعة صفحة واحدة",
+    "تغيير لون خلفية الشاشة"
+   ],
+   answer:"ربط جهازين أو أكثر لتبادل البيانات والموارد"
+  },
+  {
+   q:"من فوائد إنشاء شبكة محلية:",
+   options:[
+    "مشاركة الملفات والطابعات والاتصال بالإنترنت",
+    "زيادة استهلاك الورق",
+    "عزل الأجهزة تماماً",
+    "منع تبادل المعلومات"
+   ],
+   answer:"مشاركة الملفات والطابعات والاتصال بالإنترنت"
+  },
+  {
+   q:"ماذا يمثل المورد (Resource) في بيئة الشبكات؟",
+   options:[
+    "أي ملف أو جهاز أو خدمة يمكن مشاركتها عبر الشبكة",
+    "مفتاح التشغيل الفيزيائي فقط",
+    "غطاء الجهاز الخارجي",
+    "بطاقة الضمان الورقية"
+   ],
+   answer:"أي ملف أو جهاز أو خدمة يمكن مشاركتها عبر الشبكة"
+  }
+ ],
 
-  2: [
-    {
-      q:"ما الفرق الشائع بين الاتصال السلكي واللاسلكي؟",
-      options:[
-        "السلكي يستخدم كابلات واللاسلكي يستخدم موجات لاسلكية",
-        "كلاهما لا يحتاج لأي وسيط أو موجة",
-        "اللاسلكي يعمل بالكابلات النحاسية فقط",
-        "السلكي يعمل بالأشعة تحت الحمراء فقط"
-      ],
-      answer:"السلكي يستخدم كابلات واللاسلكي يستخدم موجات لاسلكية"
-    },
-    {
-      q:"ما دور الموجّه (Router) في الشبكة؟",
-      options:[
-        "ربط الشبكات وتوجيه حزم البيانات نحو وجهتها",
-        "تخزين الأفلام فقط",
-        "تبريد الشاشة",
-        "توليد الطاقة الكهربائية"
-      ],
-      answer:"ربط الشبكات وتوجيه حزم البيانات نحو وجهتها"
-    },
-    {
-      q:"متى يُفضّل الاتصال اللاسلكي (Wi-Fi) غالباً؟",
-      options:[
-        "عند الحاجة لمرونة الحركة وتوصيل أجهزة محمولة دون أسلاك",
-        "عند الرغبة في فصل الشبكة نهائياً",
-        "عند عدم وجود أي جهاز اتصال",
-        "عند إيقاف بطاقة الشبكة"
-      ],
-      answer:"عند الحاجة لمرونة الحركة وتوصيل أجهزة محمولة دون أسلاك"
-    }
-  ],
+ 2: [
+  {
+   q:"ما الفرق الشائع بين الاتصال السلكي واللاسلكي؟",
+   options:[
+    "السلكي يستخدم كابلات واللاسلكي يستخدم موجات لاسلكية",
+    "كلاهما لا يحتاج لأي وسيط أو موجة",
+    "اللاسلكي يعمل بالكابلات النحاسية فقط",
+    "السلكي يعمل بالأشعة تحت الحمراء فقط"
+   ],
+   answer:"السلكي يستخدم كابلات واللاسلكي يستخدم موجات لاسلكية"
+  },
+  {
+   q:"ما دور الموجّه (Router) في الشبكة؟",
+   options:[
+    "ربط الشبكات وتوجيه حزم البيانات نحو وجهتها",
+    "تخزين الأفلام فقط",
+    "تبريد الشاشة",
+    "توليد الطاقة الكهربائية"
+   ],
+   answer:"ربط الشبكات وتوجيه حزم البيانات نحو وجهتها"
+  },
+  {
+   q:"متى يُفضّل الاتصال اللاسلكي (Wi-Fi) غالباً؟",
+   options:[
+    "عند الحاجة لمرونة الحركة وتوصيل أجهزة محمولة دون أسلاك",
+    "عند الرغبة في فصل الشبكة نهائياً",
+    "عند عدم وجود أي جهاز اتصال",
+    "عند إيقاف بطاقة الشبكة"
+   ],
+   answer:"عند الحاجة لمرونة الحركة وتوصيل أجهزة محمولة دون أسلاك"
+  }
+ ],
 
-  3: [
-    {
-      q:"ما وظيفة عنوان IP لكل جهاز متصل بالشبكة؟",
-      options:[
-        "تحديد هوية الجهاز منطقياً لتوجيه البيانات إليه",
-        "زيادة سعة البطارية",
-        "تغيير حجم الخط",
-        "إغلاق المتصفح"
-      ],
-      answer:"تحديد هوية الجهاز منطقياً لتوجيه البيانات إليه"
-    },
-    {
-      q:"لماذا يُعد عنوان الشبكة ضرورياً أثناء نقل البيانات؟",
-      options:[
-        "لتمييز المرسل والمستقبل وإيصال الحزم بدقة",
-        "لتعطيل الاتصال بالشبكة",
-        "لحذف الملفات المؤقتة",
-        "لتقليل دقة الصورة"
-      ],
-      answer:"لتمييز المرسل والمستقبل وإيصال الحزم بدقة"
-    },
-    {
-      q:"ماذا يحدث إذا تعارض عنوانان منطقيان في الشبكة نفسها؟",
-      options:[
-        "قد يضطرب توجيه البيانات أو يتعذر الاتصال الصحيح",
-        "تتضاعف سرعة المعالج تلقائياً",
-        "يختفي نظام التشغيل",
-        "تُطبع الوثائق تلقائياً"
-      ],
-      answer:"قد يضطرب توجيه البيانات أو يتعذر الاتصال الصحيح"
-    }
-  ]
+ 3: [
+  {
+   q:"ما وظيفة عنوان IP لكل جهاز متصل بالشبكة؟",
+   options:[
+    "تحديد هوية الجهاز منطقياً لتوجيه البيانات إليه",
+    "زيادة سعة البطارية",
+    "تغيير حجم الخط",
+    "إغلاق المتصفح"
+   ],
+   answer:"تحديد هوية الجهاز منطقياً لتوجيه البيانات إليه"
+  },
+  {
+   q:"لماذا يُعد عنوان الشبكة ضرورياً أثناء نقل البيانات؟",
+   options:[
+    "لتمييز المرسل والمستقبل وإيصال الحزم بدقة",
+    "لتعطيل الاتصال بالشبكة",
+    "لحذف الملفات المؤقتة",
+    "لتقليل دقة الصورة"
+   ],
+   answer:"لتمييز المرسل والمستقبل وإيصال الحزم بدقة"
+  },
+  {
+   q:"ماذا يحدث إذا تعارض عنوانان منطقيان في الشبكة نفسها؟",
+   options:[
+    "قد يضطرب توجيه البيانات أو يتعذر الاتصال الصحيح",
+    "تتضاعف سرعة المعالج تلقائياً",
+    "يختفي نظام التشغيل",
+    "تُطبع الوثائق تلقائياً"
+   ],
+   answer:"قد يضطرب توجيه البيانات أو يتعذر الاتصال الصحيح"
+  }
+ ]
+};
+
+const levelNames = {
+ 1:"المستوى 1: أساسيات الشبكات",
+ 2:"المستوى 2: المشاركة والاتصال",
+ 3:"المستوى 3: عناوين الشبكة"
 };
 
 const DEFAULT_SECONDS = 180;
 
 let currentLevel = 1;
-let currentIndex = 0;
+let currentQuestion = 0;
 let remainingSeconds = DEFAULT_SECONDS;
 let timerInterval = null;
 let isSubmitted = false;
 let renderedQuestions = [];
 let userSelections = {};
 
-function shuffleArray(arr){
-  const copy = arr.slice();
-  for(let i=copy.length-1;i>0;i--){
-    const j=Math.floor(Math.random()*(i+1));
-    [copy[i],copy[j]]=[copy[j],copy[i]];
-  }
-  return copy;
+function shuffleArray(array){
+ const copy=array.slice();
+
+ for(let i=copy.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [copy[i],copy[j]]=[copy[j],copy[i]];
+ }
+
+ return copy;
 }
 
-function formatTime(sec){
-  const m=String(Math.floor(sec/60)).padStart(2,'0');
-  const s=String(sec%60).padStart(2,'0');
-  return m+':'+s;
+function formatTime(seconds){
+ const mins=String(Math.floor(seconds/60)).padStart(2,"0");
+ const secs=String(seconds%60).padStart(2,"0");
+
+ return mins+":"+secs;
 }
 
-function updateTimerDisplay(){
-  const badge=document.getElementById('timerBadge');
-  badge.textContent='⏱️ '+formatTime(remainingSeconds);
-  badge.classList.remove('warn','danger');
+function updateTimer(){
+ const card=document.getElementById("timerCard");
 
-  if(remainingSeconds<=20){
-    badge.classList.add('danger');
-  }else if(remainingSeconds<=45){
-    badge.classList.add('warn');
-  }
+ document.getElementById("timerValue").textContent=
+  formatTime(remainingSeconds);
+
+ card.classList.remove("warn","danger");
+
+ if(remainingSeconds<=20){
+  card.classList.add("danger");
+ }else if(remainingSeconds<=45){
+  card.classList.add("warn");
+ }
 }
 
 function startTimer(){
-  clearInterval(timerInterval);
-  remainingSeconds=DEFAULT_SECONDS;
-  isSubmitted=false;
+ clearInterval(timerInterval);
 
-  const submitBtn=document.getElementById('submitBtn');
-  submitBtn.disabled=false;
+ remainingSeconds=DEFAULT_SECONDS;
+ updateTimer();
 
-  updateTimerDisplay();
+ timerInterval=setInterval(()=>{
+  if(isSubmitted){
+   clearInterval(timerInterval);
+   return;
+  }
 
-  timerInterval=setInterval(()=>{
-    if(isSubmitted){
-      clearInterval(timerInterval);
-      return;
-    }
+  remainingSeconds--;
+  updateTimer();
 
-    remainingSeconds--;
-    updateTimerDisplay();
-
-    if(remainingSeconds<=0){
-      clearInterval(timerInterval);
-      submitQuiz(true);
-    }
-  },1000);
+  if(remainingSeconds<=0){
+   clearInterval(timerInterval);
+   submitQuiz(true);
+  }
+ },1000);
 }
 
-function setLevel(level,btn){
-  currentLevel=level;
+function setLevel(level,button){
+ currentLevel=level;
 
-  document.querySelectorAll('.lvl-btn').forEach(b=>{
-    b.classList.remove('active');
-  });
+ document.querySelectorAll(".lvl-btn").forEach(btn=>{
+  btn.classList.remove("active");
+ });
 
-  if(btn) btn.classList.add('active');
+ if(button) button.classList.add("active");
 
-  reshuffleQuiz();
+ reshuffleQuiz();
 }
 
 function reshuffleQuiz(){
-  clearInterval(timerInterval);
+ clearInterval(timerInterval);
 
-  currentIndex=0;
-  isSubmitted=false;
-  userSelections={};
+ currentQuestion=0;
+ isSubmitted=false;
+ userSelections={};
 
-  renderedQuestions=shuffleArray(quizData[currentLevel]).map(item=>({
-    ...item,
-    options:shuffleArray(item.options)
-  }));
+ renderedQuestions=shuffleArray(quizData[currentLevel]).map(item=>({
+  q:item.q,
+  answer:item.answer,
+  options:shuffleArray(item.options)
+ }));
 
-  document.getElementById('resultBox').style.display='none';
+ document.getElementById("resultBox").style.display="none";
+ document.getElementById("submitBtn").disabled=false;
 
-  renderQuiz();
-  startTimer();
+ renderQuestion();
+ startTimer();
 }
 
-function renderQuiz(){
-  const container=document.getElementById('quizContainer');
-  const item=renderedQuestions[currentIndex];
+function renderQuestion(){
+ const item=renderedQuestions[currentQuestion];
+ const chosen=userSelections[currentQuestion];
 
-  container.innerHTML=`
-    <div class="q-number">السؤال ${currentIndex+1}</div>
-    <div class="q-title">${item.q}</div>
-    <div class="opts">
-      ${item.options.map((opt,index)=>{
-        let cls='opt-btn';
-        const selected=userSelections[currentIndex]===opt;
+ document.getElementById("levelInfo").textContent=
+  levelNames[currentLevel];
 
-        if(selected) cls+=' selected';
+ document.getElementById("questionInfo").textContent=
+  "السؤال "+(currentQuestion+1)+" من "+renderedQuestions.length;
 
-        if(isSubmitted){
-          if(opt===item.answer) cls+=' correct';
-          else if(selected) cls+=' wrong';
-        }
+ let html=`
+  <div class="question-heading">
+   <div class="question-title">${item.q}</div>
+   <span class="question-number">س ${currentQuestion+1}</span>
+  </div>
+  <div class="opts">
+ `;
 
-        return `
-          <button type="button"
-            class="${cls}"
-            data-option-index="${index}"
-            ${isSubmitted?'disabled':''}>
-            ${String.fromCharCode(1571+index)}. ${opt}
-          </button>
-        `;
-      }).join('')}
-    </div>
+ const letters=["أ","ب","ج","د"];
+
+ item.options.forEach((option,index)=>{
+  let className="opt-btn";
+
+  if(chosen===option){
+   className+=" selected";
+  }
+
+  if(isSubmitted){
+   if(option===item.answer){
+    className+=" correct";
+   }else if(option===chosen){
+    className+=" wrong";
+   }
+  }
+
+  html+=`
+   <button type="button" class="${className}"
+    ${isSubmitted?"disabled":""}
+    onclick="pickOption(${currentQuestion},${index})">
+    ${letters[index]} &nbsp; ${option}
+   </button>
   `;
+ });
 
-  container.querySelectorAll('.opt-btn').forEach(btn=>{
-    btn.addEventListener('click',()=>{
-      if(isSubmitted) return;
+ html+="</div>";
 
-      const index=Number(btn.dataset.optionIndex);
-      const selectedOption=item.options[index];
+ document.getElementById("quizContainer").innerHTML=html;
 
-      userSelections[currentIndex]=selectedOption;
+ document.getElementById("prevBtn").disabled=
+  currentQuestion===0||isSubmitted;
 
-      renderQuiz();
-      updateInterface();
-    });
-  });
+ document.getElementById("nextBtn").disabled=
+  currentQuestion===renderedQuestions.length-1||isSubmitted;
 
-  document.getElementById('prevBtn').disabled=
-    currentIndex===0 || isSubmitted;
-
-  document.getElementById('nextBtn').disabled=
-    currentIndex===renderedQuestions.length-1 || isSubmitted;
-
-  updateInterface();
+ renderMap();
+ updateProgress();
 }
 
-function updateInterface(){
-  const total=renderedQuestions.length;
-  const answered=Object.keys(userSelections).length;
-  const percentage=Math.round(((currentIndex+1)/total)*100);
+function pickOption(questionIndex,optionIndex){
+ if(isSubmitted) return;
 
-  document.getElementById('progressText').textContent=
-    'السؤال '+(currentIndex+1)+' من '+total;
+ userSelections[questionIndex]=
+  renderedQuestions[questionIndex].options[optionIndex];
 
-  document.getElementById('progressPercent').textContent=
-    percentage+'%';
-
-  document.getElementById('progressFill').style.width=
-    percentage+'%';
-
-  document.getElementById('answeredCount').textContent=
-    answered+' / '+total;
-
-  document.getElementById('pointsCount').textContent=
-    calculateScore();
-
-  const map=document.getElementById('questionMap');
-
-  map.innerHTML=renderedQuestions.map((item,index)=>{
-    let cls='map-btn';
-
-    if(userSelections[index]!==undefined) cls+=' answered';
-    if(index===currentIndex) cls+=' current';
-
-    return `
-      <button class="${cls}"
-        onclick="goToQuestion(${index})"
-        ${isSubmitted?'disabled':''}>
-        ${index+1}
-      </button>
-    `;
-  }).join('');
-}
-
-function calculateScore(){
-  let score=0;
-
-  renderedQuestions.forEach((item,index)=>{
-    if(userSelections[index]===item.answer) score++;
-  });
-
-  return score;
-}
-
-function goToQuestion(index){
-  if(isSubmitted) return;
-  if(index<0||index>=renderedQuestions.length) return;
-
-  currentIndex=index;
-  renderQuiz();
+ renderQuestion();
 }
 
 function moveQuestion(direction){
-  if(isSubmitted) return;
+ if(isSubmitted) return;
 
-  const next=currentIndex+direction;
+ const next=currentQuestion+direction;
 
-  if(next<0||next>=renderedQuestions.length) return;
+ if(next<0||next>=renderedQuestions.length) return;
 
-  currentIndex=next;
-  renderQuiz();
+ currentQuestion=next;
+ renderQuestion();
+}
+
+function goToQuestion(index){
+ if(isSubmitted) return;
+
+ currentQuestion=index;
+ renderQuestion();
+}
+
+function renderMap(){
+ const map=document.getElementById("questionMap");
+
+ map.innerHTML=renderedQuestions.map((item,index)=>{
+  let classes="map-btn";
+
+  if(index===currentQuestion) classes+=" current";
+  if(userSelections[index]!==undefined) classes+=" answered";
+
+  return `
+   <button class="${classes}"
+    onclick="goToQuestion(${index})"
+    ${isSubmitted?"disabled":""}>
+    ${index+1}
+   </button>
+  `;
+ }).join("");
+}
+
+function calculateScore(){
+ let score=0;
+
+ renderedQuestions.forEach((item,index)=>{
+  if(userSelections[index]===item.answer){
+   score++;
+  }
+ });
+
+ return score;
+}
+
+function updateProgress(){
+ const answered=Object.keys(userSelections).length;
+ const total=renderedQuestions.length;
+ const percent=(answered/total)*100;
+
+ document.getElementById("progressFill").style.width=
+  percent+"%";
+
+ document.getElementById("progressText").textContent=
+  isSubmitted
+   ?"تم إنهاء الاختبار"
+   :"التقدم: "+answered+" من "+total+" أسئلة مجابة";
+
+ document.getElementById("scoreValue").textContent=
+  isSubmitted
+   ?calculateScore()+" نقطة"
+   :"0 نقطة";
 }
 
 function submitQuiz(timeExpired=false){
-  if(isSubmitted) return;
+ if(isSubmitted) return;
 
-  isSubmitted=true;
-  clearInterval(timerInterval);
+ isSubmitted=true;
+ clearInterval(timerInterval);
 
-  document.getElementById('submitBtn').disabled=true;
+ const score=calculateScore();
+ const total=renderedQuestions.length;
+ const percentage=Math.round(score/total*100);
 
-  const score=calculateScore();
-  const total=renderedQuestions.length;
-  const percentage=Math.round((score/total)*100);
+ document.getElementById("submitBtn").disabled=true;
 
-  const result=document.getElementById('resultBox');
-  result.style.display='block';
+ renderQuestion();
 
-  let message='حاول مرة أخرى، فالتدريب طريق النجاح!';
+ const result=document.getElementById("resultBox");
+ result.style.display="block";
 
-  if(percentage===100){
-    message='ممتاز! علامة كاملة، أحسنت! 🏆';
-  }else if(percentage>=66){
-    message='أحسنت! لديك فهم جيد للمادة. 🌟';
-  }else if(percentage>=33){
-    message='جيد، واصل التدريب لتحسين نتيجتك. 💪';
-  }
+ let message="حاول مرة أخرى، فالتدريب طريق النجاح!";
 
-  result.innerHTML=`
-    <h2>${timeExpired?'⏰ انتهى الوقت!':'🎉 انتهى التحدي!'}</h2>
-    <div class="result-score">${score} / ${total}</div>
-    <p>نسبتك: ${percentage}%</p>
-    <p>${message}</p>
-    <p>يمكنك مراجعة الإجابات الصحيحة بالعودة إلى الأسئلة.</p>
-  `;
+ if(percentage===100){
+  message="ممتاز! علامة كاملة، أحسنت! 🏆";
+ }else if(percentage>=66){
+  message="أحسنت! لديك فهم جيد للمادة. 🌟";
+ }else if(percentage>=33){
+  message="جيد، واصل التدريب لتحسين نتيجتك. 💪";
+ }
 
-  renderQuiz();
-  updateInterface();
+ result.innerHTML=`
+  <h2>${timeExpired?"⏰ انتهى الوقت!":"🎉 انتهى التحدي!"}</h2>
+  <div class="result-score">${score} / ${total}</div>
+  <p>نسبتك: ${percentage}%</p>
+  <p>${message}</p>
+  <p>يمكنك مراجعة الإجابات الصحيحة بالعودة إلى الأسئلة.</p>
+ `;
 
-  result.scrollIntoView({behavior:'smooth',block:'center'});
+ document.getElementById("scoreValue").textContent=
+  score+" نقطة";
+
+ document.getElementById("progressText").textContent=
+  "تم إنهاء الاختبار";
+
+ result.scrollIntoView({behavior:"smooth",block:"center"});
 }
 
 reshuffleQuiz();
 </script>
+
 </body>
 </html>
