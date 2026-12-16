@@ -120,8 +120,8 @@ a {
   display: flex;
   align-items: center;
   gap: 15px;
-  padding-right: 18px;
-  border-right: 1px solid rgba(255, 255, 255, 0.25);
+  padding-left: 18px;
+  border-left: 1px solid rgba(255, 255, 255, 0.25);
 }
 
 .brand-titles {
@@ -1093,8 +1093,8 @@ main {
     padding: 15px 20px;
   }
   .brand-area {
-    border-right: none;
-    padding-right: 0;
+    border-left: none;
+    padding-left: 0;
   }
   .hero-banner {
     min-height: 270px;
@@ -1236,6 +1236,24 @@ main {
 
 <!-- ===== الشريط العلوي المتكامل (ظاهر في جميع الصفحات) ===== -->
 <header class="top-navbar">
+  <div class="brand-area">
+    <div class="brand-logo-wrap">
+      <img
+        src="logo.png"
+        alt="شعار منصة المعلوماتية للجميع"
+        class="platform-logo"
+        width="76"
+        height="76"
+        decoding="sync"
+        fetchpriority="high"
+      >
+    </div>
+    <div class="brand-titles">
+      <h1>منصة المعلوماتية للجميع</h1>
+      <p>معاً نحو مستقبل رقمي متميز</p>
+    </div>
+  </div>
+
   <nav class="nav-links" aria-label="التنقل الرئيسي">
     <button class="nav-btn active" data-page="home" onclick="showPage('home', this)">
       <span class="btn-icon">🏠</span>
@@ -1257,24 +1275,6 @@ main {
       <span>عن المنصة</span>
     </button>
   </nav>
-
-  <div class="brand-area">
-    <div class="brand-titles">
-      <h1>منصة المعلوماتية للجميع</h1>
-      <p>معاً نحو مستقبل رقمي متميز</p>
-    </div>
-    <div class="brand-logo-wrap">
-      <img
-        src="logo.png"
-        alt="شعار منصة المعلوماتية للجميع"
-        class="platform-logo"
-        width="76"
-        height="76"
-        decoding="sync"
-        fetchpriority="high"
-      >
-    </div>
-  </div>
 </header>
 
 <main>
