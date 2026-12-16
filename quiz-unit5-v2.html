@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -5,100 +6,651 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>تحدي التجارة الإلكترونية واعتبارات الأمان - الوحدة الخامسة</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Cairo', Tahoma, sans-serif; background: #edf4fc; color: #0d2b52; padding: 24px 16px; line-height: 1.7; }
-  .wrap { max-width: 840px; margin: 0 auto; background: #fff; border-radius: 20px; padding: 28px; box-shadow: 0 8px 24px rgba(13,43,82,.08); border: 1px solid #d4e4f5; }
-  .top-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 8px; }
-  h1 { color: #073373; font-size: 25px; }
-  .timer-badge { background: #eef6ff; border: 1px solid #b6d4f5; color: #073373; padding: 6px 14px; border-radius: 50px; font-weight: 800; font-size: 14px; }
-  .timer-badge.warn { background: #fff4e5; border-color: #f59e0b; color: #92400e; }
-  .timer-badge.danger { background: #fee2e2; border-color: #ef4444; color: #991b1b; }
-  .sub { color: #4b6584; font-size: 14px; margin-bottom: 18px; }
-  .levels { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
-  .lvl-btn { padding: 8px 16px; border-radius: 50px; border: 1px solid #b6d4f5; background: #f0f7ff; color: #0b3c7d; font-weight: 800; font-family: inherit; cursor: pointer; transition: .2s; }
-  .lvl-btn:hover { background: #e1efff; }
-  .lvl-btn.active { background: linear-gradient(135deg, #2ecc71, #168a38); color: #fff; border-color: #168a38; }
-  .q-box { background: #f8fbff; border: 1px solid #d4e4f5; border-radius: 16px; padding: 18px; margin-bottom: 16px; }
-  .q-title { font-weight: 800; font-size: 16px; margin-bottom: 12px; color: #092c5c; }
-  .opts { display: grid; gap: 8px; }
-  .opt-btn { width: 100%; text-align: right; padding: 10px 14px; border-radius: 12px; border: 1px solid #cfe0f2; background: #fff; font-family: inherit; font-weight: 700; color: #1d3b5e; cursor: pointer; transition: .2s; }
-  .opt-btn:hover { background: #eef6ff; }
-  .opt-btn.selected { background: #e3f2fd; border-color: #1976d2; color: #073373; }
-  .opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
-  .opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
-  .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
-  .btn { padding: 11px 22px; border-radius: 12px; border: 0; font-family: inherit; font-weight: 800; font-size: 15px; cursor: pointer; background: linear-gradient(135deg, #0b3c7d, #1976d2); color: #fff; transition: .2s; }
-  .btn:hover { transform: translateY(-1px); }
-  .btn-sec { background: #eef6ff; color: #0b3c7d; border: 1px solid #b6d4f5; }
-  .result-box { margin-top: 20px; padding: 16px; border-radius: 14px; background: #edfaf2; border: 1px solid #9ae0b3; color: #135c2c; font-weight: 800; display: none; }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --dark: #a94308;
+  --mid: #e87919;
+  --light: #ffc66b;
+  --pale: #fff5e9;
+  --border: #f3d4b3;
+  --text: #71320e;
+}
+
+body {
+  font-family: 'Cairo', Tahoma, sans-serif;
+  background: #fff6ec;
+  color: #71320e;
+  padding: 22px 14px;
+  line-height: 1.8;
+}
+
+button {
+  font-family: inherit;
+}
+
+.wrap {
+  max-width: 850px;
+  margin: auto;
+  background: #fff;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(140, 65, 12, .10);
+  border: 1px solid #f3d4b3;
+}
+
+.header {
+  background: linear-gradient(to left, #a94308, #e87919, #ffc66b);
+  color: white;
+  padding: 27px 24px;
+  text-align: center;
+}
+
+.header h1 {
+  font-size: 23px;
+  font-weight: 900;
+  margin-bottom: 7px;
+}
+
+.header p {
+  font-size: 13px;
+  opacity: .95;
+}
+
+.content {
+  padding: 24px;
+}
+
+.info-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.info-card {
+  background: #fff7ee;
+  border: 1px solid #f3d4b3;
+  border-radius: 13px;
+  padding: 11px 8px;
+  text-align: center;
+}
+
+.info-card span {
+  display: block;
+  font-size: 12px;
+  color: #a45b25;
+}
+
+.info-card strong {
+  display: block;
+  font-size: 16px;
+  color: #a94308;
+}
+
+.timer-badge {
+  display: inline-block;
+  background: #fff2df;
+  border: 1px solid #f3c28e;
+  color: #a94308;
+  padding: 7px 17px;
+  border-radius: 30px;
+  font-weight: 900;
+  font-size: 14px;
+}
+
+.timer-badge.warn {
+  background: #fff0c9;
+  border-color: #e9a324;
+  color: #925b00;
+}
+
+.timer-badge.danger {
+  background: #fee2e2;
+  border-color: #ef4444;
+  color: #991b1b;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  50% { opacity: .65; }
+}
+
+.timer-area {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.level-title {
+  font-weight: 900;
+  font-size: 16px;
+  margin-bottom: 12px;
+  color: #8d3c0c;
+}
+
+.levels {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.lvl-btn {
+  flex: 1;
+  min-width: 145px;
+  padding: 10px 12px;
+  border-radius: 30px;
+  border: 1px solid #efc69f;
+  background: #fff7ee;
+  color: #98450f;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.lvl-btn:hover {
+  background: #ffecd8;
+}
+
+.lvl-btn.active {
+  background: linear-gradient(to left, #a94308, #e87919, #ffc66b);
+  color: white;
+  border-color: #c65a0e;
+  box-shadow: 0 4px 10px rgba(169, 67, 8, .18);
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 7px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #9a501e;
+}
+
+.progress-track {
+  height: 10px;
+  background: #fce8d3;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(to left, #a94308, #e87919, #ffc66b);
+  border-radius: 20px;
+  transition: width .3s;
+}
+
+.map-title {
+  font-size: 14px;
+  font-weight: 900;
+  margin-bottom: 10px;
+  color: #8d3c0c;
+}
+
+.question-map {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.map-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  border: 1px solid #efc69f;
+  background: #fff7ee;
+  color: #98450f;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.map-btn.current {
+  background: linear-gradient(to left, #a94308, #e87919, #ffc66b);
+  color: white;
+  border-color: #c65a0e;
+}
+
+.map-btn.answered {
+  background: #dcfce7;
+  border-color: #22a35a;
+  color: #166534;
+}
+
+.map-btn.current.answered {
+  background: linear-gradient(to left, #a94308, #e87919, #ffc66b);
+  color: white;
+  border-color: #c65a0e;
+}
+
+.q-box {
+  background: #fffaf5;
+  border: 1px solid #f3d4b3;
+  border-radius: 17px;
+  padding: 20px;
+  margin-bottom: 18px;
+  min-height: 260px;
+}
+
+.q-number {
+  display: inline-block;
+  background: #ffead5;
+  color: #a94308;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 900;
+  margin-bottom: 12px;
+}
+
+.q-title {
+  font-weight: 900;
+  font-size: 17px;
+  color: #71320e;
+  margin-bottom: 17px;
+}
+
+.opts {
+  display: grid;
+  gap: 10px;
+}
+
+.opt-btn {
+  width: 100%;
+  text-align: right;
+  padding: 12px 15px;
+  border-radius: 12px;
+  border: 1px solid #efd6bd;
+  background: white;
+  color: #71421f;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.opt-btn:hover:not(:disabled) {
+  background: #fff0df;
+  border-color: #e87919;
+  transform: translateX(-2px);
+}
+
+.opt-btn.selected {
+  background: #ffead5;
+  border: 2px solid #e87919;
+  color: #943d08;
+}
+
+.opt-btn.correct {
+  background: #dcfce7;
+  border-color: #16a34a;
+  color: #14532d;
+}
+
+.opt-btn.wrong {
+  background: #fee2e2;
+  border-color: #dc2626;
+  color: #7f1d1d;
+}
+
+.opt-btn:disabled {
+  cursor: default;
+}
+
+.nav-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.btn {
+  padding: 11px 20px;
+  border-radius: 12px;
+  border: 0;
+  font-size: 14px;
+  font-weight: 900;
+  cursor: pointer;
+  background: linear-gradient(to left, #a94308, #e87919, #ffc66b);
+  color: white;
+  transition: .2s;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(169, 67, 8, .18);
+}
+
+.btn:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.btn-sec {
+  background: #fff2e4;
+  color: #98450f;
+  border: 1px solid #efc69f;
+}
+
+.main-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.main-actions .btn {
+  flex: 1;
+}
+
+.result-box {
+  display: none;
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 16px;
+  background: #edfaf2;
+  border: 1px solid #9ae0b3;
+  color: #135c2c;
+  text-align: center;
+}
+
+.result-box h3 {
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.result-score {
+  font-size: 27px;
+  font-weight: 900;
+  margin: 8px 0;
+}
+
+.result-message {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.footer-note {
+  text-align: center;
+  color: #a16a3b;
+  font-size: 12px;
+  margin-top: 22px;
+}
+
+@media (max-width: 600px) {
+  body { padding: 10px; }
+  .content { padding: 16px; }
+  .header { padding: 22px 14px; }
+  .header h1 { font-size: 19px; }
+  .info-row { gap: 6px; }
+  .info-card strong { font-size: 14px; }
+  .lvl-btn { min-width: 100%; }
+  .q-box { padding: 15px; }
+  .q-title { font-size: 15px; }
+  .opt-btn { font-size: 13px; }
+  .nav-actions .btn { flex: 1; }
+}
 </style>
 </head>
+
 <body>
 <div class="wrap">
-  <div class="top-bar">
-    <h1>🏆 تحدي التجارة الإلكترونية واعتبارات الأمان (الوحدة الخامسة)</h1>
-    <div id="timerBadge" class="timer-badge">⏱️ الوقت المتبقي: 03:00</div>
-  </div>
-  <p class="sub">تُخلط الأسئلة وخياراتها عشوائياً في كل محاولة مع مؤقت زمني لكل مستوى.</p>
-  <div class="levels">
-    <button class="lvl-btn active" onclick="setLevel(1, this)">المستوى 1: التجارة الإلكترونية</button>
-    <button class="lvl-btn" onclick="setLevel(2, this)">المستوى 2: أمن المعلومات</button>
-    <button class="lvl-btn" onclick="setLevel(3, this)">المستوى 3: الممارسات الآمنة</button>
-  </div>
-  <div id="quizContainer"></div>
-  <div class="actions">
-    <button id="submitBtn" class="btn" onclick="submitQuiz()">✅ احتساب النتيجة</button>
-    <button class="btn btn-sec" onclick="reshuffleQuiz()">🔀 إعادة خلط وترتيب الاختبار</button>
-  </div>
-  <div id="resultBox" class="result-box"></div>
+
+  <header class="header">
+    <h1>🏆 تحدي التجارة الإلكترونية واعتبارات الأمان</h1>
+    <p>الوحدة الخامسة | منصة المعلوماتية للجميع</p>
+  </header>
+
+  <main class="content">
+
+    <div class="info-row">
+      <div class="info-card">
+        <span>📚 عدد المستويات</span>
+        <strong>3 مستويات</strong>
+      </div>
+      <div class="info-card">
+        <span>❓ عدد الأسئلة</span>
+        <strong>9 أسئلة</strong>
+      </div>
+      <div class="info-card">
+        <span>⭐ الدرجة الكاملة</span>
+        <strong>9 نقاط</strong>
+      </div>
+    </div>
+
+    <div class="timer-area">
+      <div id="timerBadge" class="timer-badge">
+        ⏱️ الوقت المتبقي: 03:00
+      </div>
+    </div>
+
+    <div class="level-title">🎯 اختر مستوى التحدي</div>
+
+    <div class="levels">
+      <button class="lvl-btn active" onclick="setLevel(1,this)">
+        المستوى 1: التجارة الإلكترونية
+      </button>
+      <button class="lvl-btn" onclick="setLevel(2,this)">
+        المستوى 2: أمن المعلومات
+      </button>
+      <button class="lvl-btn" onclick="setLevel(3,this)">
+        المستوى 3: الممارسات الآمنة
+      </button>
+    </div>
+
+    <div class="progress-info">
+      <span id="questionCounter">السؤال 1 من 3</span>
+      <span id="answeredCounter">الإجابات: 0 / 3</span>
+    </div>
+
+    <div class="progress-track">
+      <div id="progressFill" class="progress-fill"></div>
+    </div>
+
+    <div class="map-title">🧭 خريطة الأسئلة</div>
+    <div id="questionMap" class="question-map"></div>
+
+    <div id="quizContainer"></div>
+
+    <div class="nav-actions">
+      <button id="prevBtn" class="btn btn-sec" onclick="changeQuestion(-1)">
+        ➡️ السابق
+      </button>
+      <button id="nextBtn" class="btn" onclick="changeQuestion(1)">
+        التالي ⬅️
+      </button>
+    </div>
+
+    <div class="main-actions">
+      <button id="submitBtn" class="btn" onclick="submitQuiz()">
+        ✅ احتساب النتيجة
+      </button>
+      <button class="btn btn-sec" onclick="reshuffleQuiz()">
+        🔀 إعادة المحاولة
+      </button>
+    </div>
+
+    <div id="resultBox" class="result-box">
+      <h3>🏆 انتهى التحدي!</h3>
+      <div id="resultScore" class="result-score"></div>
+      <div id="resultMessage" class="result-message"></div>
+    </div>
+
+    <div class="footer-note">
+      إعداد المدرّسة سوليناز زفنكي
+    </div>
+
+  </main>
 </div>
+
 <script>
 const quizData = {
   1: [
-    { q: "ما المقصود بالتجارة الإلكترونية؟", options: ["تنفيذ عمليات البيع والشراء والخدمات عبر الوسائط الإلكترونية", "البيع المباشر في الأسواق التقليدية فقط", "طباعة الفواتير الورقية فقط", "إغلاق المتاجر"], answer: "تنفيذ عمليات البيع والشراء والخدمات عبر الوسائط الإلكترونية" },
-    { q: "من مزايا التجارة الإلكترونية للمشتري:", options: ["سهولة الوصول وتوفير الوقت ومقارنة الخيارات", "عدم وجود أي معلومات عن المنتج", "منع الدفع الآمن", "تعقيد الطلب"], answer: "سهولة الوصول وتوفير الوقت ومقارنة الخيارات" },
-    { q: "ما دور بوابات الدفع الإلكتروني في المتاجر الرقمية؟", options: ["إتمام التحويلات المالية إلكترونياً وفق آليات تحقق وأمان", "عرض الصور فقط دون إتمام الشراء", "إلغاء الفواتير الإلكترونية", "حذف سجل الطلبات"], answer: "إتمام التحويلات المالية إلكترونياً وفق آليات تحقق وأمان" }
+    {
+      q: "ما المقصود بالتجارة الإلكترونية؟",
+      options: [
+        "تنفيذ عمليات البيع والشراء والخدمات عبر الوسائط الإلكترونية",
+        "البيع المباشر في الأسواق التقليدية فقط",
+        "طباعة الفواتير الورقية فقط",
+        "إغلاق المتاجر"
+      ],
+      answer: "تنفيذ عمليات البيع والشراء والخدمات عبر الوسائط الإلكترونية"
+    },
+    {
+      q: "من مزايا التجارة الإلكترونية للمشتري:",
+      options: [
+        "سهولة الوصول وتوفير الوقت ومقارنة الخيارات",
+        "عدم وجود أي معلومات عن المنتج",
+        "منع الدفع الآمن",
+        "تعقيد الطلب"
+      ],
+      answer: "سهولة الوصول وتوفير الوقت ومقارنة الخيارات"
+    },
+    {
+      q: "ما دور بوابات الدفع الإلكتروني في المتاجر الرقمية؟",
+      options: [
+        "إتمام التحويلات المالية إلكترونياً وفق آليات تحقق وأمان",
+        "عرض الصور فقط دون إتمام الشراء",
+        "إلغاء الفواتير الإلكترونية",
+        "حذف سجل الطلبات"
+      ],
+      answer: "إتمام التحويلات المالية إلكترونياً وفق آليات تحقق وأمان"
+    }
   ],
+
   2: [
-    { q: "ما الذي يدل على وجود اتصال مشفر أكثر أماناً عند التصفح أو الدفع؟", options: ["وجود بروتوكول HTTPS ورمز القفل في المتصفح", "استخدام كلمة مرور سهلة مثل 1234", "فتح الروابط المشبوهة", "تعطيل التحديثات الأمنية"], answer: "وجود بروتوكول HTTPS ورمز القفل في المتصفح" },
-    { q: "لماذا يُنصح بتفعيل التحقق بخطوتين (2FA)؟", options: ["لإضافة طبقة حماية إضافية تمنع الدخول غير المصرح به", "لإلغاء كلمة المرور نهائياً", "لإبطاء سرعة الإنترنت", "لعرض كلمة المرور علناً"], answer: "لإضافة طبقة حماية إضافية تمنع الدخول غير المصرح به" },
-    { q: "ما خطر استخدام كلمة مرور ضعيفة أو مكررة في عدة حسابات؟", options: ["زيادة احتمالية اختراق الحسابات عند تسرب إحدى كلمات المرور", "تحسين سرعة تصفح المواقع", "تشفير الجهاز تلقائياً", "منع رسائل التصيد بالكامل"], answer: "زيادة احتمالية اختراق الحسابات عند تسرب إحدى كلمات المرور" }
+    {
+      q: "ما الذي يدل على وجود اتصال مشفر أكثر أماناً عند التصفح أو الدفع؟",
+      options: [
+        "وجود بروتوكول HTTPS ورمز القفل في المتصفح",
+        "استخدام كلمة مرور سهلة مثل 1234",
+        "فتح الروابط المشبوهة",
+        "تعطيل التحديثات الأمنية"
+      ],
+      answer: "وجود بروتوكول HTTPS ورمز القفل في المتصفح"
+    },
+    {
+      q: "لماذا يُنصح بتفعيل التحقق بخطوتين (2FA)؟",
+      options: [
+        "لإضافة طبقة حماية إضافية تمنع الدخول غير المصرح به",
+        "لإلغاء كلمة المرور نهائياً",
+        "لإبطاء سرعة الإنترنت",
+        "لعرض كلمة المرور علناً"
+      ],
+      answer: "لإضافة طبقة حماية إضافية تمنع الدخول غير المصرح به"
+    },
+    {
+      q: "ما خطر استخدام كلمة مرور ضعيفة أو مكررة في عدة حسابات؟",
+      options: [
+        "زيادة احتمالية اختراق الحسابات عند تسرب إحدى كلمات المرور",
+        "تحسين سرعة تصفح المواقع",
+        "تشفير الجهاز تلقائياً",
+        "منع رسائل التصيد بالكامل"
+      ],
+      answer: "زيادة احتمالية اختراق الحسابات عند تسرب إحدى كلمات المرور"
+    }
   ],
+
   3: [
-    { q: "ما التصرف السليم عند تلقي رسالة تطلب رمز التحقق المؤقت (OTP)؟", options: ["عدم مشاركة الرمز مع أي شخص والحذر من الاحتيال", "إرسال الرمز فوراً لأي متصل", "نشر الرمز في التعليقات العامة", "تجاهل أمان الحساب"], answer: "عدم مشاركة الرمز مع أي شخص والحذر من الاحتيال" },
-    { q: "ما أهمية تحديث النظام والتطبيقات باستمرار؟", options: ["إغلاق الثغرات الأمنية وحماية الجهاز من البرمجيات الضارة", "حذف جميع ملفات الطالب", "إيقاف شاشة اللمس", "زيادة الإعلانات المنبثقة"], answer: "إغلاق الثغرات الأمنية وحماية الجهاز من البرمجيات الضارة" },
-    { q: "كيف تتجنب مواقع التسوق الوهمية أو الروابط الاحتيالية؟", options: ["التحقق من صحة الرابط وموثوقية المصدر قبل إدخال أي بيانات", "النقر السريع على أي إعلان يظهر على الشاشة", "إدخال بيانات البطاقة في صفحات غير معروفة", "تجاهل تنبيهات المتصفح الأمنية"], answer: "التحقق من صحة الرابط وموثوقية المصدر قبل إدخال أي بيانات" }
+    {
+      q: "ما التصرف السليم عند تلقي رسالة تطلب رمز التحقق المؤقت (OTP)؟",
+      options: [
+        "عدم مشاركة الرمز مع أي شخص والحذر من الاحتيال",
+        "إرسال الرمز فوراً لأي متصل",
+        "نشر الرمز في التعليقات العامة",
+        "تجاهل أمان الحساب"
+      ],
+      answer: "عدم مشاركة الرمز مع أي شخص والحذر من الاحتيال"
+    },
+    {
+      q: "ما أهمية تحديث النظام والتطبيقات باستمرار؟",
+      options: [
+        "إغلاق الثغرات الأمنية وحماية الجهاز من البرمجيات الضارة",
+        "حذف جميع ملفات الطالب",
+        "إيقاف شاشة اللمس",
+        "زيادة الإعلانات المنبثقة"
+      ],
+      answer: "إغلاق الثغرات الأمنية وحماية الجهاز من البرمجيات الضارة"
+    },
+    {
+      q: "كيف تتجنب مواقع التسوق الوهمية أو الروابط الاحتيالية؟",
+      options: [
+        "التحقق من صحة الرابط وموثوقية المصدر قبل إدخال أي بيانات",
+        "النقر السريع على أي إعلان يظهر على الشاشة",
+        "إدخال بيانات البطاقة في صفحات غير معروفة",
+        "تجاهل تنبيهات المتصفح الأمنية"
+      ],
+      answer: "التحقق من صحة الرابط وموثوقية المصدر قبل إدخال أي بيانات"
+    }
   ]
 };
 
 const DEFAULT_SECONDS = 180;
+
+let currentLevel = 1;
+let currentIndex = 0;
 let remainingSeconds = DEFAULT_SECONDS;
 let timerInterval = null;
 let isSubmitted = false;
+let renderedQuestions = [];
+let userSelections = {};
 
-function formatTime(sec) {
-  const s = Math.max(0, sec);
+function shuffleArray(arr) {
+  const copy = arr.slice();
+
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+
+  return copy;
+}
+
+function formatTime(seconds) {
+  const s = Math.max(0, seconds);
   const mins = String(Math.floor(s / 60)).padStart(2, '0');
-  const rem = String(s % 60).padStart(2, '0');
-  return mins + ':' + rem;
+  const secs = String(s % 60).padStart(2, '0');
+  return mins + ':' + secs;
 }
 
 function updateTimerDisplay() {
   const badge = document.getElementById('timerBadge');
-  if (!badge) return;
-  badge.textContent = '⏱️ الوقت المتبقي: ' + formatTime(remainingSeconds);
+
+  badge.textContent =
+    '⏱️ الوقت المتبقي: ' + formatTime(remainingSeconds);
+
   badge.classList.remove('warn', 'danger');
-  if (remainingSeconds <= 20) badge.classList.add('danger');
-  else if (remainingSeconds <= 45) badge.classList.add('warn');
+
+  if (remainingSeconds <= 20) {
+    badge.classList.add('danger');
+  } else if (remainingSeconds <= 45) {
+    badge.classList.add('warn');
+  }
 }
 
 function startTimer() {
   clearInterval(timerInterval);
+
   remainingSeconds = DEFAULT_SECONDS;
   isSubmitted = false;
+
   const submitBtn = document.getElementById('submitBtn');
-  if (submitBtn) submitBtn.disabled = false;
+  submitBtn.disabled = false;
+  submitBtn.textContent = '✅ احتساب النتيجة';
+
   updateTimerDisplay();
 
   timerInterval = setInterval(() => {
@@ -106,8 +658,10 @@ function startTimer() {
       clearInterval(timerInterval);
       return;
     }
+
     remainingSeconds--;
     updateTimerDisplay();
+
     if (remainingSeconds <= 0) {
       clearInterval(timerInterval);
       submitQuiz(true);
@@ -115,88 +669,224 @@ function startTimer() {
   }, 1000);
 }
 
-function shuffleArray(arr) {
-  const copy = arr.slice();
-  for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
+function setLevel(level, btn) {
+  currentLevel = level;
+
+  document.querySelectorAll('.lvl-btn').forEach(button => {
+    button.classList.remove('active');
+  });
+
+  if (btn) {
+    btn.classList.add('active');
   }
-  return copy;
-}
 
-let currentLevel = 1;
-let renderedQuestions = [];
-const userSelections = {};
-
-function setLevel(lvl, btn) {
-  currentLevel = lvl;
-  document.querySelectorAll('.lvl-btn').forEach(b => b.classList.remove('active'));
-  if (btn) btn.classList.add('active');
   reshuffleQuiz();
 }
 
 function reshuffleQuiz() {
-  Object.keys(userSelections).forEach(k => delete userSelections[k]);
-  const res = document.getElementById('resultBox');
-  res.style.display = 'none';
-  renderedQuestions = shuffleArray(quizData[currentLevel]).map((item, idx) => ({
-    id: idx,
+  clearInterval(timerInterval);
+
+  currentIndex = 0;
+  userSelections = {};
+  isSubmitted = false;
+
+  document.getElementById('resultBox').style.display = 'none';
+
+  renderedQuestions = shuffleArray(quizData[currentLevel]).map(item => ({
     q: item.q,
     answer: item.answer,
     options: shuffleArray(item.options)
   }));
-  renderQuiz();
+
+  renderAll();
   startTimer();
 }
 
-function renderQuiz() {
-  const container = document.getElementById('quizContainer');
-  container.innerHTML = renderedQuestions.map((item, idx) =>
-    '<div class="q-box">' +
-      '<div class="q-title">س' + (idx + 1) + ': ' + item.q + '</div>' +
-      '<div class="opts">' +
-        item.options.map(opt => {
-          const safeOpt = opt.replace(/'/g, "\\'");
-          const selClass = userSelections[item.id] === opt ? ' selected' : '';
-          return '<button type="button" class="opt-btn' + selClass + '" data-qid="' + item.id + '" data-opt="' + opt.replace(/"/g, '&quot;') + '" onclick="pickOption(' + item.id + ', \'' + safeOpt + '\', this)">' + opt + '</button>';
-        }).join('') +
-      '</div>' +
-    '</div>'
-  ).join('');
+function renderAll() {
+  renderQuestion();
+  renderMap();
+  updateProgress();
 }
 
-function pickOption(qid, opt, btnEl) {
+function renderQuestion() {
+  const container = document.getElementById('quizContainer');
+  const item = renderedQuestions[currentIndex];
+
+  container.innerHTML = '';
+
+  const box = document.createElement('div');
+  box.className = 'q-box';
+
+  const number = document.createElement('div');
+  number.className = 'q-number';
+  number.textContent =
+    'السؤال ' + (currentIndex + 1) + ' من ' + renderedQuestions.length;
+
+  const title = document.createElement('div');
+  title.className = 'q-title';
+  title.textContent = item.q;
+
+  const options = document.createElement('div');
+  options.className = 'opts';
+
+  item.options.forEach(option => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'opt-btn';
+    button.textContent = option;
+
+    if (userSelections[currentIndex] === option) {
+      button.classList.add('selected');
+    }
+
+    if (isSubmitted) {
+      button.disabled = true;
+
+      if (option === item.answer) {
+        button.classList.add('correct');
+      } else if (option === userSelections[currentIndex]) {
+        button.classList.add('wrong');
+      }
+    } else {
+      button.onclick = () => pickOption(option);
+    }
+
+    options.appendChild(button);
+  });
+
+  box.appendChild(number);
+  box.appendChild(title);
+  box.appendChild(options);
+  container.appendChild(box);
+
+  document.getElementById('prevBtn').disabled =
+    currentIndex === 0;
+
+  document.getElementById('nextBtn').disabled =
+    currentIndex === renderedQuestions.length - 1;
+
+  if (isSubmitted) {
+    document.getElementById('prevBtn').disabled = false;
+    document.getElementById('nextBtn').disabled = false;
+  }
+}
+
+function pickOption(option) {
   if (isSubmitted) return;
-  userSelections[qid] = opt;
-  const group = btnEl.closest('.opts');
-  group.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected'));
-  btnEl.classList.add('selected');
+
+  userSelections[currentIndex] = option;
+
+  renderQuestion();
+  renderMap();
+  updateProgress();
+}
+
+function renderMap() {
+  const map = document.getElementById('questionMap');
+  map.innerHTML = '';
+
+  renderedQuestions.forEach((item, index) => {
+    const button = document.createElement('button');
+
+    button.className = 'map-btn';
+    button.textContent = index + 1;
+
+    if (index === currentIndex) {
+      button.classList.add('current');
+    }
+
+    if (userSelections[index]) {
+      button.classList.add('answered');
+    }
+
+    button.onclick = () => {
+      currentIndex = index;
+      renderAll();
+    };
+
+    map.appendChild(button);
+  });
+}
+
+function updateProgress() {
+  const total = renderedQuestions.length;
+  const answered = Object.keys(userSelections).length;
+
+  document.getElementById('questionCounter').textContent =
+    'السؤال ' + (currentIndex + 1) + ' من ' + total;
+
+  document.getElementById('answeredCounter').textContent =
+    'الإجابات: ' + answered + ' / ' + total;
+
+  const percentage = ((currentIndex + 1) / total) * 100;
+
+  document.getElementById('progressFill').style.width =
+    percentage + '%';
+}
+
+function changeQuestion(direction) {
+  const next = currentIndex + direction;
+
+  if (next < 0 || next >= renderedQuestions.length) {
+    return;
+  }
+
+  currentIndex = next;
+  renderAll();
 }
 
 function submitQuiz(timeExpired = false) {
-  if (isSubmitted && !timeExpired) return;
+  if (isSubmitted) return;
+
   isSubmitted = true;
   clearInterval(timerInterval);
-  const submitBtn = document.getElementById('submitBtn');
-  if (submitBtn) submitBtn.disabled = true;
 
   let score = 0;
-  renderedQuestions.forEach(item => {
-    const chosen = userSelections[item.id];
-    if (chosen === item.answer) score++;
-    document.querySelectorAll('.opt-btn[data-qid="' + item.id + '"]').forEach(btn => {
-      btn.classList.remove('correct', 'wrong');
-      const val = btn.getAttribute('data-opt');
-      if (val === item.answer) btn.classList.add('correct');
-      else if (val === chosen) btn.classList.add('wrong');
-    });
+
+  renderedQuestions.forEach((item, index) => {
+    if (userSelections[index] === item.answer) {
+      score++;
+    }
   });
+
   const total = renderedQuestions.length;
-  const pct = Math.round((score / total) * 100);
-  const res = document.getElementById('resultBox');
-  res.style.display = 'block';
-  const prefix = timeExpired ? 'انتهى الوقت! ' : '';
-  res.textContent = prefix + 'النتيجة: ' + score + ' من ' + total + ' (' + pct + '%)';
+  const percentage = Math.round((score / total) * 100);
+
+  document.getElementById('submitBtn').disabled = true;
+  document.getElementById('submitBtn').textContent =
+    'تم احتساب النتيجة ✓';
+
+  document.getElementById('resultScore').textContent =
+    score + ' من ' + total + ' — ' + percentage + '%';
+
+  let message = '';
+
+  if (percentage === 100) {
+    message = '🌟 ممتاز! إجابات رائعة، أحسنت!';
+  } else if (percentage >= 70) {
+    message = '👏 أحسنت! مستوى جيد جداً، واصل التقدم.';
+  } else if (percentage >= 50) {
+    message = '👍 نتيجة جيدة، راجع بعض المعلومات وحاول مجدداً.';
+  } else {
+    message = '💪 لا تستسلم! راجع الدروس وأعد التحدي.';
+  }
+
+  if (timeExpired) {
+    message = '⏰ انتهى الوقت! ' + message;
+  }
+
+  document.getElementById('resultMessage').textContent = message;
+  document.getElementById('resultBox').style.display = 'block';
+
+  renderQuestion();
+  renderMap();
+
+  document.getElementById('progressFill').style.width = '100%';
+
+  document.getElementById('resultBox').scrollIntoView({
+    behavior: 'smooth',
+    block: 'center'
+  });
 }
 
 reshuffleQuiz();
