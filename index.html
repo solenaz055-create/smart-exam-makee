@@ -679,6 +679,169 @@ main {
   font-weight: 700;
 }
 
+/* ===== صفحة التقييم التفاعلية ===== */
+.eval-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.eval-kpi-card {
+  background: linear-gradient(180deg, #f4f9ff 0%, #e4f0fd 100%);
+  border: 1px solid #c5ddf5;
+  border-radius: 16px;
+  padding: 18px 16px;
+  text-align: center;
+}
+
+.eval-kpi-card.highlight-green {
+  background: linear-gradient(180deg, #effbf3 0%, #d8f5e2 100%);
+  border-color: #9ae0b3;
+}
+
+.eval-kpi-card.highlight-amber {
+  background: linear-gradient(180deg, #fff9ee 0%, #fdebd0 100%);
+  border-color: #ffd180;
+}
+
+.eval-kpi-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.eval-kpi-value {
+  display: block;
+  font-size: 24px;
+  font-weight: 900;
+  color: #093570;
+}
+
+.eval-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.eval-form-box {
+  background: #f8fbff;
+  border: 1px solid #d4e4f5;
+  border-radius: 16px;
+  padding: 18px 20px;
+  margin-bottom: 20px;
+}
+
+.eval-form-box h3 {
+  font-size: 17px;
+  font-weight: 900;
+  color: #093570;
+  margin-bottom: 12px;
+}
+
+.eval-form-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr auto;
+  gap: 12px;
+  align-items: center;
+}
+
+.eval-input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid #b8d4f2;
+  background: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.eval-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #d4e4f5;
+  border-radius: 16px;
+  margin-bottom: 18px;
+}
+
+.eval-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+  font-size: 14px;
+}
+
+.eval-table th {
+  background: #0e52ab;
+  color: #ffffff;
+  font-weight: 800;
+  padding: 12px 14px;
+  white-space: nowrap;
+}
+
+.eval-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #e3eef9;
+  font-weight: 700;
+  color: var(--text-dark);
+  vertical-align: middle;
+}
+
+.eval-table tr:nth-child(even) td {
+  background: #f9fcff;
+}
+
+.eval-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.badge-excellent { background: #dcfce7; color: #166534; }
+.badge-good { background: #e0f2fe; color: #075985; }
+.badge-review { background: #fef3c7; color: #92400e; }
+
+.eval-review-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.eval-mini-btn {
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid #b6d4f5;
+  background: #eef6ff;
+  color: #0b3c7d;
+  font-size: 12px;
+  font-weight: 800;
+  transition: 0.2s;
+}
+
+.eval-mini-btn:hover {
+  background: #0e52ab;
+  color: #ffffff;
+}
+
+@media print {
+  .top-navbar, .main-footer, .eval-controls-bar, .eval-form-box, .eval-review-links {
+    display: none !important;
+  }
+  .section {
+    box-shadow: none;
+    border: 0;
+  }
+}
+
 .lesson {
   padding: 10px 0;
   border-bottom: 1px solid #e6edf5;
@@ -1044,6 +1207,12 @@ main {
   .stat-cell:nth-child(2) {
     border-left: none;
   }
+  .eval-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+  .eval-form-grid {
+    grid-template-columns: 1fr;
+  }
   #about .about-cards {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -1172,6 +1341,11 @@ main {
     <button class="nav-btn" data-page="plan" onclick="showPage('plan', this)">
       <span class="btn-icon">📋</span>
       <span>الخطة الدرسية</span>
+    </button>
+
+    <button class="nav-btn" data-page="evaluation" onclick="showPage('evaluation', this)">
+      <span class="btn-icon">📈</span>
+      <span>تقييم</span>
     </button>
 
     <button class="nav-btn" data-page="about" onclick="showPage('about', this)">
@@ -1466,7 +1640,6 @@ main {
     </div>
 
     <div class="about-symbol">
-      <!-- تحميل كسول لصورة صفحة عن المنصة لأنها مخفية افتراضياً ولا تظهر إلا عند فتح التبويب -->
       <img
         id="aboutImg"
         src="about-icon.webp"
@@ -1579,7 +1752,6 @@ main {
     </div>
     <p style="margin-bottom: 16px; color: var(--text-muted);">اختر وحدة لعرض أسئلة البنك الخاصة بها مباشرة، أو تصفّح جميع الوحدات من داخل البنك.</p>
 
-    <!-- خيارات الوحدات الخاصة بأسئلة البنك فقط -->
     <div class="bank-unit-filter" role="tablist" aria-label="اختيار وحدة أسئلة البنك">
       <button type="button" class="bank-filter-btn active" data-unit="all" onclick="selectBankUnit('all', this)">جميع الوحدات</button>
       <button type="button" class="bank-filter-btn" data-unit="1" onclick="selectBankUnit(1, this)">الوحدة 1: قواعد المعطيات</button>
@@ -1589,7 +1761,6 @@ main {
       <button type="button" class="bank-filter-btn" data-unit="5" onclick="selectBankUnit(5, this)">الوحدة 5: التجارة والأمان</button>
     </div>
 
-    <!-- عرض أسئلة البنك للوحدة المختارة -->
     <div id="bankQuestionsContainer" class="bank-questions-list"></div>
 
     <div class="card">
@@ -1600,7 +1771,83 @@ main {
   </div>
 </div>
 
-<!-- ===== محصلات الطلاب ===== -->
+<!-- ===== التقييم الذاتي ومتابعة الأداء (صفحة جديدة مستقلة) ===== -->
+<div id="evaluation" class="page hidden">
+  <div class="section">
+    <div class="section-header-row">
+      <h2>📈 تقييم المستوى ومتابعة التقدم</h2>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="button" class="action action-secondary" onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
+        <button type="button" class="action action-secondary" onclick="resetEvaluationData()">🔄 إعادة ضبط السجل</button>
+      </div>
+    </div>
+    <p style="margin-bottom: 18px; color: var(--text-muted);">سجّل نتيجتك بعد كل اختبار لتحديد نقاط القوة والوحدات التي تحتاج إلى مراجعة فورية.</p>
+
+    <!-- بطاقات مؤشرات الأداء السريعة -->
+    <div class="eval-kpi-grid">
+      <div class="eval-kpi-card highlight-green">
+        <span class="eval-kpi-label">المعدل العام للإنجاز</span>
+        <span class="eval-kpi-value" id="evalAvgScore">—</span>
+      </div>
+      <div class="eval-kpi-card">
+        <span class="eval-kpi-label">الوحدات المُقيّمة</span>
+        <span class="eval-kpi-value" id="evalCompletedCount">0 / 5</span>
+      </div>
+      <div class="eval-kpi-card highlight-amber">
+        <span class="eval-kpi-label">وحدة يُنصح بمراجعتها</span>
+        <span class="eval-kpi-value" id="evalFocusUnit" style="font-size:17px;">—</span>
+      </div>
+    </div>
+
+    <!-- نموذج إضافة / تحديث تقييم وحدة -->
+    <div class="eval-form-box">
+      <h3>➕ تسجيل نتيجة تقييم جديدة</h3>
+      <div class="eval-form-grid">
+        <select id="evalUnitSelect" class="eval-input" aria-label="اختر الوحدة">
+          <option value="1">الوحدة الأولى: قواعد المعطيات</option>
+          <option value="2">الوحدة الثانية: البرمجة بلغة C#</option>
+          <option value="3">الوحدة الثالثة: الأجهزة الذكية</option>
+          <option value="4">الوحدة الرابعة: الشبكات</option>
+          <option value="5">الوحدة الخامسة: التجارة الإلكترونية والأمان</option>
+        </select>
+        <input type="number" id="evalScoreInput" class="eval-input" min="0" max="100" placeholder="الدرجة المحققة">
+        <input type="number" id="evalMaxInput" class="eval-input" min="1" max="100" value="20" placeholder="الدرجة الكاملة">
+        <button type="button" class="action" onclick="addEvaluationEntry()">حفظ التقييم</button>
+      </div>
+    </div>
+
+    <!-- تصفية الجدول حسب الوحدة -->
+    <div class="eval-controls-bar">
+      <div class="bank-unit-filter" style="margin-bottom:0;" role="tablist" aria-label="تصفية التقييم حسب الوحدة">
+        <button type="button" class="bank-filter-btn active" data-eval-unit="all" onclick="filterEvaluationUnit('all', this)">جميع الوحدات</button>
+        <button type="button" class="bank-filter-btn" data-eval-unit="1" onclick="filterEvaluationUnit(1, this)">الوحدة 1</button>
+        <button type="button" class="bank-filter-btn" data-eval-unit="2" onclick="filterEvaluationUnit(2, this)">الوحدة 2</button>
+        <button type="button" class="bank-filter-btn" data-eval-unit="3" onclick="filterEvaluationUnit(3, this)">الوحدة 3</button>
+        <button type="button" class="bank-filter-btn" data-eval-unit="4" onclick="filterEvaluationUnit(4, this)">الوحدة 4</button>
+        <button type="button" class="bank-filter-btn" data-eval-unit="5" onclick="filterEvaluationUnit(5, this)">الوحدة 5</button>
+      </div>
+    </div>
+
+    <!-- جدول التقييم التفصيلي -->
+    <div class="eval-table-wrap">
+      <table class="eval-table">
+        <thead>
+          <tr>
+            <th>الوحدة الدراسية</th>
+            <th>الدرجة</th>
+            <th>النسبة</th>
+            <th>التقدير</th>
+            <th>التاريخ</th>
+            <th>تحسين المستوى</th>
+          </tr>
+        </thead>
+        <tbody id="evalTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ===== محصلات الطلاب (بقيت كما هي تماماً) ===== -->
 <div id="results" class="page hidden">
   <div class="section">
     <div class="section-header-row">
@@ -1923,7 +2170,7 @@ function renderBankQuestions(unitFilter = "all") {
 }
 
 function selectBankUnit(unitFilter, btnEl) {
-  document.querySelectorAll(".bank-filter-btn").forEach((btn) => {
+  document.querySelectorAll(".bank-filter-btn[data-unit]").forEach((btn) => {
     btn.classList.remove("active");
   });
 
@@ -1946,6 +2193,157 @@ function toggleBankAnswer(answerId, btnEl) {
   if (btnEl) {
     btnEl.textContent = willShow ? "إخفاء الإجابة" : "إظهار الإجابة";
   }
+}
+
+/* ===== إدارة صفحة التقييم الذاتي ===== */
+const EVAL_STORAGE_KEY = "informatics10_evaluation_records_v1";
+const unitTitlesMap = {
+  1: "الوحدة الأولى: قواعد المعطيات",
+  2: "الوحدة الثانية: البرمجة بلغة C#",
+  3: "الوحدة الثالثة: الأجهزة الذكية",
+  4: "الوحدة الرابعة: الشبكات",
+  5: "الوحدة الخامسة: التجارة الإلكترونية والأمان"
+};
+
+let currentEvalFilter = "all";
+
+function getDefaultEvaluationRecords() {
+  return [
+    { unit: 1, score: 18, max: 20, date: "2026-12-10" },
+    { unit: 2, score: 15, max: 20, date: "2026-12-12" },
+    { unit: 3, score: 19, max: 20, date: "2026-12-14" }
+  ];
+}
+
+function loadEvaluationRecords() {
+  try {
+    const saved = localStorage.getItem(EVAL_STORAGE_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (Array.isArray(parsed)) return parsed;
+    }
+  } catch (e) {}
+  return getDefaultEvaluationRecords();
+}
+
+function saveEvaluationRecords(records) {
+  try {
+    localStorage.setItem(EVAL_STORAGE_KEY, JSON.stringify(records));
+  } catch (e) {}
+}
+
+function getGradeBadge(pct) {
+  if (pct >= 85) return { label: "ممتاز", cls: "badge-excellent" };
+  if (pct >= 70) return { label: "جيد جداً", cls: "badge-good" };
+  return { label: "يحتاج مراجعة", cls: "badge-review" };
+}
+
+function renderEvaluationPage(unitFilter = currentEvalFilter) {
+  currentEvalFilter = unitFilter;
+  const records = loadEvaluationRecords();
+
+  const avgEl = document.getElementById("evalAvgScore");
+  const countEl = document.getElementById("evalCompletedCount");
+  const focusEl = document.getElementById("evalFocusUnit");
+  const tbody = document.getElementById("evalTableBody");
+  if (!tbody) return;
+
+  if (records.length > 0) {
+    const percentages = records.map(r => Math.round((r.score / r.max) * 100));
+    const avg = Math.round(percentages.reduce((a, b) => a + b, 0) / percentages.length);
+    const uniqueUnits = new Set(records.map(r => Number(r.unit)));
+
+    let lowestRec = records[0];
+    records.forEach(r => {
+      if ((r.score / r.max) < (lowestRec.score / lowestRec.max)) {
+        lowestRec = r;
+      }
+    });
+
+    if (avgEl) avgEl.textContent = avg + "%";
+    if (countEl) countEl.textContent = uniqueUnits.size + " / 5";
+    if (focusEl) {
+      const lowPct = Math.round((lowestRec.score / lowestRec.max) * 100);
+      focusEl.textContent = lowPct < 85
+        ? unitTitlesMap[lowestRec.unit] + " (" + lowPct + "%)"
+        : "أداء متميز في جميع الوحدات";
+    }
+  } else {
+    if (avgEl) avgEl.textContent = "—";
+    if (countEl) countEl.textContent = "0 / 5";
+    if (focusEl) focusEl.textContent = "سجّل نتيجتك الأولى";
+  }
+
+  const filtered = unitFilter === "all"
+    ? records
+    : records.filter(r => String(r.unit) === String(unitFilter));
+
+  if (filtered.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:20px; color:var(--text-muted);">لا توجد سجلات تقييم لهذه الوحدة حالياً.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = filtered.map(rec => {
+    const pct = Math.round((rec.score / rec.max) * 100);
+    const badge = getGradeBadge(pct);
+    return (
+      '<tr>' +
+        '<td>' + (unitTitlesMap[rec.unit] || ("الوحدة " + rec.unit)) + '</td>' +
+        '<td>' + rec.score + ' / ' + rec.max + '</td>' +
+        '<td>' + pct + '%</td>' +
+        '<td><span class="eval-badge ' + badge.cls + '">' + badge.label + '</span></td>' +
+        '<td>' + rec.date + '</td>' +
+        '<td>' +
+          '<div class="eval-review-links">' +
+            '<button type="button" class="eval-mini-btn" onclick="goToUnitLessons(' + rec.unit + ')">📖 الدروس</button>' +
+            '<button type="button" class="eval-mini-btn" onclick="goToUnitBank(' + rec.unit + ')">🧠 أسئلة البنك</button>' +
+          '</div>' +
+        '</td>' +
+      '</tr>'
+    );
+  }).join("");
+}
+
+function addEvaluationEntry() {
+  const unitVal = Number(document.getElementById("evalUnitSelect").value);
+  const scoreVal = Number(document.getElementById("evalScoreInput").value);
+  const maxVal = Number(document.getElementById("evalMaxInput").value);
+
+  if (isNaN(scoreVal) || isNaN(maxVal) || maxVal <= 0 || scoreVal < 0 || scoreVal > maxVal) {
+    alert("يرجى إدخال درجة صحيحة لا تتجاوز الدرجة الكاملة.");
+    return;
+  }
+
+  const today = new Date().toISOString().slice(0, 10);
+  const records = loadEvaluationRecords();
+  records.unshift({ unit: unitVal, score: scoreVal, max: maxVal, date: today });
+  saveEvaluationRecords(records);
+
+  document.getElementById("evalScoreInput").value = "";
+  renderEvaluationPage(currentEvalFilter);
+}
+
+function filterEvaluationUnit(unitFilter, btnEl) {
+  document.querySelectorAll(".bank-filter-btn[data-eval-unit]").forEach(btn => {
+    btn.classList.remove("active");
+  });
+  if (btnEl) btnEl.classList.add("active");
+  renderEvaluationPage(unitFilter);
+}
+
+function resetEvaluationData() {
+  saveEvaluationRecords([]);
+  renderEvaluationPage(currentEvalFilter);
+}
+
+function goToUnitLessons(unitNum) {
+  showPage("units");
+  openUnit(unitNum);
+}
+
+function goToUnitBank(unitNum) {
+  showPage("question-bank");
+  selectBankUnit(unitNum);
 }
 
 /* ===== ملفات الدروس ===== */
@@ -1972,7 +2370,7 @@ function openExternal(url) {
   window.open(url, "_blank", "noopener");
 }
 
-/* ===== بناء واجهة عرض ملف الدرس مباشرة في المنصة (بنفس أسلوب الدرس الثاني في الوحدة الثانية) ===== */
+/* ===== بناء واجهة عرض ملف الدرس مباشرة في المنصة ===== */
 function buildPdfViewer(fileUrl, isPreviewOnly = true) {
   const isHttpUrl = /^https?:\/\//i.test(fileUrl);
   const resolvedUrl = isHttpUrl
@@ -2019,7 +2417,10 @@ function showPage(id, btn) {
     renderBankQuestions(currentBankUnit);
   }
 
-  // عند فتح صفحة "عن المنصة"، نضمن تحميل صورة about-icon.webp فوراً إذا كانت مؤجلة
+  if (id === "evaluation") {
+    renderEvaluationPage(currentEvalFilter);
+  }
+
   if (id === "about") {
     const aboutImg = document.getElementById("aboutImg");
     if (aboutImg) {
@@ -2107,6 +2508,7 @@ function backUnits() {
 /* ===== دعم فتح صفحة محددة عبر الهاش عند القدوم من صفحة خارجية ===== */
 window.addEventListener("DOMContentLoaded", () => {
   renderBankQuestions("all");
+  renderEvaluationPage("all");
   const hashPage = window.location.hash.replace("#", "");
   if (hashPage && document.getElementById(hashPage)) {
     showPage(hashPage);
