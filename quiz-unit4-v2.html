@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحدي الشبكات - الوحدة الرابعة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Cairo', Tahoma, sans-serif; background: #edf4fc; color: #0d2b52; padding: 24px 16px; line-height: 1.7; }
+  .wrap { max-width: 840px; margin: 0 auto; background: #fff; border-radius: 20px; padding: 28px; box-shadow: 0 8px 24px rgba(13,43,82,.08); border: 1px solid #d4e4f5; }
+  .top-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 8px; }
+  h1 { color: #073373; font-size: 25px; }
+  .timer-badge { background: #eef6ff; border: 1px solid #b6d4f5; color: #073373; padding: 6px 14px; border-radius: 50px; font-weight: 800; font-size: 14px; }
+  .timer-badge.warn { background: #fff4e5; border-color: #f59e0b; color: #92400e; }
+  .timer-badge.danger { background: #fee2e2; border-color: #ef4444; color: #991b1b; }
+  .sub { color: #4b6584; font-size: 14px; margin-bottom: 18px; }
+  .levels { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
+  .lvl-btn { padding: 8px 16px; border-radius: 50px; border: 1px solid #b6d4f5; background: #f0f7ff; color: #0b3c7d; font-weight: 800; font-family: inherit; cursor: pointer; transition: .2s; }
+  .lvl-btn:hover { background: #e1efff; }
+  .lvl-btn.active { background: linear-gradient(135deg, #2ecc71, #168a38); color: #fff; border-color: #168a38; }
+  .q-box { background: #f8fbff; border: 1px solid #d4e4f5; border-radius: 16px; padding: 18px; margin-bottom: 16px; }
+  .q-title { font-weight: 800; font-size: 16px; margin-bottom: 12px; color: #092c5c; }
+  .opts { display: grid; gap: 8px; }
+  .opt-btn { width: 100%; text-align: right; padding: 10px 14px; border-radius: 12px; border: 1px solid #cfe0f2; background: #fff; font-family: inherit; font-weight: 700; color: #1d3b5e; cursor: pointer; transition: .2s; }
+  .opt-btn:hover { background: #eef6ff; }
+  .opt-btn.selected { background: #e3f2fd; border-color: #1976d2; color: #073373; }
+  .opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+  .opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+  .btn { padding: 11px 22px; border-radius: 12px; border: 0; font-family: inherit; font-weight: 800; font-size: 15px; cursor: pointer; background: linear-gradient(135deg, #0b3c7d, #1976d2); color: #fff; transition: .2s; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-sec { background: #eef6ff; color: #0b3c7d; border: 1px solid #b6d4f5; }
+  .result-box { margin-top: 20px; padding: 16px; border-radius: 14px; background: #edfaf2; border: 1px solid #9ae0b3; color: #135c2c; font-weight: 800; display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-bar">
+    <h1>🏆 تحدي الشبكات (الوحدة الرابعة)</h1>
+    <div id="timerBadge" class="timer-badge">⏱️ الوقت المتبقي: 03:00</div>
+  </div>
+  <p class="sub">تُخلط الأسئلة وخياراتها عشوائياً في كل محاولة مع مؤقت زمني لكل مستوى.</p>
+  <div class="levels">
+    <button class="lvl-btn active" onclick="setLevel(1, this)">المستوى 1: أساسيات الشبكات</button>
+    <button class="lvl-btn" onclick="setLevel(2, this)">المستوى 2: المشاركة والاتصال</button>
+    <button class="lvl-btn" onclick="setLevel(3, this)">المستوى 3: عناوين الشبكة</button>
+  </div>
+  <div id="quizContainer"></div>
+  <div class="actions">
+    <button id="submitBtn" class="btn" onclick="submitQuiz()">✅ احتساب النتيجة</button>
+    <button class="btn btn-sec" onclick="reshuffleQuiz()">🔀 إعادة خلط وترتيب الاختبار</button>
+  </div>
+  <div id="resultBox" class="result-box"></div>
+</div>
+<script>
+const quizData = {
+  1: [
+    { q: "ما المقصود بالشبكة الحاسوبية؟", options: ["ربط جهازين أو أكثر لتبادل البيانات والموارد", "تشغيل جهاز واحد دون اتصال", "طباعة صفحة واحدة", "تغيير لون خلفية الشاشة"], answer: "ربط جهازين أو أكثر لتبادل البيانات والموارد" },
+    { q: "من فوائد إنشاء شبكة محلية:", options: ["مشاركة الملفات والطابعات والاتصال بالإنترنت", "زيادة استهلاك الورق", "عزل الأجهزة تماماً", "منع تبادل المعلومات"], answer: "مشاركة الملفات والطابعات والاتصال بالإنترنت" },
+    { q: "ماذا يمثل المورد (Resource) في بيئة الشبكات؟", options: ["أي ملف أو جهاز أو خدمة يمكن مشاركتها عبر الشبكة", "مفتاح التشغيل الفيزيائي فقط", "غطاء الجهاز الخارجي", "بطاقة الضمان الورقية"], answer: "أي ملف أو جهاز أو خدمة يمكن مشاركتها عبر الشبكة" }
+  ],
+  2: [
+    { q: "ما الفرق الشائع بين الاتصال السلكي واللاسلكي؟", options: ["السلكي يستخدم كابلات واللاسلكي يستخدم موجات لاسلكية", "كلاهما لا يحتاج لأي وسيط أو موجة", "اللاسلكي يعمل بالكابلات النحاسية فقط", "السلكي يعمل بالأشعة تحت الحمراء فقط"], answer: "السلكي يستخدم كابلات واللاسلكي يستخدم موجات لاسلكية" },
+    { q: "ما دور الموجّه (Router) في الشبكة؟", options: ["ربط الشبكات وتوجيه حزم البيانات نحو وجهتها", "تخزين الأفلام فقط", "تبريد الشاشة", "توليد الطاقة الكهربائية"], answer: "ربط الشبكات وتوجيه حزم البيانات نحو وجهتها" },
+    { q: "متى يُفضّل الاتصال اللاسلكي (Wi-Fi) غالباً؟", options: ["عند الحاجة لمرونة الحركة وتوصيل أجهزة محمولة دون أسلاك", "عند الرغبة في فصل الشبكة نهائياً", "عند عدم وجود أي جهاز اتصال", "عند إيقاف بطاقة الشبكة"], answer: "عند الحاجة لمرونة الحركة وتوصيل أجهزة محمولة دون أسلاك" }
+  ],
+  3: [
+    { q: "ما وظيفة عنوان IP لكل جهاز متصل بالشبكة؟", options: ["تحديد هوية الجهاز منطقياً لتوجيه البيانات إليه", "زيادة سعة البطارية", "تغيير حجم الخط", "إغلاق المتصفح"], answer: "تحديد هوية الجهاز منطقياً لتوجيه البيانات إليه" },
+    { q: "لماذا يُعد عنوان الشبكة ضرورياً أثناء نقل البيانات؟", options: ["لتمييز المرسل والمستقبل وإيصال الحزم بدقة", "لتعطيل الاتصال بالشبكة", "لحذف الملفات المؤقتة", "لتقليل دقة الصورة"], answer: "لتمييز المرسل والمستقبل وإيصال الحزم بدقة" },
+    { q: "ماذا يحدث إذا تعارض عنوانان منطقيان في الشبكة نفسها؟", options: ["قد يضطرب توجيه البيانات أو يتعذر الاتصال الصحيح", "تتضاعف سرعة المعالج تلقائياً", "يختفي نظام التشغيل", "تُطبع الوثائق تلقائياً"], answer: "قد يضطرب توجيه البيانات أو يتعذر الاتصال الصحيح" }
+  ]
+};
+
+const DEFAULT_SECONDS = 180;
+let remainingSeconds = DEFAULT_SECONDS;
+let timerInterval = null;
+let isSubmitted = false;
+
+function formatTime(sec) {
+  const s = Math.max(0, sec);
+  const mins = String(Math.floor(s / 60)).padStart(2, '0');
+  const rem = String(s % 60).padStart(2, '0');
+  return mins + ':' + rem;
+}
+
+function updateTimerDisplay() {
+  const badge = document.getElementById('timerBadge');
+  if (!badge) return;
+  badge.textContent = '⏱️ الوقت المتبقي: ' + formatTime(remainingSeconds);
+  badge.classList.remove('warn', 'danger');
+  if (remainingSeconds <= 20) badge.classList.add('danger');
+  else if (remainingSeconds <= 45) badge.classList.add('warn');
+}
+
+function startTimer() {
+  clearInterval(timerInterval);
+  remainingSeconds = DEFAULT_SECONDS;
+  isSubmitted = false;
+  const submitBtn = document.getElementById('submitBtn');
+  if (submitBtn) submitBtn.disabled = false;
+  updateTimerDisplay();
+
+  timerInterval = setInterval(() => {
+    if (isSubmitted) {
+      clearInterval(timerInterval);
+      return;
+    }
+    remainingSeconds--;
+    updateTimerDisplay();
+    if (remainingSeconds <= 0) {
+      clearInterval(timerInterval);
+      submitQuiz(true);
+    }
+  }, 1000);
+}
+
+function shuffleArray(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+let currentLevel = 1;
+let renderedQuestions = [];
+const userSelections = {};
+
+function setLevel(lvl, btn) {
+  currentLevel = lvl;
+  document.querySelectorAll('.lvl-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  reshuffleQuiz();
+}
+
+function reshuffleQuiz() {
+  Object.keys(userSelections).forEach(k => delete userSelections[k]);
+  const res = document.getElementById('resultBox');
+  res.style.display = 'none';
+  renderedQuestions = shuffleArray(quizData[currentLevel]).map((item, idx) => ({
+    id: idx,
+    q: item.q,
+    answer: item.answer,
+    options: shuffleArray(item.options)
+  }));
+  renderQuiz();
+  startTimer();
+}
+
+function renderQuiz() {
+  const container = document.getElementById('quizContainer');
+  container.innerHTML = renderedQuestions.map((item, idx) =>
+    '<div class="q-box">' +
+      '<div class="q-title">س' + (idx + 1) + ': ' + item.q + '</div>' +
+      '<div class="opts">' +
+        item.options.map(opt => {
+          const safeOpt = opt.replace(/'/g, "\\'");
+          const selClass = userSelections[item.id] === opt ? ' selected' : '';
+          return '<button type="button" class="opt-btn' + selClass + '" data-qid="' + item.id + '" data-opt="' + opt.replace(/"/g, '&quot;') + '" onclick="pickOption(' + item.id + ', \'' + safeOpt + '\', this)">' + opt + '</button>';
+        }).join('') +
+      '</div>' +
+    '</div>'
+  ).join('');
+}
+
+function pickOption(qid, opt, btnEl) {
+  if (isSubmitted) return;
+  userSelections[qid] = opt;
+  const group = btnEl.closest('.opts');
+  group.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected'));
+  btnEl.classList.add('selected');
+}
+
+function submitQuiz(timeExpired = false) {
+  if (isSubmitted && !timeExpired) return;
+  isSubmitted = true;
+  clearInterval(timerInterval);
+  const submitBtn = document.getElementById('submitBtn');
+  if (submitBtn) submitBtn.disabled = true;
+
+  let score = 0;
+  renderedQuestions.forEach(item => {
+    const chosen = userSelections[item.id];
+    if (chosen === item.answer) score++;
+    document.querySelectorAll('.opt-btn[data-qid="' + item.id + '"]').forEach(btn => {
+      btn.classList.remove('correct', 'wrong');
+      const val = btn.getAttribute('data-opt');
+      if (val === item.answer) btn.classList.add('correct');
+      else if (val === chosen) btn.classList.add('wrong');
+    });
+  });
+  const total = renderedQuestions.length;
+  const pct = Math.round((score / total) * 100);
+  const res = document.getElementById('resultBox');
+  res.style.display = 'block';
+  const prefix = timeExpired ? 'انتهى الوقت! ' : '';
+  res.textContent = prefix + 'النتيجة: ' + score + ' من ' + total + ' (' + pct + '%)';
+}
+
+reshuffleQuiz();
+</script>
+</body>
+</html>
