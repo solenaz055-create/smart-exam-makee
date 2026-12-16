@@ -586,6 +586,81 @@ main {
   color: #073373;
 }
 
+/* ===== أدوات التصفية والأسئلة داخل بنك الأسئلة ===== */
+.bank-unit-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.bank-filter-btn {
+  padding: 9px 16px;
+  border-radius: 50px;
+  border: 1px solid #c5ddf5;
+  background: #f4f9ff;
+  color: #0b3c7d;
+  font-size: 14px;
+  font-weight: 800;
+  transition: all 0.2s ease;
+}
+
+.bank-filter-btn:hover {
+  background: #e1efff;
+}
+
+.bank-filter-btn.active {
+  background: linear-gradient(135deg, #f57c00, #c64b00);
+  color: #ffffff;
+  border-color: #f57c00;
+  box-shadow: 0 4px 12px rgba(198, 75, 0, 0.25);
+}
+
+.bank-questions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: right;
+  margin-bottom: 22px;
+}
+
+.bank-q-card {
+  background: #f8fbff;
+  border: 1px solid #d4e4f5;
+  border-radius: 16px;
+  padding: 18px 20px;
+}
+
+.bank-q-meta {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 800;
+  color: #c64b00;
+  background: #fff3e4;
+  border: 1px solid #ffd8a8;
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-bottom: 8px;
+}
+
+.bank-q-text {
+  font-size: 16px;
+  font-weight: 800;
+  color: #092c5c;
+  margin-bottom: 10px;
+}
+
+.bank-q-answer {
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #edfaf2;
+  border: 1px solid #a7e3bd;
+  color: #135c2c;
+  font-size: 14px;
+  font-weight: 700;
+}
+
 .lesson {
   padding: 10px 0;
   border-bottom: 1px solid #e6edf5;
@@ -1484,39 +1559,24 @@ main {
     <div class="section-header-row">
       <h2>🧠 بنك الأسئلة الشامل</h2>
     </div>
-    <p style="margin-bottom: 18px; color: var(--text-muted);">مجموعة شاملة من الأسئلة والتدريبات لجميع وحدات المنهاج الدراسي للصف العاشر.</p>
+    <p style="margin-bottom: 16px; color: var(--text-muted);">اختر وحدة لعرض أسئلة البنك الخاصة بها مباشرة، أو تصفّح جميع الوحدات من داخل البنك.</p>
 
-    <div class="grid" style="margin-bottom: 20px;">
-      <div class="unit">
-        <h3>أسئلة الوحدة الأولى</h3>
-        <p>🗄️ قواعد المعطيات</p>
-        <a class="quiz-link" href="quiz-unit1.html" target="_blank" rel="noopener">اختبار الوحدة 1</a>
-      </div>
-      <div class="unit">
-        <h3>أسئلة الوحدة الثانية</h3>
-        <p>💻 البرمجة بلغة C#</p>
-        <a class="quiz-link" href="quiz2.html" target="_blank" rel="noopener">اختبار الوحدة 2</a>
-      </div>
-      <div class="unit">
-        <h3>أسئلة الوحدة الثالثة</h3>
-        <p>📱 الأجهزة الذكية</p>
-        <a class="quiz-link" href="quiz3.html" target="_blank" rel="noopener">اختبار الوحدة 3</a>
-      </div>
-      <div class="unit">
-        <h3>أسئلة الوحدة الرابعة</h3>
-        <p>🌐 الشبكات</p>
-        <a class="quiz-link" href="quiz-unit4.html" target="_blank" rel="noopener">اختبار الوحدة 4</a>
-      </div>
-      <div class="unit">
-        <h3>أسئلة الوحدة الخامسة</h3>
-        <p>🛒🔐 التجارة الإلكترونية والأمان</p>
-        <a class="quiz-link" href="quiz-unit5.html" target="_blank" rel="noopener">اختبار الوحدة 5</a>
-      </div>
+    <!-- خيارات الوحدات الخاصة بأسئلة البنك فقط -->
+    <div class="bank-unit-filter" role="tablist" aria-label="اختيار وحدة أسئلة البنك">
+      <button type="button" class="bank-filter-btn active" data-unit="all" onclick="selectBankUnit('all', this)">جميع الوحدات</button>
+      <button type="button" class="bank-filter-btn" data-unit="1" onclick="selectBankUnit(1, this)">الوحدة 1: قواعد المعطيات</button>
+      <button type="button" class="bank-filter-btn" data-unit="2" onclick="selectBankUnit(2, this)">الوحدة 2: البرمجة C#</button>
+      <button type="button" class="bank-filter-btn" data-unit="3" onclick="selectBankUnit(3, this)">الوحدة 3: الأجهزة الذكية</button>
+      <button type="button" class="bank-filter-btn" data-unit="4" onclick="selectBankUnit(4, this)">الوحدة 4: الشبكات</button>
+      <button type="button" class="bank-filter-btn" data-unit="5" onclick="selectBankUnit(5, this)">الوحدة 5: التجارة والأمان</button>
     </div>
+
+    <!-- عرض أسئلة البنك للوحدة المختارة -->
+    <div id="bankQuestionsContainer" class="bank-questions-list"></div>
 
     <div class="card">
       <h3>📚 تصفّح بنك الأسئلة الشامل الكامل</h3>
-      <p>افتحي صفحة بنك الأسئلة الكاملة (question-bank.html) للاطلاع على جميع الأسئلة المصنّفة.</p>
+      <p>افتح صفحة بنك الأسئلة الكاملة للاطلاع على جميع الأسئلة المصنّفة.</p>
       <a class="quiz-link" href="question-bank.html" target="_blank" rel="noopener">فتح بنك الأسئلة الشامل</a>
     </div>
   </div>
@@ -1532,7 +1592,7 @@ main {
 
     <div class="card">
       <h3>📈 سجل الدرجات والنتائج</h3>
-      <p>يمكنكِ فتح صفحة محصلات الطلاب الكاملة (results.html) لعرض تفاصيل الدرجات والتقارير.</p>
+      <p>يمكنك فتح صفحة محصلات الطلاب الكاملة لعرض تفاصيل الدرجات والتقارير.</p>
       <a class="quiz-link" href="results.html" target="_blank" rel="noopener">فتح محصلات الطلاب</a>
     </div>
   </div>
@@ -1632,6 +1692,139 @@ const lessons = {
   ]
 };
 
+/* ===== أسئلة بنك الأسئلة المصنّفة حسب الوحدة (يمكنك إضافة أو تعديل الأسئلة هنا) ===== */
+const bankQuestionsByUnit = {
+  1: {
+    unitName: "الوحدة الأولى: قواعد المعطيات",
+    questions: [
+      {
+        q: "ما الفرق الأساسي بين البيانات (المعطيات) والمعلومات في قاعدة المعطيات؟",
+        a: "المعطيات هي الحقائق والأرقام الخام غير المعالجة، بينما المعلومات هي المعطيات بعد تنظيمها ومعالجتها لتصبح ذات معنى وفائدة."
+      },
+      {
+        q: "ما وظيفة المفتاح الأساسي (Primary Key) في جدول قاعدة المعطيات؟",
+        a: "يميز كل سجل في الجدول بشكل فريد ولا يقبل القيم الفارغة (Null) أو المكررة."
+      }
+    ]
+  },
+  2: {
+    unitName: "الوحدة الثانية: البرمجة بلغة C#",
+    questions: [
+      {
+        q: "ما هي الخوارزمية، وما شروط الخوارزمية الجيدة؟",
+        a: "هي مجموعة متسلسلة ومنطقية من الخطوات لحل مسألة محددة؛ ويجب أن تكون واضحة، محددة الخطوات، وتنتهي بعدد محدود من الخطوات."
+      },
+      {
+        q: "ما الفرق بين التابع (Function) والتابع العودي (Recursive Function)؟",
+        a: "التابع العودي هو تابع يستدعي نفسه مباشرة أو بصورة غير مباشرة مع وجود شرط توقف يمنع الدوران اللانهائي."
+      }
+    ]
+  },
+  3: {
+    unitName: "الوحدة الثالثة: الأجهزة الذكية",
+    questions: [
+      {
+        q: "ما أبرز الخصائص التي تميّز الأجهزة الذكية عن الهواتف التقليدية؟",
+        a: "وجود نظام تشغيل متطور، شاشة لمس تفاعلية، حساسات متعددة، واتصال دائم بالشبكات مع إمكانية تثبيت تطبيقات متنوعة."
+      },
+      {
+        q: "ما المقصود ببيئة App Inventor وكيف تُبنى فيها التطبيقات؟",
+        a: "هي بيئة تطوير مرئية تعتمد على تصميم الواجهة وبناء المنطق البرمجي عبر تركيب اللبنات البرمجية (Blocks)."
+      }
+    ]
+  },
+  4: {
+    unitName: "الوحدة الرابعة: الشبكات",
+    questions: [
+      {
+        q: "ما فائدة مشاركة الموارد (مثل الطابعات والملفات) ضمن شبكة حاسوبية؟",
+        a: "توفير التكاليف، تسهيل تبادل البيانات بسرعة، ورفع كفاءة العمل الجماعي."
+      },
+      {
+        q: "ما دور عنوان الشبكة (IP Address) في الاتصال بين الأجهزة؟",
+        a: "يحدد هوية وعنوان كل جهاز متصل بالشبكة لضمان وصول البيانات إلى وجهتها الصحيحة."
+      }
+    ]
+  },
+  5: {
+    unitName: "الوحدة الخامسة: التجارة الإلكترونية واعتبارات الأمان",
+    questions: [
+      {
+        q: "ما أهم معايير الأمان التي يجب التحقق منها قبل إتمام عملية دفع إلكتروني؟",
+        a: "استخدام بروتوكول آمن مشفر (HTTPS)، موثوقية الموقع، وعدم مشاركة البيانات السرية أو رموز التحقق مع أي جهة."
+      },
+      {
+        q: "اذكر اثنين من المخاطر الشائعة في المعاملات الرقمية وكيفية الوقاية منها.",
+        a: "التصيد الاحتيالي والبرمجيات الضارة؛ وتتم الوقاية بتحديث الأنظمة، استخدام كلمات مرور قوية، وتفعيل المصادقة الثنائية."
+      }
+    ]
+  }
+};
+
+let currentBankUnit = "all";
+
+function renderBankQuestions(unitFilter = "all") {
+  currentBankUnit = unitFilter;
+  const container = document.getElementById("bankQuestionsContainer");
+  if (!container) return;
+
+  const unitKeys = unitFilter === "all"
+    ? Object.keys(bankQuestionsByUnit)
+    : [String(unitFilter)];
+
+  const itemsHtml = [];
+
+  unitKeys.forEach((uKey) => {
+    const unitData = bankQuestionsByUnit[uKey];
+    if (!unitData) return;
+
+    unitData.questions.forEach((item, idx) => {
+      const answerId = "bankAns_" + uKey + "_" + idx;
+      itemsHtml.push(
+        '<div class="bank-q-card">' +
+          '<span class="bank-q-meta">' + unitData.unitName + '</span>' +
+          '<div class="bank-q-text">س' + (idx + 1) + ': ' + item.q + '</div>' +
+          '<button type="button" class="action action-secondary" onclick="toggleBankAnswer(\'' + answerId + '\', this)">إظهار الإجابة</button>' +
+          '<div id="' + answerId + '" class="bank-q-answer hidden">' + item.a + '</div>' +
+        '</div>'
+      );
+    });
+  });
+
+  if (itemsHtml.length === 0) {
+    container.innerHTML = '<div class="card"><p>لا توجد أسئلة مضافة لهذه الوحدة بعد.</p></div>';
+    return;
+  }
+
+  container.innerHTML = itemsHtml.join("");
+}
+
+function selectBankUnit(unitFilter, btnEl) {
+  document.querySelectorAll(".bank-filter-btn").forEach((btn) => {
+    btn.classList.remove("active");
+  });
+
+  if (btnEl) {
+    btnEl.classList.add("active");
+  } else {
+    const targetBtn = document.querySelector('.bank-filter-btn[data-unit="' + unitFilter + '"]');
+    if (targetBtn) targetBtn.classList.add("active");
+  }
+
+  renderBankQuestions(unitFilter);
+}
+
+function toggleBankAnswer(answerId, btnEl) {
+  const ansEl = document.getElementById(answerId);
+  if (!ansEl) return;
+
+  const willShow = ansEl.classList.contains("hidden");
+  ansEl.classList.toggle("hidden", !willShow);
+  if (btnEl) {
+    btnEl.textContent = willShow ? "إخفاء الإجابة" : "إظهار الإجابة";
+  }
+}
+
 /* ===== ملفات الدروس ===== */
 const unitFiles = {
   1: ["lesson1.pdf", "lesson2.pdf", "lesson3.pdf", "lesson4.pdf"],
@@ -1698,6 +1891,10 @@ function showPage(id, btn) {
   });
 
   document.getElementById(id).classList.remove("hidden");
+
+  if (id === "question-bank") {
+    renderBankQuestions(currentBankUnit);
+  }
 
   // عند فتح صفحة "عن المنصة"، نضمن تحميل صورة about-icon.webp فوراً إذا كانت مؤجلة
   if (id === "about") {
@@ -1786,6 +1983,7 @@ function backUnits() {
 
 /* ===== دعم فتح صفحة محددة عبر الهاش عند القدوم من صفحة خارجية ===== */
 window.addEventListener("DOMContentLoaded", () => {
+  renderBankQuestions("all");
   const hashPage = window.location.hash.replace("#", "");
   if (hashPage && document.getElementById(hashPage)) {
     showPage(hashPage);
