@@ -28,9 +28,9 @@ body {
   margin: auto;
 }
 
-/* رأس الاختبار */
+/* رأس الاختبار: الأخضر الغامق يميناً */
 .header {
-  background: linear-gradient(110deg, #111b55, #0755a5, #0798c6);
+  background: linear-gradient(to left, #075b3d 0%, #10965e 60%, #20b77b 100%);
   color: white;
   padding: 17px 20px;
   border-radius: 16px;
@@ -79,7 +79,7 @@ body {
 }
 
 .info-bar strong {
-  color: #164b83;
+  color: #087a4d;
 }
 
 /* التخطيط */
@@ -108,7 +108,7 @@ body {
 
 /* المؤقت */
 .timer-card {
-  background: linear-gradient(110deg, #101b39, #183d68);
+  background: linear-gradient(to left, #075b3d, #183d68);
   color: white;
   border-radius: 11px;
   padding: 12px;
@@ -120,18 +120,18 @@ body {
 }
 
 .timer-value {
-  color: #67e5ee;
+  color: #a7f3d0;
   font-size: 17px;
   direction: ltr;
   font-weight: 900;
 }
 
 .timer-card.warn {
-  background: linear-gradient(110deg, #8b4b08, #c47b15);
+  background: linear-gradient(to left, #8b4b08, #c47b15);
 }
 
 .timer-card.danger {
-  background: linear-gradient(110deg, #831d2b, #c52e43);
+  background: linear-gradient(to left, #831d2b, #c52e43);
 }
 
 /* المستويات */
@@ -163,8 +163,8 @@ body {
 }
 
 .lvl-btn.active {
-  background: linear-gradient(110deg, #183d9b, #078bc1);
-  border-color: #1684c2;
+  background: linear-gradient(to left, #087a4d, #20ae70);
+  border-color: #087a4d;
   color: white;
   box-shadow: 0 3px 8px #1769b533;
 }
@@ -196,9 +196,9 @@ body {
 }
 
 .map-btn.current {
-  background: linear-gradient(135deg, #1676b9, #08a3ce);
+  background: linear-gradient(to left, #087a4d, #20ae70);
   color: white;
-  border-color: #1687bc;
+  border-color: #16875a;
 }
 
 .map-btn.answered {
@@ -217,7 +217,7 @@ body {
 .progress-fill {
   height: 100%;
   width: 0;
-  background: linear-gradient(90deg, #1689c5, #20bd91);
+  background: linear-gradient(to left, #087a4d, #20ae70, #65d6a1);
   transition: .3s;
 }
 
@@ -238,7 +238,7 @@ body {
 }
 
 .score-value {
-  color: #1682b8;
+  color: #138653;
 }
 
 /* السؤال */
@@ -256,7 +256,7 @@ body {
   right: 0;
   left: 0;
   height: 4px;
-  background: linear-gradient(90deg, #1452a3, #12a9a9);
+  background: linear-gradient(to left, #087a4d, #20ae70, #65d6a1);
 }
 
 .question-heading {
@@ -275,7 +275,7 @@ body {
 }
 
 .question-number {
-  background: linear-gradient(135deg, #1452a3, #0ba5c8);
+  background: linear-gradient(to left, #087a4d, #20ae70);
   color: white;
   border-radius: 9px;
   padding: 4px 10px;
@@ -306,14 +306,14 @@ body {
 }
 
 .opt-btn:hover:not(:disabled) {
-  background: #edf6ff;
-  border-color: #7ab8e5;
+  background: #edf8f1;
+  border-color: #7bc9a0;
 }
 
 .opt-btn.selected {
-  background: #e2f1ff;
-  border-color: #1683c6;
-  color: #104c82;
+  background: #e2f6eb;
+  border-color: #15945d;
+  color: #075b3d;
 }
 
 .opt-btn.correct {
@@ -355,7 +355,7 @@ body {
 }
 
 .next-btn {
-  background: linear-gradient(110deg, #1760a8, #09a4c7);
+  background: linear-gradient(to left, #087a4d, #20ae70);
   color: white;
 }
 
@@ -390,7 +390,7 @@ body {
 }
 
 .submit-btn {
-  background: linear-gradient(110deg, #168b58, #20b47b);
+  background: linear-gradient(to left, #087a4d, #20ae70);
   color: white;
 }
 
@@ -490,69 +490,6 @@ body {
     display: none;
   }
 }
-  
-/* ===== الهوية الخضراء للوحدة الثانية ===== */
-
-/* رأس الاختبار */
-.header {
-  background: linear-gradient(110deg, #075b3d, #10965e, #20b77b);
-}
-
-/* شريط المعلومات */
-.info-bar strong {
-  color: #087a4d;
-}
-
-/* المستوى النشط */
-.lvl-btn.active {
-  background: linear-gradient(110deg, #087a4d, #20ae70);
-  border-color: #087a4d;
-  box-shadow: 0 3px 8px #168b5833;
-}
-
-/* السؤال الحالي في الخريطة */
-.map-btn.current {
-  background: linear-gradient(135deg, #087a4d, #20ae70);
-  border-color: #168b58;
-}
-
-/* السؤال */
-.main-card::before {
-  background: linear-gradient(90deg, #087a4d, #35c58b);
-}
-
-/* رقم السؤال */
-.question-number {
-  background: linear-gradient(135deg, #087a4d, #20ae70);
-}
-
-/* الخيار المحدد */
-.opt-btn.selected {
-  background: #e2f6eb;
-  border-color: #15945d;
-  color: #075b3d;
-}
-
-/* زر التالي */
-.next-btn {
-  background: linear-gradient(110deg, #087a4d, #20ae70);
-}
-
-/* شريط التقدم */
-.progress-fill {
-  background: linear-gradient(90deg, #15945d, #39c98c);
-}
-
-/* النقاط */
-.score-value {
-  color: #138653;
-}
-
-/* زر احتساب النتيجة */
-.submit-btn {
-  background: linear-gradient(110deg, #087a4d, #20ae70);
-}
-
 </style>
 </head>
 
@@ -969,7 +906,7 @@ function updateProgress() {
     percent + "%";
 
   document.getElementById("progressText").textContent =
-    "التقدم: " + answered + " من " + total + " أسئلة مجابة";
+    "التقدم: " + answered + " من 3 أسئلة مجابة";
 
   document.getElementById("scoreValue").textContent =
     isSubmitted ? calculateScore() + " نقطة" : "0 نقطة";
