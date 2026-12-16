@@ -10,12 +10,10 @@
 <meta name="description" content="منصة تعليمية لمادة المعلوماتية للصف العاشر - المنهاج السوري">
 <meta name="robots" content="index, follow">
 
-<!-- تحسين زمن الاتصال المسبق بالخطوط -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-<!-- تحميل مسبق للشعار والبانر الرئيسي لتسريع الظهور الأول -->
 <link rel="preload" as="image" href="logo.png" fetchpriority="high">
 <link rel="preload" as="image" href="hero-bg.jpg" fetchpriority="high">
 
@@ -1186,7 +1184,6 @@ main {
       <p>معاً نحو مستقبل رقمي متميز</p>
     </div>
     <div class="brand-logo-wrap">
-      <!-- شعار المنصة: تحميل فوري وأولوية عالية في الشريط العلوي -->
       <img
         src="logo.png"
         alt="شعار منصة المعلوماتية للجميع"
@@ -1205,7 +1202,6 @@ main {
 <!-- ===== الصفحة الرئيسية ===== -->
 <div id="home" class="page">
 
-  <!-- البانر الترحيبي بصورة الخلفية JPG -->
   <section class="hero-banner">
     <img
       src="hero-bg.jpg"
@@ -1466,7 +1462,6 @@ main {
     </div>
 
     <div class="about-symbol">
-      <!-- تحميل كسول لصورة صفحة عن المنصة لأنها مخفية افتراضياً ولا تظهر إلا عند فتح التبويب -->
       <img
         id="aboutImg"
         src="about-icon.webp"
@@ -1579,7 +1574,6 @@ main {
     </div>
     <p style="margin-bottom: 16px; color: var(--text-muted);">اختر وحدة لعرض أسئلة البنك الخاصة بها مباشرة، أو تصفّح جميع الوحدات من داخل البنك.</p>
 
-    <!-- خيارات الوحدات الخاصة بأسئلة البنك فقط -->
     <div class="bank-unit-filter" role="tablist" aria-label="اختيار وحدة أسئلة البنك">
       <button type="button" class="bank-filter-btn active" data-unit="all" onclick="selectBankUnit('all', this)">جميع الوحدات</button>
       <button type="button" class="bank-filter-btn" data-unit="1" onclick="selectBankUnit(1, this)">الوحدة 1: قواعد المعطيات</button>
@@ -1589,7 +1583,6 @@ main {
       <button type="button" class="bank-filter-btn" data-unit="5" onclick="selectBankUnit(5, this)">الوحدة 5: التجارة والأمان</button>
     </div>
 
-    <!-- عرض أسئلة البنك للوحدة المختارة -->
     <div id="bankQuestionsContainer" class="bank-questions-list"></div>
 
     <div class="card">
@@ -1709,6 +1702,25 @@ const lessons = {
     "اعتبارات الأمان (2)"
   ]
 };
+
+/* ===== خلط الخيارات عشوائياً مع الحفاظ على ترتيب ثابت لكل سؤال أثناء الجلسة ===== */
+const shuffledOptionsCache = {};
+
+function shuffleArray(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function getShuffledOptions(key, options) {
+  if (!shuffledOptionsCache[key]) {
+    shuffledOptionsCache[key] = shuffleArray(options);
+  }
+  return shuffledOptionsCache[key];
+}
 
 /* ===== بنك الأسئلة الموسّع والمصنّف حسب الوحدة ===== */
 const bankQuestionsByUnit = {
@@ -1879,6 +1891,11 @@ const bankQuestionsByUnit = {
 
 let currentBankUnit = "all";
 
+function reshuffleBankOptions() {
+  Object.keys(shuffledOptionsCache).forEach((key) => delete shuffledOptionsCache[key]);
+  renderBankQuestions(currentBankUnit);
+}
+
 function renderBankQuestions(unitFilter = "all") {
   currentBankUnit = unitFilter;
   const container = document.getElementById("bankQuestionsContainer");
@@ -1895,10 +1912,11 @@ function renderBankQuestions(unitFilter = "all") {
     if (!unitData) return;
 
     unitData.questions.forEach((item, idx) => {
-      const answerId = "bankAns_" + uKey + "_" + idx;
+      const qKey = uKey + "_" + idx;
+      const answerId = "bankAns_" + qKey;
       const optionsHtml = Array.isArray(item.options) && item.options.length > 0
         ? '<ul class="bank-q-options">' +
-            item.options.map((opt) => '<li>' + opt + '</li>').join("") +
+            getShuffledOptions(qKey, item.options).map((opt) => '<li>' + opt + '</li>').join("") +
           '</ul>'
         : "";
 
@@ -1919,7 +1937,12 @@ function renderBankQuestions(unitFilter = "all") {
     return;
   }
 
-  container.innerHTML = itemsHtml.join("");
+  const reshuffleToolbar =
+    '<div style="display:flex;justify-content:flex-end;margin-bottom:6px;">' +
+      '<button type="button" class="action action-secondary" onclick="reshuffleBankOptions()">🔀 إعادة خلط الخيارات</button>' +
+    '</div>';
+
+  container.innerHTML = reshuffleToolbar + itemsHtml.join("");
 }
 
 function selectBankUnit(unitFilter, btnEl) {
@@ -1972,7 +1995,7 @@ function openExternal(url) {
   window.open(url, "_blank", "noopener");
 }
 
-/* ===== بناء واجهة عرض ملف الدرس مباشرة في المنصة (بنفس أسلوب الدرس الثاني في الوحدة الثانية) ===== */
+/* ===== بناء واجهة عرض ملف الدرس مباشرة في المنصة ===== */
 function buildPdfViewer(fileUrl, isPreviewOnly = true) {
   const isHttpUrl = /^https?:\/\//i.test(fileUrl);
   const resolvedUrl = isHttpUrl
@@ -2019,7 +2042,6 @@ function showPage(id, btn) {
     renderBankQuestions(currentBankUnit);
   }
 
-  // عند فتح صفحة "عن المنصة"، نضمن تحميل صورة about-icon.webp فوراً إذا كانت مؤجلة
   if (id === "about") {
     const aboutImg = document.getElementById("aboutImg");
     if (aboutImg) {
@@ -2116,4 +2138,4 @@ window.addEventListener("DOMContentLoaded", () => {
 </script>
 
 </body>
-</html>
+  </html>
