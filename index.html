@@ -28,19 +28,6 @@
   --bg-page: #edf4fc;
   --text-dark: #0d2b52;
   --text-muted: #4b6584;
-
-  /* ألوان لوحة الاختبار التفاعلي (الأزرق السيبراني والسيان) */
-  --quiz-navy-deep: #0a1128;
-  --quiz-royal-blue: #1e40af;
-  --quiz-blue-mid: #1d4ed8;
-  --quiz-cyan: #06b6d4;
-  --quiz-cyan-soft: #ecfeff;
-  --quiz-emerald: #10b981;
-  --quiz-emerald-soft: #d1fae5;
-  --quiz-rose: #ef4444;
-  --quiz-rose-soft: #fee2e2;
-  --quiz-panel: #f7faff;
-  --quiz-border: #d5e3f4;
 }
 
 * {
@@ -771,6 +758,176 @@ main {
   border-right: 3px solid var(--blue-bright);
 }
 
+.tests-hero-banner {
+  text-align: center;
+  padding: 10px 12px 24px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid #e2edf8;
+}
+
+.tests-hero-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 28px;
+  font-weight: 900;
+  color: #092c5c;
+  margin-bottom: 6px;
+}
+
+.tests-hero-subtitle {
+  font-size: 14px;
+  font-weight: 700;
+  color: #4b6584;
+  margin: 0;
+}
+
+.quiz-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  text-align: right;
+}
+
+.quiz-bento-card {
+  border-radius: 20px;
+  padding: 22px 20px 20px;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  box-shadow: 0 10px 24px rgba(9, 44, 92, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.quiz-bento-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 32px rgba(9, 44, 92, 0.22);
+}
+
+.quiz-card-u1 {
+  background: linear-gradient(145deg, #14539a 0%, #0b2f5c 100%);
+}
+
+.quiz-card-u2 {
+  background: linear-gradient(145deg, #187a5e 0%, #0e4a39 100%);
+}
+
+.quiz-card-u3 {
+  background: linear-gradient(145deg, #5c329c 0%, #34195e 100%);
+}
+
+.quiz-card-u4 {
+  background: linear-gradient(145deg, #0e6b8a 0%, #083e52 100%);
+}
+
+.quiz-card-u5 {
+  background: linear-gradient(145deg, #b85b14 0%, #6e3307 100%);
+}
+
+.quiz-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.quiz-unit-pill {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.quiz-illustration-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.16);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35);
+}
+
+.quiz-bento-card h3 {
+  font-size: 19px;
+  font-weight: 900;
+  color: #ffffff;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.quiz-meta-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.quiz-chip {
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.22);
+  color: #f4f9ff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.quiz-bento-card p {
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.65;
+  margin: 0;
+}
+
+.quiz-start-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.quiz-start-btn:hover {
+  background: rgba(255, 255, 255, 0.26);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 992px) {
+  .quiz-bento-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .quiz-bento-grid {
+    grid-template-columns: 1fr;
+  }
+  .tests-hero-title {
+    font-size: 22px;
+  }
+}
+
 .card {
   background: #f8fbff;
   border: 1px solid #d4e4f5;
@@ -792,7 +949,6 @@ main {
   padding: 12px 28px;
   border-radius: 50px;
   font-weight: 800;
-  border: 0;
   box-shadow: 0 5px 15px rgba(22, 138, 56, 0.3);
   transition: 0.25s;
 }
@@ -800,497 +956,6 @@ main {
 .quiz-link:hover {
   transform: translateY(-2px);
   background: linear-gradient(180deg, #1e88e5, #0d47a1);
-}
-
-/* ===== الاختبار التفاعلي المدمج (الأزرق السيبراني والسيان - عمودان) ===== */
-.interactive-quiz-shell {
-  margin-top: 22px;
-  text-align: right;
-  background: var(--quiz-panel);
-  border: 1.5px solid var(--quiz-border);
-  border-radius: 22px;
-  padding: 22px;
-  box-shadow: 0 10px 26px rgba(10, 17, 40, 0.08);
-}
-
-.quiz-top-banner {
-  background: linear-gradient(135deg, var(--quiz-navy-deep) 0%, var(--quiz-royal-blue) 68%, #0284c7 100%);
-  color: #ffffff;
-  border-radius: 18px;
-  padding: 16px 22px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-  border-bottom: 3px solid var(--quiz-cyan);
-  margin-bottom: 14px;
-}
-
-.quiz-banner-title {
-  font-size: 20px;
-  font-weight: 900;
-}
-
-.quiz-banner-sub {
-  font-size: 12.5px;
-  color: #bae6fd;
-  font-weight: 600;
-}
-
-.quiz-banner-right {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.quiz-banner-pill {
-  background: rgba(6, 182, 212, 0.2);
-  border: 1px solid rgba(103, 232, 249, 0.5);
-  color: #cffafe;
-  padding: 5px 13px;
-  border-radius: 999px;
-  font-size: 12.5px;
-  font-weight: 800;
-}
-
-.quiz-close-btn {
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  color: #ffffff;
-  padding: 5px 12px;
-  border-radius: 999px;
-  font-size: 12.5px;
-  font-weight: 800;
-  transition: 0.2s;
-}
-
-.quiz-close-btn:hover {
-  background: rgba(239, 68, 68, 0.85);
-  border-color: #fca5a5;
-}
-
-.quiz-crumb-bar {
-  background: #ffffff;
-  border: 1px solid var(--quiz-border);
-  border-radius: 14px;
-  padding: 10px 16px;
-  margin-bottom: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
-  font-size: 13px;
-  font-weight: 800;
-  color: var(--text-muted);
-}
-
-.quiz-crumb-bar strong {
-  color: var(--quiz-navy-deep);
-}
-
-.quiz-two-col {
-  display: grid;
-  grid-template-columns: 1fr 295px;
-  gap: 16px;
-  align-items: start;
-}
-
-@media (max-width: 860px) {
-  .quiz-two-col {
-    grid-template-columns: 1fr;
-  }
-}
-
-.quiz-main-card {
-  background: #ffffff;
-  border: 1px solid var(--quiz-border);
-  border-radius: 18px;
-  overflow: hidden;
-  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
-}
-
-.quiz-card-accent {
-  height: 5px;
-  background: linear-gradient(90deg, var(--quiz-royal-blue), var(--quiz-cyan), var(--quiz-emerald));
-}
-
-.quiz-card-body {
-  padding: 20px 22px;
-}
-
-.quiz-q-head {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  margin-bottom: 16px;
-}
-
-.quiz-q-badge {
-  background: linear-gradient(135deg, var(--quiz-royal-blue), var(--quiz-cyan));
-  color: #ffffff;
-  font-weight: 900;
-  font-size: 13px;
-  padding: 4px 11px;
-  border-radius: 10px;
-  flex-shrink: 0;
-  margin-top: 2px;
-}
-
-.quiz-q-text {
-  font-size: 17px;
-  font-weight: 800;
-  color: var(--quiz-navy-deep);
-}
-
-.quiz-opts {
-  display: grid;
-  gap: 9px;
-}
-
-.quiz-opt-btn {
-  width: 100%;
-  text-align: right;
-  padding: 11px 14px;
-  border-radius: 13px;
-  border: 1.5px solid var(--quiz-border);
-  background: var(--quiz-panel);
-  font-weight: 700;
-  font-size: 14.5px;
-  color: var(--text-dark);
-  transition: all 0.18s ease;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.quiz-opt-btn:hover:not(:disabled) {
-  border-color: var(--quiz-cyan);
-  background: var(--quiz-cyan-soft);
-  transform: translateX(-3px);
-}
-
-.quiz-opt-btn:disabled {
-  cursor: default;
-}
-
-.quiz-opt-letter {
-  width: 26px;
-  height: 26px;
-  border-radius: 8px;
-  background: #e2ecf8;
-  color: var(--quiz-navy-deep);
-  font-size: 12.5px;
-  font-weight: 900;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.quiz-opt-btn.selected {
-  background: #e0f2fe;
-  border-color: var(--quiz-blue-mid);
-  color: var(--quiz-navy-deep);
-}
-
-.quiz-opt-btn.selected .quiz-opt-letter {
-  background: linear-gradient(135deg, var(--quiz-royal-blue), var(--quiz-cyan));
-  color: #ffffff;
-}
-
-.quiz-opt-btn.correct {
-  background: var(--quiz-emerald-soft);
-  border-color: var(--quiz-emerald);
-  color: #064e3b;
-}
-
-.quiz-opt-btn.correct .quiz-opt-letter {
-  background: var(--quiz-emerald);
-  color: #ffffff;
-}
-
-.quiz-opt-btn.wrong {
-  background: var(--quiz-rose-soft);
-  border-color: var(--quiz-rose);
-  color: #7f1d1d;
-}
-
-.quiz-opt-btn.wrong .quiz-opt-letter {
-  background: var(--quiz-rose);
-  color: #ffffff;
-}
-
-.quiz-explain {
-  margin-top: 14px;
-  padding: 11px 14px;
-  border-radius: 12px;
-  background: var(--quiz-cyan-soft);
-  border-right: 4px solid var(--quiz-cyan);
-  color: #0e3a4a;
-  font-size: 13px;
-  font-weight: 700;
-  display: none;
-}
-
-.quiz-explain.show {
-  display: block;
-}
-
-.quiz-nav-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-top: 18px;
-  padding-top: 14px;
-  border-top: 1px solid #e6eef8;
-}
-
-.quiz-footer-actions {
-  background: #ffffff;
-  border: 1px solid var(--quiz-border);
-  border-radius: 16px;
-  padding: 12px 16px;
-  margin-top: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.q-btn {
-  padding: 9px 16px;
-  border-radius: 12px;
-  border: 0;
-  font-weight: 800;
-  font-size: 13.5px;
-  transition: all 0.18s ease;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.q-btn:hover:not(:disabled) {
-  transform: translateY(-1px);
-}
-
-.q-btn:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
-.q-btn-primary {
-  background: linear-gradient(135deg, var(--quiz-royal-blue), var(--quiz-cyan));
-  color: #ffffff;
-}
-
-.q-btn-submit {
-  background: linear-gradient(135deg, #059669, var(--quiz-emerald));
-  color: #ffffff;
-}
-
-.q-btn-ghost {
-  background: var(--quiz-panel);
-  color: var(--quiz-navy-deep);
-  border: 1.5px solid var(--quiz-border);
-}
-
-.quiz-side-stack {
-  display: grid;
-  gap: 12px;
-}
-
-.quiz-side-card {
-  background: #ffffff;
-  border: 1px solid var(--quiz-border);
-  border-radius: 16px;
-  padding: 14px;
-  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.04);
-}
-
-.quiz-side-label {
-  font-size: 12.5px;
-  font-weight: 900;
-  color: var(--text-muted);
-  margin-bottom: 8px;
-}
-
-.quiz-timer-box {
-  background: linear-gradient(135deg, var(--quiz-navy-deep), #132957);
-  color: #ffffff;
-  border-radius: 12px;
-  padding: 10px 14px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border: 1px solid rgba(6, 182, 212, 0.45);
-}
-
-.quiz-timer-box.warn {
-  background: linear-gradient(135deg, #78350f, #b45309);
-  border-color: #fbbf24;
-}
-
-.quiz-timer-box.danger {
-  background: linear-gradient(135deg, #7f1d1d, #dc2626);
-  border-color: #fca5a5;
-}
-
-.quiz-timer-val {
-  font-size: 18px;
-  font-weight: 900;
-  color: #67e8f9;
-}
-
-.quiz-lvl-list {
-  display: grid;
-  gap: 7px;
-}
-
-.quiz-lvl-btn {
-  width: 100%;
-  text-align: right;
-  padding: 9px 11px;
-  border-radius: 11px;
-  border: 1.5px solid var(--quiz-border);
-  background: var(--quiz-panel);
-  color: var(--quiz-navy-deep);
-  font-weight: 800;
-  font-size: 13px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  transition: all 0.18s ease;
-}
-
-.quiz-lvl-btn:hover {
-  border-color: var(--quiz-cyan);
-  background: var(--quiz-cyan-soft);
-}
-
-.quiz-lvl-btn.active {
-  background: linear-gradient(135deg, var(--quiz-royal-blue), #0284c7);
-  color: #ffffff;
-  border-color: transparent;
-}
-
-.quiz-lvl-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #94a3b8;
-}
-
-.quiz-lvl-btn.active .quiz-lvl-dot {
-  background: var(--quiz-cyan);
-  box-shadow: 0 0 8px var(--quiz-cyan);
-}
-
-.quiz-map {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  margin-bottom: 10px;
-}
-
-.quiz-map-dot {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  border: 1.5px solid #cbd5e1;
-  background: #ffffff;
-  color: var(--quiz-navy-deep);
-  font-weight: 900;
-  font-size: 12.5px;
-  transition: all 0.15s ease;
-}
-
-.quiz-map-dot.answered {
-  background: #cffafe;
-  border-color: var(--quiz-cyan);
-  color: #0e4a60;
-}
-
-.quiz-map-dot.current {
-  background: linear-gradient(135deg, var(--quiz-royal-blue), var(--quiz-cyan));
-  color: #ffffff;
-  border-color: transparent;
-}
-
-.quiz-map-dot.correct-dot {
-  background: var(--quiz-emerald);
-  color: #ffffff;
-  border-color: var(--quiz-emerald);
-}
-
-.quiz-map-dot.wrong-dot {
-  background: var(--quiz-rose);
-  color: #ffffff;
-  border-color: var(--quiz-rose);
-}
-
-.quiz-prog-track {
-  height: 8px;
-  background: #e2ecf8;
-  border-radius: 999px;
-  overflow: hidden;
-}
-
-.quiz-prog-fill {
-  height: 100%;
-  width: 0%;
-  background: linear-gradient(90deg, var(--quiz-cyan), var(--quiz-emerald));
-  transition: width 0.25s ease;
-}
-
-.quiz-prog-text {
-  font-size: 12px;
-  font-weight: 800;
-  color: var(--text-muted);
-  margin-top: 6px;
-}
-
-.quiz-points-box {
-  background: var(--quiz-panel);
-  border: 1px solid var(--quiz-border);
-  border-radius: 11px;
-  padding: 9px 12px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 13px;
-  font-weight: 800;
-  color: var(--quiz-navy-deep);
-}
-
-.quiz-points-box span:last-child {
-  color: #0284c7;
-  font-weight: 900;
-}
-
-.quiz-result-banner {
-  margin-top: 14px;
-  background: linear-gradient(135deg, #ecfdf5, var(--quiz-emerald-soft));
-  border: 1.5px solid var(--quiz-emerald);
-  color: #064e3b;
-  border-radius: 16px;
-  padding: 16px 20px;
-  display: none;
-}
-
-.quiz-result-main {
-  font-size: 17.5px;
-  font-weight: 900;
-}
-
-.quiz-result-sub {
-  font-size: 13.5px;
-  font-weight: 700;
-  margin-top: 4px;
 }
 
 /* ===== صفحة عن المنصة ===== */
@@ -1511,6 +1176,7 @@ main {
   color: #cfe4ff;
   font-weight: 600;
 }
+
 
 .progress-bar-box {
   background: #f4f9ff;
@@ -1733,95 +1399,6 @@ main {
     text-align: center;
   }
 }
-/* ===== شبكة بطاقات الاختبارات الخمسة المتدرّجة ===== */
-.tests-showcase-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
-  gap: 22px;
-  margin-top: 12px;
-  text-align: center;
-}
-
-.test-unit-card {
-  border-radius: 24px;
-  padding: 28px 20px 24px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  box-shadow: 0 10px 24px rgba(13, 43, 82, 0.08);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.test-unit-card:hover {
-  transform: translateY(-7px);
-  box-shadow: 0 16px 32px rgba(13, 43, 82, 0.14);
-}
-
-.test-icon-badge {
-  width: 72px;
-  height: 72px;
-  border-radius: 20px;
-  background: rgba(255, 255, 255, 0.75);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 38px;
-  margin: 0 auto 14px;
-  box-shadow: 0 6px 14px rgba(13, 43, 82, 0.08);
-}
-
-.test-meta-pill {
-  display: inline-block;
-  font-size: 12px;
-  font-weight: 800;
-  padding: 4px 12px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.85);
-  color: #092c5c;
-  margin-bottom: 10px;
-}
-
-.test-unit-card h3 {
-  font-size: 20px;
-  font-weight: 900;
-  color: #092c5c;
-  margin-bottom: 8px;
-}
-
-.test-unit-card p {
-  font-size: 14px;
-  font-weight: 600;
-  color: #354e6d;
-  margin-bottom: 20px;
-}
-
-/* ألوان متدرّجة مميزة لكل وحدة */
-.test-card-1 {
-  background: linear-gradient(180deg, #e8f3ff 0%, #c7e2ff 100%);
-  border: 2px solid #82bfff;
-}
-
-.test-card-2 {
-  background: linear-gradient(180deg, #e8fbf0 0%, #c3f0d5 100%);
-  border: 2px solid #6fd196;
-}
-
-.test-card-3 {
-  background: linear-gradient(180deg, #f3ecff 0%, #dcd0ff 100%);
-  border: 2px solid #b39ddb;
-}
-
-.test-card-4 {
-  background: linear-gradient(180deg, #fff5e6 0%, #ffe0b8 100%);
-  border: 2px solid #ffb74d;
-}
-
-.test-card-5 {
-  background: linear-gradient(180deg, #e5f9fc 0%, #bceef5 100%);
-  border: 2px solid #4dd0e1;
-}
-
 </style>
 </head>
 
@@ -2089,165 +1666,119 @@ main {
     </a>
   </div>
 </div>
+
 <!-- ===== الاختبارات ===== -->
 <div id="tests" class="page hidden">
   <div class="section">
-    <div class="section-header-row">
-      <h2>الاختبارات التفاعلية</h2>
+    <div class="tests-hero-banner">
+      <h2 class="tests-hero-title">
+        <span>🏆</span>
+        <span>الاختبارات التفاعلية والمسابقات الرقمية</span>
+      </h2>
+      <p class="tests-hero-subtitle">اختبر معلوماتك وتحدّ الذكاء في وحدات المنهاج عبر 3 مستويات تفاعلية (مبتدئ • متوسط • محترف)</p>
     </div>
 
-    <div class="tests-showcase-grid">
-      <div class="test-unit-card test-card-1">
+    <div class="quiz-bento-grid">
+      <div class="quiz-bento-card quiz-card-u1">
         <div>
-          <div class="test-icon-badge">🗄️</div>
-          <span class="test-meta-pill">الوحدة الأولى • 3 مستويات</span>
-          <h3>تحدي قواعد المعطيات</h3>
-          <p>اختبر معلوماتك في قواعد المعطيات عبر ثلاثة مستويات من التحدي.</p>
+          <div class="quiz-card-top">
+            <span class="quiz-unit-pill">الوحدة الأولى • قواعد المعطيات</span>
+            <span class="quiz-illustration-badge" aria-hidden="true">🗄️</span>
+          </div>
+          <h3 style="margin-top: 12px;">تحدي قواعد المعطيات (MS Access)</h3>
+          <div class="quiz-meta-chips" style="margin-top: 10px; margin-bottom: 10px;">
+            <span class="quiz-chip">15 سؤالاً</span>
+            <span class="quiz-chip">3 مستويات</span>
+            <span class="quiz-chip">شهادة تميز</span>
+          </div>
+          <p>مفاهيم الجداول، المفاتيح الأساسية والأجنبية، العلاقات والاستعلامات.</p>
         </div>
-        <a class="quiz-link btn-blue" href="quiz-unit1-v2.html" target="_blank" rel="noopener">ابدأ التحدي الآن</a>
+        <a class="quiz-start-btn" href="quiz-unit1-v2.html" target="_blank" rel="noopener">
+          <span>ابدأ التحدي الآن</span>
+          <span>←</span>
+        </a>
       </div>
 
-      <div class="test-unit-card test-card-2">
+      <div class="quiz-bento-card quiz-card-u2">
         <div>
-          <div class="test-icon-badge">💻</div>
-          <span class="test-meta-pill">الوحدة الثانية • 3 مستويات</span>
-          <h3>تحدي البرمجة بلغة C#</h3>
-          <p>اختبر معلوماتك في البرمجة بلغة C# عبر ثلاثة مستويات من التحدي.</p>
+          <div class="quiz-card-top">
+            <span class="quiz-unit-pill">الوحدة الثانية • البرمجة بلغة C#</span>
+            <span class="quiz-illustration-badge" aria-hidden="true">💻</span>
+          </div>
+          <h3 style="margin-top: 12px;">تحدي البرمجة والخوارزميات</h3>
+          <div class="quiz-meta-chips" style="margin-top: 10px; margin-bottom: 10px;">
+            <span class="quiz-chip">15 سؤالاً</span>
+            <span class="quiz-chip">3 مستويات</span>
+            <span class="quiz-chip">شهادة تميز</span>
+          </div>
+          <p>التعليمات الشرطية، الحلقات، التوابع العودية وواجهات GUI.</p>
         </div>
-        <a class="quiz-link btn-green" href="quiz2-v2.html" target="_blank" rel="noopener">ابدأ اختبار الوحدة الثانية</a>
+        <a class="quiz-start-btn" href="quiz2-v2.html" target="_blank" rel="noopener">
+          <span>ابدأ التحدي الآن</span>
+          <span>←</span>
+        </a>
       </div>
 
-      <div class="test-unit-card test-card-3">
+      <div class="quiz-bento-card quiz-card-u3">
         <div>
-          <div class="test-icon-badge">📱</div>
-          <span class="test-meta-pill">الوحدة الثالثة • 3 مستويات</span>
-          <h3>تحدي الأجهزة الذكية</h3>
-          <p>اختبر معلوماتك في الأجهزة الذكية وأنظمة تشغيلها وتطبيقاتها عبر ثلاثة مستويات.</p>
+          <div class="quiz-card-top">
+            <span class="quiz-unit-pill">الوحدة الثالثة • الأجهزة الذكية</span>
+            <span class="quiz-illustration-badge" aria-hidden="true">📱</span>
+          </div>
+          <h3 style="margin-top: 12px;">تحدي الأجهزة الذكية وتطبيقاتها</h3>
+          <div class="quiz-meta-chips" style="margin-top: 10px; margin-bottom: 10px;">
+            <span class="quiz-chip">15 سؤالاً</span>
+            <span class="quiz-chip">3 مستويات</span>
+            <span class="quiz-chip">شهادة تميز</span>
+          </div>
+          <p>أنظمة التشغيل، الحساسات وتصميم التطبيقات عبر App Inventor.</p>
         </div>
-        <a class="quiz-link btn-purple" href="quiz3-v2.html" target="_blank" rel="noopener">ابدأ اختبار الوحدة الثالثة</a>
+        <a class="quiz-start-btn" href="quiz3-v2.html" target="_blank" rel="noopener">
+          <span>ابدأ التحدي الآن</span>
+          <span>←</span>
+        </a>
       </div>
 
-      <div class="test-unit-card test-card-4">
+      <div class="quiz-bento-card quiz-card-u4">
         <div>
-          <div class="test-icon-badge">🌐</div>
-          <span class="test-meta-pill">الوحدة الرابعة • 3 مستويات</span>
-          <h3>تحدي الشبكات</h3>
-          <p>اختبر معلوماتك في الشبكات عبر ثلاثة مستويات.</p>
+          <div class="quiz-card-top">
+            <span class="quiz-unit-pill">الوحدة الرابعة • الشبكات الحاسوبية</span>
+            <span class="quiz-illustration-badge" aria-hidden="true">🌐</span>
+          </div>
+          <h3 style="margin-top: 12px;">تحدي شبكات الحاسوب والاتصالات</h3>
+          <div class="quiz-meta-chips" style="margin-top: 10px; margin-bottom: 10px;">
+            <span class="quiz-chip">15 سؤالاً</span>
+            <span class="quiz-chip">3 مستويات</span>
+            <span class="quiz-chip">شهادة تميز</span>
+          </div>
+          <p>مشاركة الموارد، بروتوكول IP، المبدّلات والموجّهات.</p>
         </div>
-        <a class="quiz-link btn-orange" href="quiz-unit4-v2.html" target="_blank" rel="noopener">ابدأ اختبار الوحدة الرابعة</a>
+        <a class="quiz-start-btn" href="quiz-unit4-v2.html" target="_blank" rel="noopener">
+          <span>ابدأ التحدي الآن</span>
+          <span>←</span>
+        </a>
       </div>
 
-      <div class="test-unit-card test-card-5">
+      <div class="quiz-bento-card quiz-card-u5">
         <div>
-          <div class="test-icon-badge">🛒🔐</div>
-          <span class="test-meta-pill">الوحدة الخامسة • 3 مستويات</span>
-          <h3>تحدي التجارة الإلكترونية واعتبارات الأمان</h3>
-          <p>اختبر معلوماتك في التجارة الإلكترونية واعتبارات الأمان عبر ثلاثة مستويات.</p>
+          <div class="quiz-card-top">
+            <span class="quiz-unit-pill">الوحدة الخامسة • التجارة الإلكترونية والأمان</span>
+            <span class="quiz-illustration-badge" aria-hidden="true">🛒🔐</span>
+          </div>
+          <h3 style="margin-top: 12px;">تحدي التجارة واعتبارات الأمان</h3>
+          <div class="quiz-meta-chips" style="margin-top: 10px; margin-bottom: 10px;">
+            <span class="quiz-chip">15 سؤالاً</span>
+            <span class="quiz-chip">3 مستويات</span>
+            <span class="quiz-chip">شهادة تميز</span>
+          </div>
+          <p>أنماط البيع، التشفير وحماية البيانات والأمان الرقمي.</p>
         </div>
-        <a class="quiz-link" style="background: linear-gradient(180deg, #00acc1, #007c91);" href="quiz-unit5-v2.html" target="_blank" rel="noopener">ابدأ اختبار الوحدة الخامسة</a>
-      </div>
-    </div>
-  </div>
-</div>
-
-
-    <!-- التحدي التفاعلي المباشر لقواعد المعطيات (مخفي افتراضياً حتى الضغط على زر التحدي) -->
-    <div class="interactive-quiz-shell hidden" id="interactiveQuizShell">
-      <header class="quiz-top-banner">
-        <div>
-          <div class="quiz-banner-title">⚡ تحدي قواعد المعطيات التفاعلي (الوحدة الأولى)</div>
-          <div class="quiz-banner-sub">تنقل بين الأسئلة بسهولة مع خلط عشوائي وتوضيح فوري بعد احتساب النتيجة</div>
-        </div>
-        <div class="quiz-banner-right">
-          <div class="quiz-banner-pill">منصة المعلوماتية للجميع • تفاعلي</div>
-          <button type="button" class="quiz-close-btn" onclick="hideEmbeddedDatabaseChallenge()">✕ إخفاء التحدي</button>
-        </div>
-      </header>
-
-      <div class="quiz-crumb-bar">
-        <div>
-          <span id="qCrumbLevel">المستوى 1: المفاهيم الأساسية</span>
-          <span> › </span>
-          <strong id="qCrumbQuestion">السؤال 1 من 3</strong>
-        </div>
-        <div id="qCrumbStatus">حالة الإجابة: لم تُجب بعد</div>
-      </div>
-
-      <div class="quiz-two-col">
-        <div>
-          <div class="quiz-main-card">
-            <div class="quiz-card-accent"></div>
-            <div class="quiz-card-body">
-              <div class="quiz-q-head">
-                <span id="qBadge" class="quiz-q-badge">س1</span>
-                <h3 id="qText" class="quiz-q-text"></h3>
-              </div>
-              <div id="qOptsContainer" class="quiz-opts"></div>
-              <div id="qExplainBox" class="quiz-explain"></div>
-
-              <div class="quiz-nav-row">
-                <button id="qPrevBtn" type="button" class="q-btn q-btn-ghost" onclick="moveEmbeddedQuestion(-1)">← السابق</button>
-                <button id="qNextBtn" type="button" class="q-btn q-btn-primary" onclick="moveEmbeddedQuestion(1)">التالي →</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="quiz-footer-actions">
-            <button type="button" class="q-btn q-btn-ghost" onclick="reshuffleEmbeddedQuiz()">🔀 إعادة خلط وترتيب الاختبار</button>
-            <button id="qSubmitBtn" type="button" class="q-btn q-btn-submit" onclick="submitEmbeddedQuiz()">✓ احتساب النتيجة</button>
-          </div>
-
-          <div id="qResultBanner" class="quiz-result-banner">
-            <div id="qResultMain" class="quiz-result-main"></div>
-            <div id="qResultSub" class="quiz-result-sub"></div>
-          </div>
-        </div>
-
-        <aside class="quiz-side-stack">
-          <div class="quiz-side-card">
-            <div id="qTimerBox" class="quiz-timer-box">
-              <span>⏱️ الوقت المتبقي</span>
-              <span id="qTimerVal" class="quiz-timer-val">03:00</span>
-            </div>
-          </div>
-
-          <div class="quiz-side-card">
-            <div class="quiz-side-label">المستويات</div>
-            <div class="quiz-lvl-list">
-              <button type="button" class="quiz-lvl-btn active" onclick="setEmbeddedLevel(1, this)">
-                <span>المستوى 1: المفاهيم الأساسية</span>
-                <span class="quiz-lvl-dot"></span>
-              </button>
-              <button type="button" class="quiz-lvl-btn" onclick="setEmbeddedLevel(2, this)">
-                <span>المستوى 2: الجداول والمفاتيح</span>
-                <span class="quiz-lvl-dot"></span>
-              </button>
-              <button type="button" class="quiz-lvl-btn" onclick="setEmbeddedLevel(3, this)">
-                <span>المستوى 3: العلاقات والتطبيق</span>
-                <span class="quiz-lvl-dot"></span>
-              </button>
-            </div>
-          </div>
-
-          <div class="quiz-side-card">
-            <div class="quiz-side-label">خارطة الأسئلة</div>
-            <div id="qMap" class="quiz-map"></div>
-            <div class="quiz-prog-track">
-              <div id="qProgFill" class="quiz-prog-fill"></div>
-            </div>
-            <div id="qProgText" class="quiz-prog-text">التقدم: 0 من 3 أسئلة مجابة</div>
-          </div>
-
-          <div class="quiz-side-card">
-            <div class="quiz-points-box">
-              <span>النقاط</span>
-              <span id="qPointsVal">0 نقطة</span>
-            </div>
-          </div>
-        </aside>
+        <a class="quiz-start-btn" href="quiz-unit5-v2.html" target="_blank" rel="noopener">
+          <span>ابدأ التحدي الآن</span>
+          <span>←</span>
+        </a>
       </div>
     </div>
-
   </div>
 </div>
 
@@ -2840,316 +2371,8 @@ function buildPdfViewer(fileUrl, isPreviewOnly = true) {
   );
 }
 
-/* ===== الاختبار التفاعلي المدمج لقواعد المعطيات (يظهر عند الضغط على زر التحدي فقط) ===== */
-const embeddedLevelNames = {
-  1: "المستوى 1: المفاهيم الأساسية",
-  2: "المستوى 2: الجداول والمفاتيح",
-  3: "المستوى 3: العلاقات والتطبيق"
-};
-
-const embeddedQuizData = {
-  1: [
-    {
-      q: "ما الفرق الأساسي بين المعطيات والمعلومات؟",
-      options: ["المعطيات خام غير معالجة والمعلومات منظمة وذات معنى", "المعلومات أرقام فقط والمعطيات نصوص فقط", "لا يوجد فرق بينهما", "المعطيات هي التقارير النهائية فقط"],
-      answer: "المعطيات خام غير معالجة والمعلومات منظمة وذات معنى",
-      explain: "المعطيات هي مواد خام (أرقام، نصوص، رموز)، وعند معالجتها وتنظيمها تصبح معلومات مفيدة."
-    },
-    {
-      q: "أي من التالي يُعد من مكونات قاعدة المعطيات في Microsoft Access؟",
-      options: ["الجداول والاستعلامات والنماذج والتقارير", "المتصفحات فقط", "برامج الرسم فقط", "أجهزة الطباعة فقط"],
-      answer: "الجداول والاستعلامات والنماذج والتقارير",
-      explain: "الكائنات الأساسية في Access هي الجداول لتخزين البيانات، والاستعلامات للبحث والفرز، والنماذج للإدخال، والتقارير للطباعة."
-    },
-    {
-      q: "ماذا يمثل الصف (السجل) داخل جدول قاعدة المعطيات؟",
-      options: ["مجموعة بيانات مترابطة تعود لعنصر أو كيان واحد", "نوع خط الكتابة", "إعدادات الطابعة", "مساحة القرص الفارغة"],
-      answer: "مجموعة بيانات مترابطة تعود لعنصر أو كيان واحد",
-      explain: "كل صف (Record) يجمع كافة الحقول الخاصة بكائن واحد مثل طالب واحد أو منتج واحد."
-    }
-  ],
-  2: [
-    {
-      q: "ما الصفة الأساسية للمفتاح الأساسي (Primary Key)؟",
-      options: ["يميز كل سجل بشكل فريد ولا يقبل التكرار أو الفراغ", "يُسمح بتكرار قيمته في كل السجلات", "يُستخدم للزينة فقط", "يُحذف تلقائياً عند حفظ الجدول"],
-      answer: "يميز كل سجل بشكل فريد ولا يقبل التكرار أو الفراغ",
-      explain: "المفتاح الأساسي يضمن عدم تكرار السجل ووجود قيمة معرّفة لكل سجل."
-    },
-    {
-      q: "ما وظيفة المفتاح الأجنبي (Foreign Key)؟",
-      options: ["ربط جدول بجدول آخر عبر الإشارة إلى مفتاحه الأساسي", "تشفير شاشة النظام", "تسريع المعالج", "إغلاق قاعدة المعطيات"],
-      answer: "ربط جدول بجدول آخر عبر الإشارة إلى مفتاحه الأساسي",
-      explain: "المفتاح الأجنبي ينشئ الصلة بين الجداول عبر مطابقة قيم المفتاح الأساسي في الجدول المرتبط."
-    },
-    {
-      q: "ما فائدة تحديد نوع البيانات المناسب لكل حقل عند تصميم الجدول؟",
-      options: ["التحقق من صحة الإدخال وتنظيم التخزين بكفاءة", "زيادة حجم قاعدة البيانات بلا سبب", "تعطيل البحث", "حذف السجلات تلقائياً"],
-      answer: "التحقق من صحة الإدخال وتنظيم التخزين بكفاءة",
-      explain: "تحديد النوع (نص، رقم، تاريخ...) يمنع إدخال بيانات خاطئة ويوفر مساحة التخزين."
-    }
-  ],
-  3: [
-    {
-      q: "في العلاقة (واحد إلى متعدد 1:N)، أين يوضع المفتاح الأجنبي؟",
-      options: ["في الجدول الممثل للطرف المتعدد (N)", "في شريط العنوان", "في ملف خارجي غير مرتبط", "لا حاجة لمفتاح أجنبي مطلقاً"],
-      answer: "في الجدول الممثل للطرف المتعدد (N)",
-      explain: "يُرحّل المفتاح الأساسي من طرف (1) ليصبح مفتاحاً أجنبياً في جدول الطرف (N) لتجنب التكرار."
-    },
-    {
-      q: "كيف تُعالج علاقة (متعدد إلى متعدد M:N) في قواعد المعطيات العلائقية؟",
-      options: ["بتقسيمها إلى علاقتين (1:N) عبر جدول وسيط", "بدمج كل البيانات في حقل واحد", "بإلغاء الجداول", "بتحويلها إلى ملف صوتي"],
-      answer: "بتقسيمها إلى علاقتين (1:N) عبر جدول وسيط",
-      explain: "نُنشئ جدول ربط (وسيط) يحتوي على مفاتيح أجنبية من كلا الجدولين."
-    },
-    {
-      q: "ما أثر فرض التكامل المرجعي (Referential Integrity) بين جدولين مرتبطين؟",
-      options: ["منع وجود سجل تابع يشير إلى مفتاح غير موجود في الجدول الأساسي", "السماح بربط سجلات وهمية عشوائياً", "حذف جميع الجداول عند التعديل", "إيقاف الفرز والاستعلام"],
-      answer: "منع وجود سجل تابع يشير إلى مفتاح غير موجود في الجدول الأساسي",
-      explain: "التكامل المرجعي يحافظ على تناسق الروابط بين الجداول ويمنع السجلات اليتيمة."
-    }
-  ]
-};
-
-const quizLetters = ["أ", "ب", "ج", "د"];
-const EMBEDDED_DEFAULT_SECONDS = 180;
-
-let qCurrentLevel = 1;
-let qCurrentIndex = 0;
-let qRemainingSeconds = EMBEDDED_DEFAULT_SECONDS;
-let qTimerInterval = null;
-let qIsSubmitted = false;
-let qRenderedQuestions = [];
-let qHasBeenOpened = false;
-const qUserSelections = {};
-
-function openEmbeddedDatabaseChallenge() {
-  const shell = document.getElementById("interactiveQuizShell");
-  if (!shell) return;
-  shell.classList.remove("hidden");
-
-  if (!qHasBeenOpened) {
-    qHasBeenOpened = true;
-    reshuffleEmbeddedQuiz();
-  } else if (qIsSubmitted) {
-    renderEmbeddedQuiz();
-  }
-
-  shell.scrollIntoView({ behavior: "smooth", block: "start" });
-}
-
-function hideEmbeddedDatabaseChallenge() {
-  const shell = document.getElementById("interactiveQuizShell");
-  if (!shell) return;
-  clearInterval(qTimerInterval);
-  shell.classList.add("hidden");
-}
-
-function formatQuizTime(sec) {
-  const s = Math.max(0, sec);
-  const mins = String(Math.floor(s / 60)).padStart(2, "0");
-  const rem = String(s % 60).padStart(2, "0");
-  return mins + ":" + rem;
-}
-
-function updateEmbeddedTimerDisplay() {
-  const box = document.getElementById("qTimerBox");
-  const val = document.getElementById("qTimerVal");
-  if (!box || !val) return;
-  val.textContent = formatQuizTime(qRemainingSeconds);
-  box.classList.remove("warn", "danger");
-  if (qRemainingSeconds <= 20) box.classList.add("danger");
-  else if (qRemainingSeconds <= 45) box.classList.add("warn");
-}
-
-function startEmbeddedTimer() {
-  clearInterval(qTimerInterval);
-  qRemainingSeconds = EMBEDDED_DEFAULT_SECONDS;
-  qIsSubmitted = false;
-  const submitBtn = document.getElementById("qSubmitBtn");
-  if (submitBtn) submitBtn.disabled = false;
-  updateEmbeddedTimerDisplay();
-
-  qTimerInterval = setInterval(() => {
-    if (qIsSubmitted) {
-      clearInterval(qTimerInterval);
-      return;
-    }
-    qRemainingSeconds--;
-    updateEmbeddedTimerDisplay();
-    if (qRemainingSeconds <= 0) {
-      clearInterval(qTimerInterval);
-      submitEmbeddedQuiz(true);
-    }
-  }, 1000);
-}
-
-function setEmbeddedLevel(lvl, btn) {
-  qCurrentLevel = lvl;
-  document.querySelectorAll(".quiz-lvl-btn").forEach((b) => b.classList.remove("active"));
-  if (btn) btn.classList.add("active");
-  reshuffleEmbeddedQuiz();
-}
-
-function reshuffleEmbeddedQuiz() {
-  Object.keys(qUserSelections).forEach((k) => delete qUserSelections[k]);
-  qCurrentIndex = 0;
-  const banner = document.getElementById("qResultBanner");
-  if (banner) banner.style.display = "none";
-
-  qRenderedQuestions = shuffleArray(embeddedQuizData[qCurrentLevel]).map((item, idx) => ({
-    id: idx,
-    q: item.q,
-    answer: item.answer,
-    explain: item.explain,
-    options: shuffleArray(item.options)
-  }));
-  renderEmbeddedQuiz();
-  startEmbeddedTimer();
-}
-
-function moveEmbeddedQuestion(delta) {
-  const next = qCurrentIndex + delta;
-  if (next >= 0 && next < qRenderedQuestions.length) {
-    qCurrentIndex = next;
-    renderEmbeddedQuiz();
-  }
-}
-
-function goToEmbeddedQuestion(idx) {
-  if (idx >= 0 && idx < qRenderedQuestions.length) {
-    qCurrentIndex = idx;
-    renderEmbeddedQuiz();
-  }
-}
-
-function selectEmbeddedOption(oIdx) {
-  if (qIsSubmitted) return;
-  const item = qRenderedQuestions[qCurrentIndex];
-  if (!item || !item.options[oIdx]) return;
-  qUserSelections[item.id] = item.options[oIdx];
-  renderEmbeddedQuiz();
-}
-
-function renderEmbeddedQuiz() {
-  if (!qRenderedQuestions.length) return;
-  const total = qRenderedQuestions.length;
-  const item = qRenderedQuestions[qCurrentIndex];
-  const chosen = qUserSelections[item.id];
-
-  document.getElementById("qCrumbLevel").textContent = embeddedLevelNames[qCurrentLevel];
-  document.getElementById("qCrumbQuestion").textContent = "السؤال " + (qCurrentIndex + 1) + " من " + total;
-  document.getElementById("qCrumbStatus").textContent = qIsSubmitted
-    ? (chosen === item.answer ? "حالة الإجابة: صحيحة ✓" : "حالة الإجابة: غير صحيحة ✕")
-    : (chosen ? "حالة الإجابة: تم الاختيار" : "حالة الإجابة: لم تُجب بعد");
-
-  document.getElementById("qBadge").textContent = "س" + (qCurrentIndex + 1);
-  document.getElementById("qText").textContent = item.q;
-
-  const optsContainer = document.getElementById("qOptsContainer");
-  optsContainer.innerHTML = "";
-  item.options.forEach((opt, oIdx) => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "quiz-opt-btn";
-    btn.disabled = qIsSubmitted;
-
-    if (qIsSubmitted) {
-      if (opt === item.answer) btn.classList.add("correct");
-      else if (opt === chosen) btn.classList.add("wrong");
-    } else if (opt === chosen) {
-      btn.classList.add("selected");
-    }
-
-    const letterSpan = document.createElement("span");
-    letterSpan.className = "quiz-opt-letter";
-    letterSpan.textContent = quizLetters[oIdx] || (oIdx + 1);
-
-    const textSpan = document.createElement("span");
-    textSpan.textContent = opt;
-
-    btn.appendChild(letterSpan);
-    btn.appendChild(textSpan);
-    btn.addEventListener("click", () => selectEmbeddedOption(oIdx));
-    optsContainer.appendChild(btn);
-  });
-
-  const explainBox = document.getElementById("qExplainBox");
-  if (qIsSubmitted) {
-    explainBox.textContent = "💡 توضيح: " + item.explain;
-    explainBox.classList.add("show");
-  } else {
-    explainBox.textContent = "";
-    explainBox.classList.remove("show");
-  }
-
-  document.getElementById("qPrevBtn").disabled = qCurrentIndex === 0;
-  document.getElementById("qNextBtn").disabled = qCurrentIndex === total - 1;
-
-  const mapEl = document.getElementById("qMap");
-  mapEl.innerHTML = "";
-  let answeredCount = 0;
-  let correctCount = 0;
-
-  qRenderedQuestions.forEach((qItem, idx) => {
-    const sel = qUserSelections[qItem.id];
-    if (sel) answeredCount++;
-    if (sel === qItem.answer) correctCount++;
-
-    const dot = document.createElement("button");
-    dot.type = "button";
-    dot.className = "quiz-map-dot";
-    dot.textContent = idx + 1;
-
-    if (qIsSubmitted) {
-      if (sel === qItem.answer) dot.classList.add("correct-dot");
-      else if (sel) dot.classList.add("wrong-dot");
-    } else {
-      if (sel) dot.classList.add("answered");
-    }
-    if (idx === qCurrentIndex) dot.classList.add("current");
-
-    dot.addEventListener("click", () => goToEmbeddedQuestion(idx));
-    mapEl.appendChild(dot);
-  });
-
-  const pct = total ? Math.round((answeredCount / total) * 100) : 0;
-  document.getElementById("qProgFill").style.width = pct + "%";
-  document.getElementById("qProgText").textContent = "التقدم: " + answeredCount + " من " + total + " أسئلة مجابة";
-  document.getElementById("qPointsVal").textContent = (qIsSubmitted ? correctCount * 100 : answeredCount * 100) + " نقطة";
-}
-
-function submitEmbeddedQuiz(timeExpired = false) {
-  if (qIsSubmitted && !timeExpired) return;
-  qIsSubmitted = true;
-  clearInterval(qTimerInterval);
-  const submitBtn = document.getElementById("qSubmitBtn");
-  if (submitBtn) submitBtn.disabled = true;
-
-  const total = qRenderedQuestions.length;
-  let score = 0;
-  qRenderedQuestions.forEach((item) => {
-    if (qUserSelections[item.id] === item.answer) score++;
-  });
-
-  const pct = Math.round((score / total) * 100);
-  const banner = document.getElementById("qResultBanner");
-  banner.style.display = "block";
-  const prefix = timeExpired ? "انتهى الوقت! — " : "";
-  document.getElementById("qResultMain").textContent = prefix + "النتيجة: " + score + " من " + total + " (" + pct + "%) • " + (score * 100) + " نقطة";
-  document.getElementById("qResultSub").textContent =
-    pct >= 80 ? "ممتاز! يمكنك التنقل بين الأسئلة في الخارطة لمراجعة الشروحات." :
-    pct >= 50 ? "جيد جداً! راجع الأسئلة المحددة باللون الأحمر لقراءة التوضيح." :
-    "بداية جيدة — تصفح الشروحات ثم اضغط على إعادة خلط وترتيب الاختبار لمحاولة جديدة.";
-
-  renderEmbeddedQuiz();
-}
-
 /* ===== التنقل بين الصفحات مع إبقاء الشريط العلوي ظاهراً دائماً ===== */
 function showPage(id, btn) {
-  if (id !== "tests") {
-    hideEmbeddedDatabaseChallenge();
-  }
-
   const navbar = document.querySelector(".top-navbar");
   if (navbar) {
     navbar.classList.remove("hidden");
@@ -3249,6 +2472,7 @@ function backUnits() {
   document.getElementById("unitsSection").classList.remove("hidden");
   window.scrollTo(0, 0);
 }
+
 
 /* ===== حفظ التقدّم والنتائج محلياً عبر localStorage ===== */
 const STORAGE_KEYS = {
