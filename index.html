@@ -792,6 +792,7 @@ main {
   padding: 12px 28px;
   border-radius: 50px;
   font-weight: 800;
+  border: 0;
   box-shadow: 0 5px 15px rgba(22, 138, 56, 0.3);
   transition: 0.25s;
 }
@@ -837,6 +838,13 @@ main {
   font-weight: 600;
 }
 
+.quiz-banner-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
 .quiz-banner-pill {
   background: rgba(6, 182, 212, 0.2);
   border: 1px solid rgba(103, 232, 249, 0.5);
@@ -845,6 +853,22 @@ main {
   border-radius: 999px;
   font-size: 12.5px;
   font-weight: 800;
+}
+
+.quiz-close-btn {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 800;
+  transition: 0.2s;
+}
+
+.quiz-close-btn:hover {
+  background: rgba(239, 68, 68, 0.85);
+  border-color: #fca5a5;
 }
 
 .quiz-crumb-bar {
@@ -1987,7 +2011,7 @@ main {
     <div class="card">
       <h2>🏆 تحدي قواعد المعطيات</h2>
       <p>اختبر معلوماتك في الوحدة الأولى عبر ثلاثة مستويات من التحدي.</p>
-      <a class="quiz-link" href="quiz-unit1-v2.html" target="_blank" rel="noopener">ابدأ التحدي الآن</a>
+      <button type="button" class="quiz-link" onclick="openEmbeddedDatabaseChallenge()">ابدأ التحدي الآن</button>
     </div>
 
     <div class="card">
@@ -2014,14 +2038,17 @@ main {
       <a class="quiz-link" href="quiz-unit5-v2.html" target="_blank" rel="noopener">ابدأ اختبار الوحدة الخامسة</a>
     </div>
 
-    <!-- التحدي التفاعلي المباشر المدمج بلوحة الأزرق السيبراني والسيان (عمودان) -->
-    <div class="interactive-quiz-shell" id="interactiveQuizShell">
+    <!-- التحدي التفاعلي المباشر لقواعد المعطيات (مخفي افتراضياً حتى الضغط على زر التحدي) -->
+    <div class="interactive-quiz-shell hidden" id="interactiveQuizShell">
       <header class="quiz-top-banner">
         <div>
           <div class="quiz-banner-title">⚡ تحدي قواعد المعطيات التفاعلي (الوحدة الأولى)</div>
           <div class="quiz-banner-sub">تنقل بين الأسئلة بسهولة مع خلط عشوائي وتوضيح فوري بعد احتساب النتيجة</div>
         </div>
-        <div class="quiz-banner-pill">منصة المعلوماتية للجميع • تفاعلي</div>
+        <div class="quiz-banner-right">
+          <div class="quiz-banner-pill">منصة المعلوماتية للجميع • تفاعلي</div>
+          <button type="button" class="quiz-close-btn" onclick="hideEmbeddedDatabaseChallenge()">✕ إخفاء التحدي</button>
+        </div>
       </header>
 
       <div class="quiz-crumb-bar">
@@ -2700,7 +2727,7 @@ function buildPdfViewer(fileUrl, isPreviewOnly = true) {
   );
 }
 
-/* ===== الاختبار التفاعلي المدمج داخل تبويب الاختبارات ===== */
+/* ===== الاختبار التفاعلي المدمج لقواعد المعطيات (يظهر عند الضغط على زر التحدي فقط) ===== */
 const embeddedLevelNames = {
   1: "المستوى 1: المفاهيم الأساسية",
   2: "المستوى 2: الجداول والمفاتيح",
@@ -2779,7 +2806,30 @@ let qRemainingSeconds = EMBEDDED_DEFAULT_SECONDS;
 let qTimerInterval = null;
 let qIsSubmitted = false;
 let qRenderedQuestions = [];
+let qHasBeenOpened = false;
 const qUserSelections = {};
+
+function openEmbeddedDatabaseChallenge() {
+  const shell = document.getElementById("interactiveQuizShell");
+  if (!shell) return;
+  shell.classList.remove("hidden");
+
+  if (!qHasBeenOpened) {
+    qHasBeenOpened = true;
+    reshuffleEmbeddedQuiz();
+  } else if (qIsSubmitted) {
+    renderEmbeddedQuiz();
+  }
+
+  shell.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function hideEmbeddedDatabaseChallenge() {
+  const shell = document.getElementById("interactiveQuizShell");
+  if (!shell) return;
+  clearInterval(qTimerInterval);
+  shell.classList.add("hidden");
+}
 
 function formatQuizTime(sec) {
   const s = Math.max(0, sec);
@@ -2983,6 +3033,10 @@ function submitEmbeddedQuiz(timeExpired = false) {
 
 /* ===== التنقل بين الصفحات مع إبقاء الشريط العلوي ظاهراً دائماً ===== */
 function showPage(id, btn) {
+  if (id !== "tests") {
+    hideEmbeddedDatabaseChallenge();
+  }
+
   const navbar = document.querySelector(".top-navbar");
   if (navbar) {
     navbar.classList.remove("hidden");
@@ -3210,7 +3264,6 @@ window.addEventListener("DOMContentLoaded", () => {
   updateLessonsProgressUI();
   renderLocalResults();
   renderBankQuestions("all");
-  reshuffleEmbeddedQuiz();
   const hashPage = window.location.hash.replace("#", "");
   if (hashPage && document.getElementById(hashPage)) {
     showPage(hashPage);
