@@ -1733,33 +1733,52 @@ main {
     text-align: center;
   }
 }
-  /* ===== شبكة بطاقات الاختبارات الخمسة الملوّنة ===== */
+/* ===== شبكة بطاقات الاختبارات الخمسة المتدرّجة ===== */
 .tests-showcase-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 20px;
-  margin-top: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+  gap: 22px;
+  margin-top: 12px;
   text-align: center;
 }
 
 .test-unit-card {
-  border-radius: 22px;
-  padding: 26px 20px 22px;
+  border-radius: 24px;
+  padding: 28px 20px 24px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  box-shadow: 0 8px 22px rgba(13, 43, 82, 0.08);
+  box-shadow: 0 10px 24px rgba(13, 43, 82, 0.08);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .test-unit-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 14px 28px rgba(13, 43, 82, 0.14);
+  transform: translateY(-7px);
+  box-shadow: 0 16px 32px rgba(13, 43, 82, 0.14);
 }
 
 .test-icon-badge {
-  font-size: 42px;
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 38px;
+  margin: 0 auto 14px;
+  box-shadow: 0 6px 14px rgba(13, 43, 82, 0.08);
+}
+
+.test-meta-pill {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  color: #092c5c;
   margin-bottom: 10px;
 }
 
@@ -1767,40 +1786,40 @@ main {
   font-size: 20px;
   font-weight: 900;
   color: #092c5c;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
 .test-unit-card p {
   font-size: 14px;
   font-weight: 600;
-  color: #3b5370;
-  margin-bottom: 18px;
+  color: #354e6d;
+  margin-bottom: 20px;
 }
 
-/* ألوان كل بطاقة */
+/* ألوان متدرّجة مميزة لكل وحدة */
 .test-card-1 {
-  background: linear-gradient(180deg, #eef6ff 0%, #d2e7fd 100%);
-  border: 2px solid #90caf9;
+  background: linear-gradient(180deg, #e8f3ff 0%, #c7e2ff 100%);
+  border: 2px solid #82bfff;
 }
 
 .test-card-2 {
-  background: linear-gradient(180deg, #edfaf2 0%, #cef2dd 100%);
-  border: 2px solid #81c784;
+  background: linear-gradient(180deg, #e8fbf0 0%, #c3f0d5 100%);
+  border: 2px solid #6fd196;
 }
 
 .test-card-3 {
-  background: linear-gradient(180deg, #fff8ee 0%, #fce6c4 100%);
-  border: 2px solid #ffcc80;
-}
-
-.test-card-4 {
-  background: linear-gradient(180deg, #f5f0ff 0%, #e3d6fc 100%);
+  background: linear-gradient(180deg, #f3ecff 0%, #dcd0ff 100%);
   border: 2px solid #b39ddb;
 }
 
+.test-card-4 {
+  background: linear-gradient(180deg, #fff5e6 0%, #ffe0b8 100%);
+  border: 2px solid #ffb74d;
+}
+
 .test-card-5 {
-  background: linear-gradient(180deg, #e8fbfd 0%, #c8f2f7 100%);
-  border: 2px solid #67d4e2;
+  background: linear-gradient(180deg, #e5f9fc 0%, #bceef5 100%);
+  border: 2px solid #4dd0e1;
 }
 
 </style>
@@ -2070,8 +2089,6 @@ main {
     </a>
   </div>
 </div>
-
-<!-- ===== الاختبارات ===== -->
 <!-- ===== الاختبارات ===== -->
 <div id="tests" class="page hidden">
   <div class="section">
@@ -2083,8 +2100,9 @@ main {
       <div class="test-unit-card test-card-1">
         <div>
           <div class="test-icon-badge">🗄️</div>
+          <span class="test-meta-pill">الوحدة الأولى • 3 مستويات</span>
           <h3>تحدي قواعد المعطيات</h3>
-          <p>اختبر معلوماتك في الوحدة الأولى عبر ثلاثة مستويات من التحدي.</p>
+          <p>اختبر معلوماتك في قواعد المعطيات عبر ثلاثة مستويات من التحدي.</p>
         </div>
         <a class="quiz-link btn-blue" href="quiz-unit1-v2.html" target="_blank" rel="noopener">ابدأ التحدي الآن</a>
       </div>
@@ -2092,8 +2110,9 @@ main {
       <div class="test-unit-card test-card-2">
         <div>
           <div class="test-icon-badge">💻</div>
+          <span class="test-meta-pill">الوحدة الثانية • 3 مستويات</span>
           <h3>تحدي البرمجة بلغة C#</h3>
-          <p>اختبر معلوماتك في البرمجة عبر ثلاثة مستويات من التحدي.</p>
+          <p>اختبر معلوماتك في البرمجة بلغة C# عبر ثلاثة مستويات من التحدي.</p>
         </div>
         <a class="quiz-link btn-green" href="quiz2-v2.html" target="_blank" rel="noopener">ابدأ اختبار الوحدة الثانية</a>
       </div>
@@ -2101,26 +2120,29 @@ main {
       <div class="test-unit-card test-card-3">
         <div>
           <div class="test-icon-badge">📱</div>
+          <span class="test-meta-pill">الوحدة الثالثة • 3 مستويات</span>
           <h3>تحدي الأجهزة الذكية</h3>
           <p>اختبر معلوماتك في الأجهزة الذكية وأنظمة تشغيلها وتطبيقاتها عبر ثلاثة مستويات.</p>
         </div>
-        <a class="quiz-link btn-orange" href="quiz3-v2.html" target="_blank" rel="noopener">ابدأ اختبار الوحدة الثالثة</a>
+        <a class="quiz-link btn-purple" href="quiz3-v2.html" target="_blank" rel="noopener">ابدأ اختبار الوحدة الثالثة</a>
       </div>
 
       <div class="test-unit-card test-card-4">
         <div>
           <div class="test-icon-badge">🌐</div>
+          <span class="test-meta-pill">الوحدة الرابعة • 3 مستويات</span>
           <h3>تحدي الشبكات</h3>
           <p>اختبر معلوماتك في الشبكات عبر ثلاثة مستويات.</p>
         </div>
-        <a class="quiz-link btn-purple" href="quiz-unit4-v2.html" target="_blank" rel="noopener">ابدأ اختبار الوحدة الرابعة</a>
+        <a class="quiz-link btn-orange" href="quiz-unit4-v2.html" target="_blank" rel="noopener">ابدأ اختبار الوحدة الرابعة</a>
       </div>
 
       <div class="test-unit-card test-card-5">
         <div>
           <div class="test-icon-badge">🛒🔐</div>
+          <span class="test-meta-pill">الوحدة الخامسة • 3 مستويات</span>
           <h3>تحدي التجارة الإلكترونية واعتبارات الأمان</h3>
-          <p>اختبر معلوماتك في الوحدة الخامسة عبر ثلاثة مستويات.</p>
+          <p>اختبر معلوماتك في التجارة الإلكترونية واعتبارات الأمان عبر ثلاثة مستويات.</p>
         </div>
         <a class="quiz-link" style="background: linear-gradient(180deg, #00acc1, #007c91);" href="quiz-unit5-v2.html" target="_blank" rel="noopener">ابدأ اختبار الوحدة الخامسة</a>
       </div>
