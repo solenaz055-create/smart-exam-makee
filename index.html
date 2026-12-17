@@ -1991,36 +1991,362 @@ main {
   color: #092c5c;
   margin-bottom: 6px;
 }
+/* ===== تنسيق صفحة عن المنصة المستوحى من النموذج ===== */
+#about {
+  direction: rtl;
+}
 
-#about .about-card p {
+.about-hero-v2 {
+  background: linear-gradient(125deg, #072247 0%, #0d3b75 55%, #15559e 100%);
+  color: #ffffff;
+  border-radius: 22px;
+  padding: 32px 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  box-shadow: 0 14px 32px rgba(9, 44, 92, 0.18);
+  margin-bottom: 24px;
+}
+
+.about-hero-content {
+  max-width: 640px;
+}
+
+.about-badge-top {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #e8f2ff;
+  padding: 6px 14px;
+  border-radius: 999px;
   font-size: 13px;
-  color: #4b6584;
   font-weight: 700;
-  line-height: 1.6;
-  margin: 0;
+  margin-bottom: 12px;
 }
 
-#about .about-teacher {
-  background: linear-gradient(135deg, #eaf4fe, #ffffff);
-  border: 1px solid #c5ddf5;
+.about-hero-v2 h1 {
+  margin: 0 0 8px;
+  font-size: 32px;
+  font-weight: 900;
+  color: #ffffff;
+}
+
+.about-hero-v2 h3 {
+  margin: 0 0 12px;
+  font-size: 17px;
+  font-weight: 700;
+  color: #cde2ff;
+}
+
+.about-hero-v2 p {
+  margin: 0 0 16px;
+  font-size: 15px;
+  line-height: 1.75;
+  color: #eef6ff;
+}
+
+.about-hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.about-hero-tag {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  padding: 6px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.about-hero-visual {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 20px;
-  padding: 28px 20px;
-  text-align: center;
-  box-shadow: 0 6px 20px rgba(13, 43, 82, 0.06);
+  padding: 16px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-#about .about-teacher .about-label {
-  background: #dceeff;
-  color: #0e52ab;
+.about-symbol-img {
+  width: 210px;
+  height: auto;
+  max-height: 175px;
+  object-fit: contain;
+  border-radius: 14px;
+  display: block;
 }
 
-#about .teacher-name {
-  color: #0e52ab;
+/* الشبكة الرئيسية */
+.about-main-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 22px;
+  align-items: start;
+  margin-bottom: 24px;
+}
+
+.about-side-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.about-panel-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 8px 24px rgba(15, 40, 75, 0.08);
+  border: 1px solid #e6eef8;
+}
+
+.about-panel-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.about-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #e8f1fc;
+  color: #0d3b75;
+  font-weight: 900;
+  font-size: 14px;
+}
+
+.about-step-num.light {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffd166;
+}
+
+.about-panel-header h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: #092c5c;
+}
+
+.about-panel-header.light h2 {
+  color: #ffffff;
+}
+
+.about-intro-panel p {
+  margin: 0 0 12px;
+  color: #334e68;
+  line-height: 1.8;
+  font-size: 14.5px;
+}
+
+.about-intro-panel p:last-child {
+  margin-bottom: 0;
+}
+
+/* بطاقات ماذا تقدم المنصة */
+.about-features-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.about-feature-box {
+  border-radius: 16px;
+  padding: 18px;
+  border: 1px solid transparent;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.about-feature-box:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(9, 44, 92, 0.08);
+}
+
+.about-feature-icon {
+  font-size: 26px;
+  margin-bottom: 10px;
+}
+
+.about-feature-box h4 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 800;
+  color: #092c5c;
+}
+
+.about-feature-box p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: #486581;
+}
+
+.feat-blue {
+  background: #f0f6ff;
+  border-color: #d6e6ff;
+}
+
+.feat-green {
+  background: #effaf4;
+  border-color: #cdeed9;
+}
+
+.feat-purple {
+  background: #f6f2ff;
+  border-color: #e1d7ff;
+}
+
+.feat-amber {
+  background: #fff9eb;
+  border-color: #f7e4b2;
+}
+
+/* بطاقة رؤيتنا ورسالتنا الداكنة */
+.about-vision-dark-panel {
+  background: linear-gradient(145deg, #082346 0%, #0f386b 100%);
+  color: #ffffff;
+  border: none;
+}
+
+.about-vision-block {
+  border-right: 3px solid #f4b400;
+  padding-right: 12px;
+  margin-bottom: 14px;
+}
+
+.about-vision-block h4 {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 800;
+  color: #ffd166;
+}
+
+.about-vision-block p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: #e6f0fa;
+}
+
+.about-vision-pill {
+  display: inline-block;
+  margin-top: 4px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffd166;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+
+/* بانر إعداد وإشراف المدرّسة */
+.about-teacher-banner {
+  background: linear-gradient(115deg, #2b2316 0%, #5c461e 52%, #8b6826 100%);
+  color: #ffffff;
+  border-radius: 20px;
+  padding: 24px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  box-shadow: 0 12px 26px rgba(43, 35, 22, 0.18);
+  border: 1px solid rgba(255, 215, 128, 0.35);
+}
+
+.about-teacher-kicker {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffe08a;
+  margin-bottom: 6px;
+}
+
+.about-teacher-name {
   font-size: 24px;
   font-weight: 900;
-  margin: 10px 0;
+  color: #ffffff;
+  margin-bottom: 4px;
 }
 
+.about-teacher-info p {
+  margin: 0 0 12px;
+  font-size: 14.5px;
+  color: #f6ebd2;
+}
+
+.about-teacher-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.about-teacher-badge {
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 224, 138, 0.3);
+  color: #fff3d1;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.about-teacher-emblem .emblem-hex {
+  width: 78px;
+  height: 78px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 2px solid rgba(255, 214, 112, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  font-weight: 900;
+  color: #ffd670;
+}
+
+/* استجابة الشاشات المتوسطة والهواتف */
+@media (max-width: 900px) {
+  .about-main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-hero-v2 {
+    flex-direction: column;
+    text-align: center;
+    padding: 24px 20px;
+  }
+
+  .about-hero-tags {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .about-features-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-hero-v2 h1 {
+    font-size: 25px;
+  }
+
+  .about-teacher-banner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .about-teacher-badges {
+    justify-content: center;
+  }
+}
 /* ===== التذييل السفلي المتكامل ===== */
 .main-footer {
   background: linear-gradient(90deg, #073270 0%, #0e52ab 50%, #073270 100%);
@@ -2939,6 +3265,8 @@ main {
 </div>
 
 <!-- ===== عن المنصة (بطاقات مستقلة) ===== -->
+
+
 <div id="about" class="page hidden">
 
   <section class="about-hero">
@@ -3036,16 +3364,114 @@ main {
         <p>تنظيم المحتوى التعليمي ومتابعة مساره.</p>
       </div>
     </div>
-  </section>
+  </section><!-- ===== صفحة عن المنصة ===== -->
+<div id="about" class="page hidden">
 
-  <!-- بطاقة إعداد المنصة -->
-  <section class="about-teacher">
-    <span class="about-label">بصمة تعليمية</span>
-    <h2>إعداد المنصة</h2>
-    <div class="teacher-name">المدرّسة سوليناز زفنكي</div>
-    <p>مادة المعلوماتية – الصف العاشر</p>
-    <div class="teacher-school">ثانوية القادسية بالقامشلي</div>
-  </section>
+  <!-- الترويسة العلوية الزرقاء -->
+  <div class="about-hero-v2">
+    <div class="about-hero-content">
+      <span class="about-badge-top">✨ عن المنصة التعليمية</span>
+      <h1>منصة المعلوماتية للجميع</h1>
+      <h3>مادة تكنولوجيا المعلومات والاتصالات — الصف العاشر الثانوي</h3>
+      <p>منصة تعليمية تفاعلية لدعم الطلاب في فهم الدروس ومراجعة المفاهيم والاستعداد للاختبارات</p>
+      <div class="about-hero-tags">
+        <span class="about-hero-tag">📘 المنهاج السوري المعتمد</span>
+        <span class="about-hero-tag">🎓 الصف العاشر الثانوي</span>
+      </div>
+    </div>
+
+    <div class="about-hero-visual">
+      <img src="about-symbol.png" alt="رمز منصة المعلوماتية للجميع" class="about-symbol-img" loading="lazy" decoding="async">
+    </div>
+  </div>
+
+  <!-- الشبكة الرئيسية: (ماذا تقدم المنصة) يميناً و(نبذة عن المنصة + رؤيتنا ورسالتنا) يساراً -->
+  <div class="about-main-grid">
+
+    <!-- بطاقة 02: ماذا تقدم المنصة؟ -->
+    <div class="about-panel-card about-services-panel">
+      <div class="about-panel-header">
+        <span class="about-step-num">02</span>
+        <h2>ماذا تقدم المنصة؟</h2>
+      </div>
+
+      <div class="about-features-grid">
+        <div class="about-feature-box feat-blue" onclick="showPage('units')" style="cursor:pointer;">
+          <div class="about-feature-icon">📖</div>
+          <h4>الوحدات والدروس</h4>
+          <p>دروس منظمة وفق وحدات المنهاج مع إمكانية البحث ومتابعة الإنجاز.</p>
+        </div>
+
+        <div class="about-feature-box feat-green" onclick="showPage('tests')" style="cursor:pointer;">
+          <div class="about-feature-icon">📝</div>
+          <h4>الاختبارات وبنك الأسئلة</h4>
+          <p>اختبارات لكل وحدة وبنك أسئلة شامل مع عرض الإجابات النموذجية.</p>
+        </div>
+
+        <div class="about-feature-box feat-purple" onclick="showPage('book')" style="cursor:pointer;">
+          <div class="about-feature-icon">📚</div>
+          <h4>الكتاب المدرسي</h4>
+          <p>إتاحة الكتاب المقرر للاطلاع والمراجعة بسهولة في أي وقت.</p>
+        </div>
+
+        <div class="about-feature-box feat-amber" onclick="showPage('results')" style="cursor:pointer;">
+          <div class="about-feature-icon">📊</div>
+          <h4>متابعة المحصلات</h4>
+          <p>تسجيل ومتابعة نتائج الاختبارات وحفظ تقدم الطالب.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- العمود الجانبي: 01 نبذة عن المنصة + 03 رؤيتنا ورسالتنا -->
+    <div class="about-side-stack">
+
+      <div class="about-panel-card about-intro-panel">
+        <div class="about-panel-header">
+          <span class="about-step-num">01</span>
+          <h2>نبذة عن المنصة</h2>
+        </div>
+        <p>تهدف منصة المعلوماتية للجميع إلى توفير بيئة تعليمية رقمية منظمة وسهلة الوصول لطلاب الصف العاشر الثانوي في مادة تكنولوجيا المعلومات والاتصالات.</p>
+        <p>تجمع المنصة بين الدروس المصنفة حسب الوحدات، والكتاب المدرسي، والخطة الدرسية، والاختبارات التفاعلية وبنك الأسئلة في مكان واحد.</p>
+      </div>
+
+      <div class="about-panel-card about-vision-dark-panel">
+        <div class="about-panel-header light">
+          <span class="about-step-num light">03</span>
+          <h2>رؤيتنا ورسالتنا</h2>
+        </div>
+
+        <div class="about-vision-block">
+          <h4>رؤيتنا</h4>
+          <p>أن تكون المنصة مرجعاً تعليمياً رقمياً موثوقاً وميسّراً لكل طالب وطالبة في مادة المعلوماتية.</p>
+        </div>
+
+        <div class="about-vision-block">
+          <h4>رسالتنا</h4>
+          <p>تبسيط المفاهيم التقنية والبرمجية وتعزيز التعلم الذاتي والمتابعة المستمرة بأسلوب واضح ومنظم.</p>
+        </div>
+
+        <span class="about-vision-pill">★ رؤية 2026</span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- بطاقة إعداد وإشراف المدرّسة (بطابع ذهبي/داكن متناغم مع الصورة) -->
+  <div class="about-teacher-banner">
+    <div class="about-teacher-info">
+      <span class="about-teacher-kicker">👩‍🏫 إعداد وإشراف</span>
+      <div class="about-teacher-name">المدرّسة سوليناز زفنكي</div>
+      <p>مادة المعلوماتية — الصف العاشر الثانوي</p>
+      <div class="about-teacher-badges">
+        <span class="about-teacher-badge">📍 القامشلي — الحسكة</span>
+        <span class="about-teacher-badge">🏫 مادة المعلوماتية</span>
+      </div>
+    </div>
+
+    <div class="about-teacher-emblem" aria-hidden="true">
+      <div class="emblem-hex">SZ</div>
+    </div>
+  </div>
 
 </div>
 
