@@ -673,8 +673,8 @@ main {
 .unit-banner-1 { background: linear-gradient(135deg, #0d47a1, #1976d2); }
 .unit-banner-2 { background: linear-gradient(135deg, #168a38, #2ecc71); }
 .unit-banner-3 { background: linear-gradient(135deg, #4a148c, #7b1fa2); }
-.unit-banner-4 { background: linear-gradient(135deg, #006064, #00838f); }
-.unit-banner-5 { background: linear-gradient(135deg, #c64b00, #f57c00); }
+.unit-banner-4 { background: linear-gradient(135deg, #004d40, #00838f); }
+.unit-banner-5 { background: linear-gradient(135deg, #b84300, #f57c00); }
 
 .unit-banner-title {
   display: flex;
@@ -897,6 +897,125 @@ main {
   background: #168a38;
   color: white;
   border-color: #168a38;
+}
+
+/* ===== تنسيق ألوان صفحات الوحدات الخمس عند فتحها (#lessons) ===== */
+#lessons.unit-theme-1 {
+  background: linear-gradient(180deg, #f4f9ff 0%, #e6f2ff 100%);
+  border: 2px solid #90caf9;
+}
+#lessons.unit-theme-1 #unitTitle {
+  color: #0d47a1;
+}
+#lessons.unit-theme-1 .lesson-card {
+  background: linear-gradient(180deg, #ffffff 0%, #f0f7ff 100%);
+  border-color: #bbdefb;
+}
+#lessons.unit-theme-1 .lesson-card:hover {
+  border-color: #1976d2;
+}
+#lessons.unit-theme-1 .lesson-number {
+  background: linear-gradient(135deg, #0d47a1, #1976d2);
+  color: #ffffff;
+}
+#lessons.unit-theme-1 .action-btn-main {
+  background: linear-gradient(135deg, #0d47a1, #1976d2);
+}
+
+/* الوحدة الثانية: الأخضر المتدرج */
+#lessons.unit-theme-2 {
+  background: linear-gradient(180deg, #f1fbf5 0%, #dcf5e6 100%);
+  border: 2px solid #81c784;
+}
+#lessons.unit-theme-2 #unitTitle {
+  color: #146c2e;
+}
+#lessons.unit-theme-2 .lesson-card {
+  background: linear-gradient(180deg, #ffffff 0%, #eefaf3 100%);
+  border-color: #a5d6a7;
+}
+#lessons.unit-theme-2 .lesson-card:hover {
+  border-color: #2ecc71;
+}
+#lessons.unit-theme-2 .lesson-number {
+  background: linear-gradient(135deg, #168a38, #2ecc71);
+  color: #ffffff;
+}
+#lessons.unit-theme-2 .action-btn-main {
+  background: linear-gradient(135deg, #168a38, #2ecc71);
+  box-shadow: 0 4px 12px rgba(22, 138, 56, 0.25);
+}
+
+/* الوحدة الثالثة: البنفسجي المتدرج */
+#lessons.unit-theme-3 {
+  background: linear-gradient(180deg, #f8f3ff 0%, #eadcfb 100%);
+  border: 2px solid #ba68c8;
+}
+#lessons.unit-theme-3 #unitTitle {
+  color: #4a148c;
+}
+#lessons.unit-theme-3 .lesson-card {
+  background: linear-gradient(180deg, #ffffff 0%, #f6efff 100%);
+  border-color: #ce93d8;
+}
+#lessons.unit-theme-3 .lesson-card:hover {
+  border-color: #7b1fa2;
+}
+#lessons.unit-theme-3 .lesson-number {
+  background: linear-gradient(135deg, #4a148c, #7b1fa2);
+  color: #ffffff;
+}
+#lessons.unit-theme-3 .action-btn-main {
+  background: linear-gradient(135deg, #4a148c, #7b1fa2);
+  box-shadow: 0 4px 12px rgba(74, 20, 140, 0.25);
+}
+
+/* الوحدة الرابعة: التركواز الغامق المتدرج */
+#lessons.unit-theme-4 {
+  background: linear-gradient(180deg, #effaf9 0%, #d4f1ef 100%);
+  border: 2px solid #4db6ac;
+}
+#lessons.unit-theme-4 #unitTitle {
+  color: #004d40;
+}
+#lessons.unit-theme-4 .lesson-card {
+  background: linear-gradient(180deg, #ffffff 0%, #eaf8f7 100%);
+  border-color: #80cbc4;
+}
+#lessons.unit-theme-4 .lesson-card:hover {
+  border-color: #00838f;
+}
+#lessons.unit-theme-4 .lesson-number {
+  background: linear-gradient(135deg, #004d40, #00838f);
+  color: #ffffff;
+}
+#lessons.unit-theme-4 .action-btn-main {
+  background: linear-gradient(135deg, #004d40, #00838f);
+  box-shadow: 0 4px 12px rgba(0, 77, 64, 0.25);
+}
+
+/* الوحدة الخامسة: الأورانج الغامق المتدرج */
+#lessons.unit-theme-5 {
+  background: linear-gradient(180deg, #fff6ef 0%, #ffe4cf 100%);
+  border: 2px solid #ff9800;
+}
+#lessons.unit-theme-5 #unitTitle {
+  color: #b84300;
+}
+#lessons.unit-theme-5 .lesson-card {
+  background: linear-gradient(180deg, #ffffff 0%, #fff3e8 100%);
+  border-color: #ffcc80;
+}
+#lessons.unit-theme-5 .lesson-card:hover {
+  border-color: #e65100;
+}
+#lessons.unit-theme-5 .lesson-number {
+  background: linear-gradient(135deg, #b84300, #f57c00);
+  color: #ffffff;
+}
+#lessons.unit-theme-5 .action-btn-main {
+  background: linear-gradient(135deg, #b84300, #f57c00);
+  box-shadow: 0 4px 12px rgba(184, 67, 0, 0.25);
 }
 
 /* عارض ملفات PDF المحدّث */
@@ -3310,6 +3429,16 @@ function searchLessons(query) {
   }
 }
 
+/* ===== تطبيق نمط الألوان الخاص بصفحة كل وحدة ===== */
+function applyUnitPageTheme(n) {
+  const lessonsBox = document.getElementById("lessons");
+  if (!lessonsBox) return;
+  lessonsBox.classList.remove("unit-theme-1", "unit-theme-2", "unit-theme-3", "unit-theme-4", "unit-theme-5");
+  if (n >= 1 && n <= 5) {
+    lessonsBox.classList.add(`unit-theme-${n}`);
+  }
+}
+
 /* ===== عرض الوحدة والدروس كبطاقات تفاعلية ===== */
 function openUnit(n) {
   if (!lessons[n]) {
@@ -3322,6 +3451,7 @@ function openUnit(n) {
   document.getElementById("lessons").classList.remove("hidden");
   document.getElementById("lessonView").classList.add("hidden");
   document.getElementById("lessons").setAttribute("data-current-unit", n);
+  applyUnitPageTheme(n);
 
   document.getElementById("unitTitle").textContent = "دروس الوحدة " + n + ": " + getUnitTitleText(n);
 
