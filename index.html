@@ -941,6 +941,281 @@ main {
   background: #f3f6fc;
 }
 
+/* ===== صفحة الخطة الدرسية التفصيلية المباشرة ===== */
+.plan-banner-card {
+  background: linear-gradient(135deg, #073270 0%, #0e52ab 100%);
+  border-radius: 22px;
+  padding: 26px 30px;
+  color: #ffffff;
+  margin-bottom: 20px;
+  box-shadow: 0 10px 26px rgba(7, 50, 112, 0.16);
+}
+
+.plan-banner-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.plan-banner-title h2 {
+  font-size: 26px;
+  font-weight: 900;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.plan-banner-title p {
+  font-size: 14px;
+  color: #cfe4ff;
+  font-weight: 600;
+}
+
+.plan-semester-pill {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffd54f;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 7px 16px;
+  border-radius: 50px;
+}
+
+.plan-summary-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.plan-summary-badge {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 800;
+  padding: 6px 14px;
+  border-radius: 50px;
+}
+
+.plan-toolbar-card {
+  background: #ffffff;
+  border: 1px solid #d4e4f5;
+  border-radius: 16px;
+  padding: 12px 18px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  box-shadow: 0 4px 14px rgba(13, 43, 82, 0.04);
+}
+
+.plan-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.plan-btn-open {
+  background: linear-gradient(135deg, #0b3c7d, #1976d2);
+  color: #ffffff;
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.plan-btn-download {
+  background: linear-gradient(135deg, #168a38, #2ecc71);
+  color: #ffffff;
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.plan-btn-tool {
+  background: #f4f9ff;
+  color: #0b3c7d;
+  border: 1px solid #c5ddf5;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.plan-btn-tool:hover {
+  background: #e3f0fc;
+}
+
+.plan-sheet-card {
+  background: #ffffff;
+  border: 1px solid #d4e4f5;
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: 0 6px 22px rgba(13, 43, 82, 0.06);
+}
+
+.plan-sheet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 2px solid #eaf3fc;
+}
+
+.plan-sheet-header h3 {
+  font-size: 18px;
+  font-weight: 900;
+  color: #092c5c;
+}
+
+.plan-page-tag {
+  font-size: 12px;
+  font-weight: 800;
+  color: #0e52ab;
+  background: #eef6ff;
+  border: 1px solid #c5ddf5;
+  padding: 4px 12px;
+  border-radius: 50px;
+}
+
+.plan-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 14px;
+  border: 1px solid #dceaf7;
+}
+
+.detailed-plan-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 860px;
+  font-size: 13.5px;
+  text-align: right;
+}
+
+.detailed-plan-table thead th {
+  background: #f2f7fd;
+  color: #092c5c;
+  font-weight: 900;
+  padding: 12px 14px;
+  border-bottom: 2px solid #cfe0f3;
+  border-left: 1px solid #dceaf7;
+  white-space: nowrap;
+}
+
+.detailed-plan-table thead th:last-child {
+  border-left: none;
+}
+
+.detailed-plan-table tbody td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #e6eff8;
+  border-left: 1px solid #eef5fc;
+  color: #1c385c;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+.detailed-plan-table tbody td:last-child {
+  border-left: none;
+}
+
+.detailed-plan-table tbody tr:hover {
+  background: #f9fcff;
+}
+
+.plan-unit-cell {
+  position: relative;
+  padding-right: 18px !important;
+  font-weight: 800 !important;
+  color: #092c5c !important;
+}
+
+.plan-unit-cell::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  right: 6px;
+  width: 4px;
+  border-radius: 4px;
+}
+
+.u-bar-1::before { background: #1976d2; }
+.u-bar-2::before { background: #168a38; }
+.u-bar-3::before { background: #7b1fa2; }
+.u-bar-4::before { background: #00838f; }
+.u-bar-5::before { background: #f57c00; }
+
+.plan-approvals-box {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 2px dashed #d4e4f5;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  text-align: center;
+}
+
+.plan-approval-item {
+  background: #f8fbff;
+  border: 1px solid #dceaf7;
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.plan-approval-role {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.plan-approval-name {
+  font-size: 16px;
+  font-weight: 900;
+  color: #092c5c;
+}
+
+@media (max-width: 768px) {
+  .plan-approvals-box {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  .top-navbar,
+  .main-footer,
+  .plan-toolbar-card {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+  .plan-sheet-card {
+    box-shadow: none !important;
+    border: 1px solid #cccccc !important;
+  }
+}
+
 /* ===== أدوات التصفية والأسئلة داخل بنك الأسئلة ===== */
 .bank-unit-filter {
   display: flex;
@@ -2284,20 +2559,174 @@ main {
 
 </div>
 
-<!-- ===== الخطة الدرسية ===== -->
-<div id="plan" class="page hidden">
-  <div class="section">
-    <div class="section-header-row">
-      <h2>📋 الخطة الدرسية – الصف العاشر</h2>
-    </div>
-    <p style="margin-bottom: 18px; color: var(--text-muted);">الخطة الدرسية لمادة المعلوماتية للصف العاشر وفق المنهاج السوري.</p>
+<!-- ===== الخطة الدرسية التفصيلية المباشرة ===== -->
+<div id="plan" class="page hidden" style="margin-top: 25px;">
 
-    <div class="card">
-      <h3>📄 عرض صفحة الخطة الدرسية</h3>
-      <p>افتحي الخطة الدرسية المعتمدة لمادة المعلوماتية.</p>
-      <a class="quiz-link" href="plan.html" target="_blank" rel="noopener">فتح الخطة الدرسية</a>
+  <div class="plan-banner-card">
+    <div class="plan-banner-top">
+      <div class="plan-banner-title">
+        <h2>📋 الخطة الدرسية لمادة تكنولوجيا المعلومات والاتصالات</h2>
+        <p>توزيع الحصص والمنهاج الدراسي للصف العاشر • المنهاج السوري • إعداد المدرّسة سوليناز زفنكي</p>
+      </div>
+      <span class="plan-semester-pill">📅 الفصل الدراسي الأول والثاني • كامل الخطة</span>
+    </div>
+
+    <div class="plan-summary-badges">
+      <span class="plan-summary-badge">📘 5 وحدات دراسية</span>
+      <span class="plan-summary-badge">📄 21 درساً تعليمياً</span>
+      <span class="plan-summary-badge">⏱️ 32 حصة دراسية</span>
+      <span class="plan-summary-badge">🗓️ توزيع أسبوعي وفصلي متكامل</span>
+      <span class="plan-summary-badge">✓ معتمد وفق المنهاج السوري</span>
     </div>
   </div>
+
+  <div class="plan-toolbar-card">
+    <span style="font-size: 13.5px; font-weight: 800; color: #092c5c;">
+      عرض الخطة الدرسية التفصيلية مباشرة على الصفحة • معاينة أسبوعية شاملة
+    </span>
+    <div class="plan-toolbar-actions">
+      <button type="button" class="plan-btn-tool" onclick="togglePlanCompactView(this)">🔍 تكبير العرض</button>
+      <button type="button" class="plan-btn-tool" onclick="window.print()">🖨️ طباعة الخطة</button>
+      <a class="plan-btn-download" href="plan.pdf" download>⬇ تحميل ملف الخطة PDF</a>
+      <a class="plan-btn-open" href="plan.html" target="_blank" rel="noopener">📖 فتح في نافذة جديدة</a>
+    </div>
+  </div>
+
+  <div class="plan-sheet-card" id="planSheetCard">
+    <div class="plan-sheet-header">
+      <h3>الخطة الدرسية السنوية التفصيلية لمادة المعلوماتية — الصف العاشر</h3>
+      <span class="plan-page-tag">خطة أسبوعية تفصيلية (الفصلان 1 و 2)</span>
+    </div>
+
+    <div class="plan-table-wrap">
+      <table class="detailed-plan-table" id="detailedPlanTable">
+        <thead>
+          <tr>
+            <th>الشهر / الأسبوع</th>
+            <th>الوحدة التعليمية / الموضوع</th>
+            <th>الدرس / الحصة</th>
+            <th>الأهداف التعليمية المتوقعة</th>
+            <th>الوسائل والتقنيات المستخدمة</th>
+            <th>التقويم والملاحظات</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>تشرين الأول / الأسبوع 2–3</td>
+            <td class="plan-unit-cell u-bar-1">الوحدة الأولى: قواعد المعطيات</td>
+            <td>درس 1: مقدمة في قواعد المعطيات<br>درس 2: برنامج Microsoft Access</td>
+            <td>فهم الفرق بين المعطيات والمعلومات وبنية الجداول وإنشاء قاعدة بيانات</td>
+            <td>أجهزة حاسوب • MS Access • عروض تقديمية</td>
+            <td>أسئلة شفهية وتطبيق عملي أولي</td>
+          </tr>
+          <tr>
+            <td>تشرين الأول / الأسبوع 4 – تشرين الثاني / الأسبوع 1</td>
+            <td class="plan-unit-cell u-bar-1">الوحدة الأولى: قواعد المعطيات</td>
+            <td>درس 3: المفاتيح والعلاقات<br>درس 4: إنشاء علاقة</td>
+            <td>تحديد المفتاح الأساسي والأجنبي وإنشاء العلاقات (1:1 ، 1:N ، M:N)</td>
+            <td>مخبر الحاسوب • مخططات علاقات الجداول</td>
+            <td>نشاط عملي على ربط الجداول</td>
+          </tr>
+          <tr>
+            <td>تشرين الثاني / الأسبوع 2–3</td>
+            <td class="plan-unit-cell u-bar-2">الوحدة الثانية: البرمجة بلغة C#</td>
+            <td>درس 1: مفاهيم البرمجة والخوارزميات</td>
+            <td>صياغة الخوارزميات وفهم خطوات حل المسائل البرمجية المنطقية</td>
+            <td>سبورة تفاعلية • مخططات تدفق • أمثلة محلولة</td>
+            <td>مراجعة مفاهيم الخوارزميات</td>
+          </tr>
+          <tr>
+            <td>تشرين الثاني / الأسبوع 4 – كانون الأول / الأسبوع 1</td>
+            <td class="plan-unit-cell u-bar-2">الوحدة الثانية: البرمجة بلغة C#</td>
+            <td>درس 2: التعليمات الأساسية في C#</td>
+            <td>كتابة التعليمات البرمجية الأساسية والمتغيرات والجمل الشرطية والحلقات</td>
+            <td>بيئة Visual Studio / C# • تدريبات برمجية</td>
+            <td>تطبيقات عملية في المخبر</td>
+          </tr>
+          <tr>
+            <td>كانون الأول / الأسبوع 2–3</td>
+            <td class="plan-unit-cell u-bar-2">الوحدة الثانية: البرمجة بلغة C#</td>
+            <td>درس 3: التوابع Function<br>درس 4: التوابع العودية</td>
+            <td>بناء التوابع لإعادة استخدام الكود وفهم التوابع العودية وشرط التوقف</td>
+            <td>أمثلة برمجية • تتبع خطوات التنفيذ</td>
+            <td>اختبار قصير في البرمجة</td>
+          </tr>
+          <tr>
+            <td>كانون الأول / الأسبوع 4 – كانون الثاني / الأسبوع 1</td>
+            <td class="plan-unit-cell u-bar-2">الوحدة الثانية: البرمجة بلغة C#</td>
+            <td>درس 5: واجهة المستخدم GUI</td>
+            <td>تصميم النوافذ وعناصر التحكم وربط الأحداث في واجهة المستخدم</td>
+            <td>مصمم النماذج في C# • مشاريع مصغّرة</td>
+            <td>امتحان الفصل الدراسي الأول</td>
+          </tr>
+          <tr>
+            <td>شباط / الأسبوع 1–2</td>
+            <td class="plan-unit-cell u-bar-3">الوحدة الثالثة: الأجهزة الذكية</td>
+            <td>درس 1: مقدمة عن الأجهزة الذكية وأنواعها<br>درس 2: أنظمة تشغيل الأجهزة الذكية</td>
+            <td>التعرّف إلى خصائص الأجهزة الذكية والحساسات ومقارنة أنظمة التشغيل</td>
+            <td>أجهزة ذكية • عروض مرئية • مقارنة أنظمة</td>
+            <td>مناقشة صفية ونشاط جماعي</td>
+          </tr>
+          <tr>
+            <td>شباط / الأسبوع 3–4</td>
+            <td class="plan-unit-cell u-bar-3">الوحدة الثالثة: الأجهزة الذكية</td>
+            <td>درس 3: تطبيقات الأجهزة الذكية<br>درس 4: بناء تطبيقات بـ App Inventor</td>
+            <td>التمييز بين أنواع التطبيقات وبناء تطبيق بسيط باستخدام MIT App Inventor</td>
+            <td>بيئة MIT App Inventor • محاكي أو هاتف أندرويد</td>
+            <td>مشروع عملي لتطبيق هاتف</td>
+          </tr>
+          <tr>
+            <td>آذار / الأسبوع 1–2</td>
+            <td class="plan-unit-cell u-bar-4">الوحدة الرابعة: الشبكات</td>
+            <td>درس 1: مقدمة في الشبكات<br>درس 2: مشاركة الموارد</td>
+            <td>فهم مفهوم الشبكات الحاسوبية وفوائدها وآليات مشاركة الملفات والطابعات</td>
+            <td>مخططات شبكية • أجهزة ربط في المخبر</td>
+            <td>تطبيق مشاركة الموارد</td>
+          </tr>
+          <tr>
+            <td>آذار / الأسبوع 3–4</td>
+            <td class="plan-unit-cell u-bar-4">الوحدة الرابعة: الشبكات</td>
+            <td>درس 3: الاتصال بين الأجهزة<br>درس 4: عناوين الشبكة</td>
+            <td>التمييز بين الاتصال السلكي واللاسلكي وفهم بنية ووظيفة عنوان IP</td>
+            <td>نماذج اتصال • تمارين عناوين IP</td>
+            <td>تقويم مرحلي لوحدة الشبكات</td>
+          </tr>
+          <tr>
+            <td>نيسان / الأسبوع 1–2</td>
+            <td class="plan-unit-cell u-bar-5">الوحدة الخامسة: التجارة الإلكترونية واعتبارات الأمان</td>
+            <td>درس 1: التجارة الإلكترونية (1)<br>درس 2: التجارة الإلكترونية (2)</td>
+            <td>فهم مفهوم التجارة الإلكترونية وأنماطها ومزاياها ومعايير التسوق الآمن</td>
+            <td>دراسة حالات رقمية • عروض توضيحية</td>
+            <td>نقاش تطبيقي حول التجارة الرقمية</td>
+          </tr>
+          <tr>
+            <td>نيسان / الأسبوع 3–4</td>
+            <td class="plan-unit-cell u-bar-5">الوحدة الخامسة: التجارة الإلكترونية واعتبارات الأمان</td>
+            <td>درس 3: اعتبارات الأمان (1)<br>درس 4: اعتبارات الأمان (2)</td>
+            <td>تطبيق إجراءات الحماية والتشفير وكلمات المرور القوية ومراجعة شاملة للمنهاج</td>
+            <td>بنك الأسئلة • اختبارات تفاعلية • مراجعة نهائية</td>
+            <td>التقويم الختامي ومراجعة المنهاج</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="plan-approvals-box">
+      <div class="plan-approval-item">
+        <div class="plan-approval-role">إعداد المدرّسة</div>
+        <div class="plan-approval-name">سوليناز زفنكي</div>
+      </div>
+      <div class="plan-approval-item">
+        <div class="plan-approval-role">مدير المدرسة</div>
+        <div class="plan-approval-name">محمد صالح المحيميد</div>
+      </div>
+      <div class="plan-approval-item">
+        <div class="plan-approval-role">التوجيه الاختصاصي</div>
+        <div class="plan-approval-name">جليلة درويش</div>
+      </div>
+    </div>
+  </div>
+
 </div>
 
 <!-- ===== بنك الأسئلة الشامل ===== -->
@@ -2471,6 +2900,22 @@ function escapeHtml(str) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#039;');
+}
+
+/* ===== تبديل كثافة عرض جدول الخطة الدرسية ===== */
+function togglePlanCompactView(btn) {
+  const table = document.getElementById("detailedPlanTable");
+  if (!table) return;
+  const isExpanded = table.getAttribute("data-expanded") === "true";
+  if (isExpanded) {
+    table.style.fontSize = "13.5px";
+    table.setAttribute("data-expanded", "false");
+    if (btn) btn.textContent = "🔍 تكبير العرض";
+  } else {
+    table.style.fontSize = "15px";
+    table.setAttribute("data-expanded", "true");
+    if (btn) btn.textContent = "🔎 عرض قياسي";
+  }
 }
 
 /* ===== إدارة تقدّم الدروس عبر localStorage ===== */
