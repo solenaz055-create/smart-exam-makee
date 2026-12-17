@@ -1971,154 +1971,238 @@ main {
 }
 
 #about .mini-orange {
-  background: linear-gradient(180deg, #fff8ef 0%, #ffebd2 100%);
-  border-color: #ffd09b;
+/* ===== صفحة عن المنصة (بطاقات مستقلة) ===== */
+#about .about-hero {
+  background: linear-gradient(135deg, #073270, #0e52ab);
+  color: white;
+  border-radius: 22px;
+  padding: 35px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 25px;
+  margin-bottom: 22px;
 }
 
-/* بطاقة الرؤية والرسالة الكحلية */
-#about .about-vision-dark {
-  background: linear-gradient(145deg, #072b5e 0%, #0b3c7d 100%);
-  color: #ffffff;
-  border: 1px solid #164e96;
-  flex: 1;
+#about .about-label {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffd54f;
+  padding: 6px 16px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+#about .about-hero h1 {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+#about .about-hero h3 {
+  color: #bce6ff;
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+#about .about-symbol img {
+  width: 200px;
+  height: 150px;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  border-radius: 16px;
+}
+
+/* الصف الأوسط: بطاقتا (01 من نحن؟) و (03 رؤيتنا ورسالتنا) */
+#about .about-top-cards-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+#about .about-intro-card,
+#about .about-vision-card {
+  background: #ffffff;
+  border: 1px solid #dceaf7;
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 6px 20px rgba(13, 43, 82, 0.06);
+  text-align: right;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
 }
 
-#about .about-vision-dark .about-heading span {
-  background: rgba(255, 213, 79, 0.18);
-  color: #ffd54f;
-}
-
-#about .about-vision-dark .about-heading h2 {
-  color: #ffffff;
-}
-
-#about .about-vision-quote {
-  border-right: 4px solid var(--gold);
-  padding-right: 14px;
-  margin-bottom: 12px;
-}
-
-#about .about-vision-quote h3 {
-  font-size: 16.5px;
-  font-weight: 900;
-  color: #ffd54f;
-  margin-bottom: 6px;
-}
-
-#about .about-vision-dark p {
-  color: #e3f0fc !important;
-  font-size: 13.8px !important;
-  line-height: 1.7 !important;
-  margin-bottom: 10px;
-}
-
-#about .about-vision-badge {
-  align-self: flex-start;
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  color: #ffd54f;
-  font-size: 12px;
-  font-weight: 800;
-  padding: 4px 12px;
-  border-radius: 50px;
-}
-
-/* بطاقة إعداد وإشراف المدرّسة الدافئة */
-#about .about-teacher-bento {
-  background: linear-gradient(120deg, #0b2d5c 0%, #2a3f66 45%, #8a6424 100%);
-  border: 1px solid rgba(245, 180, 0, 0.45);
-  border-radius: 22px;
-  padding: 24px 28px;
-  color: #ffffff;
+#about .about-heading {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  box-shadow: 0 10px 24px rgba(11, 45, 92, 0.16);
+  gap: 12px;
+  margin-bottom: 14px;
 }
 
-#about .about-teacher-info {
-  text-align: right;
-}
-
-#about .about-teacher-bento .about-label {
-  background: rgba(255, 255, 255, 0.15);
-  color: #ffe082;
-  margin-bottom: 6px;
-}
-
-#about .teacher-name {
-  color: #ffffff;
-  font-size: 24px;
+#about .about-heading span {
+  background: #e3f0fc;
+  color: #0e52ab;
+  padding: 5px 12px;
+  border-radius: 10px;
   font-weight: 900;
-  margin: 4px 0;
+  font-size: 14px;
 }
 
-#about .about-teacher-role {
-  font-size: 14px;
-  font-weight: 700;
-  color: #f3e5c8;
+#about .about-heading h2 {
+  font-size: 20px;
+  font-weight: 900;
+  color: #092c5c;
+}
+
+#about .about-intro-card p,
+#about .about-vision-card p {
+  font-size: 14.5px;
+  color: #2c4768;
+  font-weight: 600;
+  line-height: 1.75;
   margin-bottom: 10px;
 }
 
-#about .teacher-tags-row {
+#about .about-vision-card h3 {
+  font-size: 16px;
+  font-weight: 900;
+  color: #0e52ab;
+  margin-bottom: 8px;
+}
+
+/* قسم 02: البطاقات الأربع المستقلة (دروس، اختبارات، مكتبة، خطة) */
+#about .about-services-section {
+  margin-bottom: 22px;
+}
+
+#about .about-services-header {
+  background: #ffffff;
+  border: 1px solid #dceaf7;
+  border-radius: 18px;
+  padding: 18px 24px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 14px rgba(13, 43, 82, 0.05);
+}
+
+#about .about-services-header .about-heading {
+  margin-bottom: 0;
+}
+
+#about .about-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+#about .about-card {
+  border-radius: 18px;
+  padding: 22px 16px;
+  text-align: center;
+  box-shadow: 0 6px 18px rgba(13, 43, 82, 0.07);
+  border: 1px solid transparent;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
 }
 
-#about .teacher-meta-tag {
-  background: rgba(0, 0, 0, 0.28);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: #ffffff;
-  font-size: 12px;
-  font-weight: 800;
-  padding: 4px 12px;
-  border-radius: 50px;
+#about .about-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(13, 43, 82, 0.12);
 }
 
-#about .teacher-monogram-badge {
-  width: 82px;
-  height: 82px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, #ffd54f, #b87a14);
-  color: #09254a;
-  border: 3px solid rgba(255, 255, 255, 0.65);
+#about .about-card-blue {
+  background: linear-gradient(180deg, #f3f9ff 0%, #e1effe 100%);
+  border-color: #bddbfa;
+}
+
+#about .about-card-green {
+  background: linear-gradient(180deg, #f1fbf5 0%, #daf3e5 100%);
+  border-color: #a9dec0;
+}
+
+#about .about-card-purple {
+  background: linear-gradient(180deg, #f8f4ff 0%, #ece0fc 100%);
+  border-color: #cfb9f5;
+}
+
+#about .about-card-orange {
+  background: linear-gradient(180deg, #fff9f0 0%, #ffebd2 100%);
+  border-color: #ffd09b;
+}
+
+#about .about-icon {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 12px;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #0e52ab;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 26px;
-  font-weight: 900;
-  flex-shrink: 0;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+  font-size: 24px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
 }
 
-@media (max-width: 900px) {
-  #about .about-hero,
-  #about .about-bento-grid {
-    flex-direction: column;
+#about .about-card h3 {
+  font-size: 16px;
+  font-weight: 900;
+  color: #092c5c;
+  margin-bottom: 6px;
+}
+
+#about .about-card p {
+  font-size: 13px;
+  color: #4b6584;
+  font-weight: 700;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* بطاقة إعداد المنصة */
+#about .about-teacher {
+  background: linear-gradient(135deg, #eaf4fe, #ffffff);
+  border: 1px solid #c5ddf5;
+  border-radius: 20px;
+  padding: 28px 20px;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(13, 43, 82, 0.06);
+}
+
+#about .about-teacher .about-label {
+  background: #dceeff;
+  color: #0e52ab;
+}
+
+#about .teacher-name {
+  color: #0e52ab;
+  font-size: 24px;
+  font-weight: 900;
+  margin: 10px 0;
+}
+
+@media (max-width: 992px) {
+  #about .about-top-cards-row {
     grid-template-columns: 1fr;
-    text-align: center;
+  }
+  #about .about-cards {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (max-width: 600px) {
-  #about .about-features-2x2 {
-    grid-template-columns: 1fr;
-  }
-  #about .about-teacher-bento {
+  #about .about-hero {
     flex-direction: column;
     text-align: center;
-    padding: 22px 18px;
   }
-  #about .about-teacher-info {
-    text-align: center;
-  }
-  #about .teacher-tags-row {
-    justify-content: center;
+  #about .about-cards {
+    grid-template-columns: 1fr;
   }
 }
 
