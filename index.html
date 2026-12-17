@@ -2841,7 +2841,7 @@ main {
       <div class="book-cta-row">
         <button class="action" onclick="openMainBookInline()">📖 فتح الكتاب داخل الصفحة</button>
         <a class="action action-secondary" href="book10.pdf" target="_blank" rel="noopener noreferrer">↗ فتح في تبويب جديد</a>
-        <a class="action action-secondary" href="book10.pdf" download>⬇ تحميل الكتاب PDF</a>
+<a class="action action-secondary" href="book10.pdf" download>⬇ تحميل الكتاب PDF</a>
       </div>
     </div>
 
@@ -3992,23 +3992,25 @@ function openMainBookInline() {
   if (!container) return;
   if (container.querySelector("iframe")) return;
 
+  const bookFile = "book10.pdf"; // غيّري هذا الاسم إلى اسم ملف الكتاب لديكِ
   container.innerHTML = `
     <div class="pdf-viewer-container">
       <div class="pdf-toolbar">
         <div class="pdf-toolbar-right">
-          <span style="font-weight: 800; color: #092c5c;">📘 الكتاب المدرسي المعتمد (book10.pdf)</span>
+          <span style="font-weight: 800; color: #092c5c;">📘 الكتاب المدرسي المعتمد (${bookFile})</span>
         </div>
         <div class="pdf-toolbar-left">
-          <a href="book10.pdf" target="_blank" rel="noopener noreferrer" class="action action-secondary">↗ فتح في نافذة جديدة</a>
-          <a href="book10.pdf" download class="action">⬇ تحميل PDF</a>
+          <a href="${bookFile}" target="_blank" rel="noopener noreferrer" class="action action-secondary">↗ فتح في نافذة جديدة</a>
+          <a href="${bookFile}" download class="action">⬇ تحميل PDF</a>
         </div>
       </div>
       <div class="pdf-frame-wrap">
-        <iframe src="book10.pdf" title="الكتاب المدرسي للصف العاشر"></iframe>
+        <iframe src="${bookFile}" title="الكتاب المدرسي للصف العاشر"></iframe>
       </div>
     </div>
   `;
 }
+
 
 function openPlanPdfModal() {
   const modal = document.getElementById("planPdfModal");
