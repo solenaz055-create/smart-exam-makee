@@ -960,7 +960,6 @@ main {
 #lessons.unit-theme-2 .lesson-card {
   background: linear-gradient(180deg, #ffffff 0%, #eefaf3 100%);
   border-color: #a5d6a7;
-
 }
 #lessons.unit-theme-2 .lesson-card:hover {
   border-color: #2ecc71;
@@ -2408,7 +2407,7 @@ main {
       <div class="hero-visual-spacer" aria-hidden="true"></div>
     </div>
 
-<div class="hero-dots" aria-hidden="true">
+    <div class="hero-dots" aria-hidden="true">
       <span class="hero-dot active"></span>
       <span class="hero-dot"></span>
       <span class="hero-dot"></span>
@@ -2539,7 +2538,7 @@ main {
   <!-- شبكة البطاقات الملونة للوحدات الخمس -->
   <div id="unitsSection" class="units-colored-grid">
 
-<!-- الوحدة الأولى -->
+    <!-- الوحدة الأولى -->
     <div class="unit-colored-card">
       <div class="unit-card-banner unit-banner-1">
         <div class="unit-banner-title">
@@ -2636,7 +2635,7 @@ main {
       </div>
     </div>
 
-<!-- الوحدة الرابعة -->
+    <!-- الوحدة الرابعة -->
     <div class="unit-colored-card">
       <div class="unit-card-banner unit-banner-4">
         <div class="unit-banner-title">
@@ -2736,7 +2735,7 @@ main {
       <h2>📚 الكتاب المدرسي — تكنولوجيا المعلومات والاتصالات</h2>
       <p>المقرر الدراسي الرسمي للصف العاشر وفق المنهاج السوري • متاح للتصفح المباشر والتحميل</p>
 
-<div class="book-meta-badges">
+      <div class="book-meta-badges">
         <span class="book-meta-badge">🎓 الصف العاشر الثانوي</span>
         <span class="book-meta-badge">📘 5 وحدات رئيسية</span>
         <span class="book-meta-badge">📄 21 درساً تعليمياً</span>
@@ -2818,7 +2817,7 @@ main {
       </div>
     </div>
 
-<p style="margin-top: 12px; font-size: 13px; color: var(--text-muted); background: #f8fbff; padding: 10px 14px; border-radius: 10px; border-right: 3px solid var(--blue-bright);">
+    <p style="margin-top: 12px; font-size: 13px; color: var(--text-muted); background: #f8fbff; padding: 10px 14px; border-radius: 10px; border-right: 3px solid var(--blue-bright);">
       💡 في حال لم يظهر ملف <strong>book.pdf</strong> مباشرة داخل متصفح الهاتف أو عند فتح الملف محلياً، يمكنكِ استخدام زر <strong>"فتح الكتاب في نافذة جديدة"</strong> أو <strong>"نسخة Google Drive"</strong>.
     </p>
   </div>
@@ -2902,8 +2901,7 @@ main {
             <span class="quiz-unit-pill">الوحدة الرابعة • الشبكات الحاسوبية</span>
             <span class="quiz-illustration-badge" aria-hidden="true">🌐</span>
           </div>
-
-<h3 style="margin-top: 12px;">تحدي شبكات الحاسوب والاتصالات</h3>
+          <h3 style="margin-top: 12px;">تحدي شبكات الحاسوب والاتصالات</h3>
           <div class="quiz-meta-chips" style="margin-top: 10px; margin-bottom: 10px;">
             <span class="quiz-chip">15 سؤالاً</span>
             <span class="quiz-chip">3 مستويات</span>
@@ -3026,7 +3024,7 @@ main {
         <p>تحديات وأسئلة تساعد على قياس مستوى الفهم.</p>
       </div>
 
-<div class="about-card about-card-purple">
+      <div class="about-card about-card-purple">
         <div class="about-icon">▣</div>
         <h3>مكتبة تعليمية</h3>
         <p>مصادر ومواد تعليمية مساندة للتعلم.</p>
@@ -3117,8 +3115,7 @@ main {
             <td>درس 3: المفاتيح والعلاقات<br>درس 4: إنشاء علاقة</td>
             <td>تحديد المفتاح الأساسي والأجنبي وإنشاء العلاقات (1:1 ، 1:N ، M:N)</td>
             <td>مخبر الحاسوب • مخططات علاقات الجداول</td>
-
-<td>نشاط عملي على ربط الجداول</td>
+            <td>نشاط عملي على ربط الجداول</td>
           </tr>
           <tr>
             <td>تشرين الثاني / الأسبوع 2–3</td>
@@ -3190,8 +3187,7 @@ main {
             <td>درس 1: التجارة الإلكترونية (1)<br>درس 2: التجارة الإلكترونية (2)</td>
             <td>فهم مفهوم التجارة الإلكترونية وأنماطها ومزاياها ومعايير التسوق الآمن</td>
             <td>دراسة حالات رقمية • عروض توضيحية</td>
-
-<td>نقاش تطبيقي حول التجارة الرقمية</td>
+            <td>نقاش تطبيقي حول التجارة الرقمية</td>
           </tr>
           <tr>
             <td>نيسان / الأسبوع 3–4</td>
@@ -3401,7 +3397,7 @@ function initBookViewer() {
   const frame = document.getElementById("bookPdfFrame");
   if (!frame || frame.getAttribute("data-loaded") === "true") return;
 
-const bookFile = "book.pdf";
+  const bookFile = "book.pdf";
   const resolvedUrl = new URL(bookFile, window.location.href).href;
   frame.src = window.location.protocol === "file:"
     ? bookFile
@@ -3465,14 +3461,14 @@ function toggleLessonCompleted(n, i, event) {
 
   updateLessonsProgressUI();
 
-  const btn = document.getElementById(toggleBtn_${n}_${i});
-  const statusTag = document.getElementById(statusTag_${n}_${i});
+  const btn = document.getElementById(`toggleBtn_${n}_${i}`);
+  const statusTag = document.getElementById(`statusTag_${n}_${i}`);
   if (btn && statusTag) {
     const isDone = completed.includes(key);
     btn.textContent = isDone ? "✓ مكتمل" : "تمييز كمكتمل";
     btn.classList.toggle("active", isDone);
     statusTag.textContent = isDone ? "مكتمل ✓" : "لم يبدأ بعد";
-    statusTag.className = lesson-status-tag ${isDone ? 'done' : 'not-done'};
+    statusTag.className = `lesson-status-tag ${isDone ? 'done' : 'not-done'}`;
   }
 }
 
@@ -3494,11 +3490,11 @@ function updateLessonsProgressUI() {
     const uLessonsCount = lessons[u].length;
     let uCompletedCount = 0;
     for (let i = 0; i < uLessonsCount; i++) {
-      if (completed.includes(${u}_${i})) uCompletedCount++;
+      if (completed.includes(`${u}_${i}`)) uCompletedCount++;
     }
-    const badge = document.getElementById(unit${u}ProgressBadge);
+    const badge = document.getElementById(`unit${u}ProgressBadge`);
     if (badge) {
-      badge.textContent = ${uCompletedCount} / ${uLessonsCount} منجز;
+      badge.textContent = `${uCompletedCount} / ${uLessonsCount} منجز`;
     }
   }
 }
@@ -3516,8 +3512,7 @@ function resetSavedProgress() {
 
 /* ===== ميزة البحث الذكي عن الدروس مع تلوين البنر حسب الوحدة ===== */
 function searchLessons(query) {
-
-query = query.trim().toLowerCase();
+  query = query.trim().toLowerCase();
   const resultsSection = document.getElementById("searchResultsSection");
   const resultsList = document.getElementById("searchResultsList");
   const unitsSection = document.getElementById("unitsSection");
@@ -3546,7 +3541,7 @@ query = query.trim().toLowerCase();
         matchesCount++;
         matchedUnits.add(parseInt(unitNum));
         const isDone = isLessonCompleted(unitNum, idx);
-        html += 
+        html += `
           <div class="lesson-card">
             <div class="lesson-card-top">
               <span class="lesson-number">الوحدة ${unitNum} • درس ${idx + 1}</span>
@@ -3560,7 +3555,7 @@ query = query.trim().toLowerCase();
               </button>
             </div>
           </div>
-        ;
+        `;
       }
     });
   });
@@ -3573,11 +3568,11 @@ query = query.trim().toLowerCase();
   }
 
   if (matchesCount === 0) {
-    resultsList.innerHTML = 
+    resultsList.innerHTML = `
       <div class="card" style="grid-column: 1/-1; width: 100%;">
         <p>لا توجد نتائج مطابقة لبحثك: "${escapeHtml(query)}"</p>
       </div>
-    ;
+    `;
   } else {
     resultsList.innerHTML = html;
   }
@@ -3593,14 +3588,14 @@ function applyUnitPageTheme(n) {
   if (lessonsBox) {
     lessonsBox.classList.remove(...themeClasses);
     if (n >= 1 && n <= 5) {
-      lessonsBox.classList.add(unit-theme-${n});
+      lessonsBox.classList.add(`unit-theme-${n}`);
     }
   }
 
   if (headerBanner) {
     headerBanner.classList.remove(...bannerClasses);
     if (n >= 1 && n <= 5) {
-      headerBanner.classList.add(banner-theme-${n});
+      headerBanner.classList.add(`banner-theme-${n}`);
     }
   }
 }
@@ -3624,6 +3619,117 @@ function openUnit(n) {
   let html = "";
   lessons[n].forEach((title, i) => {
     const isDone = isLessonCompleted(n, i);
+    html += `
+      <div class="lesson-card">
+        <div class="lesson-card-top">
+          <span class="lesson-number">الدرس ${i + 1}</span>
+          <span id="statusTag_${n}_${i}" class="lesson-status-tag ${isDone ? 'done' : 'not-done'}">
+            ${isDone ? 'مكتمل ✓' : 'لم يبدأ بعد'}
+          </span>
+        </div>
+        <h4>${escapeHtml(title)}</h4>
+        <div class="lesson-card-actions">
+          <button class="action-btn-main" onclick="openLesson(${n}, ${i})">📖 ابدأ التعلّم</button>
+          <button id="toggleBtn_${n}_${i}" class="toggle-complete-btn ${isDone ? 'active' : ''}" onclick="toggleLessonCompleted(${n}, ${i}, event)">
+            ${isDone ? '✓ مكتمل' : 'تمييز كمكتمل'}
+          </button>
+        </div>
+      </div>
+    `;
+  });
+
+  document.getElementById("lessonList").innerHTML = html;
+  window.scrollTo(0, 0);
+}
+
+function getUnitTitleText(n) {
+  const titles = {
+    1: "قواعد المعطيات (MS Access)",
+    2: "بناء برنامج بلغة البرمجة C#",
+    3: "الأجهزة الذكية وتطبيقاتها",
+    4: "الشبكات الحاسوبية والاتصالات",
+    5: "التجارة الإلكترونية واعتبارات الأمان"
+  };
+  return titles[n] || "";
+}
+
+/* ===== عرض محتوى الدرس المختار مع عارض PDF المدمج ===== */
+function openLesson(n, i) {
+  const key = n + "_" + i;
+  let completed = getCompletedLessons();
+  if (!completed.includes(key)) {
+    completed.push(key);
+    try {
+      localStorage.setItem(STORAGE_KEYS.completedLessons, JSON.stringify(completed));
+    } catch (e) {}
+    updateLessonsProgressUI();
+  }
+
+  document.getElementById("lessons").classList.add("hidden");
+  document.getElementById("searchResultsSection").classList.add("hidden");
+  document.getElementById("lessonView").classList.remove("hidden");
+
+  document.getElementById("lessonTitle").textContent = "الوحدة " + n + " • الدرس " + (i + 1) + ": " + lessons[n][i];
+
+  const file = unitFiles[n] ? unitFiles[n][i] : null;
+  let content = "";
+
+  if (!file) {
+    content = `
+      <div class="card">
+        <p>⚠️ هذا الدرس قيد الإعداد والإضافة وسيتاح قريباً إن شاء الله.</p>
+      </div>
+    `;
+  } else {
+    content = buildPdfViewer(file);
+  }
+
+  document.getElementById("lessonContent").innerHTML = content;
+  window.scrollTo(0, 0);
+}
+
+function buildPdfViewer(fileUrl) {
+  const isHttpUrl = /^https?:\/\//i.test(fileUrl);
+  const resolvedUrl = isHttpUrl
+    ? fileUrl
+    : new URL(fileUrl, window.location.href).href;
+  const isGooglePreview = resolvedUrl.includes("drive.google.com") && resolvedUrl.includes("/preview");
+  const embedSrc = isGooglePreview
+    ? resolvedUrl
+    : (window.location.protocol === "file:"
+        ? fileUrl
+        : "https://docs.google.com/gview?embedded=true&url=" + encodeURIComponent(resolvedUrl));
+
+  return `
+    <div class="pdf-viewer-container">
+      <div class="pdf-toolbar">
+        <div class="pdf-toolbar-right">
+          <a class="action-btn-main" href="${escapeHtml(fileUrl)}" target="_blank" rel="noopener">📖 فتح في نافذة جديدة</a>
+          <a class="action-btn-secondary" href="${escapeHtml(fileUrl)}" download>⬇ تحميل ملف PDF</a>
+        </div>
+        <div class="pdf-toolbar-left">
+          <span style="font-size: 13px; font-weight: 700; color: #168a38;">✓ تم تسجيل حضور الدرس</span>
+        </div>
+      </div>
+      <div class="pdf-frame-wrap">
+        <iframe src="${escapeHtml(embedSrc)}" title="معاينة ملف الدرس" loading="eager"></iframe>
+      </div>
+    </div>
+    <p style="margin-top: 12px; font-size: 13px; color: var(--text-muted); background: #f8fbff; padding: 10px 14px; border-radius: 10px; border-right: 3px solid var(--blue-bright);">
+      💡 إذا لم يظهر ملف الدرس بوضوح على هاتفك، اضغطي على <strong>"فتح في نافذة جديدة"</strong> لقراءته مباشرة.
+    </p>
+  `;
+}
+
+function backLessons() {
+  const currentUnitId = document.getElementById("lessons").getAttribute("data-current-unit");
+  document.getElementById("lessonView").classList.add("hidden");
+  if (currentUnitId) {
+    openUnit(parseInt(currentUnitId));
+  } else {
+    backUnits();
+  }
+}
 
 function backUnits() {
   document.getElementById("lessonSearch").value = "";
@@ -3683,7 +3789,7 @@ function showPage(id, btn) {
     button.classList.remove("active");
   });
 
-  const activeButton = btn || document.querySelector(.nav-btn[data-page="${id}"]);
+  const activeButton = btn || document.querySelector(`.nav-btn[data-page="${id}"]`);
   if (activeButton) {
     activeButton.classList.add("active");
   }
@@ -3743,8 +3849,7 @@ const bankQuestionsByUnit = {
       {
         q: "ما الفائدة من استخدام برنامج Microsoft Access عند إدارة البيانات مقارنةً بالجداول الورقية؟",
         a: "تنظيم البيانات بدقة، تقليل التكرار والخطأ، سهولة البحث والاستعلام، وإنشاء نماذج وتقارير منظمة."
-
-}
+      }
     ]
   },
   2: {
@@ -3823,8 +3928,7 @@ const bankQuestionsByUnit = {
       {
         q: "اختر الإجابة الصحيحة: من أمثلة الموارد التي يمكن مشاركتها عبر الشبكة:",
         options: ["الطابعات والملفات والاتصال بالإنترنت", "بطارية الجهاز فقط", "حرارة المعالج", "إطار الشاشة"],
-
-a: "الطابعات والملفات والاتصال بالإنترنت — يمكن لأكثر من مستخدم على الشبكة الوصول إليها بشكل منظم."
+        a: "الطابعات والملفات والاتصال بالإنترنت — يمكن لأكثر من مستخدم على الشبكة الوصول إليها بشكل منظم."
       },
       {
         q: "ما الفرق بين الاتصال السلكي والاتصال اللاسلكي في الشبكات وكيف يسهم في تواصل الأجهزة؟",
@@ -3909,7 +4013,7 @@ function renderBankQuestions(unitFilter = "all") {
           '</ul>'
         : "";
 
-itemsHtml.push(
+      itemsHtml.push(
         '<div class="bank-q-card">' +
           '<span class="bank-q-meta">' + escapeHtml(unitData.unitName) + '</span>' +
           '<div class="bank-q-text">س' + (idx + 1) + ': ' + escapeHtml(item.q) + '</div>' +
@@ -4045,4 +4149,4 @@ window.addEventListener("DOMContentLoaded", () => {
 </script>
 
 </body>
-      </html>
+</html>
