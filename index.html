@@ -23,11 +23,11 @@
   --blue-main: #0f56b3;
   --blue-bright: #1976d2;
   --blue-light: #e3f2fd;
-  --green-main: #1b5e20;
-  --green-dark: #103d14;
+  --green-main: #22b14c;
+  --green-dark: #168a38;
   --green-light: #e8f5e9;
   --gold: #f5b400;
-  --orange-main: #9a3412;
+  --orange-main: #f57c00;
   --orange-light: #fff3e0;
   --purple-main: #673ab7;
   --purple-light: #f3e5f5;
@@ -117,9 +117,9 @@ a {
 }
 
 .nav-btn.active {
-  background: linear-gradient(180deg, #1b5e20 0%, #103d14 100%);
-  border-color: #66bb6a;
-  box-shadow: 0 4px 12px rgba(27, 94, 32, 0.45);
+  background: linear-gradient(180deg, #2ecc71 0%, #1e9e49 100%);
+  border-color: #6ee79b;
+  box-shadow: 0 4px 12px rgba(34, 177, 76, 0.45);
 }
 
 .nav-btn .btn-icon {
@@ -240,7 +240,7 @@ main {
 
 .hero-text-box h2 span {
   display: inline-block;
-  color: #1b5e20;
+  color: #178a3c;
   position: relative;
   padding-bottom: 9px;
 }
@@ -269,20 +269,20 @@ main {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  background: linear-gradient(180deg, #1b5e20 0%, #103d14 100%);
+  background: linear-gradient(180deg, #32c85e 0%, #17913d 100%);
   color: #ffffff;
   font-size: 17px;
   font-weight: 800;
   padding: 10px 32px;
-  border: 2px solid #66bb6a;
+  border: 2px solid #7cf09e;
   border-radius: 50px;
-  box-shadow: 0 8px 20px rgba(27, 94, 32, 0.35), inset 0 2px 2px rgba(255,255,255,0.25);
+  box-shadow: 0 8px 20px rgba(23, 145, 61, 0.35), inset 0 2px 2px rgba(255,255,255,0.4);
   transition: all 0.25s ease;
 }
 
 .hero-cta-btn:hover {
   transform: translateY(-3px) scale(1.02);
-  box-shadow: 0 12px 25px rgba(27, 94, 32, 0.45);
+  box-shadow: 0 12px 25px rgba(23, 145, 61, 0.45);
 }
 
 .hero-visual-spacer {
@@ -345,13 +345,13 @@ main {
 }
 
 .card-green {
-  background: linear-gradient(180deg, #e8f5e9 0%, #c8e6c9 100%);
-  border: 2px solid #2e7d32;
+  background: linear-gradient(180deg, #edfaf2 0%, #d0f2de 100%);
+  border: 2px solid #81c784;
 }
 
 .card-orange {
-  background: linear-gradient(180deg, #fff3e0 0%, #ffe0b2 100%);
-  border: 2px solid #9a3412;
+  background: linear-gradient(180deg, #fff8ee 0%, #fce8cc 100%);
+  border: 2px solid #ffcc80;
 }
 
 .card-purple {
@@ -400,7 +400,7 @@ main {
   color: #ffffff;
   font-size: 15px;
   font-weight: 800;
-  border: 1px solid rgba(255,255,255,0.3);
+  border: 1px solid rgba(255,255,255,0.4);
   box-shadow: 0 5px 12px rgba(0, 0, 0, 0.18);
   transition: 0.25s;
 }
@@ -421,11 +421,11 @@ main {
 .btn-blue { background: linear-gradient(180deg, #1e88e5, #0d47a1); }
 .btn-blue .arrow-circle { color: #0d47a1; }
 
-.btn-green { background: linear-gradient(180deg, #1b5e20, #103d14); }
-.btn-green .arrow-circle { color: #1b5e20; }
+.btn-green { background: linear-gradient(180deg, #2ecc71, #168a38); }
+.btn-green .arrow-circle { color: #168a38; }
 
-.btn-orange { background: linear-gradient(180deg, #9a3412, #6c240c); }
-.btn-orange .arrow-circle { color: #9a3412; }
+.btn-orange { background: linear-gradient(180deg, #f57c00, #c64b00); }
+.btn-orange .arrow-circle { color: #c64b00; }
 
 .btn-purple { background: linear-gradient(180deg, #673ab7, #3b1c8c); }
 .btn-purple .arrow-circle { color: #3b1c8c; }
@@ -536,13 +536,14 @@ main {
   transition: background 0.3s ease, box-shadow 0.3s ease;
 }
 
+/* تلوين بنر الوحدات الدراسية حسب الوحدة المفتوحة أو نتيجة البحث */
 .units-header-card.banner-theme-1 {
   background: linear-gradient(135deg, #0d47a1 0%, #1976d2 100%);
   box-shadow: 0 8px 25px rgba(13, 71, 161, 0.22);
 }
 .units-header-card.banner-theme-2 {
-  background: linear-gradient(135deg, #103d14 0%, #1b5e20 100%);
-  box-shadow: 0 8px 25px rgba(16, 61, 20, 0.24);
+  background: linear-gradient(135deg, #168a38 0%, #2ecc71 100%);
+  box-shadow: 0 8px 25px rgba(22, 138, 56, 0.24);
 }
 .units-header-card.banner-theme-3 {
   background: linear-gradient(135deg, #4a148c 0%, #7b1fa2 100%);
@@ -553,8 +554,8 @@ main {
   box-shadow: 0 8px 25px rgba(0, 77, 64, 0.24);
 }
 .units-header-card.banner-theme-5 {
-  background: linear-gradient(135deg, #6c240c 0%, #9a3412 100%);
-  box-shadow: 0 8px 25px rgba(108, 36, 12, 0.24);
+  background: linear-gradient(135deg, #b84300 0%, #f57c00 100%);
+  box-shadow: 0 8px 25px rgba(184, 67, 0, 0.24);
 }
 
 .units-header-card[class*="banner-theme-"] .units-title-box p {
@@ -574,6 +575,7 @@ main {
   font-weight: 600;
 }
 
+/* شريط البحث المدمج */
 .search-container {
   position: relative;
   max-width: 420px;
@@ -613,6 +615,7 @@ main {
   color: rgba(255, 255, 255, 0.85);
 }
 
+/* شريط تقدم الدروس المتطور */
 .progress-bar-box {
   background: #f4f9ff;
   border: 1px solid #c5ddf5;
@@ -644,11 +647,12 @@ main {
 .progress-fill {
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, #2e7d32, #1b5e20);
+  background: linear-gradient(90deg, #2ecc71, #168a38);
   border-radius: 50px;
   transition: width 0.5s ease;
 }
 
+/* شبكة البطاقات الملونة للوحدات الخمس */
 .units-colored-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -694,10 +698,10 @@ main {
 }
 
 .unit-banner-1 { background: linear-gradient(135deg, #0d47a1, #1976d2); }
-.unit-banner-2 { background: linear-gradient(135deg, #103d14, #1b5e20); }
+.unit-banner-2 { background: linear-gradient(135deg, #168a38, #2ecc71); }
 .unit-banner-3 { background: linear-gradient(135deg, #4a148c, #7b1fa2); }
 .unit-banner-4 { background: linear-gradient(135deg, #004d40, #00838f); }
-.unit-banner-5 { background: linear-gradient(135deg, #6c240c, #9a3412); }
+.unit-banner-5 { background: linear-gradient(135deg, #b84300, #f57c00); }
 
 .unit-banner-title {
   display: flex;
@@ -834,6 +838,7 @@ main {
   justify-content: center;
 }
 
+/* عرض بطاقات الدروس الداخلية */
 .lessons-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -883,7 +888,7 @@ main {
   border-radius: 20px;
 }
 
-.lesson-status-tag.done { background: #e8f5e9; color: #1b5e20; }
+.lesson-status-tag.done { background: #e8f5e9; color: #168a38; }
 .lesson-status-tag.not-done { background: #f5f5f5; color: #757575; }
 
 .lesson-card h4 {
@@ -916,21 +921,26 @@ main {
 }
 
 .toggle-complete-btn.active {
-  background: #1b5e20;
+  background: #168a38;
   color: white;
-  border-color: #1b5e20;
+  border-color: #168a38;
 }
 
+/* ===== تنسيق ألوان صفحات الوحدات الخمس عند فتحها (#lessons) ===== */
 #lessons.unit-theme-1 {
   background: linear-gradient(180deg, #f4f9ff 0%, #e6f2ff 100%);
   border: 2px solid #90caf9;
 }
-#lessons.unit-theme-1 #unitTitle { color: #0d47a1; }
+#lessons.unit-theme-1 #unitTitle {
+  color: #0d47a1;
+}
 #lessons.unit-theme-1 .lesson-card {
   background: linear-gradient(180deg, #ffffff 0%, #f0f7ff 100%);
   border-color: #bbdefb;
 }
-#lessons.unit-theme-1 .lesson-card:hover { border-color: #1976d2; }
+#lessons.unit-theme-1 .lesson-card:hover {
+  border-color: #1976d2;
+}
 #lessons.unit-theme-1 .lesson-number {
   background: linear-gradient(135deg, #0d47a1, #1976d2);
   color: #ffffff;
@@ -939,35 +949,46 @@ main {
   background: linear-gradient(135deg, #0d47a1, #1976d2);
 }
 
+/* الوحدة الثانية: الأخضر المتدرج */
 #lessons.unit-theme-2 {
-  background: linear-gradient(180deg, #eef6ef 0%, #d8ead9 100%);
-  border: 2px solid #2e7d32;
+  background: linear-gradient(180deg, #f1fbf5 0%, #dcf5e6 100%);
+  border: 2px solid #81c784;
 }
-#lessons.unit-theme-2 #unitTitle { color: #103d14; }
+#lessons.unit-theme-2 #unitTitle {
+  color: #146c2e;
+}
 #lessons.unit-theme-2 .lesson-card {
-  background: linear-gradient(180deg, #ffffff 0%, #f1f8f2 100%);
-  border-color: #81c784;
+  background: linear-gradient(180deg, #ffffff 0%, #eefaf3 100%);
+  border-color: #a5d6a7;
+
 }
-#lessons.unit-theme-2 .lesson-card:hover { border-color: #1b5e20; }
+#lessons.unit-theme-2 .lesson-card:hover {
+  border-color: #2ecc71;
+}
 #lessons.unit-theme-2 .lesson-number {
-  background: linear-gradient(135deg, #103d14, #1b5e20);
+  background: linear-gradient(135deg, #168a38, #2ecc71);
   color: #ffffff;
 }
 #lessons.unit-theme-2 .action-btn-main {
-  background: linear-gradient(135deg, #103d14, #1b5e20);
-  box-shadow: 0 4px 12px rgba(16, 61, 20, 0.25);
+  background: linear-gradient(135deg, #168a38, #2ecc71);
+  box-shadow: 0 4px 12px rgba(22, 138, 56, 0.25);
 }
 
+/* الوحدة الثالثة: البنفسجي المتدرج */
 #lessons.unit-theme-3 {
   background: linear-gradient(180deg, #f8f3ff 0%, #eadcfb 100%);
   border: 2px solid #ba68c8;
 }
-#lessons.unit-theme-3 #unitTitle { color: #4a148c; }
+#lessons.unit-theme-3 #unitTitle {
+  color: #4a148c;
+}
 #lessons.unit-theme-3 .lesson-card {
   background: linear-gradient(180deg, #ffffff 0%, #f6efff 100%);
   border-color: #ce93d8;
 }
-#lessons.unit-theme-3 .lesson-card:hover { border-color: #7b1fa2; }
+#lessons.unit-theme-3 .lesson-card:hover {
+  border-color: #7b1fa2;
+}
 #lessons.unit-theme-3 .lesson-number {
   background: linear-gradient(135deg, #4a148c, #7b1fa2);
   color: #ffffff;
@@ -977,16 +998,21 @@ main {
   box-shadow: 0 4px 12px rgba(74, 20, 140, 0.25);
 }
 
+/* الوحدة الرابعة: التركواز الغامق المتدرج */
 #lessons.unit-theme-4 {
   background: linear-gradient(180deg, #effaf9 0%, #d4f1ef 100%);
   border: 2px solid #4db6ac;
 }
-#lessons.unit-theme-4 #unitTitle { color: #004d40; }
+#lessons.unit-theme-4 #unitTitle {
+  color: #004d40;
+}
 #lessons.unit-theme-4 .lesson-card {
   background: linear-gradient(180deg, #ffffff 0%, #eaf8f7 100%);
   border-color: #80cbc4;
 }
-#lessons.unit-theme-4 .lesson-card:hover { border-color: #00838f; }
+#lessons.unit-theme-4 .lesson-card:hover {
+  border-color: #00838f;
+}
 #lessons.unit-theme-4 .lesson-number {
   background: linear-gradient(135deg, #004d40, #00838f);
   color: #ffffff;
@@ -996,25 +1022,31 @@ main {
   box-shadow: 0 4px 12px rgba(0, 77, 64, 0.25);
 }
 
+/* الوحدة الخامسة: الأورانج الغامق المتدرج */
 #lessons.unit-theme-5 {
-  background: linear-gradient(180deg, #fdf3ee 0%, #f8e0d4 100%);
-  border: 2px solid #9a3412;
+  background: linear-gradient(180deg, #fff6ef 0%, #ffe4cf 100%);
+  border: 2px solid #ff9800;
 }
-#lessons.unit-theme-5 #unitTitle { color: #6c240c; }
+#lessons.unit-theme-5 #unitTitle {
+  color: #b84300;
+}
 #lessons.unit-theme-5 .lesson-card {
-  background: linear-gradient(180deg, #ffffff 0%, #fdf5f0 100%);
-  border-color: #d99b7c;
+  background: linear-gradient(180deg, #ffffff 0%, #fff3e8 100%);
+  border-color: #ffcc80;
 }
-#lessons.unit-theme-5 .lesson-card:hover { border-color: #9a3412; }
+#lessons.unit-theme-5 .lesson-card:hover {
+  border-color: #e65100;
+}
 #lessons.unit-theme-5 .lesson-number {
-  background: linear-gradient(135deg, #6c240c, #9a3412);
+  background: linear-gradient(135deg, #b84300, #f57c00);
   color: #ffffff;
 }
 #lessons.unit-theme-5 .action-btn-main {
-  background: linear-gradient(135deg, #6c240c, #9a3412);
-  box-shadow: 0 4px 12px rgba(108, 36, 12, 0.25);
+  background: linear-gradient(135deg, #b84300, #f57c00);
+  box-shadow: 0 4px 12px rgba(184, 67, 0, 0.25);
 }
 
+/* عارض ملفات PDF المحدّث */
 .pdf-viewer-container {
   background: #ffffff;
   border-radius: 16px;
@@ -1204,7 +1236,7 @@ main {
 .book-toc-link {
   font-size: 12.5px;
   font-weight: 800;
-  color: #1b5e20;
+  color: #168a38;
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -1302,7 +1334,7 @@ main {
 }
 
 .plan-btn-download {
-  background: linear-gradient(135deg, #103d14, #1b5e20);
+  background: linear-gradient(135deg, #168a38, #2ecc71);
   color: #ffffff;
   padding: 8px 16px;
   border-radius: 10px;
@@ -1429,10 +1461,10 @@ main {
 }
 
 .u-bar-1::before { background: #1976d2; }
-.u-bar-2::before { background: #1b5e20; }
+.u-bar-2::before { background: #168a38; }
 .u-bar-3::before { background: #7b1fa2; }
 .u-bar-4::before { background: #00838f; }
-.u-bar-5::before { background: #9a3412; }
+.u-bar-5::before { background: #f57c00; }
 
 .plan-approvals-box {
   margin-top: 22px;
@@ -1509,10 +1541,10 @@ main {
 }
 
 .bank-filter-btn.active {
-  background: linear-gradient(135deg, #9a3412, #6c240c);
+  background: linear-gradient(135deg, #f57c00, #c64b00);
   color: #ffffff;
-  border-color: #9a3412;
-  box-shadow: 0 4px 12px rgba(108, 36, 12, 0.25);
+  border-color: #f57c00;
+  box-shadow: 0 4px 12px rgba(198, 75, 0, 0.25);
 }
 
 .bank-questions-list {
@@ -1534,9 +1566,9 @@ main {
   display: inline-block;
   font-size: 12px;
   font-weight: 800;
-  color: #6c240c;
-  background: #fae8df;
-  border: 1px solid #e3b8a2;
+  color: #c64b00;
+  background: #fff3e4;
+  border: 1px solid #ffd8a8;
   padding: 3px 10px;
   border-radius: 20px;
   margin-bottom: 8px;
@@ -1571,9 +1603,9 @@ main {
   margin-top: 10px;
   padding: 12px 14px;
   border-radius: 12px;
-  background: #e8f5e9;
-  border: 1px solid #81c784;
-  color: #103d14;
+  background: #edfaf2;
+  border: 1px solid #a7e3bd;
+  color: #135c2c;
   font-size: 14px;
   font-weight: 700;
 }
@@ -1591,7 +1623,7 @@ main {
 }
 
 .action:hover {
-  background: linear-gradient(135deg, #1b5e20, #103d14);
+  background: linear-gradient(135deg, #1e9e49, #2ecc71);
   transform: translateY(-2px);
 }
 
@@ -1658,10 +1690,10 @@ main {
 }
 
 .quiz-card-u1 { background: linear-gradient(145deg, #14539a 0%, #0b2f5c 100%); }
-.quiz-card-u2 { background: linear-gradient(145deg, #1b5e20 0%, #103d14 100%); }
+.quiz-card-u2 { background: linear-gradient(145deg, #187a5e 0%, #0e4a39 100%); }
 .quiz-card-u3 { background: linear-gradient(145deg, #5c329c 0%, #34195e 100%); }
 .quiz-card-u4 { background: linear-gradient(145deg, #0e6b8a 0%, #083e52 100%); }
-.quiz-card-u5 { background: linear-gradient(145deg, #9a3412 0%, #6c240c 100%); }
+.quiz-card-u5 { background: linear-gradient(145deg, #b85b14 0%, #6e3307 100%); }
 
 .quiz-card-top {
   display: flex;
@@ -1763,12 +1795,12 @@ main {
 
 .quiz-link {
   display: inline-block;
-  background: linear-gradient(180deg, #1b5e20, #103d14);
+  background: linear-gradient(180deg, #2ecc71, #168a38);
   color: white;
   padding: 12px 28px;
   border-radius: 50px;
   font-weight: 800;
-  box-shadow: 0 5px 15px rgba(16, 61, 20, 0.3);
+  box-shadow: 0 5px 15px rgba(22, 138, 56, 0.3);
   transition: 0.25s;
 }
 
@@ -1925,21 +1957,9 @@ main {
   border-color: #bddbfa;
 }
 
-/* الأخضر الغامق الهادئ */
 #about .about-card-green {
-  background: linear-gradient(180deg, #1b5e20 0%, #103d14 100%);
-  border-color: #2e7d32;
-  color: #ffffff;
-}
-#about .about-card-green h3 {
-  color: #ffffff;
-}
-#about .about-card-green p {
-  color: #d8f0dc;
-}
-#about .about-card-green .about-icon {
-  background: rgba(255, 255, 255, 0.14);
-  color: #a5d6a7;
+  background: linear-gradient(180deg, #f1fbf5 0%, #daf3e5 100%);
+  border-color: #a9dec0;
 }
 
 #about .about-card-purple {
@@ -1947,21 +1967,9 @@ main {
   border-color: #cfb9f5;
 }
 
-/* البرتقالي الغامق الدافئ */
 #about .about-card-orange {
-  background: linear-gradient(180deg, #9a3412 0%, #6c240c 100%);
-  border-color: #b45309;
-  color: #ffffff;
-}
-#about .about-card-orange h3 {
-  color: #ffffff;
-}
-#about .about-card-orange p {
-  color: #fde6d8;
-}
-#about .about-card-orange .about-icon {
-  background: rgba(255, 255, 255, 0.14);
-  color: #fdba74;
+  background: linear-gradient(180deg, #fff9f0 0%, #ffebd2 100%);
+  border-color: #ffd09b;
 }
 
 #about .about-icon {
@@ -2400,7 +2408,7 @@ main {
       <div class="hero-visual-spacer" aria-hidden="true"></div>
     </div>
 
-    <div class="hero-dots" aria-hidden="true">
+<div class="hero-dots" aria-hidden="true">
       <span class="hero-dot active"></span>
       <span class="hero-dot"></span>
       <span class="hero-dot"></span>
@@ -2505,6 +2513,7 @@ main {
       <p>منهاج مادة تكنولوجيا المعلومات والاتصالات - الصف العاشر | إعداد المدرّسة سوليناز زفنكي</p>
     </div>
 
+    <!-- مربع البحث في الدروس -->
     <div class="search-container">
       <span class="search-icon">🔍</span>
       <input
@@ -2527,9 +2536,10 @@ main {
     </div>
   </div>
 
+  <!-- شبكة البطاقات الملونة للوحدات الخمس -->
   <div id="unitsSection" class="units-colored-grid">
 
-    <!-- الوحدة الأولى -->
+<!-- الوحدة الأولى -->
     <div class="unit-colored-card">
       <div class="unit-card-banner unit-banner-1">
         <div class="unit-banner-title">
@@ -2626,7 +2636,7 @@ main {
       </div>
     </div>
 
-    <!-- الوحدة الرابعة -->
+<!-- الوحدة الرابعة -->
     <div class="unit-colored-card">
       <div class="unit-card-banner unit-banner-4">
         <div class="unit-banner-title">
@@ -2692,11 +2702,13 @@ main {
 
   </div>
 
+  <!-- قسم البحث عن الدروس (يظهر عند البحث) -->
   <div id="searchResultsSection" class="section hidden">
     <h2>نتائج البحث</h2>
     <div id="searchResultsList" class="lessons-grid"></div>
   </div>
 
+  <!-- عرض بطاقات دروس الوحدة المحددة -->
   <div id="lessons" class="section hidden">
     <div class="section-header-row">
       <h2 id="unitTitle"></h2>
@@ -2705,6 +2717,7 @@ main {
     <div id="lessonList" class="lessons-grid"></div>
   </div>
 
+  <!-- عرض محتوى الدرس المختار -->
   <div id="lessonView" class="section hidden">
     <div class="section-header-row">
       <h2 id="lessonTitle"></h2>
@@ -2714,299 +2727,479 @@ main {
   </div>
 
 </div>
-<!-- ===== صفحة الكتاب المدرسي ===== -->
-<div id="book" class="page hidden">
+
+<!-- ===== الكتاب المدرسي والمكتبة ===== -->
+<div id="book" class="page hidden" style="margin-top: 25px;">
 
   <div class="book-hero-banner">
     <div>
-      <h2>📚 الكتاب المدرسي المعتمد — الصف العاشر الثانوي</h2>
-      <p>كتاب تكنولوجيا المعلومات والاتصالات للمرحلة الثانوية — الجمهورية العربية السورية، متاح للتصفح المباشر والتحميل والطباعة.</p>
-      <div class="book-meta-badges">
-        <span class="book-meta-badge">5 وحدات دراسية</span>
-        <span class="book-meta-badge">21 درساً تعليمياً</span>
-        <span class="book-meta-badge">نسخة PDF عالية الوضوح</span>
+      <h2>📚 الكتاب المدرسي — تكنولوجيا المعلومات والاتصالات</h2>
+      <p>المقرر الدراسي الرسمي للصف العاشر وفق المنهاج السوري • متاح للتصفح المباشر والتحميل</p>
+
+<div class="book-meta-badges">
+        <span class="book-meta-badge">🎓 الصف العاشر الثانوي</span>
+        <span class="book-meta-badge">📘 5 وحدات رئيسية</span>
+        <span class="book-meta-badge">📄 21 درساً تعليمياً</span>
+        <span class="book-meta-badge">✓ المنهاج السوري المعتمد</span>
       </div>
+
       <div class="book-cta-row">
-        <button class="action" onclick="openMainBookInline()">📖 فتح الكتاب داخل الصفحة</button>
-        <a class="action action-secondary" href="book10.pdf" target="_blank" rel="noopener noreferrer">↗ فتح في تبويب جديد</a>
-        <a class="action action-secondary" href="book10.pdf" download>⬇ تحميل الكتاب PDF</a>
+        <a href="https://drive.google.com/file/d/1375CIW0LJg9RbAvRylNHx-sBNcs78zUq/view?usp=drivesdk" target="_blank" rel="noopener">
+          <button type="button" class="action" style="background: linear-gradient(180deg, #2ecc71, #168a38);">📖 فتح الكتاب في نافذة جديدة</button>
+        </a>
+        <a href="book.pdf" download>
+          <button type="button" class="action" style="background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.35);">⬇ تحميل نسخة PDF</button>
+        </a>
       </div>
     </div>
 
     <div class="book-cover-showcase">
-      <div class="book-cover-emblem">📘</div>
-      <div class="book-cover-label">تكنولوجيا المعلومات والاتصالات</div>
-      <div class="book-cover-sub">الصف العاشر — المنهاج السوري</div>
+      <div class="book-cover-emblem" aria-hidden="true">📘💻</div>
+      <div class="book-cover-label">الكتاب المقرر — الصف العاشر</div>
+      <div class="book-cover-sub">قواعد المعطيات • C# • الأجهزة الذكية • الشبكات • الأمان</div>
     </div>
   </div>
 
-  <div class="book-toc-grid">
-    <div class="book-toc-card">
-      <span class="book-toc-num">الوحدة 1</span>
-      <h4>قواعد المعطيات (Access)</h4>
-      <p>الجداول، المفاتيح، العلاقات والاستعلامات</p>
-      <a href="#" class="book-toc-link" onclick="event.preventDefault(); openUnit(1);">الانتقال إلى الوحدة ←</a>
-    </div>
-
-    <div class="book-toc-card">
-      <span class="book-toc-num">الوحدة 2</span>
-      <h4>البرمجة بلغة C#</h4>
-      <p>الخوارزميات، الحلقات، التوابع وواجهات GUI</p>
-      <a href="#" class="book-toc-link" onclick="event.preventDefault(); openUnit(2);">الانتقال إلى الوحدة ←</a>
-    </div>
-
-    <div class="book-toc-card">
-      <span class="book-toc-num">الوحدة 3</span>
-      <h4>الأجهزة الذكية وتطبيقاتها</h4>
-      <p>أنظمة التشغيل والتصميم عبر App Inventor</p>
-      <a href="#" class="book-toc-link" onclick="event.preventDefault(); openUnit(3);">الانتقال إلى الوحدة ←</a>
-    </div>
-
-    <div class="book-toc-card">
-      <span class="book-toc-num">الوحدة 4</span>
-      <h4>الشبكات الحاسوبية</h4>
-      <p>مشاركة الموارد، الاتصال وعناوين IP</p>
-      <a href="#" class="book-toc-link" onclick="event.preventDefault(); openUnit(4);">الانتقال إلى الوحدة ←</a>
-    </div>
-
-    <div class="book-toc-card">
-      <span class="book-toc-num">الوحدة 5</span>
-      <h4>التجارة الإلكترونية والأمان</h4>
-      <p>أنماط التجارة، التشفير وحماية البيانات</p>
-      <a href="#" class="book-toc-link" onclick="event.preventDefault(); openUnit(5);">الانتقال إلى الوحدة ←</a>
-    </div>
-  </div>
-
-  <div class="section" id="bookViewerSection">
+  <div class="section" style="margin-top: 0;">
     <div class="section-header-row">
-      <h3>عارض الكتاب المدرسي التفاعلي</h3>
-      <button class="action action-secondary" onclick="showPage('units')">📖 الانتقال إلى الدروس</button>
+      <h3>🗂️ فهرس سريع لوحدات الكتاب</h3>
+      <button type="button" class="action action-secondary" onclick="showPage('units')">الانتقال إلى الدروس التفاعلية ←</button>
     </div>
-    <div id="bookContainer"></div>
+
+    <div class="book-toc-grid">
+      <div class="book-toc-card">
+        <span class="book-toc-num">الوحدة 1 • 4 دروس</span>
+        <h4>قواعد المعطيات</h4>
+        <p>البيانات والمعلومات، MS Access، المفاتيح والعلاقات.</p>
+        <a href="javascript:void(0)" class="book-toc-link" onclick="showPage('units'); setTimeout(() => openUnit(1), 50);">استعراض دروس الوحدة ←</a>
+      </div>
+
+      <div class="book-toc-card">
+        <span class="book-toc-num">الوحدة 2 • 5 دروس</span>
+        <h4>البرمجة بلغة C#</h4>
+        <p>الخوارزميات، التعليمات، التوابع والعودية وواجهة GUI.</p>
+        <a href="javascript:void(0)" class="book-toc-link" onclick="showPage('units'); setTimeout(() => openUnit(2), 50);">استعراض دروس الوحدة ←</a>
+      </div>
+
+      <div class="book-toc-card">
+        <span class="book-toc-num">الوحدة 3 • 4 دروس</span>
+        <h4>الأجهزة الذكية</h4>
+        <p>الأنواع والحساسات، أنظمة التشغيل، وتطبيقات App Inventor.</p>
+        <a href="javascript:void(0)" class="book-toc-link" onclick="showPage('units'); setTimeout(() => openUnit(3), 50);">استعراض دروس الوحدة ←</a>
+      </div>
+
+      <div class="book-toc-card">
+        <span class="book-toc-num">الوحدة 4 • 4 دروس</span>
+        <h4>الشبكات الحاسوبية</h4>
+        <p>مشاركة الموارد، الاتصال السلكي واللاسلكي، وعناوين IP.</p>
+        <a href="javascript:void(0)" class="book-toc-link" onclick="showPage('units'); setTimeout(() => openUnit(4), 50);">استعراض دروس الوحدة ←</a>
+      </div>
+
+      <div class="book-toc-card">
+        <span class="book-toc-num">الوحدة 5 • 4 دروس</span>
+        <h4>التجارة والأمان</h4>
+        <p>التجارة الإلكترونية، التشفير وحماية البيانات الرقمية.</p>
+        <a href="javascript:void(0)" class="book-toc-link" onclick="showPage('units'); setTimeout(() => openUnit(5), 50);">استعراض دروس الوحدة ←</a>
+      </div>
+    </div>
+
+    <div class="pdf-viewer-container" style="margin-top: 0;">
+      <div class="pdf-toolbar">
+        <div class="pdf-toolbar-right">
+          <span style="font-size: 14px; font-weight: 800; color: #092c5c;">📄 معاينة مباشرة للكتاب المدرسي (book.pdf)</span>
+        </div>
+        <div class="pdf-toolbar-left">
+          <a class="action-btn-secondary" href="https://drive.google.com/file/d/1375CIW0LJg9RbAvRylNHx-sBNcs78zUq/view?usp=drivesdk" target="_blank" rel="noopener">🔗 نسخة Google Drive</a>
+          <a class="action-btn-main" href="book.pdf" download>⬇ تحميل</a>
+        </div>
+      </div>
+      <div class="pdf-frame-wrap">
+        <iframe id="bookPdfFrame" src="" title="معاينة الكتاب المدرسي للصف العاشر" loading="lazy"></iframe>
+      </div>
+    </div>
+
+<p style="margin-top: 12px; font-size: 13px; color: var(--text-muted); background: #f8fbff; padding: 10px 14px; border-radius: 10px; border-right: 3px solid var(--blue-bright);">
+      💡 في حال لم يظهر ملف <strong>book.pdf</strong> مباشرة داخل متصفح الهاتف أو عند فتح الملف محلياً، يمكنكِ استخدام زر <strong>"فتح الكتاب في نافذة جديدة"</strong> أو <strong>"نسخة Google Drive"</strong>.
+    </p>
   </div>
+</div>
+
+<!-- ===== الاختبارات ===== -->
+<div id="tests" class="page hidden">
+  <div class="section">
+    <div class="tests-hero-banner">
+      <h2 class="tests-hero-title">
+        <span>🏆</span>
+        <span>الاختبارات التفاعلية والمسابقات الرقمية</span>
+      </h2>
+      <p class="tests-hero-subtitle">اختبر معلوماتك وتحدّ الذكاء في وحدات المنهاج عبر 3 مستويات تفاعلية (مبتدئ • متوسط • محترف)</p>
+    </div>
+
+    <div class="quiz-bento-grid">
+      <div class="quiz-bento-card quiz-card-u1">
+        <div>
+          <div class="quiz-card-top">
+            <span class="quiz-unit-pill">الوحدة الأولى • قواعد المعطيات</span>
+            <span class="quiz-illustration-badge" aria-hidden="true">🗄️</span>
+          </div>
+          <h3 style="margin-top: 12px;">تحدي قواعد المعطيات (MS Access)</h3>
+          <div class="quiz-meta-chips" style="margin-top: 10px; margin-bottom: 10px;">
+            <span class="quiz-chip">15 سؤالاً</span>
+            <span class="quiz-chip">3 مستويات</span>
+            <span class="quiz-chip">شهادة تميز</span>
+          </div>
+          <p>مفاهيم الجداول، المفاتيح الأساسية والأجنبية، العلاقات والاستعلامات.</p>
+        </div>
+        <a class="quiz-start-btn" href="quiz-unit1-v2.html" target="_blank" rel="noopener">
+          <span>ابدأ التحدي الآن</span>
+          <span>←</span>
+        </a>
+      </div>
+
+      <div class="quiz-bento-card quiz-card-u2">
+        <div>
+          <div class="quiz-card-top">
+            <span class="quiz-unit-pill">الوحدة الثانية • البرمجة بلغة C#</span>
+            <span class="quiz-illustration-badge" aria-hidden="true">💻</span>
+          </div>
+          <h3 style="margin-top: 12px;">تحدي البرمجة والخوارزميات</h3>
+          <div class="quiz-meta-chips" style="margin-top: 10px; margin-bottom: 10px;">
+            <span class="quiz-chip">15 سؤالاً</span>
+            <span class="quiz-chip">3 مستويات</span>
+            <span class="quiz-chip">شهادة تميز</span>
+          </div>
+          <p>التعليمات الشرطية، الحلقات، التوابع العودية وواجهات GUI.</p>
+        </div>
+        <a class="quiz-start-btn" href="quiz2-v2.html" target="_blank" rel="noopener">
+          <span>ابدأ التحدي الآن</span>
+          <span>←</span>
+        </a>
+      </div>
+
+      <div class="quiz-bento-card quiz-card-u3">
+        <div>
+          <div class="quiz-card-top">
+            <span class="quiz-unit-pill">الوحدة الثالثة • الأجهزة الذكية</span>
+            <span class="quiz-illustration-badge" aria-hidden="true">📱</span>
+          </div>
+          <h3 style="margin-top: 12px;">تحدي الأجهزة الذكية وتطبيقاتها</h3>
+          <div class="quiz-meta-chips" style="margin-top: 10px; margin-bottom: 10px;">
+            <span class="quiz-chip">15 سؤالاً</span>
+            <span class="quiz-chip">3 مستويات</span>
+            <span class="quiz-chip">شهادة تميز</span>
+          </div>
+          <p>أنظمة التشغيل، الحساسات وتصميم التطبيقات عبر App Inventor.</p>
+        </div>
+        <a class="quiz-start-btn" href="quiz3-v2.html" target="_blank" rel="noopener">
+          <span>ابدأ التحدي الآن</span>
+          <span>←</span>
+        </a>
+      </div>
+
+      <div class="quiz-bento-card quiz-card-u4">
+        <div>
+          <div class="quiz-card-top">
+            <span class="quiz-unit-pill">الوحدة الرابعة • الشبكات الحاسوبية</span>
+            <span class="quiz-illustration-badge" aria-hidden="true">🌐</span>
+          </div>
+
+<h3 style="margin-top: 12px;">تحدي شبكات الحاسوب والاتصالات</h3>
+          <div class="quiz-meta-chips" style="margin-top: 10px; margin-bottom: 10px;">
+            <span class="quiz-chip">15 سؤالاً</span>
+            <span class="quiz-chip">3 مستويات</span>
+            <span class="quiz-chip">شهادة تميز</span>
+          </div>
+          <p>مشاركة الموارد، بروتوكول IP، المبدّلات والموجّهات.</p>
+        </div>
+        <a class="quiz-start-btn" href="quiz-unit4-v2.html" target="_blank" rel="noopener">
+          <span>ابدأ التحدي الآن</span>
+          <span>←</span>
+        </a>
+      </div>
+
+      <div class="quiz-bento-card quiz-card-u5">
+        <div>
+          <div class="quiz-card-top">
+            <span class="quiz-unit-pill">الوحدة الخامسة • التجارة الإلكترونية والأمان</span>
+            <span class="quiz-illustration-badge" aria-hidden="true">🛒🔐</span>
+          </div>
+          <h3 style="margin-top: 12px;">تحدي التجارة واعتبارات الأمان</h3>
+          <div class="quiz-meta-chips" style="margin-top: 10px; margin-bottom: 10px;">
+            <span class="quiz-chip">15 سؤالاً</span>
+            <span class="quiz-chip">3 مستويات</span>
+            <span class="quiz-chip">شهادة تميز</span>
+          </div>
+          <p>أنماط البيع، التشفير وحماية البيانات والأمان الرقمي.</p>
+        </div>
+        <a class="quiz-start-btn" href="quiz-unit5-v2.html" target="_blank" rel="noopener">
+          <span>ابدأ التحدي الآن</span>
+          <span>←</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== عن المنصة (بطاقات مستقلة) ===== -->
+<div id="about" class="page hidden">
+
+  <section class="about-hero">
+    <div class="about-hero-content">
+      <span class="about-label">منصة تعليمية رقمية</span>
+      <h1>المعلوماتية للجميع</h1>
+      <h3>نحو تعلّم رقمي أكثر إبداعاً وتميّزاً</h3>
+      <p>
+        بيئة تعليمية متكاملة لتعلّم المعلوماتية،
+        تجمع بين المعرفة والتطبيق والتفكير الإبداعي.
+      </p>
+    </div>
+
+    <div class="about-symbol">
+      <img
+        id="aboutImg"
+        src="about-icon.webp"
+        alt="قبعة التخرج والحاسوب - منصة المعلوماتية للجميع"
+        width="200"
+        height="150"
+        loading="lazy"
+        decoding="async"
+      >
+    </div>
+  </section>
+
+  <!-- بطاقتان مستقلتان: (01 من نحن؟) و (03 رؤيتنا ورسالتنا) -->
+  <section class="about-top-cards-row">
+    <div class="about-intro-card">
+      <div>
+        <div class="about-heading">
+          <span>01</span>
+          <h2>من نحن؟</h2>
+        </div>
+        <p>
+          منصة المعلوماتية للجميع هي منصة تعليمية متخصصة
+          في مادة المعلوماتية للصف العاشر وفق المنهاج السوري،
+          تهدف إلى تقديم المحتوى التعليمي بأسلوب منظم
+          يجمع بين الشرح والتطبيق والتقييم.
+        </p>
+      </div>
+    </div>
+
+    <div class="about-vision-card">
+      <div>
+        <div class="about-heading">
+          <span>03</span>
+          <h2>رؤيتنا ورسالتنا</h2>
+        </div>
+        <h3>التكنولوجيا وسيلة… والمعرفة هي الهدف</h3>
+        <p>
+          نؤمن بأن تعليم المعلوماتية لا يقتصر على اكتساب
+          المعلومات، بل يمتد إلى تنمية التفكير المنطقي
+          والمهارات الرقمية والقدرة على حل المشكلات والابتكار.
+        </p>
+        <p style="margin-bottom: 0;">
+          نسعى إلى جعل التعلم تجربة ممتعة وفاعلة،
+          تشجع الطالب على الاستكشاف والتجربة والتطبيق.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم (02 ماذا تقدم المنصة؟) مع 4 بطاقات مستقلة -->
+  <section class="about-services-section">
+    <div class="about-services-header">
+      <div class="about-heading">
+        <span>02</span>
+        <h2>ماذا تقدم المنصة؟</h2>
+      </div>
+    </div>
+
+    <div class="about-cards">
+      <div class="about-card about-card-blue">
+        <div class="about-icon">▤</div>
+        <h3>دروس تعليمية</h3>
+        <p>محتوى منظم يغطي وحدات المنهاج ودروسه.</p>
+      </div>
+
+      <div class="about-card about-card-green">
+        <div class="about-icon">✎</div>
+        <h3>اختبارات تفاعلية</h3>
+        <p>تحديات وأسئلة تساعد على قياس مستوى الفهم.</p>
+      </div>
+
+<div class="about-card about-card-purple">
+        <div class="about-icon">▣</div>
+        <h3>مكتبة تعليمية</h3>
+        <p>مصادر ومواد تعليمية مساندة للتعلم.</p>
+      </div>
+
+      <div class="about-card about-card-orange">
+        <div class="about-icon">▦</div>
+        <h3>خطة دراسية</h3>
+        <p>تنظيم المحتوى التعليمي ومتابعة مساره.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- بطاقة إعداد المنصة -->
+  <section class="about-teacher">
+    <span class="about-label">بصمة تعليمية</span>
+    <h2>إعداد المنصة</h2>
+    <div class="teacher-name">المدرّسة سوليناز زفنكي</div>
+    <p>مادة المعلوماتية – الصف العاشر</p>
+    <div class="teacher-school">ثانوية القادسية بالقامشلي</div>
+  </section>
 
 </div>
 
-<!-- ===== صفحة الخطة الدرسية التفصيلية المباشرة ===== -->
-<div id="plan" class="page hidden">
+<!-- ===== الخطة الدرسية التفصيلية المباشرة ===== -->
+<div id="plan" class="page hidden" style="margin-top: 25px;">
 
   <div class="plan-banner-card">
     <div class="plan-banner-top">
       <div class="plan-banner-title">
-        <h2>📋 الخطة الدرسية التفصيلية — مادة المعلوماتية</h2>
-        <p>الصف العاشر الثانوي | إعداد المدرّسة: سوليناز زفنكي</p>
+        <h2>📋 الخطة الدرسية لمادة تكنولوجيا المعلومات والاتصالات</h2>
+        <p>توزيع الحصص والمنهاج الدراسي للصف العاشر • المنهاج السوري • إعداد المدرّسة سوليناز زفنكي</p>
       </div>
-      <span class="plan-semester-pill">العام الدراسي: 2025 – 2026</span>
+      <span class="plan-semester-pill">📅 الفصل الدراسي الأول والثاني • كامل الخطة</span>
     </div>
 
     <div class="plan-summary-badges">
-      <span class="plan-summary-badge">5 وحدات دراسية</span>
-      <span class="plan-summary-badge">21 درساً مقررّاً</span>
-      <span class="plan-summary-badge">توزيع أسبوعي ومنهجي معتمد</span>
+      <span class="plan-summary-badge">📘 5 وحدات دراسية</span>
+      <span class="plan-summary-badge">📄 21 درساً تعليمياً</span>
+      <span class="plan-summary-badge">⏱️ 32 حصة دراسية</span>
+      <span class="plan-summary-badge">🗓️ توزيع أسبوعي وفصلي متكامل</span>
+      <span class="plan-summary-badge">✓ معتمد وفق المنهاج السوري</span>
     </div>
   </div>
 
   <div class="plan-toolbar-card">
+    <span style="font-size: 13.5px; font-weight: 800; color: #092c5c;">
+      عرض الخطة الدرسية التفصيلية مباشرة على الصفحة • معاينة أسبوعية شاملة
+    </span>
     <div class="plan-toolbar-actions">
-      <button type="button" class="plan-btn-open" onclick="openPlanPdfModal()">📄 فتح ملف الخطة PDF</button>
-      <a href="plan10.pdf" download class="plan-btn-download">⬇ تحميل الخطة PDF</a>
-    </div>
-    <div class="plan-toolbar-actions">
+      <button type="button" class="plan-btn-tool" onclick="togglePlanCompactView(this)">🔍 تكبير العرض</button>
       <button type="button" class="plan-btn-tool" onclick="window.print()">🖨️ طباعة الخطة</button>
-      <button type="button" class="plan-btn-tool" onclick="togglePlanCompactView()">↕️ تبديل كثافة العرض</button>
+      <a class="plan-btn-download" href="plan.pdf" download>⬇ تحميل ملف الخطة PDF</a>
+      <a class="plan-btn-open" href="plan.html" target="_blank" rel="noopener">📖 فتح في نافذة جديدة</a>
     </div>
   </div>
 
   <div class="plan-sheet-card" id="planSheetCard">
     <div class="plan-sheet-header">
-      <h3>جدول توزيع الوحدات والدروس والأنشطة الصفية</h3>
-      <span class="plan-page-tag">خطة تفصيلية — الصف العاشر</span>
+      <h3>الخطة الدرسية السنوية التفصيلية لمادة المعلوماتية — الصف العاشر</h3>
+      <span class="plan-page-tag">خطة أسبوعية تفصيلية (الفصلان 1 و 2)</span>
     </div>
 
     <div class="plan-table-wrap">
       <table class="detailed-plan-table" id="detailedPlanTable">
         <thead>
           <tr>
-            <th style="width: 60px;">م</th>
-            <th style="width: 210px;">الوحدة الدراسية</th>
-            <th>موضوع الدرس / النشاط التعليمي</th>
-            <th style="width: 110px;">عدد الحصص</th>
-            <th style="width: 150px;">الفترة الزمنية</th>
-            <th style="width: 180px;">الوسائل والأدوات</th>
+            <th>الشهر / الأسبوع</th>
+            <th>الوحدة التعليمية / الموضوع</th>
+            <th>الدرس / الحصة</th>
+            <th>الأهداف التعليمية المتوقعة</th>
+            <th>الوسائل والتقنيات المستخدمة</th>
+            <th>التقويم والملاحظات</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>1</td>
-            <td class="plan-unit-cell u-bar-1">الوحدة 1: قواعد المعطيات</td>
-            <td>مقدمة في قواعد المعطيات والجداول</td>
-            <td>2 حصة</td>
-            <td>الأسبوع 1 – 2</td>
-            <td>حاسوب + عرض تقديمي</td>
+            <td>تشرين الأول / الأسبوع 2–3</td>
+            <td class="plan-unit-cell u-bar-1">الوحدة الأولى: قواعد المعطيات</td>
+            <td>درس 1: مقدمة في قواعد المعطيات<br>درس 2: برنامج Microsoft Access</td>
+            <td>فهم الفرق بين المعطيات والمعلومات وبنية الجداول وإنشاء قاعدة بيانات</td>
+            <td>أجهزة حاسوب • MS Access • عروض تقديمية</td>
+            <td>أسئلة شفهية وتطبيق عملي أولي</td>
           </tr>
           <tr>
-            <td>2</td>
-            <td class="plan-unit-cell u-bar-1">الوحدة 1: قواعد المعطيات</td>
-            <td>برنامج Microsoft Access وإنشاء الجداول</td>
-            <td>2 حصة</td>
-            <td>الأسبوع 3</td>
-            <td>مخبر الحاسوب + Access</td>
-          </tr>
-          <tr>
-            <td>3</td>
-            <td class="plan-unit-cell u-bar-1">الوحدة 1: قواعد المعطيات</td>
-            <td>المفاتيح الأساسية والأجنبية والعلاقات</td>
-            <td>2 حصة</td>
-            <td>الأسبوع 4</td>
-            <td>مخططات توضيحية + Access</td>
-          </tr>
-          <tr>
-            <td>4</td>
-            <td class="plan-unit-cell u-bar-1">الوحدة 1: قواعد المعطيات</td>
-            <td>إنشاء العلاقات وتطبيقات عملية</td>
-            <td>2 حصة</td>
-            <td>الأسبوع 5</td>
-            <td>مخبر الحاسوب + أوراق عمل</td>
-          </tr>
+            <td>تشرين الأول / الأسبوع 4 – تشرين الثاني / الأسبوع 1</td>
+            <td class="plan-unit-cell u-bar-1">الوحدة الأولى: قواعد المعطيات</td>
+            <td>درس 3: المفاتيح والعلاقات<br>درس 4: إنشاء علاقة</td>
+            <td>تحديد المفتاح الأساسي والأجنبي وإنشاء العلاقات (1:1 ، 1:N ، M:N)</td>
+            <td>مخبر الحاسوب • مخططات علاقات الجداول</td>
 
-          <tr>
-            <td>5</td>
-            <td class="plan-unit-cell u-bar-2">الوحدة 2: البرمجة بلغة C#</td>
-            <td>مفاهيم البرمجة والخوارزميات والمخططات</td>
-            <td>2 حصة</td>
-            <td>الأسبوع 6</td>
-            <td>سبورة + مخططات انسيابية</td>
+<td>نشاط عملي على ربط الجداول</td>
           </tr>
           <tr>
-            <td>6</td>
-            <td class="plan-unit-cell u-bar-2">الوحدة 2: البرمجة بلغة C#</td>
-            <td>التعليمات الأساسية والمتغيرات والشروط في C#</td>
-            <td>3 حصص</td>
-            <td>الأسبوع 7 – 8</td>
-            <td>بيئة Visual Studio / C#</td>
+            <td>تشرين الثاني / الأسبوع 2–3</td>
+            <td class="plan-unit-cell u-bar-2">الوحدة الثانية: البرمجة بلغة C#</td>
+            <td>درس 1: مفاهيم البرمجة والخوارزميات</td>
+            <td>صياغة الخوارزميات وفهم خطوات حل المسائل البرمجية المنطقية</td>
+            <td>سبورة تفاعلية • مخططات تدفق • أمثلة محلولة</td>
+            <td>مراجعة مفاهيم الخوارزميات</td>
           </tr>
           <tr>
-            <td>7</td>
-            <td class="plan-unit-cell u-bar-2">الوحدة 2: البرمجة بلغة C#</td>
-            <td>التوابع (Functions) وتمرير الوسائط</td>
-            <td>2 حصة</td>
-            <td>الأسبوع 9</td>
-            <td>مخبر الحاسوب + تطبيقات C#</td>
+            <td>تشرين الثاني / الأسبوع 4 – كانون الأول / الأسبوع 1</td>
+            <td class="plan-unit-cell u-bar-2">الوحدة الثانية: البرمجة بلغة C#</td>
+            <td>درس 2: التعليمات الأساسية في C#</td>
+            <td>كتابة التعليمات البرمجية الأساسية والمتغيرات والجمل الشرطية والحلقات</td>
+            <td>بيئة Visual Studio / C# • تدريبات برمجية</td>
+            <td>تطبيقات عملية في المخبر</td>
           </tr>
           <tr>
-            <td>8</td>
-            <td class="plan-unit-cell u-bar-2">الوحدة 2: البرمجة بلغة C#</td>
-            <td>التوابع العودية (Recursion) وحل المسائل</td>
-            <td>2 حصة</td>
-            <td>الأسبوع 10</td>
-            <td>مخبر الحاسوب + أمثلة محلولة</td>
+            <td>كانون الأول / الأسبوع 2–3</td>
+            <td class="plan-unit-cell u-bar-2">الوحدة الثانية: البرمجة بلغة C#</td>
+            <td>درس 3: التوابع Function<br>درس 4: التوابع العودية</td>
+            <td>بناء التوابع لإعادة استخدام الكود وفهم التوابع العودية وشرط التوقف</td>
+            <td>أمثلة برمجية • تتبع خطوات التنفيذ</td>
+            <td>اختبار قصير في البرمجة</td>
           </tr>
           <tr>
-            <td>9</td>
-            <td class="plan-unit-cell u-bar-2">الوحدة 2: البرمجة بلغة C#</td>
-            <td>تصميم واجهة المستخدم الرسومية (GUI)</td>
-            <td>2 حصة</td>
-            <td>الأسبوع 11</td>
-            <td>Windows Forms + C#</td>
+            <td>كانون الأول / الأسبوع 4 – كانون الثاني / الأسبوع 1</td>
+            <td class="plan-unit-cell u-bar-2">الوحدة الثانية: البرمجة بلغة C#</td>
+            <td>درس 5: واجهة المستخدم GUI</td>
+            <td>تصميم النوافذ وعناصر التحكم وربط الأحداث في واجهة المستخدم</td>
+            <td>مصمم النماذج في C# • مشاريع مصغّرة</td>
+            <td>امتحان الفصل الدراسي الأول</td>
           </tr>
+          <tr>
+            <td>شباط / الأسبوع 1–2</td>
+            <td class="plan-unit-cell u-bar-3">الوحدة الثالثة: الأجهزة الذكية</td>
+            <td>درس 1: مقدمة عن الأجهزة الذكية وأنواعها<br>درس 2: أنظمة تشغيل الأجهزة الذكية</td>
+            <td>التعرّف إلى خصائص الأجهزة الذكية والحساسات ومقارنة أنظمة التشغيل</td>
+            <td>أجهزة ذكية • عروض مرئية • مقارنة أنظمة</td>
+            <td>مناقشة صفية ونشاط جماعي</td>
+          </tr>
+          <tr>
+            <td>شباط / الأسبوع 3–4</td>
+            <td class="plan-unit-cell u-bar-3">الوحدة الثالثة: الأجهزة الذكية</td>
+            <td>درس 3: تطبيقات الأجهزة الذكية<br>درس 4: بناء تطبيقات بـ App Inventor</td>
+            <td>التمييز بين أنواع التطبيقات وبناء تطبيق بسيط باستخدام MIT App Inventor</td>
+            <td>بيئة MIT App Inventor • محاكي أو هاتف أندرويد</td>
+            <td>مشروع عملي لتطبيق هاتف</td>
+          </tr>
+          <tr>
+            <td>آذار / الأسبوع 1–2</td>
+            <td class="plan-unit-cell u-bar-4">الوحدة الرابعة: الشبكات</td>
+            <td>درس 1: مقدمة في الشبكات<br>درس 2: مشاركة الموارد</td>
+            <td>فهم مفهوم الشبكات الحاسوبية وفوائدها وآليات مشاركة الملفات والطابعات</td>
+            <td>مخططات شبكية • أجهزة ربط في المخبر</td>
+            <td>تطبيق مشاركة الموارد</td>
+          </tr>
+          <tr>
+            <td>آذار / الأسبوع 3–4</td>
+            <td class="plan-unit-cell u-bar-4">الوحدة الرابعة: الشبكات</td>
+            <td>درس 3: الاتصال بين الأجهزة<br>درس 4: عناوين الشبكة</td>
+            <td>التمييز بين الاتصال السلكي واللاسلكي وفهم بنية ووظيفة عنوان IP</td>
+            <td>نماذج اتصال • تمارين عناوين IP</td>
+            <td>تقويم مرحلي لوحدة الشبكات</td>
+          </tr>
+          <tr>
+            <td>نيسان / الأسبوع 1–2</td>
+            <td class="plan-unit-cell u-bar-5">الوحدة الخامسة: التجارة الإلكترونية واعتبارات الأمان</td>
+            <td>درس 1: التجارة الإلكترونية (1)<br>درس 2: التجارة الإلكترونية (2)</td>
+            <td>فهم مفهوم التجارة الإلكترونية وأنماطها ومزاياها ومعايير التسوق الآمن</td>
+            <td>دراسة حالات رقمية • عروض توضيحية</td>
 
-          <tr>
-            <td>10</td>
-            <td class="plan-unit-cell u-bar-3">الوحدة 3: الأجهزة الذكية</td>
-            <td>مقدمة عن الأجهزة الذكية وأنواعها ومكوناتها</td>
-            <td>2 حصة</td>
-            <td>الأسبوع 12</td>
-            <td>عرض مرئي + أجهزة ذكية</td>
+<td>نقاش تطبيقي حول التجارة الرقمية</td>
           </tr>
           <tr>
-            <td>11</td>
-            <td class="plan-unit-cell u-bar-3">الوحدة 3: الأجهزة الذكية</td>
-            <td>أنظمة تشغيل الأجهزة الذكية ومقارنتها</td>
-            <td>2 حصة</td>
-            <td>الأسبوع 13</td>
-            <td>عرض تقديمي + مقارنة أنظمة</td>
-          </tr>
-          <tr>
-            <td>12</td>
-            <td class="plan-unit-cell u-bar-3">الوحدة 3: الأجهزة الذكية</td>
-            <td>تطبيقات الأجهزة الذكية والحساسات</td>
-            <td>2 حصة</td>
-            <td>الأسبوع 14</td>
-            <td>أمثلة تطبيقية + محاكيات</td>
-          </tr>
-          <tr>
-            <td>13</td>
-            <td class="plan-unit-cell u-bar-3">الوحدة 3: الأجهزة الذكية</td>
-            <td>بناء تطبيقات ذكية باستخدام App Inventor</td>
-            <td>3 حصص</td>
-            <td>الأسبوع 15 – 16</td>
-            <td>MIT App Inventor + متصفح</td>
-          </tr>
-
-          <tr>
-            <td>14</td>
-            <td class="plan-unit-cell u-bar-4">الوحدة 4: الشبكات</td>
-            <td>مقدمة في الشبكات الحاسوبية وأنواعها</td>
-            <td>2 حصة</td>
-            <td>الأسبوع 17</td>
-            <td>مخططات شبكية + عرض مرئي</td>
-          </tr>
-          <tr>
-            <td>15</td>
-            <td class="plan-unit-cell u-bar-4">الوحدة 4: الشبكات</td>
-            <td>مشاركة الموارد والملفات والطابعات عبر الشبكة</td>
-            <td>2 حصة</td>
-            <td>الأسبوع 18</td>
-            <td>مخبر الشبكة المحلية LAN</td>
-          </tr>
-          <tr>
-            <td>16</td>
-            <td class="plan-unit-cell u-bar-4">الوحدة 4: الشبكات</td>
-            <td>الاتصال بين الأجهزة وبروتوكولات النقل</td>
-            <td>2 حصة</td>
-            <td>الأسبوع 19</td>
-            <td>محاكاة شبكات + شروحات</td>
-          </tr>
-          <tr>
-            <td>17</td>
-            <td class="plan-unit-cell u-bar-4">الوحدة 4: الشبكات</td>
-            <td>عناوين الشبكة (IP) وأقنعة الشبكة الفرعية</td>
-            <td>2 حصة</td>
-            <td>الأسبوع 20</td>
-            <td>تمارين حسابية + أمثلة IP</td>
-          </tr>
-
-          <tr>
-            <td>18</td>
-            <td class="plan-unit-cell u-bar-5">الوحدة 5: التجارة والأمان</td>
-            <td>التجارة الإلكترونية (1): المفهوم والأنماط</td>
-            <td>2 حصة</td>
-            <td>الأسبوع 21</td>
-            <td>دراسة حالة + عرض تقديمي</td>
-          </tr>
-          <tr>
-            <td>19</td>
-            <td class="plan-unit-cell u-bar-5">الوحدة 5: التجارة والأمان</td>
-            <td>التجارة الإلكترونية (2): الدفع والخدمات</td>
-            <td>2 حصة</td>
-            <td>الأسبوع 22</td>
-            <td>نقاش صفي + نماذج واقعية</td>
-          </tr>
-          <tr>
-            <td>20</td>
-            <td class="plan-unit-cell u-bar-5">الوحدة 5: التجارة والأمان</td>
-            <td>اعتبارات الأمان الرقمي (1): التهديدات والوقاية</td>
-            <td>2 حصة</td>
-            <td>الأسبوع 23</td>
-            <td>إرشادات أمان + سيناريوهات</td>
-          </tr>
-          <tr>
-            <td>21</td>
-            <td class="plan-unit-cell u-bar-5">الوحدة 5: التجارة والأمان</td>
-            <td>اعتبارات الأمان الرقمي (2): التشفير والخصوصية</td>
-            <td>2 حصة</td>
-            <td>الأسبوع 24</td>
-            <td>تطبيقات تشفير + مراجعة شاملة</td>
+            <td>نيسان / الأسبوع 3–4</td>
+            <td class="plan-unit-cell u-bar-5">الوحدة الخامسة: التجارة الإلكترونية واعتبارات الأمان</td>
+            <td>درس 3: اعتبارات الأمان (1)<br>درس 4: اعتبارات الأمان (2)</td>
+            <td>تطبيق إجراءات الحماية والتشفير وكلمات المرور القوية ومراجعة شاملة للمنهاج</td>
+            <td>بنك الأسئلة • اختبارات تفاعلية • مراجعة نهائية</td>
+            <td>التقويم الختامي ومراجعة المنهاج</td>
           </tr>
         </tbody>
       </table>
@@ -3014,281 +3207,74 @@ main {
 
     <div class="plan-approvals-box">
       <div class="plan-approval-item">
-        <div class="plan-approval-role">إعداد وتنفيذ المدرّسة</div>
+        <div class="plan-approval-role">إعداد المدرّسة</div>
         <div class="plan-approval-name">سوليناز زفنكي</div>
       </div>
       <div class="plan-approval-item">
-        <div class="plan-approval-role">التخصّص والمادة الدراسية</div>
-        <div class="plan-approval-name">المعلوماتية — الصف العاشر</div>
+        <div class="plan-approval-role">مدير المدرسة</div>
+        <div class="plan-approval-name">محمد صالح المحيميد</div>
       </div>
       <div class="plan-approval-item">
-        <div class="plan-approval-role">المرجع المعتمد</div>
-        <div class="plan-approval-name">المنهاج السوري المقرر</div>
+        <div class="plan-approval-role">التوجيه الاختصاصي</div>
+        <div class="plan-approval-name">جليلة درويش</div>
       </div>
-    </div>
-  </div>
-
-  <div id="planPdfModal" class="pdf-viewer-container hidden" style="margin-top: 20px;">
-    <div class="pdf-toolbar">
-      <div class="pdf-toolbar-right">
-        <span style="font-weight: 800; color: #092c5c;">📄 معاينة ملف الخطة الدرسية (plan10.pdf)</span>
-      </div>
-      <div class="pdf-toolbar-left">
-        <a href="plan10.pdf" target="_blank" rel="noopener noreferrer" class="action action-secondary">↗ فتح في تبويب جديد</a>
-        <button type="button" class="action action-secondary" onclick="closePlanPdfModal()">✕ إغلاق</button>
-      </div>
-    </div>
-    <div class="pdf-frame-wrap">
-      <iframe id="planPdfFrame" title="ملف الخطة الدرسية PDF"></iframe>
     </div>
   </div>
 
 </div>
 
-<!-- ===== صفحة الاختبارات ===== -->
-<div id="tests" class="page hidden">
-  <div class="section">
-    <div class="tests-hero-banner">
-      <h2 class="tests-hero-title"><span>📋</span><span>الاختبارات التفاعلية</span></h2>
-      <p class="tests-hero-subtitle">اختر اختبار الوحدة لقياس فهمك واستيعابك للمفاهيم الأساسية</p>
-    </div>
-
-    <div class="quiz-bento-grid">
-      <div class="quiz-bento-card quiz-card-u1">
-        <div>
-          <div class="quiz-card-top">
-            <span class="quiz-unit-pill">الوحدة الأولى</span>
-            <span class="quiz-illustration-badge">🗄️</span>
-          </div>
-          <h3>قواعد المعطيات (Microsoft Access)</h3>
-          <div class="quiz-meta-chips">
-            <span class="quiz-chip">4 دروس</span>
-            <span class="quiz-chip">أسئلة متنوعة</span>
-          </div>
-        </div>
-        <p>اختبر معلوماتك في الجداول، المفاتيح الأساسية والأجنبية، والعلاقات بين البيانات.</p>
-        <a class="quiz-start-btn" href="quiz1.html">ابدأ الاختبار ←</a>
-      </div>
-
-      <div class="quiz-bento-card quiz-card-u2">
-        <div>
-          <div class="quiz-card-top">
-            <span class="quiz-unit-pill">الوحدة الثانية</span>
-            <span class="quiz-illustration-badge">💻</span>
-          </div>
-          <h3>البرمجة بلغة C#</h3>
-          <div class="quiz-meta-chips">
-            <span class="quiz-chip">5 دروس</span>
-            <span class="quiz-chip">خوارزميات وتوابع</span>
-          </div>
-        </div>
-        <p>اختبر قدرتك على تتبع الخوارزميات، التعليمات الشرطية، التوابع العودية، وواجهات GUI.</p>
-        <a class="quiz-start-btn" href="quiz2.html">ابدأ الاختبار ←</a>
-      </div>
-
-      <div class="quiz-bento-card quiz-card-u3">
-        <div>
-          <div class="quiz-card-top">
-            <span class="quiz-unit-pill">الوحدة الثالثة</span>
-            <span class="quiz-illustration-badge">📱</span>
-          </div>
-          <h3>الأجهزة الذكية وتطبيقاتها</h3>
-          <div class="quiz-meta-chips">
-            <span class="quiz-chip">4 دروس</span>
-            <span class="quiz-chip">أنظمة وتطبيقات</span>
-          </div>
-        </div>
-        <p>اختبر معرفتك بأنظمة تشغيل الأجهزة الذكية، الحساسات، وبناء التطبيقات عبر App Inventor.</p>
-        <a class="quiz-start-btn" href="quiz3.html">ابدأ الاختبار ←</a>
-      </div>
-
-      <div class="quiz-bento-card quiz-card-u4">
-        <div>
-          <div class="quiz-card-top">
-            <span class="quiz-unit-pill">الوحدة الرابعة</span>
-            <span class="quiz-illustration-badge">🌐</span>
-          </div>
-          <h3>الشبكات الحاسوبية والاتصالات</h3>
-          <div class="quiz-meta-chips">
-            <span class="quiz-chip">4 دروس</span>
-            <span class="quiz-chip">اتصال وعناوين IP</span>
-          </div>
-        </div>
-        <p>اختبر معلوماتك في أنواع الشبكات، مشاركة الموارد، الاتصال بين الأجهزة، وعناوين الشبكة.</p>
-        <a class="quiz-start-btn" href="quiz4.html">ابدأ الاختبار ←</a>
-      </div>
-
-      <div class="quiz-bento-card quiz-card-u5">
-        <div>
-          <div class="quiz-card-top">
-            <span class="quiz-unit-pill">الوحدة الخامسة</span>
-            <span class="quiz-illustration-badge">🛒🔐</span>
-          </div>
-          <h3>التجارة الإلكترونية واعتبارات الأمان</h3>
-          <div class="quiz-meta-chips">
-            <span class="quiz-chip">4 دروس</span>
-            <span class="quiz-chip">تجارة وأمان رقمي</span>
-          </div>
-        </div>
-        <p>اختبر فهمك لأنماط التجارة الإلكترونية، التشفير، وحماية البيانات والخصوصية الرقمية.</p>
-        <a class="quiz-start-btn" href="quiz5.html">ابدأ الاختبار ←</a>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ===== صفحة بنك الأسئلة الشامل ===== -->
+<!-- ===== بنك الأسئلة الشامل ===== -->
 <div id="question-bank" class="page hidden">
   <div class="section">
     <div class="section-header-row">
-      <h2>🧠 بنك الأسئلة الشامل لجميع الوحدات</h2>
-      <button class="action action-secondary" onclick="showPage('home')">← العودة للرئيسية</button>
+      <h2>🧠 بنك الأسئلة الشامل</h2>
     </div>
-    <p style="margin-bottom: 16px; color: #4b6584; font-weight: 700;">
-      اختر الوحدة الدراسية لتصفية الأسئلة، ثم اضغط على «إظهار الإجابة والحل» لمراجعة الحل النموذجي.
-    </p>
+    <p style="margin-bottom: 16px; color: var(--text-muted);">اختر وحدة لعرض أسئلة البنك الخاصة بها مباشرة، أو تصفّح جميع الوحدات من داخل البنك.</p>
 
-    <div class="bank-unit-filter" id="bankUnitFilter">
-      <button type="button" class="bank-filter-btn active" data-unit="all" onclick="filterQuestionBank('all', this)">الكل</button>
-      <button type="button" class="bank-filter-btn" data-unit="1" onclick="filterQuestionBank('1', this)">الوحدة 1: قواعد المعطيات</button>
-      <button type="button" class="bank-filter-btn" data-unit="2" onclick="filterQuestionBank('2', this)">الوحدة 2: البرمجة C#</button>
-      <button type="button" class="bank-filter-btn" data-unit="3" onclick="filterQuestionBank('3', this)">الوحدة 3: الأجهزة الذكية</button>
-      <button type="button" class="bank-filter-btn" data-unit="4" onclick="filterQuestionBank('4', this)">الوحدة 4: الشبكات</button>
-      <button type="button" class="bank-filter-btn" data-unit="5" onclick="filterQuestionBank('5', this)">الوحدة 5: التجارة والأمان</button>
+    <div class="bank-unit-filter" role="tablist" aria-label="اختيار وحدة أسئلة البنك">
+      <button type="button" class="bank-filter-btn active" data-unit="all" onclick="selectBankUnit('all', this)">جميع الوحدات</button>
+      <button type="button" class="bank-filter-btn" data-unit="1" onclick="selectBankUnit(1, this)">الوحدة 1: قواعد المعطيات</button>
+      <button type="button" class="bank-filter-btn" data-unit="2" onclick="selectBankUnit(2, this)">الوحدة 2: البرمجة C#</button>
+      <button type="button" class="bank-filter-btn" data-unit="3" onclick="selectBankUnit(3, this)">الوحدة 3: الأجهزة الذكية</button>
+      <button type="button" class="bank-filter-btn" data-unit="4" onclick="selectBankUnit(4, this)">الوحدة 4: الشبكات</button>
+      <button type="button" class="bank-filter-btn" data-unit="5" onclick="selectBankUnit(5, this)">الوحدة 5: التجارة والأمان</button>
     </div>
 
     <div id="bankQuestionsContainer" class="bank-questions-list"></div>
+
+    <div class="card">
+      <h3>📚 تصفّح بنك الأسئلة الشامل الكامل</h3>
+      <p>افتح صفحة بنك الأسئلة الكاملة للاطلاع على جميع الأسئلة المصنّفة.</p>
+      <a class="quiz-link" href="question-bank.html" target="_blank" rel="noopener">فتح بنك الأسئلة الشامل</a>
+    </div>
   </div>
 </div>
 
-<!-- ===== صفحة محصلات الطلاب ===== -->
+<!-- ===== محصلات الطلاب ===== -->
 <div id="results" class="page hidden">
   <div class="section">
     <div class="section-header-row">
-      <h2>📊 محصلات الطلاب والنتائج</h2>
-      <button class="action action-secondary" onclick="showPage('home')">← العودة للرئيسية</button>
+      <h2>📊 محصلات الطلاب</h2>
     </div>
+    <p style="margin-bottom: 18px; color: var(--text-muted);">متابعة درجات الطلاب ونتائج الاختبارات التفاعلية وتقييم التقدم الدراسي.</p>
 
     <div class="saved-results-card">
-      <h3>تسجيل محصلة اختبار جديدة</h3>
-      <p>يمكنك تسجيل اسم الطالب والاختبار والدرجة لحفظها ومتابعتها على هذا الجهاز.</p>
+      <h3>💾 تسجيل نتيجة اختبار محلياً في المتصفح</h3>
+      <p style="margin-bottom: 8px; color: var(--text-muted);">احفظي نتائج الاختبارات أو المحاولات السريعة ليتم عرضها تلقائياً في هذا المتصفح.</p>
       <div class="result-form-row">
-        <input type="text" id="studentNameInput" class="result-input" placeholder="اسم الطالب / الطالبة">
-        <select id="studentQuizSelect" class="result-input">
-          <option value="اختبار الوحدة 1: قواعد المعطيات">اختبار الوحدة 1: قواعد المعطيات</option>
-          <option value="اختبار الوحدة 2: البرمجة بلغة C#">اختبار الوحدة 2: البرمجة بلغة C#</option>
-          <option value="اختبار الوحدة 3: الأجهزة الذكية">اختبار الوحدة 3: الأجهزة الذكية</option>
-          <option value="اختبار الوحدة 4: الشبكات">اختبار الوحدة 4: الشبكات</option>
-          <option value="اختبار الوحدة 5: التجارة والأمان">اختبار الوحدة 5: التجارة والأمان</option>
-        </select>
-        <input type="text" id="studentScoreInput" class="result-input" placeholder="الدرجة (مثال: 18/20)">
+        <input type="text" id="localQuizName" class="result-input" placeholder="اسم الاختبار أو الوحدة (مثال: تحدي قواعد المعطيات - المستوى 1)">
+        <input type="text" id="localQuizScore" class="result-input" placeholder="النتيجة (مثال: 3/3 أو 100%)">
+        <button type="button" class="action" onclick="saveLocalResult()">حفظ النتيجة</button>
       </div>
-      <div style="margin-top: 12px; display: flex; gap: 10px; flex-wrap: wrap;">
-        <button type="button" class="action" onclick="addStudentResult()">💾 حفظ النتيجة</button>
-        <button type="button" class="action action-secondary" onclick="clearStudentResults()">🗑️ مسح السجل</button>
-      </div>
+      <div id="localResultsList"></div>
+    </div>
 
-      <table class="saved-results-table">
-        <thead>
-          <tr>
-            <th>اسم الطالب</th>
-            <th>الاختبار</th>
-            <th>الدرجة</th>
-            <th>التاريخ</th>
-          </tr>
-        </thead>
-        <tbody id="savedResultsBody">
-          <tr>
-            <td colspan="4" style="text-align: center; color: #4b6584;">لا توجد نتائج مسجلة بعد.</td>
-          </tr>
-        </tbody>
-      </table>
+    <div class="card">
+      <h3>📈 سجل الدرجات والنتائج</h3>
+      <p>يمكنك فتح صفحة محصلات الطلاب الكاملة لعرض تفاصيل الدرجات والتقارير.</p>
+      <a class="quiz-link" href="results.html" target="_blank" rel="noopener">فتح محصلات الطلاب</a>
     </div>
   </div>
-</div>
-
-<!-- ===== صفحة عن المنصة ===== -->
-<div id="about" class="page hidden">
-
-  <div class="about-hero">
-    <div>
-      <span class="about-label">✨ عن المنصة التعليمية</span>
-      <h1>منصة المعلوماتية للجميع</h1>
-      <h3>مادة تكنولوجيا المعلومات والاتصالات — الصف العاشر الثانوي</h3>
-      <p>منصة تعليمية تفاعلية لدعم الطلاب في فهم الدروس ومراجعة المفاهيم والاستعداد للاختبارات</p>
-    </div>
-    <div class="about-symbol">
-      <img src="about-symbol.png" alt="رمز منصة المعلوماتية للجميع" width="200" height="150" loading="lazy" decoding="async">
-    </div>
-  </div>
-
-  <div class="about-top-cards-row">
-    <div class="about-intro-card">
-      <div>
-        <div class="about-heading">
-          <span>01</span>
-          <h2>نبذة عن المنصة</h2>
-        </div>
-        <p>تهدف منصة المعلوماتية للجميع إلى توفير بيئة تعليمية رقمية منظمة وسهلة الوصول لطلاب الصف العاشر الثانوي في مادة تكنولوجيا المعلومات والاتصالات.</p>
-        <p>تجمع المنصة بين الدروس المصنفة حسب الوحدات، والكتاب المدرسي، والخطة الدرسية، والاختبارات التفاعلية وبنك الأسئلة في مكان واحد.</p>
-      </div>
-    </div>
-
-    <div class="about-vision-card">
-      <div>
-        <div class="about-heading">
-          <span>02</span>
-          <h2>رؤيتنا ورسالتنا</h2>
-        </div>
-        <h3>رؤيتنا</h3>
-        <p>أن تكون المنصة مرجعاً تعليمياً رقمياً موثوقاً وميسّراً لكل طالب وطالبة في مادة المعلوماتية.</p>
-        <h3>رسالتنا</h3>
-        <p>تبسيط المفاهيم التقنية والبرمجية وتعزيز التعلم الذاتي والمتابعة المستمرة بأسلوب واضح ومنظم.</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="about-services-section">
-    <div class="about-services-header">
-      <div class="about-heading">
-        <span>03</span>
-        <h2>ماذا تقدم المنصة؟</h2>
-      </div>
-    </div>
-
-    <div class="about-cards">
-      <div class="about-card about-card-blue">
-        <div class="about-icon">📖</div>
-        <h3>الوحدات والدروس</h3>
-        <p>دروس منظمة وفق وحدات المنهاج مع إمكانية البحث ومتابعة الإنجاز.</p>
-      </div>
-
-      <div class="about-card about-card-green">
-        <div class="about-icon">📚</div>
-        <h3>الكتاب المدرسي</h3>
-        <p>إتاحة الكتاب المقرر للاطلاع والمراجعة بسهولة في أي وقت.</p>
-      </div>
-
-      <div class="about-card about-card-purple">
-        <div class="about-icon">📝</div>
-        <h3>الاختبارات وبنك الأسئلة</h3>
-        <p>اختبارات لكل وحدة وبنك أسئلة شامل مع عرض الإجابات النموذجية.</p>
-      </div>
-
-      <div class="about-card about-card-orange">
-        <div class="about-icon">📊</div>
-        <h3>متابعة المحصلات</h3>
-        <p>تسجيل ومتابعة نتائج الاختبارات وحفظ تقدم الطالب.</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="about-teacher">
-    <span class="about-label">👩‍🏫 إعداد وإشراف</span>
-    <div class="teacher-name">المدرّسة سوليناز زفنكي</div>
-    <p>مادة المعلوماتية — الصف العاشر الثانوي</p>
-  </div>
-
 </div>
 
 </main>
@@ -3297,37 +3283,41 @@ main {
 <footer class="main-footer">
   <div class="footer-container">
 
-    <div class="footer-social" aria-label="روابط التواصل">
-      <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="فيسبوك" title="فيسبوك">
-        <svg viewBox="0 0 24 24" fill="#1877F2">
-          <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/>
+    <div class="footer-social">
+      <a href="https://t.me/solenazzavnk" target="_blank" rel="noopener" title="Telegram">
+        <svg viewBox="0 0 48 48">
+          <circle cx="24" cy="24" r="24" fill="#27A7E7"/>
+          <path fill="#fff" d="M10 23l25-10c1-.5 2 0 1.5 2l-4 20c-.3 1.5-1.2 1.8-2.4 1l-7-5-3.5 3.5c-.5.5-1 .5-1.2-.5l.5-7 13-12c.5-.5-.2-.8-.8-.4L15 25l-5-1.5c-1-.3-1-1 .1-1.5z"/>
         </svg>
       </a>
 
-      <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="إنستغرام" title="إنستغرام">
-        <svg viewBox="0 0 24 24">
-          <defs>
-            <linearGradient id="igGrad" x1="0%" y1="100%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#f09433"/>
-              <stop offset="25%" stop-color="#e6683c"/>
-              <stop offset="50%" stop-color="#dc2743"/>
-              <stop offset="75%" stop-color="#cc2366"/>
-              <stop offset="100%" stop-color="#bc1888"/>
-            </linearGradient>
-          </defs>
-          <path fill="url(#igGrad)" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+      <a href="https://www.facebook.com/share/1Cbpb46nkN/" target="_blank" rel="noopener" title="Facebook">
+        <svg viewBox="0 0 48 48">
+          <circle cx="24" cy="24" r="24" fill="#1877F2"/>
+          <path fill="#fff" d="M27 42V26h6l1-7h-7v-4c0-2 1-3 3-3h4V6h-6c-7 0-9 4-9 9v4h-5v7h5v16z"/>
         </svg>
       </a>
 
-      <a href="https://whatsapp.com" target="_blank" rel="noopener noreferrer" aria-label="واتساب" title="واتساب">
-        <svg viewBox="0 0 24 24" fill="#25D366">
-          <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.763.461 3.484 1.336 4.999l-1.422 5.195 5.316-1.395c1.461.8 3.109 1.219 4.739 1.219 5.516 0 9.969-4.453 9.969-9.969s-4.453-9.968-9.969-9.968zm5.828 14.125c-.242.68-1.406 1.305-1.93 1.383-.5.078-1.148.109-1.844-.109-.422-.141-.969-.313-1.672-.609-2.938-1.266-4.859-4.219-5.008-4.414-.148-.195-1.188-1.578-1.188-3.016s.75-2.141 1.016-2.438c.266-.297.578-.375.766-.375.188 0 .375.016.547.016.172 0 .406-.063.641.484.234.563.797 1.953.867 2.094.07.141.117.313.016.5-.094.188-.141.297-.281.469-.141.156-.297.359-.422.484-.141.141-.281.297-.125.578.156.281.703 1.156 1.516 1.875 1.047.938 1.922 1.219 2.203 1.359.281.141.438.109.609-.063.172-.188.734-.859.938-1.156.188-.297.391-.25.656-.156.266.094 1.703.805 1.984.953.281.141.469.219.531.344.078.125.078.719-.164 1.398z"/>
+      <a href="https://wa.me/963951668765" target="_blank" rel="noopener" title="WhatsApp">
+        <svg viewBox="0 0 48 48">
+          <circle cx="24" cy="24" r="24" fill="#25D366"/>
+          <path fill="#fff" d="M33 28c-1-.5-4-2-5-2s-1.5 2-2 2-4-2-6-5c-.5-1 1-1.5 1-2.5s-1.5-4-2.5-4-3 1-3 4 3 7 7 10 9 4 11 2 2-4 1-4z"/>
+        </svg>
+      </a>
+
+      <a href="mailto:solenaz055@gmail.com" title="البريد الإلكتروني">
+        <svg viewBox="0 0 48 48">
+          <path fill="#EA4335" d="M6 13l18 14 18-14v-3H6z"/>
+          <path fill="#4285F4" d="M6 13v24h10V21z"/>
+          <path fill="#34A853" d="M42 13v24H32V21z"/>
+          <path fill="#C5221F" d="M6 37l12-13-12-11z"/>
+          <path fill="#FBBC04" d="M42 37L30 24l12-11z"/>
         </svg>
       </a>
     </div>
 
     <div class="footer-center">
-      <p>منصة المعلوماتية للجميع – الصف العاشر | جميع الحقوق محفوظة © 2026</p>
+      <p>منصة تعليمية خاصة بمادة المعلوماتية للصف العاشر في المنهاج السوري</p>
       <div class="footer-star-line">
         <span class="footer-star">★</span>
       </div>
@@ -3336,203 +3326,112 @@ main {
     <div class="footer-teacher-info">
       <span class="footer-pen-icon">✒️</span>
       <div>
-        <h4>إعداد المدرّسة: سوليناز زفنكي</h4>
-        <span>مادة المعلوماتية – الصف العاشر</span>
+        <h4>إعداد المدرّسة سوليناز زفنكي</h4>
+        <span>ثانوية القادسية بالقامشلي</span>
       </div>
     </div>
 
   </div>
 </footer>
+
 <script>
-const unitsData = {
-  1: {
-    name: "الوحدة الأولى: قواعد المعطيات (Microsoft Access)",
-    lessons: [
-      { id: "u1-l1", title: "درس 1: مقدمة في قواعد المعطيات", file: "u1-l1.pdf" },
-      { id: "u1-l2", title: "درس 2: برنامج Microsoft Access", file: "u1-l2.pdf" },
-      { id: "u1-l3", title: "درس 3: المفاتيح والعلاقات", file: "u1-l3.pdf" },
-      { id: "u1-l4", title: "درس 4: إنشاء علاقة", file: "u1-l4.pdf" }
-    ]
-  },
-  2: {
-    name: "الوحدة الثانية: البرمجة بلغة C#",
-    lessons: [
-      { id: "u2-l1", title: "درس 1: مفاهيم البرمجة والخوارزميات", file: "u2-l1.pdf" },
-      { id: "u2-l2", title: "درس 2: التعليمات الأساسية في C#", file: "u2-l2.pdf" },
-      { id: "u2-l3", title: "درس 3: التوابع Function", file: "u2-l3.pdf" },
-      { id: "u2-l4", title: "درس 4: التوابع العودية", file: "u2-l4.pdf" },
-      { id: "u2-l5", title: "درس 5: واجهة المستخدم GUI", file: "u2-l5.pdf" }
-    ]
-  },
-  3: {
-    name: "الوحدة الثالثة: الأجهزة الذكية وتطبيقاتها",
-    lessons: [
-      { id: "u3-l1", title: "درس 1: مقدمة عن الأجهزة الذكية وأنواعها", file: "u3-l1.pdf" },
-      { id: "u3-l2", title: "درس 2: أنظمة تشغيل الأجهزة الذكية", file: "u3-l2.pdf" },
-      { id: "u3-l3", title: "درس 3: تطبيقات الأجهزة الذكية", file: "u3-l3.pdf" },
-      { id: "u3-l4", title: "درس 4: بناء تطبيقات بـ App Inventor", file: "u3-l4.pdf" }
-    ]
-  },
-  4: {
-    name: "الوحدة الرابعة: الشبكات الحاسوبية والاتصالات",
-    lessons: [
-      { id: "u4-l1", title: "درس 1: مقدمة في الشبكات", file: "u4-l1.pdf" },
-      { id: "u4-l2", title: "درس 2: مشاركة الموارد", file: "u4-l2.pdf" },
-      { id: "u4-l3", title: "درس 3: الاتصال بين الأجهزة", file: "u4-l3.pdf" },
-      { id: "u4-l4", title: "درس 4: عناوين الشبكة", file: "u4-l4.pdf" }
-    ]
-  },
-  5: {
-    name: "الوحدة الخامسة: التجارة الإلكترونية واعتبارات الأمان",
-    lessons: [
-      { id: "u5-l1", title: "درس 1: التجارة الإلكترونية (1)", file: "u5-l1.pdf" },
-      { id: "u5-l2", title: "درس 2: التجارة الإلكترونية (2)", file: "u5-l2.pdf" },
-      { id: "u5-l3", title: "درس 3: اعتبارات الأمان (1)", file: "u5-l3.pdf" },
-      { id: "u5-l4", title: "درس 4: اعتبارات الأمان (2)", file: "u5-l4.pdf" }
-    ]
-  }
+
+/* ===== بيانات الدروس ===== */
+const lessons = {
+  1: [
+    "مقدمة في قواعد المعطيات",
+    "برنامج Microsoft Access",
+    "المفاتيح والعلاقات",
+    "إنشاء علاقة"
+  ],
+  2: [
+    "مفاهيم البرمجة والخوارزميات",
+    "التعليمات الأساسية في C#",
+    "التوابع Function",
+    "التوابع العودية",
+    "واجهة المستخدم GUI"
+  ],
+  3: [
+    "مقدمة عن الأجهزة الذكية وأنواعها",
+    "أنظمة تشغيل الأجهزة الذكية",
+    "تطبيقات الأجهزة الذكية",
+    "بناء تطبيقات الأجهزة الذكية باستخدام App Inventor"
+  ],
+  4: [
+    "مقدمة في الشبكات",
+    "مشاركة الموارد",
+    "الاتصال بين الأجهزة",
+    "عناوين الشبكة"
+  ],
+  5: [
+    "التجارة الإلكترونية (1)",
+    "التجارة الإلكترونية (2)",
+    "اعتبارات الأمان (1)",
+    "اعتبارات الأمان (2)"
+  ]
 };
 
-const questionBankData = [
-  {
-    id: "q1",
-    unit: 1,
-    unitLabel: "الوحدة 1: قواعد المعطيات",
-    question: "ما الفائدة الأساسية من استخدام المفتاح الأساسي (Primary Key) في جدول قاعدة البيانات؟",
-    options: [
-      "تلوين خلايا الجدول تلقائياً",
-      "تمييز كل سجل بشكل فريد ومنع التكرار والقيم الفارغة في حقل التعريف",
-      "حذف السجلات القديمة تلقائياً",
-      "تحويل الجدول إلى عرض تقديمي"
-    ],
-    answer: "الإجابة الصحيحة: تمييز كل سجل بشكل فريد ومنع التكرار والقيم الفارغة في حقل التعريف. يضمن المفتاح الأساسي عدم وجود سجلين بالمعرّف نفسه ويُستخدم لربط الجداول عبر المفتاح الأجنبي."
-  },
-  {
-    id: "q2",
-    unit: 1,
-    unitLabel: "الوحدة 1: قواعد المعطيات",
-    question: "أي نوع من العلاقات يعبّر عن ارتباط كل سجل في الجدول الأول بعدة سجلات في الجدول الثاني؟",
-    options: [
-      "علاقة رأس برأس (One-to-One)",
-      "علاقة رأس بأطراف (One-to-Many)",
-      "علاقة عشوائية",
-      "لا توجد علاقة بين الجداول"
-    ],
-    answer: "الإجابة الصحيحة: علاقة رأس بأطراف (One-to-Many). مثال ذلك: صف دراسي واحد يضم عدة طلاب، أو قسم واحد يضم عدة موظفين."
-  },
-  {
-    id: "q3",
-    unit: 2,
-    unitLabel: "الوحدة 2: البرمجة C#",
-    question: "ما المقصود بالتابع العودي (Recursive Function) في البرمجة؟",
-    options: [
-      "تابع لا يقبل أي معاملات مطلقاً",
-      "تابع يستدعي نفسه مباشرة أو بصورة غير مباشرة لحل مسألة أصغر مع وجود شرط توقف",
-      "تابع يعمل فقط في واجهات المستخدم الرسومية",
-      "تابع يحذف المتغيرات بعد انتهاء الحلقة"
-    ],
-    answer: "الإجابة الصحيحة: تابع يستدعي نفسه مباشرة أو بصورة غير مباشرة لحل مسألة أصغر مع وجود شرط توقف. شرط التوقف ضروري جداً لتجنب الاستدعاء اللانهائي."
-  },
-  {
-    id: "q4",
-    unit: 2,
-    unitLabel: "الوحدة 2: البرمجة C#",
-    question: "ما دور واجهة المستخدم الرسومية (GUI) في برامج C#؟",
-    options: [
-      "تسهيل تفاعل المستخدم مع البرنامج عبر الأزرار والحقول والنوافذ بدلاً من الأوامر النصية فقط",
-      "زيادة حجم ملف التثبيت دون فائدة وظيفية",
-      "استبدال المعالج المركزي",
-      "تعطيل الأحداث البرمجية"
-    ],
-    answer: "الإجابة الصحيحة: تسهيل تفاعل المستخدم مع البرنامج عبر الأزرار والحقول والنوافذ بدلاً من الأوامر النصية فقط."
-  },
-  {
-    id: "q5",
-    unit: 3,
-    unitLabel: "الوحدة 3: الأجهزة الذكية",
-    question: "ما الوظيفة الرئيسية للحساسات (Sensors) في الأجهزة الذكية؟",
-    options: [
-      "تحسس المتغيرات الفيزيائية والبيئية مثل الحركة والتسارع والضوء والموقع وتحويلها إلى بيانات رقمية",
-      "زيادة سعة البطارية كيميائياً",
-      "طباعة المستندات ورقياً",
-      "حذف نظام التشغيل"
-    ],
-    answer: "الإجابة الصحيحة: تحسس المتغيرات الفيزيائية والبيئية مثل الحركة والتسارع والضوء والموقع وتحويلها إلى بيانات رقمية تستفيد منها التطبيقات."
-  },
-  {
-    id: "q6",
-    unit: 3,
-    unitLabel: "الوحدة 3: الأجهزة الذكية",
-    question: "بماذا تتميز بيئة MIT App Inventor في بناء تطبيقات الأجهزة الذكية؟",
-    options: [
-      "الاعتماد على البرمجة المرئية باللبنات (Blocks) وتصميم الواجهات بسهولة مناسبة للمبتدئين والطلاب",
-      "تتطلب كتابة نظام تشغيل كامل من الصفر",
-      "تعمل على الحواسيب العملاقة فقط",
-      "لا تدعم تصميم واجهات المستخدم"
-    ],
-    answer: "الإجابة الصحيحة: الاعتماد على البرمجة المرئية باللبنات (Blocks) وتصميم الواجهات بسهولة مناسبة للمبتدئين والطلاب."
-  },
-  {
-    id: "q7",
-    unit: 4,
-    unitLabel: "الوحدة 4: الشبكات",
-    question: "ما الفائدة الأساسية من مشاركة الموارد في الشبكة المحلية؟",
-    options: [
-      "إتاحة استخدام الطابعات والملفات والاتصال المشترك بين عدة أجهزة لتقليل التكلفة وتسهيل العمل",
-      "فصل الأجهزة عن بعضها ومنع تبادل البيانات",
-      "إتلاف الأقراص الصلبة",
-      "إيقاف عمل بروتوكولات الاتصال"
-    ],
-    answer: "الإجابة الصحيحة: إتاحة استخدام الطابعات والملفات والاتصال المشترك بين عدة أجهزة لتقليل التكلفة وتسهيل العمل."
-  },
-  {
-    id: "q8",
-    unit: 4,
-    unitLabel: "الوحدة 4: الشبكات",
-    question: "ما وظيفة عنوان الشبكة (IP Address)؟",
-    options: [
-      "تحديد هوية الجهاز وعنوانه المنطقي ضمن الشبكة لتوجيه البيانات إلى وجهتها الصحيحة",
-      "تحديد لون شاشة الحاسوب",
-      "زيادة سرعة المروحة",
-      "تشفير لوحة المفاتيح"
-    ],
-    answer: "الإجابة الصحيحة: تحديد هوية الجهاز وعنوانه المنطقي ضمن الشبكة لتوجيه البيانات إلى وجهتها الصحيحة."
-  },
-  {
-    id: "q9",
-    unit: 5,
-    unitLabel: "الوحدة 5: التجارة والأمان",
-    question: "ما أهمية التشفير (Encryption) في المعاملات الرقمية والتجارة الإلكترونية؟",
-    options: [
-      "تحويل البيانات المقروءة إلى صيغة مشفرة يصعب فهمها لغير المخولين لحماية الخصوصية ومنع التنصت",
-      "إبطاء المتصفح عمداً",
-      "حذف سجل المشتريات من الطرفين",
-      "إظهار كلمات المرور للجميع"
-    ],
-    answer: "الإجابة الصحيحة: تحويل البيانات المقروءة إلى صيغة مشفرة يصعب فهمها لغير المخولين لحماية الخصوصية ومنع التنصت."
-  },
-  {
-    id: "q10",
-    unit: 5,
-    unitLabel: "الوحدة 5: التجارة والأمان",
-    question: "أي من الممارسات التالية يعزز الأمان الرقمي عند التسوّق واستخدام الخدمات الإلكترونية؟",
-    options: [
-      "استخدام كلمة مرور قوية وفريدة والتحقق من موثوقية الموقع وتحديث النظام باستمرار",
-      "مشاركة كلمة المرور والرمز السري في الرسائل العامة",
-      "تحميل ملفات مجهولة المصدر دون فحص",
-      "تجاهل تنبيهات الأمان دائماً"
-    ],
-    answer: "الإجابة الصحيحة: استخدام كلمة مرور قوية وفريدة والتحقق من موثوقية الموقع وتحديث النظام باستمرار."
-  }
-];
+const unitFiles = {
+  1: ["unit1.pdf", "lesson2.pdf", "lesson3.pdf", "lesson4.pdf"],
+  2: [
+    "lesson%20c%231.pdf",
+    "https://solenaz055-create.github.io/smart-exam-makee/csharp2.pdf",
+    "lesson%20c%233.pdf",
+    "lesson%20c%234.pdf",
+    "https://drive.google.com/file/d/1hKX7eYMzKHotf3bz5ziR2NqFdNLJwMwN/preview"
+  ],
+  3: ["intromobile.pdf", "system.pdf", "apps.pdf", null],
+  4: ["net1.pdf", "net2.pdf", "net3.pdf", "net4.pdf"],
+  5: ["economy1.pdf", "economy2.pdf", "security1.pdf", "security2.pdf"]
+};
 
+/* ===== دالة تهريب نصوص لمنع ثغرات XSS ===== */
+function escapeHtml(str) {
+  if (!str) return '';
+  return str.toString()
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+}
+
+/* ===== تهيئة عارض الكتاب المدرسي عند فتح صفحة الكتاب ===== */
+function initBookViewer() {
+  const frame = document.getElementById("bookPdfFrame");
+  if (!frame || frame.getAttribute("data-loaded") === "true") return;
+
+const bookFile = "book.pdf";
+  const resolvedUrl = new URL(bookFile, window.location.href).href;
+  frame.src = window.location.protocol === "file:"
+    ? bookFile
+    : "https://docs.google.com/gview?embedded=true&url=" + encodeURIComponent(resolvedUrl);
+  frame.setAttribute("data-loaded", "true");
+}
+
+/* ===== تبديل كثافة عرض جدول الخطة الدرسية ===== */
+function togglePlanCompactView(btn) {
+  const table = document.getElementById("detailedPlanTable");
+  if (!table) return;
+  const isExpanded = table.getAttribute("data-expanded") === "true";
+  if (isExpanded) {
+    table.style.fontSize = "13.5px";
+    table.setAttribute("data-expanded", "false");
+    if (btn) btn.textContent = "🔍 تكبير العرض";
+  } else {
+    table.style.fontSize = "15px";
+    table.setAttribute("data-expanded", "true");
+    if (btn) btn.textContent = "🔎 عرض قياسي";
+  }
+}
+
+/* ===== إدارة تقدّم الدروس عبر localStorage ===== */
 const STORAGE_KEYS = {
-  completedLessons: "inf10_completed_lessons_v1",
-  studentResults: "inf10_student_results_v1"
+  completedLessons: "inf_platform_completed_lessons_v1",
+  quizResults: "inf_platform_quiz_results_v1"
 };
 
-let currentUnit = null;
-let currentLessonObj = null;
+const TOTAL_LESSONS_COUNT = Object.values(lessons).reduce((sum, arr) => sum + arr.length, 0);
 
 function getCompletedLessons() {
   try {
@@ -3544,410 +3443,527 @@ function getCompletedLessons() {
   }
 }
 
-function saveCompletedLessons(list) {
-  try {
-    localStorage.setItem(STORAGE_KEYS.completedLessons, JSON.stringify(list));
-  } catch (e) {}
+function isLessonCompleted(n, i) {
+  const key = n + "_" + i;
+  return getCompletedLessons().includes(key);
 }
 
-function toggleLessonComplete(lessonId, event) {
+function toggleLessonCompleted(n, i, event) {
   if (event) event.stopPropagation();
-  const completed = new Set(getCompletedLessons());
-  if (completed.has(lessonId)) {
-    completed.delete(lessonId);
-  } else {
-    completed.add(lessonId);
-  }
-  saveCompletedLessons(Array.from(completed));
-  updateProgressUI();
+  const key = n + "_" + i;
+  let completed = getCompletedLessons();
 
-  if (currentUnit && !document.getElementById("lessons").classList.contains("hidden")) {
-    renderUnitLessons(currentUnit);
+  if (completed.includes(key)) {
+    completed = completed.filter(k => k !== key);
+  } else {
+    completed.push(key);
   }
-  if (currentLessonObj && !document.getElementById("lessonView").classList.contains("hidden")) {
-    renderLessonView(currentLessonObj);
+
+  try {
+    localStorage.setItem(STORAGE_KEYS.completedLessons, JSON.stringify(completed));
+  } catch (e) {}
+
+  updateLessonsProgressUI();
+
+  const btn = document.getElementById(toggleBtn_${n}_${i});
+  const statusTag = document.getElementById(statusTag_${n}_${i});
+  if (btn && statusTag) {
+    const isDone = completed.includes(key);
+    btn.textContent = isDone ? "✓ مكتمل" : "تمييز كمكتمل";
+    btn.classList.toggle("active", isDone);
+    statusTag.textContent = isDone ? "مكتمل ✓" : "لم يبدأ بعد";
+    statusTag.className = lesson-status-tag ${isDone ? 'done' : 'not-done'};
+  }
+}
+
+function updateLessonsProgressUI() {
+  const completed = getCompletedLessons();
+  const count = Math.min(completed.length, TOTAL_LESSONS_COUNT);
+  const pct = TOTAL_LESSONS_COUNT > 0 ? Math.round((count / TOTAL_LESSONS_COUNT) * 100) : 0;
+
+  const textEl = document.getElementById("lessonsProgressText");
+  const fillEl = document.getElementById("lessonsProgressFill");
+  if (textEl) {
+    textEl.textContent = "تقدّم الدروس المنجزة: " + count + " من " + TOTAL_LESSONS_COUNT + " درساً (" + pct + "%)";
+  }
+  if (fillEl) {
+    fillEl.style.width = pct + "%";
+  }
+
+  for (let u = 1; u <= 5; u++) {
+    const uLessonsCount = lessons[u].length;
+    let uCompletedCount = 0;
+    for (let i = 0; i < uLessonsCount; i++) {
+      if (completed.includes(${u}_${i})) uCompletedCount++;
+    }
+    const badge = document.getElementById(unit${u}ProgressBadge);
+    if (badge) {
+      badge.textContent = ${uCompletedCount} / ${uLessonsCount} منجز;
+    }
   }
 }
 
 function resetSavedProgress() {
-  saveCompletedLessons([]);
-  updateProgressUI();
-  if (currentUnit && !document.getElementById("lessons").classList.contains("hidden")) {
-    renderUnitLessons(currentUnit);
-  }
-  if (currentLessonObj && !document.getElementById("lessonView").classList.contains("hidden")) {
-    renderLessonView(currentLessonObj);
+  if (confirm("هل أنت متأكد من رغبتك في إعادة ضبط تقدّم الدروس بالكامل؟")) {
+    try {
+      localStorage.removeItem(STORAGE_KEYS.completedLessons);
+    } catch (e) {}
+    updateLessonsProgressUI();
+    const currentUnitId = document.getElementById("lessons").getAttribute("data-current-unit");
+    if (currentUnitId) openUnit(parseInt(currentUnitId));
   }
 }
 
-function updateProgressUI() {
-  const completed = new Set(getCompletedLessons());
-  let totalLessons = 0;
-  let totalDone = 0;
+/* ===== ميزة البحث الذكي عن الدروس مع تلوين البنر حسب الوحدة ===== */
+function searchLessons(query) {
 
-  for (let u = 1; u <= 5; u++) {
-    const unit = unitsData[u];
-    const count = unit.lessons.length;
-    const doneInUnit = unit.lessons.filter(l => completed.has(l.id)).length;
-    totalLessons += count;
-    totalDone += doneInUnit;
-
-    const badge = document.getElementById(`unit${u}ProgressBadge`);
-    if (badge) {
-      badge.textContent = `${doneInUnit} / ${count} منجز`;
-    }
-  }
-
-  const pct = totalLessons > 0 ? Math.round((totalDone / totalLessons) * 100) : 0;
-  const textEl = document.getElementById("lessonsProgressText");
-  const fillEl = document.getElementById("lessonsProgressFill");
-  if (textEl) textEl.textContent = `تقدّم الدروس المنجزة: ${totalDone} من ${totalLessons} درساً (${pct}%)`;
-  if (fillEl) fillEl.style.width = `${pct}%`;
-}
-
-function showPage(pageId, btnEl) {
-  document.querySelectorAll(".page").forEach(page => page.classList.add("hidden"));
-  const target = document.getElementById(pageId);
-  if (target) target.classList.remove("hidden");
-
-  document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.remove("active"));
-  if (btnEl && btnEl.classList.contains("nav-btn")) {
-    btnEl.classList.add("active");
-  } else {
-    const matchingNav = document.querySelector(`.nav-btn[data-page="${pageId}"]`);
-    if (matchingNav) matchingNav.classList.add("active");
-  }
-
-  if (pageId === "units") {
-    updateProgressUI();
-    const searchInput = document.getElementById("lessonSearch");
-    if (!searchInput || !searchInput.value.trim()) {
-      backUnits();
-    }
-  } else if (pageId === "book") {
-    openMainBookInline();
-  } else if (pageId === "question-bank") {
-    const activeBtn = document.querySelector("#bankUnitFilter .bank-filter-btn.active");
-    const unitVal = activeBtn ? activeBtn.getAttribute("data-unit") : "all";
-    renderQuestionBank(unitVal);
-  } else if (pageId === "results") {
-    renderStudentResults();
-  }
-
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-function setUnitTheme(unitNum) {
+query = query.trim().toLowerCase();
+  const resultsSection = document.getElementById("searchResultsSection");
+  const resultsList = document.getElementById("searchResultsList");
+  const unitsSection = document.getElementById("unitsSection");
   const lessonsSection = document.getElementById("lessons");
-  const banner = document.getElementById("unitsHeaderBanner");
-  if (lessonsSection) {
-    lessonsSection.className = "section";
-    if (unitNum) lessonsSection.classList.add(`unit-theme-${unitNum}`);
+  const lessonView = document.getElementById("lessonView");
+
+  if (!query) {
+    resultsSection.classList.add("hidden");
+    unitsSection.classList.remove("hidden");
+    applyUnitPageTheme(0);
+    return;
   }
-  if (banner) {
-    banner.className = "units-header-card";
-    if (unitNum) banner.classList.add(`banner-theme-${unitNum}`);
+
+  unitsSection.classList.add("hidden");
+  lessonsSection.classList.add("hidden");
+  lessonView.classList.add("hidden");
+  resultsSection.classList.remove("hidden");
+
+  let html = "";
+  let matchesCount = 0;
+  const matchedUnits = new Set();
+
+  Object.keys(lessons).forEach(unitNum => {
+    lessons[unitNum].forEach((title, idx) => {
+      if (title.toLowerCase().includes(query)) {
+        matchesCount++;
+        matchedUnits.add(parseInt(unitNum));
+        const isDone = isLessonCompleted(unitNum, idx);
+        html += 
+          <div class="lesson-card">
+            <div class="lesson-card-top">
+              <span class="lesson-number">الوحدة ${unitNum} • درس ${idx + 1}</span>
+              <span class="lesson-status-tag ${isDone ? 'done' : 'not-done'}">${isDone ? 'مكتمل ✓' : 'لم يبدأ بعد'}</span>
+            </div>
+            <h4>${escapeHtml(title)}</h4>
+            <div class="lesson-card-actions">
+              <button class="action-btn-main" onclick="openLesson(${unitNum}, ${idx})">📖 ابدأ التعلّم</button>
+              <button class="toggle-complete-btn ${isDone ? 'active' : ''}" onclick="toggleLessonCompleted(${unitNum}, ${idx}, event); searchLessons('${escapeHtml(query)}')">
+                ${isDone ? '✓ مكتمل' : 'تمييز كمكتمل'}
+              </button>
+            </div>
+          </div>
+        ;
+      }
+    });
+  });
+
+  if (matchedUnits.size === 1) {
+    const onlyUnit = matchedUnits.values().next().value;
+    applyUnitPageTheme(onlyUnit);
+  } else {
+    applyUnitPageTheme(0);
+  }
+
+  if (matchesCount === 0) {
+    resultsList.innerHTML = 
+      <div class="card" style="grid-column: 1/-1; width: 100%;">
+        <p>لا توجد نتائج مطابقة لبحثك: "${escapeHtml(query)}"</p>
+      </div>
+    ;
+  } else {
+    resultsList.innerHTML = html;
   }
 }
 
-function openUnit(unitNum) {
-  currentUnit = unitNum;
-  currentLessonObj = null;
+/* ===== تطبيق نمط الألوان الخاص بصفحة كل وحدة وبنر الوحدات الدراسية ===== */
+function applyUnitPageTheme(n) {
+  const lessonsBox = document.getElementById("lessons");
+  const headerBanner = document.getElementById("unitsHeaderBanner");
+  const themeClasses = ["unit-theme-1", "unit-theme-2", "unit-theme-3", "unit-theme-4", "unit-theme-5"];
+  const bannerClasses = ["banner-theme-1", "banner-theme-2", "banner-theme-3", "banner-theme-4", "banner-theme-5"];
 
-  const pageEl = document.getElementById("units");
-  if (pageEl && pageEl.classList.contains("hidden")) {
-    showPage("units");
+  if (lessonsBox) {
+    lessonsBox.classList.remove(...themeClasses);
+    if (n >= 1 && n <= 5) {
+      lessonsBox.classList.add(unit-theme-${n});
+    }
+  }
+
+  if (headerBanner) {
+    headerBanner.classList.remove(...bannerClasses);
+    if (n >= 1 && n <= 5) {
+      headerBanner.classList.add(banner-theme-${n});
+    }
+  }
+}
+
+/* ===== عرض الوحدة والدروس كبطاقات تفاعلية ===== */
+function openUnit(n) {
+  if (!lessons[n]) {
+    alert("هذه الوحدة غير متاحة حالياً.");
+    return;
   }
 
   document.getElementById("unitsSection").classList.add("hidden");
   document.getElementById("searchResultsSection").classList.add("hidden");
-  document.getElementById("lessonView").classList.add("hidden");
   document.getElementById("lessons").classList.remove("hidden");
+  document.getElementById("lessonView").classList.add("hidden");
+  document.getElementById("lessons").setAttribute("data-current-unit", n);
+  applyUnitPageTheme(n);
 
-  setUnitTheme(unitNum);
-  renderUnitLessons(unitNum);
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
+  document.getElementById("unitTitle").textContent = "دروس الوحدة " + n + ": " + getUnitTitleText(n);
 
-function renderUnitLessons(unitNum) {
-  const unit = unitsData[unitNum];
-  if (!unit) return;
-
-  const completed = new Set(getCompletedLessons());
-  document.getElementById("unitTitle").textContent = unit.name;
-  const listEl = document.getElementById("lessonList");
-  listEl.innerHTML = "";
-
-  unit.lessons.forEach((lesson, idx) => {
-    const isDone = completed.has(lesson.id);
-    const card = document.createElement("div");
-    card.className = "lesson-card";
-    card.innerHTML = `
-      <div>
-        <div class="lesson-card-top">
-          <span class="lesson-number">درس ${idx + 1}</span>
-          <span class="lesson-status-tag ${isDone ? "done" : "not-done"}">${isDone ? "✓ منجز" : "غير منجز"}</span>
-        </div>
-        <h4 style="margin-top: 10px;">${lesson.title}</h4>
-      </div>
-      <div class="lesson-card-actions">
-        <button type="button" class="action-btn-main" onclick="openLesson(${unitNum}, ${idx})">📖 فتح الدرس</button>
-        <button type="button" class="toggle-complete-btn ${isDone ? "active" : ""}" onclick="toggleLessonComplete('${lesson.id}', event)">
-          ${isDone ? "✓ تم الإنجاز" : "تحديد كمنجز"}
-        </button>
-      </div>
-    `;
-    listEl.appendChild(card);
-  });
-}
-
-function openLesson(unitNum, lessonIdx) {
-  const unit = unitsData[unitNum];
-  if (!unit || !unit.lessons[lessonIdx]) return;
-
-  currentUnit = unitNum;
-  currentLessonObj = { unitNum, lessonIdx, lesson: unit.lessons[lessonIdx] };
-
-  document.getElementById("lessons").classList.add("hidden");
-  document.getElementById("searchResultsSection").classList.add("hidden");
-  document.getElementById("lessonView").classList.remove("hidden");
-
-  renderLessonView(currentLessonObj);
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-function renderLessonView(obj) {
-  const { lesson } = obj;
-  const completed = new Set(getCompletedLessons());
-  const isDone = completed.has(lesson.id);
-
-  document.getElementById("lessonTitle").textContent = lesson.title;
-  document.getElementById("lessonContent").innerHTML = `
-    <div class="pdf-viewer-container">
-      <div class="pdf-toolbar">
-        <div class="pdf-toolbar-right">
-          <span style="font-weight: 800; color: #092c5c;">📄 ملف الدرس: ${lesson.file}</span>
-          <button type="button" class="toggle-complete-btn ${isDone ? "active" : ""}" onclick="toggleLessonComplete('${lesson.id}', event)">
-            ${isDone ? "✓ الدرس منجز" : "تحديد الدرس كمنجز"}
-          </button>
-        </div>
-        <div class="pdf-toolbar-left">
-          <a href="${lesson.file}" target="_blank" rel="noopener noreferrer" class="action action-secondary">↗ فتح في نافذة جديدة</a>
-          <a href="${lesson.file}" download class="action">⬇ تحميل PDF</a>
-        </div>
-      </div>
-      <div class="pdf-frame-wrap">
-        <iframe src="${lesson.file}" title="${lesson.title}"></iframe>
-      </div>
-    </div>
-  `;
-}
+  let html = "";
+  lessons[n].forEach((title, i) => {
+    const isDone = isLessonCompleted(n, i);
 
 function backUnits() {
-  currentUnit = null;
-  currentLessonObj = null;
-  setUnitTheme(null);
+  document.getElementById("lessonSearch").value = "";
   document.getElementById("lessons").classList.add("hidden");
+  document.getElementById("lessons").removeAttribute("data-current-unit");
   document.getElementById("lessonView").classList.add("hidden");
   document.getElementById("searchResultsSection").classList.add("hidden");
   document.getElementById("unitsSection").classList.remove("hidden");
-  updateProgressUI();
+  applyUnitPageTheme(0);
+  window.scrollTo(0, 0);
 }
 
-function backLessons() {
-  currentLessonObj = null;
-  document.getElementById("lessonView").classList.add("hidden");
-  if (currentUnit) {
-    document.getElementById("lessons").classList.remove("hidden");
-    renderUnitLessons(currentUnit);
-  } else {
-    backUnits();
-  }
-}
-
-function searchLessons(query) {
-  const q = (query || "").trim().toLowerCase();
-  const searchSection = document.getElementById("searchResultsSection");
-  const searchList = document.getElementById("searchResultsList");
-
-  if (!q) {
-    searchSection.classList.add("hidden");
-    if (!currentUnit) {
-      document.getElementById("unitsSection").classList.remove("hidden");
-    }
-    return;
-  }
-
-  document.getElementById("unitsSection").classList.add("hidden");
-  document.getElementById("lessons").classList.add("hidden");
-  document.getElementById("lessonView").classList.add("hidden");
-  searchSection.classList.remove("hidden");
-  searchList.innerHTML = "";
-
-  const matches = [];
-  for (let u = 1; u <= 5; u++) {
-    const unit = unitsData[u];
-    unit.lessons.forEach((lesson, idx) => {
-      if (lesson.title.toLowerCase().includes(q) || unit.name.toLowerCase().includes(q)) {
-        matches.push({ u, idx, lesson, unitName: unit.name });
-      }
-    });
-  }
-
-  if (matches.length === 0) {
-    searchList.innerHTML = `<p style="color:#4b6584; font-weight:700;">لم يتم العثور على دروس مطابقة لبحثك.</p>`;
-    return;
-  }
-
-  matches.forEach(item => {
-    const card = document.createElement("div");
-    card.className = "lesson-card";
-    card.innerHTML = `
-      <div>
-        <span class="lesson-number">${item.unitName}</span>
-        <h4 style="margin-top: 10px;">${item.lesson.title}</h4>
-      </div>
-      <div class="lesson-card-actions">
-        <button type="button" class="action-btn-main" onclick="openLesson(${item.u}, ${item.idx})">📖 فتح الدرس</button>
-      </div>
-    `;
-    searchList.appendChild(card);
-  });
-}
-
-function openFile(fileName) {
-  const pageEl = document.getElementById("units");
-  if (pageEl && pageEl.classList.contains("hidden")) {
-    showPage("units");
-  }
-  document.getElementById("unitsSection").classList.add("hidden");
-  document.getElementById("lessons").classList.add("hidden");
-  document.getElementById("searchResultsSection").classList.add("hidden");
-  document.getElementById("lessonView").classList.remove("hidden");
-  document.getElementById("lessonTitle").textContent = `عرض الملف: ${fileName}`;
-  document.getElementById("lessonContent").innerHTML = `
-    <div class="pdf-viewer-container">
-      <div class="pdf-toolbar">
-        <div class="pdf-toolbar-right">
-          <span style="font-weight: 800; color: #092c5c;">📄 الملف: ${fileName}</span>
-        </div>
-        <div class="pdf-toolbar-left">
-          <a href="${fileName}" target="_blank" rel="noopener noreferrer" class="action action-secondary">↗ فتح في نافذة جديدة</a>
-          <a href="${fileName}" download class="action">⬇ تحميل PDF</a>
-        </div>
-      </div>
-      <div class="pdf-frame-wrap">
-        <iframe src="${fileName}" title="${fileName}"></iframe>
-      </div>
-    </div>
-  `;
+function openFile(file) {
+  window.open(file, "_blank", "noopener");
 }
 
 function openExternal(url) {
-  window.open(url, "_blank", "noopener,noreferrer");
+  window.open(url, "_blank", "noopener");
 }
 
-function openMainBookInline() {
-  const container = document.getElementById("bookContainer");
-  if (!container) return;
-  if (container.querySelector("iframe")) return;
-
-  container.innerHTML = `
-    <div class="pdf-viewer-container">
-      <div class="pdf-toolbar">
-        <div class="pdf-toolbar-right">
-          <span style="font-weight: 800; color: #092c5c;">📘 الكتاب المدرسي المعتمد (book10.pdf)</span>
-        </div>
-        <div class="pdf-toolbar-left">
-          <a href="book10.pdf" target="_blank" rel="noopener noreferrer" class="action action-secondary">↗ فتح في نافذة جديدة</a>
-          <a href="book10.pdf" download class="action">⬇ تحميل PDF</a>
-        </div>
-      </div>
-      <div class="pdf-frame-wrap">
-        <iframe src="book10.pdf" title="الكتاب المدرسي للصف العاشر"></iframe>
-      </div>
-    </div>
-  `;
-}
-
-function openPlanPdfModal() {
-  const modal = document.getElementById("planPdfModal");
-  const frame = document.getElementById("planPdfFrame");
-  if (!modal || !frame) return;
-  if (!frame.src) {
-    frame.src = "plan10.pdf";
+/* ===== التنقل بين الصفحات ===== */
+function showPage(id, btn) {
+  const navbar = document.querySelector(".top-navbar");
+  if (navbar) {
+    navbar.classList.remove("hidden");
   }
-  modal.classList.remove("hidden");
-  modal.scrollIntoView({ behavior: "smooth", block: "start" });
-}
 
-function closePlanPdfModal() {
-  const modal = document.getElementById("planPdfModal");
-  if (modal) modal.classList.add("hidden");
-}
-
-function togglePlanCompactView() {
-  const table = document.getElementById("detailedPlanTable");
-  if (!table) return;
-  const isCompact = table.dataset.compact === "1";
-  const cells = table.querySelectorAll("th, td");
-  cells.forEach(cell => {
-    cell.style.padding = isCompact ? "12px 14px" : "7px 10px";
-    cell.style.fontSize = isCompact ? "13.5px" : "12.5px";
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.add("hidden");
   });
-  table.dataset.compact = isCompact ? "0" : "1";
+
+  const targetPage = document.getElementById(id);
+  if (targetPage) {
+    targetPage.classList.remove("hidden");
+  }
+
+  if (id === "book") {
+    initBookViewer();
+  }
+
+  if (id === "question-bank") {
+    renderBankQuestions(currentBankUnit);
+  }
+
+  if (id === "about") {
+    const aboutImg = document.getElementById("aboutImg");
+    if (aboutImg) {
+      aboutImg.loading = "eager";
+    }
+  }
+
+  if (id === "units") {
+    backUnits();
+  }
+
+  document.querySelectorAll(".nav-btn").forEach(button => {
+    button.classList.remove("active");
+  });
+
+  const activeButton = btn || document.querySelector(.nav-btn[data-page="${id}"]);
+  if (activeButton) {
+    activeButton.classList.add("active");
+  }
+
+  window.scrollTo(0, 0);
 }
 
-function filterQuestionBank(unitFilter, btnEl) {
-  document.querySelectorAll("#bankUnitFilter .bank-filter-btn").forEach(b => b.classList.remove("active"));
-  if (btnEl) btnEl.classList.add("active");
-  renderQuestionBank(unitFilter);
+/* ===== بنك الأسئلة المدمج ===== */
+const shuffledOptionsCache = {};
+
+function shuffleArray(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
 }
 
-function renderQuestionBank(unitFilter) {
+function getShuffledOptions(key, options) {
+  if (!shuffledOptionsCache[key]) {
+    shuffledOptionsCache[key] = shuffleArray(options);
+  }
+  return shuffledOptionsCache[key];
+}
+
+const bankQuestionsByUnit = {
+  1: {
+    unitName: "الوحدة الأولى: قواعد المعطيات",
+    questions: [
+      {
+        q: "ما الفرق الأساسي بين البيانات (المعطيات) والمعلومات في قاعدة المعطيات؟",
+        a: "المعطيات هي الحقائق والأرقام والرموز الخام غير المعالجة، بينما المعلومات هي المعطيات بعد تنظيمها ومعالجتها لتصبح ذات معنى واضح يفيد في اتخاذ القرار."
+      },
+      {
+        q: "اختر الإجابة الصحيحة: العنصر الأساسي الذي يمثل وحدة تخزين البيانات في قاعدة المعطيات العلائقية هو:",
+        options: ["الجدول (Table)", "النموذج (Form)", "التقرير (Report)", "الاستعلام (Query)"],
+        a: "الجدول (Table) — لأنه ينظّم البيانات في صفوف (سجلات) وأعمدة (حقول)."
+      },
+      {
+        q: "ما وظيفة المفتاح الأساسي (Primary Key) في جدول قاعدة المعطيات؟",
+        a: "يميز كل سجل في الجدول بشكل فريد ولا يقبل القيم الفارغة (Null) أو المكررة."
+      },
+      {
+        q: "ما المقصود بالمفتاح الأجنبي (Foreign Key) وكيف يسهم في ربط الجداول؟",
+        a: "هو حقل في جدول يشير إلى المفتاح الأساسي في جدول آخر لإنشاء علاقة منطقية بين الجدولين ومنع تكرار البيانات غير الضروري."
+      },
+      {
+        q: "صح أم خطأ: في العلاقة (واحد إلى متعدد 1:N)، يكون الطرف (المتعدد) حاملاً للمفتاح الأجنبي.",
+        options: ["صح", "خطأ"],
+        a: "صح — يُضاف المفتاح الأجنبي إلى الجدول الممثل للطرف (المتعدد) لربطه بسجل واحد في الجدول الأساسي."
+      },
+      {
+        q: "ما أنواع العلاقات الرئيسية بين الجداول في قواعد المعطيات؟",
+        a: "علاقة واحد إلى واحد (1:1)، وعلاقة واحد إلى متعدد (1:N)، وعلاقة متعدد إلى متعدد (M:N) التي تُفصل عادةً بجدول وسيط."
+      },
+      {
+        q: "ما الفائدة من استخدام برنامج Microsoft Access عند إدارة البيانات مقارنةً بالجداول الورقية؟",
+        a: "تنظيم البيانات بدقة، تقليل التكرار والخطأ، سهولة البحث والاستعلام، وإنشاء نماذج وتقارير منظمة."
+
+}
+    ]
+  },
+  2: {
+    unitName: "الوحدة الثانية: البرمجة بلغة C#",
+    questions: [
+      {
+        q: "ما هي الخوارزمية، وما أبرز شروط الخوارزمية الجيدة؟",
+        a: "هي سلسلة مرتبة ومنطقية من الخطوات لحل مسألة؛ ومن شروطها الوضوح، تحديد المدخلات والمخرجات، والانتهاء بعدد محدود من الخطوات."
+      },
+      {
+        q: "اختر الإجابة الصحيحة: أيٌّ مما يلي يُعد من التعليمات البرمجية الأساسية للتحكم بمسار التنفيذ؟",
+        options: ["جمل الشرط والحلقات التكرارية", "إعدادات بطاقة الشبكة", "إدارة أقراص التخزين", "ضغط الملفات"],
+        a: "جمل الشرط والحلقات التكرارية — لأنها تتحكم في اتخاذ القرار وتكرار تنفيذ العمليات."
+      },
+      {
+        q: "ما فائدة تقسيم البرنامج إلى توابع (Functions) في لغة C#؟",
+        a: "إعادة استخدام الكود، تسهيل القراءة والصيانة، وتقسيم المسائل الكبيرة إلى أجزاء صغيرة واضحة ومستقلة."
+      },
+      {
+        q: "ما المقصود بالتابع العودي (Recursive Function) وما الشرط الضروري لنجاحه؟",
+        a: "هو تابع يستدعي نفسه مباشرة أو بصورة غير مباشرة، ويشترط وجود حالة توقف (Base Case) حتى لا يدخل في استدعاء لا نهائي."
+      },
+      {
+        q: "صح أم خطأ: في التابع العودي، غياب شرط التوقف يؤدي إلى استدعاءات متكررة قد تسبب خطأ في الذاكرة.",
+        options: ["صح", "خطأ"],
+        a: "صح — بدون شرط توقف يستمر الاستدعاء حتى استنزاف مكدس الذاكرة (Stack Overflow)."
+      },
+      {
+        q: "ما المقصود بواجهة المستخدم الرسومية (GUI) وما دور عناصر التحكم (Controls) فيها؟",
+        a: "هي الواجهة البصرية التي يتفاعل معها المستخدم عبر الأزرار وصناديق النص والملصقات والقوائم لتنفيذ الأوامر وإدخال وعرض البيانات."
+      },
+      {
+        q: "كيف يرتبط الحدث (Event) بزر أو عنصر في واجهة المستخدم بلغة C#؟",
+        a: "عند تفاعل المستخدم (مثل النقر على زر Click) يُطلق الحدث وينفّذ معالج الحدث المرتبط به الكود البرمجي المخصص."
+      }
+    ]
+  },
+  3: {
+    unitName: "الوحدة الثالثة: الأجهزة الذكية",
+    questions: [
+      {
+        q: "ما أبرز الخصائص التي تميّز الأجهزة الذكية عن الهواتف التقليدية؟",
+        a: "نظام تشغيل متطور، شاشة لمس تفاعلية، حساسات متنوعة، اتصال دائم بالإنترنت، والقدرة على تحميل وتثبيت تطبيقات متعددة."
+      },
+      {
+        q: "اختر الإجابة الصحيحة: من الأمثلة الشائعة لأنظمة تشغيل الأجهزة الذكية:",
+        options: ["Android و iOS", "BIOS فقط", "FAT32", "HTML"],
+        a: "Android و iOS — هما من أشهر أنظمة التشغيل المخصصة للهواتف والأجهزة اللوحية الذكية."
+      },
+      {
+        q: "ما دور نظام التشغيل في إدارة موارد الجهاز الذكي؟",
+        a: "ينسّق عمل المعالج والذاكرة والشاشة والحساسات والاتصال، ويدير تشغيل التطبيقات وصلاحياتها وأمان النظام."
+      },
+      {
+        q: "ما الفرق العام بين التطبيقات الأصلية (Native) وتطبيقات الويب (Web Apps) على الأجهزة الذكية؟",
+        a: "التطبيقات الأصلية تُثبّت على الجهاز وتستفيد مباشرة من عتاده وحساساته، بينما تعمل تطبيقات الويب عبر المتصفح وتعتمد غالباً على الاتصال بالشبكة."
+      },
+      {
+        q: "صح أم خطأ: تعتمد بيئة MIT App Inventor على تركيب اللبنات البرمجية المرئية لبناء منطق التطبيق.",
+        options: ["صح", "خطأ"],
+        a: "صح — تجمع بين مصمم الواجهة (Designer) ومحرر اللبنات (Blocks Editor) لتسهيل بناء تطبيقات أندرويد."
+      },
+      {
+        q: "ما وظيفة الحساسات (Sensors) مثل مقياس التسارع (Accelerometer) أو GPS في الأجهزة الذكية؟",
+        a: "جمع بيانات من البيئة أو حركة الجهاز وموقعه لتقديم خدمات ذكية مثل تدوير الشاشة، الملاحة، وتتبع الحركة."
+      }
+    ]
+  },
+  4: {
+    unitName: "الوحدة الرابعة: الشبكات",
+    questions: [
+      {
+        q: "ما المقصود بالشبكة الحاسوبية وما الفوائد الأساسية لإنشائها؟",
+        a: "هي ارتباط جهازين أو أكثر لتبادل البيانات والموارد؛ ومن فوائدها مشاركة الملفات والطابعات، توفير التكاليف، وسهولة التواصل."
+      },
+      {
+        q: "اختر الإجابة الصحيحة: من أمثلة الموارد التي يمكن مشاركتها عبر الشبكة:",
+        options: ["الطابعات والملفات والاتصال بالإنترنت", "بطارية الجهاز فقط", "حرارة المعالج", "إطار الشاشة"],
+
+a: "الطابعات والملفات والاتصال بالإنترنت — يمكن لأكثر من مستخدم على الشبكة الوصول إليها بشكل منظم."
+      },
+      {
+        q: "ما الفرق بين الاتصال السلكي والاتصال اللاسلكي في الشبكات وكيف يسهم في تواصل الأجهزة؟",
+        a: "يعتمد الاتصال السلكي على كابلات (مثل Ethernet) وغالباً يتميز بثبات وسرعة عالية، بينما يعتمد اللاسلكي على الموجات (مثل Wi-Fi) ويوفر مرونة وحرية حركة أكبر."
+      },
+      {
+        q: "ما وظيفة عنوان الشبكة (IP Address) لكل جهاز متصل بالشبكة؟",
+        a: "يمثل عنواناً تعريفياً منطقياً للجهاز ضمن الشبكة لتوجيه حزم البيانات وإيصالها إلى الجهاز المقصود بدقة."
+      },
+      {
+        q: "صح أم خطأ: يحتاج كل جهاز يتواصل ضمن شبكة تعتمد بروتوكول IP إلى عنوان يميّزه لتمكين تبادل البيانات.",
+        options: ["صح", "خطأ"],
+        a: "صح — يتيح العنوان تحديد المرسل والمستقبل أثناء نقل البيانات عبر الشبكة."
+      },
+      {
+        q: "ما دور أجهزة الربط الشبكي مثل المبدّل (Switch) والموجّه (Router)؟",
+        a: "يربط المبدّل أجهزة الشبكة المحلية وينقل البيانات بينها بكفاءة، بينما يربط الموجّه الشبكات ببعضها ويوجه حركة البيانات نحو الإنترنت."
+      }
+    ]
+  },
+  5: {
+    unitName: "الوحدة الخامسة: التجارة الإلكترونية واعتبارات الأمان",
+    questions: [
+      {
+        q: "ما المقصود بالتجارة الإلكترونية، وما أبرز مزاياها للمشتري والبائع؟",
+        a: "هي تنفيذ عمليات البيع والشراء وتبادل السلع والخدمات والمدفوعات عبر الوسائط الإلكترونية والإنترنت؛ وتتيح سهولة الوصول وتوفير الوقت وتوسيع نطاق السوق."
+      },
+      {
+        q: "اختر الإجابة الصحيحة: أيٌّ مما يلي يدل على وجود اتصال مشفر وآمن أثناء التصفح أو الدفع الإلكتروني؟",
+        options: ["وجود بروتوكول HTTPS ورمز القفل في المتصفح", "إيقاف جدار الحماية مؤقتاً", "استخدام كلمة مرور مكررة", "فتح الروابط المجهولة من الرسائل"],
+        a: "وجود بروتوكول HTTPS ورمز القفل في المتصفح — يشير إلى تشفير البيانات المتبادلة بين المتصفح والموقع."
+      },
+      {
+        q: "ما المخاطر الأمنية الشائعة التي قد تواجه مستخدمي التجارة الإلكترونية؟",
+        a: "مواقع التسوق الوهمية، رسائل التصيد الاحتيالي، تسريب البيانات الشخصية أو المالية، والبرمجيات الضارة."
+      },
+      {
+        q: "ما الإجراءات الوقائية الأساسية لحماية الحسابات والبيانات المالية أثناء المعاملات الرقمية؟",
+        a: "التأكد من موثوقية المتجر الإلكتروني، استخدام كلمات مرور قوية وفريدة، تفعيل التحقق بخطوتين (2FA)، وتجنب مشاركة البيانات الحساسة."
+      },
+      {
+        q: "صح أم خطأ: مشاركة رمز التحقق المؤقت (OTP) مع أي شخص يدّعي الدعم الفني يُعد سلوكاً آمناً.",
+        options: ["صح", "خطأ"],
+        a: "خطأ — رمز التحقق مخصص لحماية حسابك ولا ينبغي مشاركته مع أي طرف آخر."
+      },
+      {
+        q: "لماذا يُعد تحديث نظام التشغيل والتطبيقات بانتظام من اعتبارات الأمان المهمة؟",
+        a: "لأنه يسد الثغرات الأمنية المكتشفة حديثاً ويحمي الجهاز من البرمجيات الخبيثة ومحاولات الاختراق."
+      }
+    ]
+  }
+};
+
+let currentBankUnit = "all";
+
+function reshuffleBankOptions() {
+  Object.keys(shuffledOptionsCache).forEach((key) => delete shuffledOptionsCache[key]);
+  renderBankQuestions(currentBankUnit);
+}
+
+function renderBankQuestions(unitFilter = "all") {
+  currentBankUnit = unitFilter;
   const container = document.getElementById("bankQuestionsContainer");
   if (!container) return;
 
-  const filtered = unitFilter === "all"
-    ? questionBankData
-    : questionBankData.filter(q => String(q.unit) === String(unitFilter));
+  const unitKeys = unitFilter === "all"
+    ? Object.keys(bankQuestionsByUnit)
+    : [String(unitFilter)];
 
-  container.innerHTML = "";
-  if (filtered.length === 0) {
-    container.innerHTML = `<p style="color:#4b6584; font-weight:700;">لا توجد أسئلة متاحة لهذه الوحدة حالياً.</p>`;
+  const itemsHtml = [];
+
+  unitKeys.forEach((uKey) => {
+    const unitData = bankQuestionsByUnit[uKey];
+    if (!unitData) return;
+
+    unitData.questions.forEach((item, idx) => {
+      const qKey = uKey + "_" + idx;
+      const answerId = "bankAns_" + qKey;
+      const optionsHtml = Array.isArray(item.options) && item.options.length > 0
+        ? '<ul class="bank-q-options">' +
+            getShuffledOptions(qKey, item.options).map((opt) => '<li>' + escapeHtml(opt) + '</li>').join("") +
+          '</ul>'
+        : "";
+
+itemsHtml.push(
+        '<div class="bank-q-card">' +
+          '<span class="bank-q-meta">' + escapeHtml(unitData.unitName) + '</span>' +
+          '<div class="bank-q-text">س' + (idx + 1) + ': ' + escapeHtml(item.q) + '</div>' +
+          optionsHtml +
+          '<button type="button" class="action action-secondary" onclick="toggleBankAnswer(\'' + answerId + '\', this)">إظهار الإجابة</button>' +
+          '<div id="' + answerId + '" class="bank-q-answer hidden">' + escapeHtml(item.a) + '</div>' +
+        '</div>'
+      );
+    });
+  });
+
+  if (itemsHtml.length === 0) {
+    container.innerHTML = '<div class="card"><p>لا توجد أسئلة مضافة لهذه الوحدة بعد.</p></div>';
     return;
   }
 
-  filtered.forEach((item, idx) => {
-    const ansId = `bank-ans-${item.id}`;
-    const card = document.createElement("div");
-    card.className = "bank-q-card";
-    card.innerHTML = `
-      <span class="bank-q-meta">${item.unitLabel} — سؤال ${idx + 1}</span>
-      <div class="bank-q-text">${item.question}</div>
-      <ul class="bank-q-options">
-        ${item.options.map(opt => `<li>${opt}</li>`).join("")}
-      </ul>
-      <button type="button" class="action action-secondary" onclick="toggleBankAnswer('${ansId}', this)">💡 إظهار الإجابة والحل</button>
-      <div id="${ansId}" class="bank-q-answer hidden">${item.answer}</div>
-    `;
-    container.appendChild(card);
-  });
+  const reshuffleToolbar =
+    '<div style="display:flex;justify-content:flex-end;margin-bottom:6px;">' +
+      '<button type="button" class="action action-secondary" onclick="reshuffleBankOptions()">🔀 إعادة خلط الخيارات</button>' +
+    '</div>';
+
+  container.innerHTML = reshuffleToolbar + itemsHtml.join("");
 }
 
-function toggleBankAnswer(ansId, btnEl) {
-  const ansEl = document.getElementById(ansId);
+function selectBankUnit(unitFilter, btnEl) {
+  document.querySelectorAll(".bank-filter-btn").forEach((btn) => {
+    btn.classList.remove("active");
+  });
+
+  if (btnEl) {
+    btnEl.classList.add("active");
+  } else {
+    const targetBtn = document.querySelector('.bank-filter-btn[data-unit="' + unitFilter + '"]');
+    if (targetBtn) targetBtn.classList.add("active");
+  }
+
+  renderBankQuestions(unitFilter);
+}
+
+function toggleBankAnswer(answerId, btnEl) {
+  const ansEl = document.getElementById(answerId);
   if (!ansEl) return;
+
   const willShow = ansEl.classList.contains("hidden");
   ansEl.classList.toggle("hidden", !willShow);
   if (btnEl) {
-    btnEl.textContent = willShow ? "🙈 إخفاء الإجابة والحل" : "💡 إظهار الإجابة والحل";
+    btnEl.textContent = willShow ? "إخفاء الإجابة" : "إظهار الإجابة";
   }
 }
 
-function getStudentResults() {
+/* ===== إدارة نتائج الطلاب محلياً ===== */
+function getSavedQuizResults() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEYS.studentResults);
+    const raw = localStorage.getItem(STORAGE_KEYS.quizResults);
     const parsed = raw ? JSON.parse(raw) : [];
     return Array.isArray(parsed) ? parsed : [];
   } catch (e) {
@@ -3955,74 +3971,78 @@ function getStudentResults() {
   }
 }
 
-function saveStudentResults(list) {
+function saveLocalResult() {
+  const nameInput = document.getElementById("localQuizName");
+  const scoreInput = document.getElementById("localQuizScore");
+  if (!nameInput || !scoreInput) return;
+
+  const quizTitle = nameInput.value.trim();
+  const scoreVal = scoreInput.value.trim();
+  if (!quizTitle || !scoreVal) return;
+
+  const list = getSavedQuizResults();
+  list.unshift({
+    title: quizTitle,
+    score: scoreVal,
+    date: new Date().toLocaleDateString("ar-SY")
+  });
+
   try {
-    localStorage.setItem(STORAGE_KEYS.studentResults, JSON.stringify(list));
+    localStorage.setItem(STORAGE_KEYS.quizResults, JSON.stringify(list));
   } catch (e) {}
+
+  nameInput.value = "";
+  scoreInput.value = "";
+  renderLocalResults();
 }
 
-function addStudentResult() {
-  const nameInput = document.getElementById("studentNameInput");
-  const quizSelect = document.getElementById("studentQuizSelect");
-  const scoreInput = document.getElementById("studentScoreInput");
-
-  const name = nameInput ? nameInput.value.trim() : "";
-  const quiz = quizSelect ? quizSelect.value : "";
-  const score = scoreInput ? scoreInput.value.trim() : "";
-
-  if (!name || !score) {
-    alert("يرجى إدخال اسم الطالب والدرجة أولاً.");
-    return;
-  }
-
-  const list = getStudentResults();
-  const dateStr = new Date().toLocaleDateString("ar-SY");
-  list.unshift({ name, quiz, score, date: dateStr });
-  saveStudentResults(list);
-
-  if (nameInput) nameInput.value = "";
-  if (scoreInput) scoreInput.value = "";
-  renderStudentResults();
+function deleteLocalResult(index) {
+  const list = getSavedQuizResults();
+  list.splice(index, 1);
+  try {
+    localStorage.setItem(STORAGE_KEYS.quizResults, JSON.stringify(list));
+  } catch (e) {}
+  renderLocalResults();
 }
 
-function clearStudentResults() {
-  saveStudentResults([]);
-  renderStudentResults();
-}
+function renderLocalResults() {
+  const container = document.getElementById("localResultsList");
+  if (!container) return;
 
-function renderStudentResults() {
-  const tbody = document.getElementById("savedResultsBody");
-  if (!tbody) return;
-
-  const list = getStudentResults();
+  const list = getSavedQuizResults();
   if (list.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: #4b6584;">لا توجد نتائج مسجلة بعد.</td></tr>`;
+    container.innerHTML = '<p style="margin-top:12px;color:var(--text-muted);font-size:14px;">لا توجد نتائج محفوظة محلياً حتى الآن.</p>';
     return;
   }
 
-  tbody.innerHTML = list.map(row => `
-    <tr>
-      <td>${escapeHtml(row.name)}</td>
-      <td>${escapeHtml(row.quiz)}</td>
-      <td><strong>${escapeHtml(row.score)}</strong></td>
-      <td>${escapeHtml(row.date)}</td>
-    </tr>
-  `).join("");
+  const rows = list.map((item, idx) =>
+    '<tr>' +
+      '<td>' + escapeHtml(item.title) + '</td>' +
+      '<td><strong>' + escapeHtml(item.score) + '</strong></td>' +
+      '<td>' + escapeHtml(item.date) + '</td>' +
+      '<td><button type="button" class="action action-secondary" style="padding:5px 10px;font-size:12px;" onclick="deleteLocalResult(' + idx + ')">حذف</button></td>' +
+    '</tr>'
+  ).join("");
+
+  container.innerHTML =
+    '<table class="saved-results-table">' +
+      '<thead><tr><th>الاختبار / الوحدة</th><th>النتيجة</th><th>التاريخ</th><th>إجراء</th></tr></thead>' +
+      '<tbody>' + rows + '</tbody>' +
+    '</table>';
 }
 
-function escapeHtml(str) {
-  return String(str)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
-
-document.addEventListener("DOMContentLoaded", () => {
-  updateProgressUI();
-  renderStudentResults();
+/* ===== بدء العمل عند تحميل الصفحة ===== */
+window.addEventListener("DOMContentLoaded", () => {
+  updateLessonsProgressUI();
+  renderLocalResults();
+  renderBankQuestions("all");
+  const hashPage = window.location.hash.replace("#", "");
+  if (hashPage && document.getElementById(hashPage)) {
+    showPage(hashPage);
+  }
 });
+
 </script>
 
 </body>
-</html>
+      </html>
