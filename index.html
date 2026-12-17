@@ -941,6 +941,160 @@ main {
   background: #f3f6fc;
 }
 
+/* ===== صفحة الكتاب المدرسي المميزة ===== */
+.book-hero-banner {
+  background: linear-gradient(135deg, #073270 0%, #0e52ab 60%, #1565c0 100%);
+  border-radius: 22px;
+  padding: 28px 32px;
+  color: #ffffff;
+  margin-bottom: 22px;
+  display: grid;
+  grid-template-columns: 1.4fr 0.6fr;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 0 10px 26px rgba(7, 50, 112, 0.16);
+}
+
+.book-hero-banner h2 {
+  font-size: 27px;
+  font-weight: 900;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.book-hero-banner p {
+  font-size: 14px;
+  color: #cfe4ff;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.book-meta-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.book-meta-badge {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 800;
+  padding: 5px 13px;
+  border-radius: 50px;
+}
+
+.book-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.book-cover-showcase {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 20px;
+  padding: 22px 18px;
+  text-align: center;
+  backdrop-filter: blur(4px);
+}
+
+.book-cover-emblem {
+  font-size: 56px;
+  line-height: 1.1;
+  margin-bottom: 8px;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.25));
+}
+
+.book-cover-label {
+  font-size: 15px;
+  font-weight: 900;
+  color: #ffd54f;
+}
+
+.book-cover-sub {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #e3f2fd;
+  margin-top: 2px;
+}
+
+.book-toc-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+@media (max-width: 1050px) {
+  .book-toc-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
+  .book-toc-grid {
+    grid-template-columns: 1fr;
+  }
+  .book-hero-banner {
+    grid-template-columns: 1fr;
+  }
+}
+
+.book-toc-card {
+  background: #f8fbff;
+  border: 1px solid #d4e4f5;
+  border-radius: 16px;
+  padding: 14px 16px;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.book-toc-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(13, 43, 82, 0.08);
+  border-color: #90caf9;
+}
+
+.book-toc-num {
+  font-size: 11.5px;
+  font-weight: 900;
+  color: #0e52ab;
+  background: #e3f2fd;
+  padding: 2px 9px;
+  border-radius: 50px;
+  align-self: flex-start;
+}
+
+.book-toc-card h4 {
+  font-size: 14.5px;
+  font-weight: 900;
+  color: #092c5c;
+  line-height: 1.4;
+}
+
+.book-toc-card p {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.book-toc-link {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #168a38;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
 /* ===== صفحة الخطة الدرسية التفصيلية المباشرة ===== */
 .plan-banner-card {
   background: linear-gradient(135deg, #073270 0%, #0e52ab 100%);
@@ -2324,20 +2478,98 @@ main {
 </div>
 
 <!-- ===== الكتاب المدرسي والمكتبة ===== -->
-<div id="book" class="page hidden">
-  <div class="section">
-    <div class="section-header-row">
-      <h2>📖 الكتاب المدرسي والمكتبة التعليمية</h2>
+<div id="book" class="page hidden" style="margin-top: 25px;">
+
+  <div class="book-hero-banner">
+    <div>
+      <h2>📚 الكتاب المدرسي — تكنولوجيا المعلومات والاتصالات</h2>
+      <p>المقرر الدراسي الرسمي للصف العاشر وفق المنهاج السوري • متاح للتصفح المباشر والتحميل</p>
+
+      <div class="book-meta-badges">
+        <span class="book-meta-badge">🎓 الصف العاشر الثانوي</span>
+        <span class="book-meta-badge">📘 5 وحدات رئيسية</span>
+        <span class="book-meta-badge">📄 21 درساً تعليمياً</span>
+        <span class="book-meta-badge">✓ المنهاج السوري المعتمد</span>
+      </div>
+
+      <div class="book-cta-row">
+        <a href="https://drive.google.com/file/d/1375CIW0LJg9RbAvRylNHx-sBNcs78zUq/view?usp=drivesdk" target="_blank" rel="noopener">
+          <button type="button" class="action" style="background: linear-gradient(180deg, #2ecc71, #168a38);">📖 فتح الكتاب في نافذة جديدة</button>
+        </a>
+        <a href="book.pdf" download>
+          <button type="button" class="action" style="background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.35);">⬇ تحميل نسخة PDF</button>
+        </a>
+      </div>
     </div>
-    <p style="margin-bottom: 18px;">كتاب تكنولوجيا المعلومات والاتصالات للصف العاشر - المنهاج السوري</p>
 
-    <a href="https://drive.google.com/file/d/1375CIW0LJg9RbAvRylNHx-sBNcs78zUq/view?usp=drivesdk" target="_blank" rel="noopener">
-      <button class="action">📖 فتح الكتاب</button>
-    </a>
+    <div class="book-cover-showcase">
+      <div class="book-cover-emblem" aria-hidden="true">📘💻</div>
+      <div class="book-cover-label">الكتاب المقرر — الصف العاشر</div>
+      <div class="book-cover-sub">قواعد المعطيات • C# • الأجهزة الذكية • الشبكات • الأمان</div>
+    </div>
+  </div>
 
-    <a href="book.pdf" download>
-      <button class="action">⬇ تحميل الكتاب</button>
-    </a>
+  <div class="section" style="margin-top: 0;">
+    <div class="section-header-row">
+      <h3>🗂️ فهرس سريع لوحدات الكتاب</h3>
+      <button type="button" class="action action-secondary" onclick="showPage('units')">الانتقال إلى الدروس التفاعلية ←</button>
+    </div>
+
+    <div class="book-toc-grid">
+      <div class="book-toc-card">
+        <span class="book-toc-num">الوحدة 1 • 4 دروس</span>
+        <h4>قواعد المعطيات</h4>
+        <p>البيانات والمعلومات، MS Access، المفاتيح والعلاقات.</p>
+        <a href="javascript:void(0)" class="book-toc-link" onclick="showPage('units'); setTimeout(() => openUnit(1), 50);">استعراض دروس الوحدة ←</a>
+      </div>
+
+      <div class="book-toc-card">
+        <span class="book-toc-num">الوحدة 2 • 5 دروس</span>
+        <h4>البرمجة بلغة C#</h4>
+        <p>الخوارزميات، التعليمات، التوابع والعودية وواجهة GUI.</p>
+        <a href="javascript:void(0)" class="book-toc-link" onclick="showPage('units'); setTimeout(() => openUnit(2), 50);">استعراض دروس الوحدة ←</a>
+      </div>
+
+      <div class="book-toc-card">
+        <span class="book-toc-num">الوحدة 3 • 4 دروس</span>
+        <h4>الأجهزة الذكية</h4>
+        <p>الأنواع والحساسات، أنظمة التشغيل، وتطبيقات App Inventor.</p>
+        <a href="javascript:void(0)" class="book-toc-link" onclick="showPage('units'); setTimeout(() => openUnit(3), 50);">استعراض دروس الوحدة ←</a>
+      </div>
+
+      <div class="book-toc-card">
+        <span class="book-toc-num">الوحدة 4 • 4 دروس</span>
+        <h4>الشبكات الحاسوبية</h4>
+        <p>مشاركة الموارد، الاتصال السلكي واللاسلكي، وعناوين IP.</p>
+        <a href="javascript:void(0)" class="book-toc-link" onclick="showPage('units'); setTimeout(() => openUnit(4), 50);">استعراض دروس الوحدة ←</a>
+      </div>
+
+      <div class="book-toc-card">
+        <span class="book-toc-num">الوحدة 5 • 4 دروس</span>
+        <h4>التجارة والأمان</h4>
+        <p>التجارة الإلكترونية، التشفير وحماية البيانات الرقمية.</p>
+        <a href="javascript:void(0)" class="book-toc-link" onclick="showPage('units'); setTimeout(() => openUnit(5), 50);">استعراض دروس الوحدة ←</a>
+      </div>
+    </div>
+
+    <div class="pdf-viewer-container" style="margin-top: 0;">
+      <div class="pdf-toolbar">
+        <div class="pdf-toolbar-right">
+          <span style="font-size: 14px; font-weight: 800; color: #092c5c;">📄 معاينة مباشرة للكتاب المدرسي (book.pdf)</span>
+        </div>
+        <div class="pdf-toolbar-left">
+          <a class="action-btn-secondary" href="https://drive.google.com/file/d/1375CIW0LJg9RbAvRylNHx-sBNcs78zUq/view?usp=drivesdk" target="_blank" rel="noopener">🔗 نسخة Google Drive</a>
+          <a class="action-btn-main" href="book.pdf" download>⬇ تحميل</a>
+        </div>
+      </div>
+      <div class="pdf-frame-wrap">
+        <iframe id="bookPdfFrame" src="" title="معاينة الكتاب المدرسي للصف العاشر" loading="lazy"></iframe>
+      </div>
+    </div>
+
+    <p style="margin-top: 12px; font-size: 13px; color: var(--text-muted); background: #f8fbff; padding: 10px 14px; border-radius: 10px; border-right: 3px solid var(--blue-bright);">
+      💡 في حال لم يظهر ملف <strong>book.pdf</strong> مباشرة داخل متصفح الهاتف أو عند فتح الملف محلياً، يمكنكِ استخدام زر <strong>"فتح الكتاب في نافذة جديدة"</strong> أو <strong>"نسخة Google Drive"</strong>.
+    </p>
   </div>
 </div>
 
@@ -2902,6 +3134,19 @@ function escapeHtml(str) {
     .replace(/'/g, '&#039;');
 }
 
+/* ===== تهيئة عارض الكتاب المدرسي عند فتح صفحة الكتاب ===== */
+function initBookViewer() {
+  const frame = document.getElementById("bookPdfFrame");
+  if (!frame || frame.getAttribute("data-loaded") === "true") return;
+
+  const bookFile = "book.pdf";
+  const resolvedUrl = new URL(bookFile, window.location.href).href;
+  frame.src = window.location.protocol === "file:"
+    ? bookFile
+    : "https://docs.google.com/gview?embedded=true&url=" + encodeURIComponent(resolvedUrl);
+  frame.setAttribute("data-loaded", "true");
+}
+
 /* ===== تبديل كثافة عرض جدول الخطة الدرسية ===== */
 function togglePlanCompactView(btn) {
   const table = document.getElementById("detailedPlanTable");
@@ -3226,6 +3471,10 @@ function showPage(id, btn) {
   const targetPage = document.getElementById(id);
   if (targetPage) {
     targetPage.classList.remove("hidden");
+  }
+
+  if (id === "book") {
+    initBookViewer();
   }
 
   if (id === "question-bank") {
