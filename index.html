@@ -1807,170 +1807,7 @@ main {
   transform: translateY(-2px);
   background: linear-gradient(180deg, #1e88e5, #0d47a1);
 }
-/* ===== صفحة عن المنصة (بنفس الترويسة + Bento Grid) ===== */
-#about .about-hero {
-  background: linear-gradient(135deg, #073270, #0e52ab);
-  color: white;
-  border-radius: 22px;
-  padding: 35px 30px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  margin-top: 25px;
-  margin-bottom: 20px;
-}
 
-#about .about-label {
-  display: inline-block;
-  background: rgba(255, 255, 255, 0.15);
-  color: #ffd54f;
-  padding: 6px 16px;
-  border-radius: 30px;
-  font-size: 13px;
-  font-weight: 700;
-  margin-bottom: 12px;
-}
-
-#about .about-hero h1 {
-  font-size: 32px;
-  margin-bottom: 8px;
-}
-
-#about .about-hero h3 {
-  color: #bce6ff;
-  font-size: 18px;
-  margin-bottom: 10px;
-}
-
-#about .about-symbol img {
-  width: 200px;
-  height: 150px;
-  aspect-ratio: 4 / 3;
-  object-fit: contain;
-  border-radius: 16px;
-}
-
-/* شبكة Bento الرئيسية */
-#about .about-bento-grid {
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: 20px;
-  margin-bottom: 20px;
-  align-items: stretch;
-}
-
-#about .about-bento-col {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-#about .about-bento-card {
-  background: #ffffff;
-  border: 1px solid #dceaf7;
-  border-radius: 20px;
-  padding: 24px;
-  box-shadow: 0 6px 20px rgba(13, 43, 82, 0.06);
-  text-align: right;
-}
-
-#about .about-heading {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 14px;
-}
-
-#about .about-heading span {
-  background: #e3f0fc;
-  color: #0e52ab;
-  padding: 4px 11px;
-  border-radius: 10px;
-  font-weight: 900;
-  font-size: 14px;
-}
-
-#about .about-heading h2 {
-  font-size: 20px;
-  font-weight: 900;
-  color: #092c5c;
-}
-
-#about .about-bento-card p {
-  font-size: 14.5px;
-  color: #2c4768;
-  font-weight: 600;
-  line-height: 1.75;
-}
-
-/* شبكة 2x2 لماذا تقدم المنصة */
-#about .about-features-2x2 {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-  margin-top: 8px;
-}
-
-#about .about-mini-box {
-  border-radius: 16px;
-  padding: 18px 14px;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  border: 1px solid transparent;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-#about .about-mini-box:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 18px rgba(13, 43, 82, 0.08);
-}
-
-#about .about-mini-box .mini-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 24px;
-  background: #ffffff;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
-}
-
-#about .about-mini-box h3 {
-  font-size: 15px;
-  font-weight: 800;
-  color: #092c5c;
-}
-
-#about .about-mini-box p {
-  font-size: 12.5px !important;
-  color: #4b6584 !important;
-  line-height: 1.5 !important;
-  margin: 0;
-}
-
-#about .mini-blue {
-  background: linear-gradient(180deg, #f2f8ff 0%, #e1effe 100%);
-  border-color: #bddbfa;
-}
-
-#about .mini-green {
-  background: linear-gradient(180deg, #f0fbf5 0%, #daf3e5 100%);
-  border-color: #a9dec0;
-}
-
-#about .mini-purple {
-  background: linear-gradient(180deg, #f8f3ff 0%, #ece0fc 100%);
-  border-color: #cfb9f5;
-}
-
-#about .mini-orange {
 /* ===== صفحة عن المنصة (بطاقات مستقلة) ===== */
 #about .about-hero {
   background: linear-gradient(135deg, #073270, #0e52ab);
@@ -2015,7 +1852,6 @@ main {
   border-radius: 16px;
 }
 
-/* الصف الأوسط: بطاقتا (01 من نحن؟) و (03 رؤيتنا ورسالتنا) */
 #about .about-top-cards-row {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -2074,7 +1910,6 @@ main {
   margin-bottom: 8px;
 }
 
-/* قسم 02: البطاقات الأربع المستقلة (دروس، اختبارات، مكتبة، خطة) */
 #about .about-services-section {
   margin-bottom: 22px;
 }
@@ -2165,7 +2000,6 @@ main {
   margin: 0;
 }
 
-/* بطاقة إعداد المنصة */
 #about .about-teacher {
   background: linear-gradient(135deg, #eaf4fe, #ffffff);
   border: 1px solid #c5ddf5;
@@ -2186,26 +2020,6 @@ main {
   font-weight: 900;
   margin: 10px 0;
 }
-
-@media (max-width: 992px) {
-  #about .about-top-cards-row {
-    grid-template-columns: 1fr;
-  }
-  #about .about-cards {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 600px) {
-  #about .about-hero {
-    flex-direction: column;
-    text-align: center;
-  }
-  #about .about-cards {
-    grid-template-columns: 1fr;
-  }
-}
-
 
 /* ===== التذييل السفلي المتكامل ===== */
 .main-footer {
@@ -2391,6 +2205,9 @@ main {
   .quiz-bento-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+  #about .about-top-cards-row {
+    grid-template-columns: 1fr;
+  }
   #about .about-cards {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -2485,6 +2302,10 @@ main {
   }
   .quiz-bento-grid {
     grid-template-columns: 1fr;
+  }
+  #about .about-hero {
+    flex-direction: column;
+    text-align: center;
   }
   #about .about-cards {
     grid-template-columns: 1fr;
@@ -3117,7 +2938,7 @@ main {
   </div>
 </div>
 
-<!-- ===== عن المنصة ===== -->
+<!-- ===== عن المنصة (بطاقات مستقلة) ===== -->
 <div id="about" class="page hidden">
 
   <section class="about-hero">
@@ -3144,45 +2965,72 @@ main {
     </div>
   </section>
 
-  <section class="about-intro">
-    <div class="about-heading">
-      <span>01</span>
-      <h2>من نحن؟</h2>
+  <!-- بطاقتان مستقلتان: (01 من نحن؟) و (03 رؤيتنا ورسالتنا) -->
+  <section class="about-top-cards-row">
+    <div class="about-intro-card">
+      <div>
+        <div class="about-heading">
+          <span>01</span>
+          <h2>من نحن؟</h2>
+        </div>
+        <p>
+          منصة المعلوماتية للجميع هي منصة تعليمية متخصصة
+          في مادة المعلوماتية للصف العاشر وفق المنهاج السوري،
+          تهدف إلى تقديم المحتوى التعليمي بأسلوب منظم
+          يجمع بين الشرح والتطبيق والتقييم.
+        </p>
+      </div>
     </div>
-    <p>
-      منصة المعلوماتية للجميع هي منصة تعليمية متخصصة
-      في مادة المعلوماتية للصف العاشر وفق المنهاج السوري،
-      تهدف إلى تقديم المحتوى التعليمي بأسلوب منظم
-      يجمع بين الشرح والتطبيق والتقييم.
-    </p>
+
+    <div class="about-vision-card">
+      <div>
+        <div class="about-heading">
+          <span>03</span>
+          <h2>رؤيتنا ورسالتنا</h2>
+        </div>
+        <h3>التكنولوجيا وسيلة… والمعرفة هي الهدف</h3>
+        <p>
+          نؤمن بأن تعليم المعلوماتية لا يقتصر على اكتساب
+          المعلومات، بل يمتد إلى تنمية التفكير المنطقي
+          والمهارات الرقمية والقدرة على حل المشكلات والابتكار.
+        </p>
+        <p style="margin-bottom: 0;">
+          نسعى إلى جعل التعلم تجربة ممتعة وفاعلة،
+          تشجع الطالب على الاستكشاف والتجربة والتطبيق.
+        </p>
+      </div>
+    </div>
   </section>
 
-  <section class="about-values">
-    <div class="about-heading">
-      <span>02</span>
-      <h2>ماذا تقدم المنصة؟</h2>
+  <!-- قسم (02 ماذا تقدم المنصة؟) مع 4 بطاقات مستقلة -->
+  <section class="about-services-section">
+    <div class="about-services-header">
+      <div class="about-heading">
+        <span>02</span>
+        <h2>ماذا تقدم المنصة؟</h2>
+      </div>
     </div>
 
     <div class="about-cards">
-      <div class="about-card">
+      <div class="about-card about-card-blue">
         <div class="about-icon">▤</div>
         <h3>دروس تعليمية</h3>
         <p>محتوى منظم يغطي وحدات المنهاج ودروسه.</p>
       </div>
 
-      <div class="about-card">
+      <div class="about-card about-card-green">
         <div class="about-icon">✎</div>
         <h3>اختبارات تفاعلية</h3>
         <p>تحديات وأسئلة تساعد على قياس مستوى الفهم.</p>
       </div>
 
-      <div class="about-card">
+      <div class="about-card about-card-purple">
         <div class="about-icon">▣</div>
         <h3>مكتبة تعليمية</h3>
         <p>مصادر ومواد تعليمية مساندة للتعلم.</p>
       </div>
 
-      <div class="about-card">
+      <div class="about-card about-card-orange">
         <div class="about-icon">▦</div>
         <h3>خطة دراسية</h3>
         <p>تنظيم المحتوى التعليمي ومتابعة مساره.</p>
@@ -3190,26 +3038,7 @@ main {
     </div>
   </section>
 
-  <section class="about-vision">
-    <div class="about-heading">
-      <span>03</span>
-      <h2>رؤيتنا ورسالتنا</h2>
-    </div>
-
-    <h3>التكنولوجيا وسيلة… والمعرفة هي الهدف</h3>
-
-    <p>
-      نؤمن بأن تعليم المعلوماتية لا يقتصر على اكتساب
-      المعلومات، بل يمتد إلى تنمية التفكير المنطقي
-      والمهارات الرقمية والقدرة على الابتكار.
-    </p>
-
-    <p>
-      نسعى إلى جعل التعلم تجربة ممتعة وفاعلة،
-      تشجع الطالب على الاستكشاف والتجربة والتطبيق.
-    </p>
-  </section>
-
+  <!-- بطاقة إعداد المنصة -->
   <section class="about-teacher">
     <span class="about-label">بصمة تعليمية</span>
     <h2>إعداد المنصة</h2>
