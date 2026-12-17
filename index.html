@@ -500,7 +500,7 @@ main {
   border-radius: 4px;
 }
 
-/* ===== صفحة الوحدات والدروس المحدّثة جذرياً ===== */
+/* ===== صفحة الوحدات والدروس ===== */
 .section {
   background: #ffffff;
   border-radius: 20px;
@@ -511,11 +511,21 @@ main {
   border: 1px solid #dceaf7;
 }
 
+.section-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
 .units-header-card {
   background: linear-gradient(135deg, #073270 0%, #0e52ab 100%);
   border-radius: 20px;
   padding: 25px 30px;
   color: white;
+  margin-top: 25px;
   margin-bottom: 25px;
   display: flex;
   align-items: center;
@@ -559,7 +569,7 @@ main {
 }
 
 .search-input::placeholder {
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(255, 255, 255, 0.75);
 }
 
 .search-input:focus {
@@ -575,7 +585,7 @@ main {
   right: 16px;
   transform: translateY(-50%);
   font-size: 16px;
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(255, 255, 255, 0.85);
 }
 
 /* شريط تقدم الدروس المتطور */
@@ -615,146 +625,145 @@ main {
   transition: width 0.5s ease;
 }
 
-/* شبكة الوحدات الخمس المتطورة */
-.units-vertical-grid {
-  display: flex;
-  flex-direction: column;
+/* شبكة البطاقات الملونة للوحدات الخمس */
+.units-colored-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
   gap: 20px;
 }
 
-.unit-card-row {
+@media (max-width: 992px) {
+  .units-colored-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
+  .units-colored-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.unit-colored-card {
   background: #ffffff;
-  border: 1px solid #d4e4f5;
   border-radius: 20px;
-  padding: 24px;
+  overflow: hidden;
+  border: 1px solid #d4e4f5;
+  box-shadow: 0 6px 20px rgba(13, 43, 82, 0.08);
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  transition: all 0.3s ease;
-  position: relative;
-  box-shadow: 0 4px 15px rgba(13, 43, 82, 0.04);
+  justify-content: space-between;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.unit-card-row:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 25px rgba(13, 43, 82, 0.09);
-  border-color: #90caf9;
+.unit-colored-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px rgba(13, 43, 82, 0.14);
 }
 
-.unit-card-row::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: 6px;
-  border-radius: 0 20px 20px 0;
-}
-
-/* ألوان أشرطة الوحدات */
-.unit-row-1::before { background: var(--blue-bright); }
-.unit-row-2::before { background: var(--green-main); }
-.unit-row-3::before { background: var(--purple-main); }
-.unit-row-4::before { background: var(--teal-main); }
-.unit-row-5::before { background: var(--orange-main); }
-
-.unit-card-header {
+.unit-card-banner {
+  padding: 14px 18px;
+  color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
 }
 
-.unit-header-right {
+.unit-banner-1 { background: linear-gradient(135deg, #0d47a1, #1976d2); }
+.unit-banner-2 { background: linear-gradient(135deg, #168a38, #2ecc71); }
+.unit-banner-3 { background: linear-gradient(135deg, #4a148c, #7b1fa2); }
+.unit-banner-4 { background: linear-gradient(135deg, #006064, #00838f); }
+.unit-banner-5 { background: linear-gradient(135deg, #c64b00, #f57c00); }
+
+.unit-banner-title {
   display: flex;
   align-items: center;
-  gap: 15px;
-}
-
-.unit-icon-circle {
-  width: 52px;
-  height: 52px;
-  border-radius: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 26px;
-}
-
-.unit-row-1 .unit-icon-circle { background: var(--blue-light); color: var(--blue-main); }
-.unit-row-2 .unit-icon-circle { background: var(--green-light); color: var(--green-dark); }
-.unit-row-3 .unit-icon-circle { background: var(--purple-light); color: var(--purple-main); }
-.unit-row-4 .unit-icon-circle { background: var(--teal-light); color: var(--teal-main); }
-.unit-row-5 .unit-icon-circle { background: var(--orange-light); color: var(--orange-main); }
-
-.unit-meta-info h3 {
-  font-size: 19px;
+  gap: 10px;
+  font-size: 16px;
   font-weight: 800;
-  color: #093570;
 }
 
-.unit-meta-info p {
+.unit-lessons-badge {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 50px;
+  white-space: nowrap;
+}
+
+.unit-card-body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: space-between;
+  gap: 14px;
+  text-align: right;
+}
+
+.unit-card-body h3 {
+  font-size: 17px;
+  font-weight: 900;
+  color: #092c5c;
+  margin-bottom: 4px;
+}
+
+.unit-card-desc {
   font-size: 13px;
   color: var(--text-muted);
   font-weight: 600;
+  margin-bottom: 8px;
 }
 
-.unit-badges {
+.unit-mini-lessons {
+  list-style: none;
   display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 10px;
 }
 
-.badge-tag {
-  font-size: 11.5px;
-  font-weight: 800;
-  padding: 4px 10px;
-  border-radius: 20px;
-}
-
-.badge-blue { background: var(--blue-light); color: var(--blue-main); }
-.badge-green { background: var(--green-light); color: var(--green-dark); }
-.badge-purple { background: var(--purple-light); color: var(--purple-main); }
-.badge-teal { background: var(--teal-light); color: var(--teal-main); }
-.badge-orange { background: var(--orange-light); color: var(--orange-main); }
-
-.unit-card-progress {
-  font-size: 12px;
-  font-weight: 800;
-  background: #f0f4f9;
-  padding: 4px 12px;
-  border-radius: 12px;
-  border: 1px solid #d0e1f4;
-  color: #0b3c7d;
-}
-
-/* شريط الدروس الصغير داخل بطاقة الوحدة */
-.unit-lessons-tags-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.lesson-preview-tag {
-  background: #f5f8fc;
-  border: 1px solid #e1ecf8;
-  border-radius: 10px;
-  padding: 6px 14px;
+.unit-mini-lessons li {
   font-size: 13px;
   font-weight: 700;
   color: #244063;
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 6px;
 }
 
-.unit-card-actions {
+.unit-mini-lessons li::before {
+  content: "•";
+  color: var(--blue-bright);
+  font-size: 16px;
+  line-height: 1;
+}
+
+.unit-card-footer {
+  border-top: 1px solid #e6eff8;
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.unit-footer-status {
   display: flex;
   align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-top: 4px;
+  justify-content: space-between;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #3b5370;
+}
+
+.unit-footer-btns {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
 
 .action-btn-main {
@@ -793,6 +802,13 @@ main {
 .action-btn-secondary:hover {
   background: #eef6ff;
   color: #073373;
+}
+
+.unit-footer-btns .action-btn-secondary,
+.unit-footer-btns .action-btn-main {
+  padding: 8px 12px;
+  font-size: 13px;
+  justify-content: center;
 }
 
 /* عرض بطاقات الدروس الداخلية */
@@ -908,6 +924,7 @@ main {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-wrap: wrap;
 }
 
 .pdf-toolbar-left {
@@ -1017,7 +1034,7 @@ main {
   font-weight: 700;
 }
 
-/* ===== الكتاب المدرسي ===== */
+/* ===== الكتاب المدرسي والاختبارات ===== */
 .action {
   background: linear-gradient(135deg, #0b3c7d, #1976d2);
   color: white;
@@ -1807,7 +1824,7 @@ main {
 
 </div>
 
-<!-- ===== صفحة الوحدات والدروس المحدّثة ===== -->
+<!-- ===== صفحة الوحدات والدروس ===== -->
 <div id="units" class="page hidden">
 
   <div class="units-header-card">
@@ -1819,10 +1836,10 @@ main {
     <!-- مربع البحث في الدروس -->
     <div class="search-container">
       <span class="search-icon">🔍</span>
-      <input 
-        type="text" 
-        id="lessonSearch" 
-        class="search-input" 
+      <input
+        type="text"
+        id="lessonSearch"
+        class="search-input"
         placeholder="ابحث عن درس أو موضوع (مثال: C#، العلاقات، IP)..."
         oninput="searchLessons(this.value)"
       >
@@ -1839,172 +1856,167 @@ main {
     </div>
   </div>
 
-  <!-- عرض الوحدات الخمس بالتصميم العصري -->
-  <div id="unitsSection" class="units-vertical-grid">
+  <!-- شبكة البطاقات الملونة للوحدات الخمس -->
+  <div id="unitsSection" class="units-colored-grid">
 
     <!-- الوحدة الأولى -->
-    <div class="unit-card-row unit-row-1" data-unit-id="1">
-      <div class="unit-card-header">
-        <div class="unit-header-right">
-          <div class="unit-icon-circle">🗄️</div>
-          <div class="unit-meta-info">
-            <h3>الوحدة الأولى: قواعد المعطيات (MS Access)</h3>
-            <div class="unit-badges">
-              <span class="badge-tag badge-blue">4 دروس تعليمية</span>
-              <span class="badge-tag badge-blue">دليل المعلم متوفر 📖</span>
-              <span class="badge-tag badge-blue">تمارين عملية</span>
-            </div>
+    <div class="unit-colored-card">
+      <div class="unit-card-banner unit-banner-1">
+        <div class="unit-banner-title">
+          <span>🗄️</span>
+          <span>الوحدة الأولى</span>
+        </div>
+        <span class="unit-lessons-badge">4 دروس</span>
+      </div>
+      <div class="unit-card-body">
+        <div>
+          <h3>قواعد المعطيات (Microsoft Access)</h3>
+          <p class="unit-card-desc">مفاهيم الجداول، العلاقات، المفاتيح الأساسية والأجنبية والاستعلامات</p>
+          <ul class="unit-mini-lessons">
+            <li>درس 1: مقدمة في قواعد المعطيات</li>
+            <li>درس 2: برنامج Microsoft Access</li>
+            <li>درس 3: المفاتيح والعلاقات</li>
+            <li>درس 4: إنشاء علاقة</li>
+          </ul>
+        </div>
+        <div class="unit-card-footer">
+          <div class="unit-footer-status">
+            <span id="unit1ProgressBadge">0 / 4 منجز</span>
+          </div>
+          <div class="unit-footer-btns">
+            <button class="action-btn-secondary" onclick="openFile('unit1.pdf')">📄 دليل المعلم PDF</button>
+            <button class="action-btn-main" onclick="openUnit(1)">عرض الدروس ←</button>
           </div>
         </div>
-        <div class="unit-card-progress" id="unit1ProgressBadge">0 من 4 دروس منجزة (0%)</div>
-      </div>
-      <div class="unit-lessons-tags-row">
-        <span class="lesson-preview-tag">1. مقدمة في قواعد المعطيات</span>
-        <span class="lesson-preview-tag">2. برنامج Microsoft Access</span>
-        <span class="lesson-preview-tag">3. المفاتيح والعلاقات</span>
-        <span class="lesson-preview-tag">4. إنشاء علاقة</span>
-      </div>
-      <div class="unit-card-actions">
-        <button class="action-btn-main" onclick="openUnit(1)">
-          <span>📖 عرض الدروس</span>
-          <span>←</span>
-        </button>
-        <button class="action-btn-secondary" onclick="openFile('unit1.pdf')">
-          <span>📥 دليل المعلم PDF</span>
-        </button>
       </div>
     </div>
 
     <!-- الوحدة الثانية -->
-    <div class="unit-card-row unit-row-2" data-unit-id="2">
-      <div class="unit-card-header">
-        <div class="unit-header-right">
-          <div class="unit-icon-circle">💻</div>
-          <div class="unit-meta-info">
-            <h3>الوحدة الثانية: بناء برنامج بلغة البرمجة C#</h3>
-            <div class="unit-badges">
-              <span class="badge-tag badge-green">5 دروس برمجية</span>
-              <span class="badge-tag badge-green">خوارزميات وتطبيقات GUI</span>
-              <span class="badge-tag badge-green">أمثلة تفاعلية</span>
-            </div>
+    <div class="unit-colored-card">
+      <div class="unit-card-banner unit-banner-2">
+        <div class="unit-banner-title">
+          <span>💻</span>
+          <span>الوحدة الثانية: البرمجة بلغة C#</span>
+        </div>
+        <span class="unit-lessons-badge">5 دروس</span>
+      </div>
+      <div class="unit-card-body">
+        <div>
+          <h3>بناء برنامج بلغة البرمجة C#</h3>
+          <p class="unit-card-desc">الخوارزميات، التعليمات الشرطية، التوابع العودية وواجهات GUI</p>
+          <ul class="unit-mini-lessons">
+            <li>درس 1: مفاهيم البرمجة والخوارزميات</li>
+            <li>درس 2: التعليمات الأساسية في C#</li>
+            <li>درس 3: التوابع Function</li>
+            <li>درس 4: التوابع العودية</li>
+            <li>درس 5: واجهة المستخدم GUI</li>
+          </ul>
+        </div>
+        <div class="unit-card-footer">
+          <div class="unit-footer-status">
+            <span id="unit2ProgressBadge">0 / 5 منجز</span>
+          </div>
+          <div class="unit-footer-btns">
+            <button class="action-btn-secondary" onclick="openExternal('https://drive.google.com/drive/folders/0B-vo3mMTMgIkLVdqcDZkd09nUzA?resourcekey=0-HW49BP3pbwNRW6DdtCjVNg')">📄 دليل المعلم</button>
+            <button class="action-btn-main" onclick="openUnit(2)">عرض الدروس ←</button>
           </div>
         </div>
-        <div class="unit-card-progress" id="unit2ProgressBadge">0 من 5 دروس منجزة (0%)</div>
-      </div>
-      <div class="unit-lessons-tags-row">
-        <span class="lesson-preview-tag">1. مفاهيم البرمجة والخوارزميات</span>
-        <span class="lesson-preview-tag">2. التعليمات الأساسية في C#</span>
-        <span class="lesson-preview-tag">3. التوابع Function</span>
-        <span class="lesson-preview-tag">4. التوابع العودية</span>
-        <span class="lesson-preview-tag">5. واجهة المستخدم GUI</span>
-      </div>
-      <div class="unit-card-actions">
-        <button class="action-btn-main" onclick="openUnit(2)">
-          <span>📖 عرض الدروس</span>
-          <span>←</span>
-        </button>
-        <button class="action-btn-secondary" onclick="openExternal('https://drive.google.com/drive/folders/0B-vo3mMTMgIkLVdqcDZkd09nUzA?resourcekey=0-HW49BP3pbwNRW6DdtCjVNg')">
-          <span>📥 دليل المعلم PDF</span>
-        </button>
       </div>
     </div>
 
     <!-- الوحدة الثالثة -->
-    <div class="unit-card-row unit-row-3" data-unit-id="3">
-      <div class="unit-card-header">
-        <div class="unit-header-right">
-          <div class="unit-icon-circle">📱</div>
-          <div class="unit-meta-info">
-            <h3>الوحدة الثالثة: الأجهزة الذكية وتطبيقاتها</h3>
-            <div class="unit-badges">
-              <span class="badge-tag badge-purple">4 دروس</span>
-              <span class="badge-tag badge-purple">MIT App Inventor</span>
-              <span class="badge-tag badge-purple">حساسات الهواتف</span>
-            </div>
+    <div class="unit-colored-card">
+      <div class="unit-card-banner unit-banner-3">
+        <div class="unit-banner-title">
+          <span>📱</span>
+          <span>الوحدة الثالثة: الأجهزة الذكية</span>
+        </div>
+        <span class="unit-lessons-badge">4 دروس</span>
+      </div>
+      <div class="unit-card-body">
+        <div>
+          <h3>الأجهزة الذكية وتطبيقاتها</h3>
+          <p class="unit-card-desc">أنظمة التشغيل، الحساسات، وتصميم التطبيقات بـ App Inventor</p>
+          <ul class="unit-mini-lessons">
+            <li>درس 1: مقدمة عن الأجهزة الذكية وأنواعها</li>
+            <li>درس 2: أنظمة تشغيل الأجهزة الذكية</li>
+            <li>درس 3: تطبيقات الأجهزة الذكية</li>
+            <li>درس 4: بناء تطبيقات بـ App Inventor</li>
+          </ul>
+        </div>
+        <div class="unit-card-footer">
+          <div class="unit-footer-status">
+            <span id="unit3ProgressBadge">0 / 4 منجز</span>
+          </div>
+          <div class="unit-footer-btns">
+            <button class="action-btn-secondary" onclick="openExternal('https://drive.google.com/drive/folders/0B-vo3mMTMgIkblhIQk92NG51STA?resourcekey=0-qmHmovbubwmRc5ZQTBpatA')">📄 دليل المعلم</button>
+            <button class="action-btn-main" onclick="openUnit(3)">عرض الدروس ←</button>
           </div>
         </div>
-        <div class="unit-card-progress" id="unit3ProgressBadge">0 من 4 دروس منجزة (0%)</div>
-      </div>
-      <div class="unit-lessons-tags-row">
-        <span class="lesson-preview-tag">1. مقدمة عن الأجهزة الذكية وأنواعها</span>
-        <span class="lesson-preview-tag">2. أنظمة تشغيل الأجهزة الذكية</span>
-        <span class="lesson-preview-tag">3. تطبيقات الأجهزة الذكية</span>
-        <span class="lesson-preview-tag">4. بناء تطبيقات بـ App Inventor</span>
-      </div>
-      <div class="unit-card-actions">
-        <button class="action-btn-main" onclick="openUnit(3)">
-          <span>📖 عرض الدروس</span>
-          <span>←</span>
-        </button>
-        <button class="action-btn-secondary" onclick="openExternal('https://drive.google.com/drive/folders/0B-vo3mMTMgIkblhIQk92NG51STA?resourcekey=0-qmHmovbubwmRc5ZQTBpatA')">
-          <span>📥 دليل المعلم PDF</span>
-        </button>
       </div>
     </div>
 
     <!-- الوحدة الرابعة -->
-    <div class="unit-card-row unit-row-4" data-unit-id="4">
-      <div class="unit-card-header">
-        <div class="unit-header-right">
-          <div class="unit-icon-circle">🌐</div>
-          <div class="unit-meta-info">
-            <h3>الوحدة الرابعة: الشبكات الحاسوبية والاتصالات</h3>
-            <div class="unit-badges">
-              <span class="badge-tag badge-teal">4 دروس</span>
-              <span class="badge-tag badge-teal">بروتوكولات IP</span>
-              <span class="badge-tag badge-teal">مشاركة الموارد</span>
-            </div>
+    <div class="unit-colored-card">
+      <div class="unit-card-banner unit-banner-4">
+        <div class="unit-banner-title">
+          <span>🌐</span>
+          <span>الوحدة الرابعة: الشبكات</span>
+        </div>
+        <span class="unit-lessons-badge">4 دروس</span>
+      </div>
+      <div class="unit-card-body">
+        <div>
+          <h3>الشبكات الحاسوبية والاتصالات</h3>
+          <p class="unit-card-desc">مشاركة الموارد، الاتصال بين الأجهزة وعناوين الشبكة IP</p>
+          <ul class="unit-mini-lessons">
+            <li>درس 1: مقدمة في الشبكات</li>
+            <li>درس 2: مشاركة الموارد</li>
+            <li>درس 3: الاتصال بين الأجهزة</li>
+            <li>درس 4: عناوين الشبكة</li>
+          </ul>
+        </div>
+        <div class="unit-card-footer">
+          <div class="unit-footer-status">
+            <span id="unit4ProgressBadge">0 / 4 منجز</span>
+          </div>
+          <div class="unit-footer-btns">
+            <button class="action-btn-secondary" onclick="openExternal('https://drive.google.com/file/d/0B-vo3mMTMgIkemdNd2tRbHhLZ0E/view?usp=drivesdk&resourcekey=0-dlSs8lgrjiLmo_bBMkvJEw')">📄 دليل المعلم</button>
+            <button class="action-btn-main" onclick="openUnit(4)">عرض الدروس ←</button>
           </div>
         </div>
-        <div class="unit-card-progress" id="unit4ProgressBadge">0 من 4 دروس منجزة (0%)</div>
-      </div>
-      <div class="unit-lessons-tags-row">
-        <span class="lesson-preview-tag">1. مقدمة في الشبكات</span>
-        <span class="lesson-preview-tag">2. مشاركة الموارد</span>
-        <span class="lesson-preview-tag">3. الاتصال بين الأجهزة</span>
-        <span class="lesson-preview-tag">4. عناوين الشبكة IP</span>
-      </div>
-      <div class="unit-card-actions">
-        <button class="action-btn-main" onclick="openUnit(4)">
-          <span>📖 عرض الدروس</span>
-          <span>←</span>
-        </button>
-        <button class="action-btn-secondary" onclick="openExternal('https://drive.google.com/file/d/0B-vo3mMTMgIkemdNd2tRbHhLZ0E/view?usp=drivesdk&resourcekey=0-dlSs8lgrjiLmo_bBMkvJEw')">
-          <span>📥 دليل المعلم PDF</span>
-        </button>
       </div>
     </div>
 
     <!-- الوحدة الخامسة -->
-    <div class="unit-card-row unit-row-5" data-unit-id="5">
-      <div class="unit-card-header">
-        <div class="unit-header-right">
-          <div class="unit-icon-circle">🛒🔐</div>
-          <div class="unit-meta-info">
-            <h3>الوحدة الخامسة: التجارة الإلكترونية واعتبارات الأمان</h3>
-            <div class="unit-badges">
-              <span class="badge-tag badge-orange">4 دروس</span>
-              <span class="badge-tag badge-orange">تشفير وأمان رقمي</span>
-              <span class="badge-tag badge-orange">أنماط البيع والشراء</span>
-            </div>
+    <div class="unit-colored-card">
+      <div class="unit-card-banner unit-banner-5">
+        <div class="unit-banner-title">
+          <span>🛒🔐</span>
+          <span>الوحدة الخامسة: التجارة والأمان</span>
+        </div>
+        <span class="unit-lessons-badge">4 دروس</span>
+      </div>
+      <div class="unit-card-body">
+        <div>
+          <h3>التجارة الإلكترونية واعتبارات الأمان</h3>
+          <p class="unit-card-desc">أنماط البيع والشراء، التشفير وحماية البيانات</p>
+          <ul class="unit-mini-lessons">
+            <li>درس 1: التجارة الإلكترونية (1)</li>
+            <li>درس 2: التجارة الإلكترونية (2)</li>
+            <li>درس 3: اعتبارات الأمان (1)</li>
+            <li>درس 4: اعتبارات الأمان (2)</li>
+          </ul>
+        </div>
+        <div class="unit-card-footer">
+          <div class="unit-footer-status">
+            <span id="unit5ProgressBadge">0 / 4 منجز</span>
+          </div>
+          <div class="unit-footer-btns">
+            <button class="action-btn-secondary" onclick="openExternal('https://drive.google.com/drive/folders/0B-vo3mMTMgIkU0pON3ZRSFd4alU?resourcekey=0-VJBPpwMLho3wUF2eDy3r5w')">📄 دليل المعلم</button>
+            <button class="action-btn-main" onclick="openUnit(5)">عرض الدروس ←</button>
           </div>
         </div>
-        <div class="unit-card-progress" id="unit5ProgressBadge">0 من 4 دروس منجزة (0%)</div>
-      </div>
-      <div class="unit-lessons-tags-row">
-        <span class="lesson-preview-tag">1. التجارة الإلكترونية (1)</span>
-        <span class="lesson-preview-tag">2. التجارة الإلكترونية (2)</span>
-        <span class="lesson-preview-tag">3. اعتبارات الأمان (1)</span>
-        <span class="lesson-preview-tag">4. اعتبارات الأمان (2)</span>
-      </div>
-      <div class="unit-card-actions">
-        <button class="action-btn-main" onclick="openUnit(5)">
-          <span>📖 عرض الدروس</span>
-          <span>←</span>
-        </button>
-        <button class="action-btn-secondary" onclick="openExternal('https://drive.google.com/drive/folders/0B-vo3mMTMgIkU0pON3ZRSFd4alU?resourcekey=0-VJBPpwMLho3wUF2eDy3r5w')">
-          <span>📥 دليل المعلم PDF</span>
-        </button>
       </div>
     </div>
 
@@ -2401,7 +2413,7 @@ main {
 
 <script>
 
-/* ===== بيانات الدروس المحدّثة ===== */
+/* ===== بيانات الدروس ===== */
 const lessons = {
   1: [
     "مقدمة في قواعد المعطيات",
@@ -2488,20 +2500,19 @@ function toggleLessonCompleted(n, i, event) {
   if (event) event.stopPropagation();
   const key = n + "_" + i;
   let completed = getCompletedLessons();
-  
+
   if (completed.includes(key)) {
     completed = completed.filter(k => k !== key);
   } else {
     completed.push(key);
   }
-  
+
   try {
     localStorage.setItem(STORAGE_KEYS.completedLessons, JSON.stringify(completed));
   } catch (e) {}
 
   updateLessonsProgressUI();
-  
-  // تحديث البطاقة في الصفحة إذا كانت ظاهرة
+
   const btn = document.getElementById(`toggleBtn_${n}_${i}`);
   const statusTag = document.getElementById(`statusTag_${n}_${i}`);
   if (btn && statusTag) {
@@ -2527,17 +2538,15 @@ function updateLessonsProgressUI() {
     fillEl.style.width = pct + "%";
   }
 
-  // تحديث الشارات في بطاقات الوحدات الخمس
   for (let u = 1; u <= 5; u++) {
     const uLessonsCount = lessons[u].length;
     let uCompletedCount = 0;
     for (let i = 0; i < uLessonsCount; i++) {
       if (completed.includes(`${u}_${i}`)) uCompletedCount++;
     }
-    const uPct = Math.round((uCompletedCount / uLessonsCount) * 100);
     const badge = document.getElementById(`unit${u}ProgressBadge`);
     if (badge) {
-      badge.textContent = `${uCompletedCount} من ${uLessonsCount} دروس منجزة (${uPct}%)`;
+      badge.textContent = `${uCompletedCount} / ${uLessonsCount} منجز`;
     }
   }
 }
@@ -2548,7 +2557,6 @@ function resetSavedProgress() {
       localStorage.removeItem(STORAGE_KEYS.completedLessons);
     } catch (e) {}
     updateLessonsProgressUI();
-    // إعادة بناء عرض الدروس إذا كان مفتوحاً
     const currentUnitId = document.getElementById("lessons").getAttribute("data-current-unit");
     if (currentUnitId) openUnit(parseInt(currentUnitId));
   }
@@ -2569,7 +2577,6 @@ function searchLessons(query) {
     return;
   }
 
-  // إخفاء الأقسام الأخرى
   unitsSection.classList.add("hidden");
   lessonsSection.classList.add("hidden");
   lessonView.classList.add("hidden");
@@ -2667,7 +2674,6 @@ function getUnitTitleText(n) {
 
 /* ===== عرض محتوى الدرس المختار مع عارض PDF المدمج ===== */
 function openLesson(n, i) {
-  // وضع علامة "مكتمل" تلقائياً عند فتح الدرس
   const key = n + "_" + i;
   let completed = getCompletedLessons();
   if (!completed.includes(key)) {
@@ -2694,14 +2700,14 @@ function openLesson(n, i) {
       </div>
     `;
   } else {
-    content = buildPdfViewer(file, n, i);
+    content = buildPdfViewer(file);
   }
 
   document.getElementById("lessonContent").innerHTML = content;
   window.scrollTo(0, 0);
 }
 
-function buildPdfViewer(fileUrl, n, i) {
+function buildPdfViewer(fileUrl) {
   const isHttpUrl = /^https?:\/\//i.test(fileUrl);
   const resolvedUrl = isHttpUrl
     ? fileUrl
@@ -2788,7 +2794,6 @@ function showPage(id, btn) {
     }
   }
 
-  // إعادة ضبط حالة صفحة الوحدات والدروس عند الانتقال إليها
   if (id === "units") {
     backUnits();
   }
@@ -2939,7 +2944,7 @@ const bankQuestionsByUnit = {
         a: "الطابعات والملفات والاتصال بالإنترنت — يمكن لأكثر من مستخدم على الشبكة الوصول إليها بشكل منظم."
       },
       {
-        q: "ما الفرق بين الاتصال السلكي والاتصال اللاسلكي في الشبكات? وكيف يسهم في تواصل الأجهزة؟",
+        q: "ما الفرق بين الاتصال السلكي والاتصال اللاسلكي في الشبكات وكيف يسهم في تواصل الأجهزة؟",
         a: "يعتمد الاتصال السلكي على كابلات (مثل Ethernet) وغالباً يتميز بثبات وسرعة عالية، بينما يعتمد اللاسلكي على الموجات (مثل Wi-Fi) ويوفر مرونة وحرية حركة أكبر."
       },
       {
