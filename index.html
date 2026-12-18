@@ -4164,6 +4164,15 @@ function openExternal(url) {
 }
 
 
+function openMainBookInline() {
+  const viewer = document.querySelector("#bookContainer iframe");
+
+  if (viewer) {
+    viewer.src =
+      "https://docs.google.com/gview?embedded=1&url=https%3A%2F%2Fsolenaz055-create.github.io%2Fsmart-exam-makee%2Fbook10.pdf";
+  }
+}
+
 
 
 function openPlanPdfModal() {
