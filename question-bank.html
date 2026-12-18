@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -34,12 +35,15 @@ main{max-width:1050px;margin:22px auto;padding:0 14px}
 .qtop{padding:13px 15px 7px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .qnum{background:var(--pale);color:var(--blue);border-radius:8px;padding:2px 9px;font-weight:800;font-size:13px}
 .pill{font-size:11px;padding:2px 9px;border-radius:20px;background:#f0f4f8;color:#53697c}
-.qtext{font-weight:700;padding:3px 16px 12px}
+.qtext{font-weight:700;padding:3px 16px 12px;white-space:pre-wrap}
 .answer{margin:0 15px 13px;padding:12px 14px;border-radius:11px;background:#f0f8f4;border-right:4px solid var(--green);display:none}
 .answer.show{display:block}
 .answer b{color:#126746}
+.answerText{white-space:pre-wrap}
 .actions{padding:0 15px 14px;display:flex;gap:8px;flex-wrap:wrap}
-.btn{border:0;border-radius:9px;padding:8px 14px;font:700 13px 'Cairo';cursor:pointer}
+.btn{border:0;border-radius:9px;padding:8px 14px;font:700 13px 'Cairo';cursor:pointer;transition:filter .15s,transform .15s}
+.btn:hover{filter:brightness(.97);transform:translateY(-1px)}
+.btn:focus-visible{outline:3px solid #247bc155;outline-offset:2px}
 .showbtn{background:var(--pale);color:var(--blue)}
 .copybtn{background:#f0f3f6;color:#53697c}
 .empty{text-align:center;background:white;border:1px dashed #b9ccdc;border-radius:14px;padding:28px;color:var(--muted)}
@@ -51,7 +55,6 @@ footer{text-align:center;color:#71869a;padding:20px;font-size:13px}
 </head>
 
 <body>
-
 <header>
 <span class="tag">المنهاج السوري · الصف العاشر</span>
 <h1>📚 بنك الأسئلة الشامل</h1>
@@ -60,71 +63,62 @@ footer{text-align:center;color:#71869a;padding:20px;font-size:13px}
 </header>
 
 <main>
-
 <section class="intro">
 <h2>تعلّم وراجع بثقة</h2>
 <p>اختر الوحدة أو الدرس، وابحث عن السؤال الذي تريده. حاول الإجابة أولاً، ثم اضغط «عرض الإجابة» للاطلاع على الإجابة النموذجية والتوضيح. هذا القسم مرجع تعليمي وليس اختباراً ولا يتضمن علامات أو مؤقتاً.</p>
 </section>
 
 <section class="filters">
-
 <div class="field">
 <label for="unitFilter">الوحدة</label>
-<select id="unitFilter">
-<option value="all">جميع الوحدات</option>
-</select>
+<select id="unitFilter"><option value="all">جميع الوحدات</option></select>
 </div>
-
 <div class="field">
 <label for="lessonFilter">الدرس</label>
-<select id="lessonFilter">
-<option value="all">جميع الدروس</option>
-</select>
+<select id="lessonFilter"><option value="all">جميع الدروس</option></select>
 </div>
-
 <div class="field">
 <label for="levelFilter">مستوى السؤال</label>
 <select id="levelFilter">
 <option value="all">كل المستويات</option>
-<option>سهل</option>
-<option>متوسط</option>
-<option>متقدم</option>
+<option value="سهل">سهل</option>
+<option value="متوسط">متوسط</option>
+<option value="متقدم">متقدم</option>
 </select>
 </div>
-
 <div class="field">
 <label for="typeFilter">نوع السؤال</label>
 <select id="typeFilter">
 <option value="all">كل الأنواع</option>
-<option>تعريف</option>
-<option>اذكر</option>
-
+<option value="تعريف">تعريف</option>
+<option value="اذكر">اذكر</option>
+<option value="علّل">علّل</option>
+<option value="قارن">قارن</option>
+<option value="تطبيق">تطبيق</option>
+<option value="صح أو خطأ">صح أو خطأ</option>
 </select>
 </div>
-
 <div class="field" style="grid-column:1/-1">
 <label for="searchBox">🔎 البحث في الأسئلة والإجابات</label>
-<input id="searchBox" type="search" placeholder="اكتب كلمة أو جزءاً من السؤال...">
+<input id="searchBox" type="search" placeholder="اكتب كلمة أو جزءاً من السؤال..." autocomplete="off">
 </div>
-
 </section>
 
 <div class="stats">
-<span id="count">جارٍ تحميل الأسئلة...</span>
+<span id="count" aria-live="polite">جارٍ تحميل الأسئلة...</span>
 <button class="btn copybtn" id="resetBtn" type="button">إعادة ضبط التصفية</button>
 </div>
 
-<section id="questions"></section>
+<section id="questions" aria-live="polite"></section>
 
 <p class="note">ملاحظة: تمت صياغة الأسئلة وفق موضوعات الكتاب والملفات التعليمية المرفوعة للمنصة. يمكن إضافة أسئلة تفصيلية أخرى أو تعديل الصياغة مع استكمال مراجعة بقية صفحات الدروس.</p>
-
 </main>
 
 <footer>إعداد المدرّسة سوليناز زفنكي · منصة المعلوماتية للجميع</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script>
+'use strict';
 
 // تعريف الوحدات والدروس
 const units=[
@@ -137,7 +131,6 @@ const units=[
 
 // كل سؤال: الوحدة، الدرس، المستوى، النوع، السؤال، الإجابة النموذجية
 const bank=[
-
 [1,0,'سهل','تعريف','ما المقصود بقاعدة المعطيات؟','هي مجموعة من المعطيات المرتبطة ببعضها والمخزنة بطريقة منظمة، بما يسمح بالوصول إلى المعلومات والبحث فيها واسترجاعها بسهولة.'],
 [1,0,'سهل','اذكر','اذكر فائدتين من فوائد استخدام قواعد المعطيات.','تنظيم البيانات وتخزينها، وتسريع البحث والاسترجاع، وتقليل الجهد والوقت في التعامل مع المعلومات.'],
 [1,0,'متوسط','تطبيق','أدخل طالب رقم اكتتابه في موقع النتائج فظهرت بياناته وعلاماته. ما الفكرة التي يوضحها المثال؟','يوضح تخزين البيانات بصورة منظمة ضمن قاعدة معطيات، ثم استرجاع السجلات المرتبطة برقم الاكتتاب عند البحث.'],
@@ -200,17 +193,15 @@ const bank=[
 [5,3,'متوسط','علّل','ما علاقة التشفير بالتوقيع الرقمي؟','يستخدم التوقيع الرقمي عمليات التشفير ومفاتيح رقمية مرتبطة للتحقق من صحة التوقيع وهوية صاحبه وسلامة المحتوى.'],
 [5,3,'سهل','تعريف','ما جدار النار Firewall؟','نظام يوفر حماية للشبكة، ويراقب حركة البيانات وينظم الاتصالات وفق قواعد محددة.'],
 [5,3,'متوسط','علّل','لماذا لا يكفي وجود جدار النار وحده لحماية الحاسوب من جميع المخاطر؟','لأن جدار النار لا يزيل جميع المخاطر؛ لذلك يجب استخدام وسائل حماية أخرى وتحديث البرامج والحذر عند تصفح الإنترنت وفتح الملفات.']
-
 ];
-
 // إعداد الاتصال بقاعدة البيانات
 const SUPABASE_URL = "https://fivmbweptbwvsyvyohgv.supabase.co";
 const SUPABASE_KEY = "sb_publishable_q_xHARbKvcgnSbcirTGtAw_l6dlsgtA";
 
-const supabaseClient = window.supabase.createClient(
-SUPABASE_URL,
-SUPABASE_KEY
-);
+let supabaseClient = null;
+if (window.supabase && typeof window.supabase.createClient === 'function') {
+  supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+}
 
 // اختصارات العناصر
 const $ = id => document.getElementById(id);
@@ -218,198 +209,215 @@ const unitSel = $('unitFilter');
 const lessonSel = $('lessonFilter');
 
 // تعبئة قائمة الوحدات
-units.forEach(u=>{
-const option=document.createElement('option');
-option.value=u.id;
-option.textContent=u.name;
-unitSel.appendChild(option);
+units.forEach(u => {
+  const option = document.createElement('option');
+  option.value = String(u.id);
+  option.textContent = u.name;
+  unitSel.appendChild(option);
 });
 
 // تحديث قائمة الدروس
-function updateLessons(){
-const id=unitSel.value;
-lessonSel.innerHTML='<option value="all">جميع الدروس</option>';
+function updateLessons() {
+  const id = unitSel.value;
+  lessonSel.innerHTML = '<option value="all">جميع الدروس</option>';
 
-units
-.filter(u=>id==='all'||String(u.id)===id)
-.forEach(u=>{
-u.lessons.forEach((lesson,index)=>{
-const option=document.createElement('option');
-option.value=u.id+'-'+index;
-option.textContent=(id==='all'?'و'+u.id+' – ':'')+lesson;
-lessonSel.appendChild(option);
-});
-});
+  units
+    .filter(u => id === 'all' || String(u.id) === id)
+    .forEach(u => {
+      u.lessons.forEach((lesson, index) => {
+        const option = document.createElement('option');
+        option.value = u.id + '-' + index;
+        option.textContent = (id === 'all' ? 'الوحدة ' + u.id + ' – ' : '') + lesson;
+        lessonSel.appendChild(option);
+      });
+    });
+}
+
+// إنشاء شارة نصية بطريقة آمنة
+function createPill(text) {
+  const span = document.createElement('span');
+  span.className = 'pill';
+  span.textContent = String(text ?? '');
+  return span;
 }
 
 // عرض الأسئلة
-function render(){
+function render() {
+  const selectedUnit = unitSel.value;
+  const selectedLesson = lessonSel.value;
+  const selectedLevel = $('levelFilter').value;
+  const selectedType = $('typeFilter').value;
+  const search = $('searchBox').value.trim().toLocaleLowerCase('ar');
 
-const selectedUnit=unitSel.value;
-const selectedLesson=lessonSel.value;
-const selectedLevel=$('levelFilter').value;
-const selectedType=$('typeFilter').value;
-const search=$('searchBox').value.trim().toLowerCase();
+  const found = bank.filter(q => {
+    const lesson = q[0] + '-' + q[1];
+    const searchable = (String(q[4] || '') + ' ' + String(q[5] || '')).toLocaleLowerCase('ar');
 
-const found=bank.filter(q=>{
-const lesson=q[0]+'-'+q[1];
+    return (
+      (selectedUnit === 'all' || String(q[0]) === selectedUnit) &&
+      (selectedLesson === 'all' || lesson === selectedLesson) &&
+      (selectedLevel === 'all' || q[2] === selectedLevel) &&
+      (selectedType === 'all' || q[3] === selectedType) &&
+      (!search || searchable.includes(search))
+    );
+  });
 
-return (
-(selectedUnit==='all'||String(q[0])===selectedUnit) &&
-(selectedLesson==='all'||lesson===selectedLesson) &&
-(selectedLevel==='all'||q[2]===selectedLevel) &&
-(selectedType==='all'||q[3]===selectedType) &&
-(!search||(q[4]+' '+q[5]).toLowerCase().includes(search))
-);
-});
+  $('count').textContent = 'عدد الأسئلة المعروضة: ' + found.length + ' من أصل ' + bank.length + ' سؤالاً';
 
-$('count').textContent='عدد الأسئلة المعروضة: '+found.length+' من أصل '+bank.length+' سؤالاً';
+  const root = $('questions');
+  root.replaceChildren();
 
-const root=$('questions');
-root.innerHTML='';
+  if (!found.length) {
+    const empty = document.createElement('div');
+    empty.className = 'empty';
+    empty.textContent = 'لا توجد أسئلة تطابق خيارات البحث. جرّب تغيير التصفية.';
+    root.appendChild(empty);
+    return;
+  }
 
-if(!found.length){
-root.innerHTML='<div class="empty">لا توجد أسئلة تطابق خيارات البحث. جرّب تغيير التصفية.</div>';
-return;
-}
+  found.forEach((q, i) => {
+    const unitData = units.find(x => x.id === Number(q[0]));
+    if (!unitData || !unitData.lessons[Number(q[1])]) return;
 
-found.forEach((q,i)=>{
+    const el = document.createElement('article');
+    el.className = 'question';
 
-const unitData=units.find(x=>x.id===q[0]);
+    const top = document.createElement('div');
+    top.className = 'qtop';
 
-if(!unitData || !unitData.lessons[q[1]]) return;
+    const number = document.createElement('span');
+    number.className = 'qnum';
+    number.textContent = 'سؤال ' + (i + 1);
+    top.appendChild(number);
+    top.appendChild(createPill(unitData.name));
+    top.appendChild(createPill(unitData.lessons[Number(q[1])]));
+    top.appendChild(createPill(q[2]));
+    top.appendChild(createPill(q[3]));
 
-const el=document.createElement('article');
-el.className='question';
+    const questionText = document.createElement('div');
+    questionText.className = 'qtext';
+    questionText.textContent = String(q[4] ?? '');
 
-el.innerHTML=`
-<div class="qtop">
-<span class="qnum">سؤال ${i+1}</span>
-<span class="pill">${unitData.name}</span>
-<span class="pill">${unitData.lessons[q[1]]}</span>
-<span class="pill">${q[2]}</span>
-<span class="pill">${q[3]}</span>
-</div>
+    const answer = document.createElement('div');
+    answer.className = 'answer';
 
-<div class="qtext"></div>
+    const answerTitle = document.createElement('b');
+    answerTitle.textContent = 'الإجابة النموذجية:';
 
-<div class="answer">
-<b>الإجابة النموذجية:</b>
-<div class="answerText"></div>
-</div>
+    const answerText = document.createElement('div');
+    answerText.className = 'answerText';
+    answerText.textContent = String(q[5] ?? '');
 
-<div class="actions">
-<button class="btn showbtn" type="button">عرض الإجابة</button>
-<button class="btn copybtn" type="button">إخفاء الإجابة</button>
-</div>
-`;
+    answer.append(answerTitle, answerText);
 
-el.querySelector('.qtext').textContent=q[4];
-el.querySelector('.answerText').textContent=q[5];
+    const actions = document.createElement('div');
+    actions.className = 'actions';
 
-const answer=el.querySelector('.answer');
-const buttons=el.querySelectorAll('button');
+    const showButton = document.createElement('button');
+    showButton.className = 'btn showbtn';
+    showButton.type = 'button';
+    showButton.textContent = 'عرض الإجابة';
+    showButton.setAttribute('aria-expanded', 'false');
+    showButton.addEventListener('click', () => {
+      answer.classList.add('show');
+      showButton.setAttribute('aria-expanded', 'true');
+    });
 
-buttons[0].onclick=()=>answer.classList.add('show');
-buttons[1].onclick=()=>answer.classList.remove('show');
+    const hideButton = document.createElement('button');
+    hideButton.className = 'btn copybtn';
+    hideButton.type = 'button';
+    hideButton.textContent = 'إخفاء الإجابة';
+    hideButton.addEventListener('click', () => {
+      answer.classList.remove('show');
+      showButton.setAttribute('aria-expanded', 'false');
+    });
 
-root.appendChild(el);
-
-});
-
+    actions.append(showButton, hideButton);
+    el.append(top, questionText, answer, actions);
+    root.appendChild(el);
+  });
 }
 
 // تشغيل التصفية
-[unitSel,lessonSel,$('levelFilter'),$('typeFilter')].forEach(element=>{
-element.addEventListener('change',()=>{
-if(element===unitSel){
-updateLessons();
-}
-render();
-});
+[unitSel, lessonSel, $('levelFilter'), $('typeFilter')].forEach(element => {
+  element.addEventListener('change', () => {
+    if (element === unitSel) updateLessons();
+    render();
+  });
 });
 
 // البحث
-$('searchBox').addEventListener('input',render);
+$('searchBox').addEventListener('input', render);
 
 // إعادة ضبط التصفية
-$('resetBtn').onclick=()=>{
-unitSel.value='all';
-updateLessons();
-lessonSel.value='all';
-$('levelFilter').value='all';
-$('typeFilter').value='all';
-$('searchBox').value='';
-render();
-};
-
-// تحميل الأسئلة من Supabase
-async function loadQuestions(){
-
-try{
-
-const {data,error}=await supabaseClient
-.from('questions')
-.select('*')
-.order('id');
-
-if(error){
-console.error('Supabase error:',error);
-return;
-}
-
-if(data && data.length>0){
-
-data.forEach(r=>{
-
-const unit=units.find(u=>u.id===Number(r.unit));
-
-if(!unit) return;
-
-const lessonIndex=unit.lessons.findIndex(
-lesson=>lesson.trim()===String(r.lesson||'').trim()
-);
-
-if(lessonIndex<0) return;
-
-const question=[
-Number(r.unit),
-lessonIndex,
-r.level||'',
-r.type||'',
-r.question||'',
-r.answer||''
-];
-
-const exists=bank.some(old=>
-old[0]===question[0] &&
-old[1]===question[1] &&
-old[4]===question[4]
-);
-
-if(!exists){
-bank.push(question);
-}
-
+$('resetBtn').addEventListener('click', () => {
+  unitSel.value = 'all';
+  updateLessons();
+  lessonSel.value = 'all';
+  $('levelFilter').value = 'all';
+  $('typeFilter').value = 'all';
+  $('searchBox').value = '';
+  render();
 });
 
+// تحميل الأسئلة من Supabase
+async function loadQuestions() {
+  if (!supabaseClient) {
+    console.warn('تعذر تحميل مكتبة Supabase؛ ستظهر الأسئلة المحلية.');
+    return;
+  }
+
+  try {
+    const { data, error } = await supabaseClient
+      .from('questions')
+      .select('*')
+      .order('id', { ascending: true });
+
+    if (error) {
+      console.error('Supabase error:', error.message);
+      return;
+    }
+
+    if (Array.isArray(data) && data.length > 0) {
+      data.forEach(r => {
+        const unit = units.find(u => u.id === Number(r.unit));
+        if (!unit) return;
+
+        const lessonIndex = unit.lessons.findIndex(
+          lesson => lesson.trim() === String(r.lesson || '').trim()
+        );
+        if (lessonIndex < 0) return;
+
+        const question = [
+          Number(r.unit),
+          lessonIndex,
+          String(r.level || ''),
+          String(r.type || ''),
+          String(r.question || ''),
+          String(r.answer || '')
+        ];
+
+        const exists = bank.some(old =>
+          old[0] === question[0] &&
+          old[1] === question[1] &&
+          old[4] === question[4]
+        );
+
+        if (!exists) bank.push(question);
+      });
+    }
+
+    render();
+  } catch (error) {
+    console.error('Loading error:', error);
+    // تبقى الأسئلة المحلية ظاهرة عند فشل الاتصال.
+  }
 }
 
-render();
-
-}catch(error){
-console.error('Loading error:',error);
-}
-
-}
-
-// عرض الأسئلة المحلية فوراً
+// عرض الأسئلة المحلية فوراً، ثم محاولة تحميل أسئلة قاعدة البيانات
 updateLessons();
 render();
-
-// ثم محاولة تحميل أسئلة قاعدة البيانات
 loadQuestions();
-
 </script>
 </body>
 </html>
