@@ -2826,8 +2826,6 @@ main {
 
 </div>
 
-<!-- ===== صفحة الكتاب المدرسي ===== -->
-
 <!-- ===== صفحة الكتاب المدرسي المميزة ===== -->
 <div id="book" class="page hidden">
 
@@ -2935,20 +2933,292 @@ main {
 
   </div>
 
-  
-<!-- ===== عارض الكتاب المباشر ===== -->
+<!-- ===== عارض الكتاب باستخدام PDF.js ===== -->
 
 <div class="section" id="bookViewerSection">
 
   <div class="section-header-row">
     <h3>📖 الكتاب المدرسي — الصف العاشر</h3>
 
-    <a class="action action-secondary"
+    <a class="action"
        href="./book10.pdf"
        download="كتاب-المعلوماتية-الصف-العاشر.pdf">
-       ⬇ تحميل الكتاب PDF
+       ⬇ تحميل الكتاب
     </a>
   </div>
+
+  <div id="pdfViewer" dir="rtl">
+
+    <div class="pdf-toolbar">
+
+      <button onclick="previousBookPage()">السابق</button>
+
+      <span>
+        الصفحة
+        <span id="currentBookPage">1</span>
+        /
+        <span id="totalBookPages">...</span>
+      </span>
+
+      <button onclick="nextBookPage()">التالي</button>
+
+      <button onclick="zoomBook(1.2)">تكبير +</button>
+      <button onclick="zoomBook(0.8)">تصغير −</button>
+
+    </div>
+
+    <div id="pdfPageArea">
+      <div id="pdfLoading">جارٍ تحميل الكتاب المدرسي...</div>
+      <canvas id="pdfCanvas"></canvas>
+    </div>
+
+    <div id="pdfError" style="display:none;">
+      تعذر تحميل الكتاب. تأكدي من وجود ملف book10.pdf في المستودع.
+    </div>
+
+  </div>
+
+</div>
+
+<style>
+#pdfViewer {
+  margin-top: 15px;
+  background: #e8f2fc;
+  border-radius: 15px;
+  padding: 10px;
+}
+
+.pdf-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 5px;
+  background: #073b78;
+  border-radius: 12px;
+  color: white;
+  font-weight: 800;
+}
+
+.pdf-toolbar button {
+  background: #ffffff;
+  color: #073b78;
+  border: none;
+  padding: 9px 13px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+#pdfPageArea {
+  min-height: 450px;
+  margin-top: 12px;
+  background: #dce8f5;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+  padding: 8px;
+}
+
+#pdfCanvas {
+  display: none;
+  max-width: 100%;
+  height: auto;
+  background: white;
+  box-shadow: 0 3px 15px rgba(0,0,0,.15);
+}
+
+#pdfLoading {
+  color: #174b82;
+  font-weight: 800;
+  padding: 30px;
+  text-align: center;
+}
+
+#pdfError {
+  color: #b91c1c;
+  text-align: center;
+  padding: 20px;
+  font-weight: 800;
+}
+
+@media(max-width:600px) {
+  .pdf-toolbar {
+    gap: 6px;
+  }
+
+  .pdf-toolbar button {
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+
+  #pdfPageArea {
+    min-height: 350px;
+    padding: 4px;
+  }
+}
+</style>
+
+<!-- مكتبة PDF.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+<script>
+(function() {
+
+  let pdfDocument = null;
+  let currentPage = 1;
+  let zoomLevel = 1;
+  let rendering = false;
+
+  const canvas = document.getElementById("pdfCanvas");
+  const ctx = canvas.getContext("2d");
+
+  const loading = document.getElementById("pdfLoading");
+  const errorBox = document.getElementById("pdfError");
+
+  if (!window.pdfjsLib) {
+    loading.style.display = "none";
+    errorBox.style.display = "block";
+    return;
+  }
+
+  pdfjsLib.GlobalWorkerOptions.workerSrc =
+    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+  const loadingTask = pdfjsLib.getDocument("./book10.pdf");
+
+  loadingTask.promise.then(function(pdf) {
+
+    pdfDocument = pdf;
+
+    document.getElementById("totalBookPages").textContent =
+      pdf.numPages;
+
+    loading.style.display = "none";
+
+    renderBookPage();
+
+  }).catch(function(err) {
+
+    console.error("PDF error:", err);
+
+    loading.style.display = "none";
+    errorBox.style.display = "block";
+
+  });
+
+  async function renderBookPage() {
+
+    if (!pdfDocument || rendering) return;
+
+    rendering = true;
+
+    try {
+
+      const page = await pdfDocument.getPage(currentPage);
+
+      const area = document.getElementById("pdfPageArea");
+
+      const baseViewport = page.getViewport({ scale: 1 });
+
+      const availableWidth = Math.max(
+        280,
+        area.clientWidth - 16
+      );
+
+      const scale = Math.min(
+        availableWidth / baseViewport.width,
+        2
+      ) * zoomLevel;
+
+      const viewport = page.getViewport({ scale: scale });
+
+      const outputScale = Math.min(window.devicePixelRatio || 1, 2);
+
+      canvas.width = Math.floor(viewport.width * outputScale);
+      canvas.height = Math.floor(viewport.height * outputScale);
+
+      canvas.style.width = viewport.width + "px";
+      canvas.style.height = viewport.height + "px";
+      canvas.style.display = "block";
+
+      await page.render({
+        canvasContext: ctx,
+        viewport: viewport,
+        transform: outputScale !== 1
+          ? [outputScale, 0, 0, outputScale, 0, 0]
+          : null
+      }).promise;
+
+      document.getElementById("currentBookPage").textContent =
+        currentPage;
+
+    } catch(err) {
+
+      console.error(err);
+
+    } finally {
+
+      rendering = false;
+
+    }
+
+  }
+
+  window.previousBookPage = function() {
+
+    if (currentPage > 1) {
+      currentPage--;
+      renderBookPage();
+    }
+
+  };
+
+  window.nextBookPage = function() {
+
+    if (pdfDocument && currentPage < pdfDocument.numPages) {
+      currentPage++;
+      renderBookPage();
+    }
+
+  };
+
+  window.zoomBook = function(factor) {
+
+    zoomLevel = Math.max(
+      0.6,
+      Math.min(zoomLevel * factor, 2.5)
+    );
+
+    renderBookPage();
+
+  };
+
+  // إعادة ضبط حجم العرض عند فتح الصفحة المخفية
+  const observer = new ResizeObserver(function() {
+
+    const bookPage = document.getElementById("book");
+
+    if (
+      bookPage &&
+      !bookPage.classList.contains("hidden") &&
+      pdfDocument
+    ) {
+      renderBookPage();
+    }
+
+  });
+
+  observer.observe(document.getElementById("bookViewerSection"));
+
+})();
+</script>
+
+  
 
   <div id="bookContainer">
 
