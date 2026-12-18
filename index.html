@@ -4191,37 +4191,73 @@ function updateProgressUI() {
   if (fillEl) fillEl.style.width = `${pct}%`;
 }
 
-function showPage(pageId, btnEl) {
-  document.querySelectorAll(".page").forEach(page => page.classList.add("hidden"));
-  const target = document.getElementById(pageId);
-  if (target) target.classList.remove("hidden");
 
-  document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.remove("active"));
+function showPage(pageId, btnEl) {
+
+  document.querySelectorAll(".page").forEach(page =>
+    page.classList.add("hidden")
+  );
+
+  const target = document.getElementById(pageId);
+
+  if (target) {
+    target.classList.remove("hidden");
+  }
+
+  document.querySelectorAll(".nav-btn").forEach(btn =>
+    btn.classList.remove("active")
+  );
+
   if (btnEl && btnEl.classList.contains("nav-btn")) {
     btnEl.classList.add("active");
   } else {
-    const matchingNav = document.querySelector(`.nav-btn[data-page="${pageId}"]`);
+    const matchingNav = document.querySelector(
+      `.nav-btn[data-page="${pageId}"]`
+    );
+
     if (matchingNav) matchingNav.classList.add("active");
   }
 
   if (pageId === "units") {
+
     updateProgressUI();
+
     const searchInput = document.getElementById("lessonSearch");
+
     if (!searchInput || !searchInput.value.trim()) {
       backUnits();
     }
+
   } else if (pageId === "book") {
-    openMainBookInline();
+
+    // الكتاب يظهر مباشرة داخل الصفحة بواسطة PDF.js
+    // لا تستدعِ الدالة القديمة openMainBookInline
+
   } else if (pageId === "question-bank") {
-    const activeBtn = document.querySelector("#bankUnitFilter .bank-filter-btn.active");
-    const unitVal = activeBtn ? activeBtn.getAttribute("data-unit") : "all";
+
+    const activeBtn = document.querySelector(
+      "#bankUnitFilter .bank-filter-btn.active"
+    );
+
+    const unitVal = activeBtn
+      ? activeBtn.getAttribute("data-unit")
+      : "all";
+
     renderQuestionBank(unitVal);
+
   } else if (pageId === "results") {
+
     renderStudentResults();
+
   }
 
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
 }
+
 
 function setUnitTheme(unitNum) {
   const lessonsSection = document.getElementById("lessons");
