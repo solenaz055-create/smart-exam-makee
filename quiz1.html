@@ -571,7 +571,90 @@ body {
   font-weight: 700;
   margin-top: 4px;
 }
+/* بطاقة الأوسمة والإنجازات */
+.achievements-card {
+  margin-top: 18px;
+  background: #fff;
+  border: 1px solid var(--border-soft);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 22px rgba(15,23,42,.06);
+}
 
+.achievements-header {
+  padding: 17px 20px;
+  background: linear-gradient(to left,#0a1128,#1e40af,#0284c7);
+  color: white;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.achievements-body {
+  padding: 18px;
+}
+
+.badges-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 12px;
+}
+
+.badge-item {
+  border: 1px solid var(--border-soft);
+  background: #f7faff;
+  border-radius: 15px;
+  padding: 15px 10px;
+  text-align: center;
+  transition: .2s;
+}
+
+.badge-item.earned {
+  background: linear-gradient(145deg,#ecfdf5,#d1fae5);
+  border-color: #10b981;
+}
+
+.badge-icon {
+  font-size: 32px;
+  margin-bottom: 5px;
+}
+
+.badge-name {
+  font-size: 14px;
+  font-weight: 900;
+  color: var(--navy-deep);
+}
+
+.badge-status {
+  margin-top: 7px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #64748b;
+}
+
+.badge-item.earned .badge-status {
+  color: #047857;
+}
+
+.badges-progress {
+  margin-top: 16px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #edf4fc;
+  font-weight: 800;
+  font-size: 13px;
+  color: var(--text-dark);
+}
+
+@media(max-width:450px) {
+  .badges-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 8px;
+  }
+
+  .badge-item {
+    padding: 12px 6px;
+  }
+}
 /* الهاتف */
 @media (max-width: 860px) {
   .two-col {
@@ -694,6 +777,22 @@ body {
     </div>
 
     <div id="resultBox" class="result-banner">
+      <div class="achievements-card">
+
+  <div class="achievements-header">
+    🏆 أوسمتي وإنجازاتي
+  </div>
+
+  <div class="achievements-body">
+
+    <div id="badgesGrid" class="badges-grid"></div>
+
+    <div class="badges-progress" id="badgesProgress">
+      الإنجازات المحققة: 0 من 4
+    </div>
+
+  </div>
+      </div>
       <div id="resultMain" class="result-main"></div>
       <div id="resultSub" class="result-sub"></div>
     </div>
@@ -1163,7 +1262,7 @@ function saveAttemptToLocal(score, total, pct) {
 // ===== منح أوسمة الوحدة الأولى =====
 
 function awardQuizBadge(level, pct) {
-  // لا يمنح الوسام إلا عند تحقيق 80% على الأقل
+
   if (pct < 80) return null;
 
   const badgeIds = {
@@ -1178,48 +1277,141 @@ function awardQuizBadge(level, pct) {
     3: "🎓 بطل المعلوماتية"
   };
 
-  const badgeId = badgeIds[level];
-  if (!badgeId) return null;
-
   try {
+
     let badges = JSON.parse(
       localStorage.getItem("informaticsBadges") || "[]"
     );
 
     if (!Array.isArray(badges)) badges = [];
 
+    const badgeId = badgeIds[level];
     const isNew = !badges.includes(badgeId);
 
     if (isNew) {
       badges.push(badgeId);
-
-      // عند جمع أوسمة المستويات الثلاثة
-      // يحصل الطالب على وسام إكمال الوحدة
-      const allLevelsPassed = [
-        "u1-easy",
-        "u1-medium",
-        "u1-hard"
-      ].every(id => badges.includes(id));
-
-      if (allLevelsPassed && !badges.includes("u1-complete")) {
-        badges.push("u1-complete");
-      }
-
-      localStorage.setItem(
-        "informaticsBadges",
-        JSON.stringify(badges)
-      );
     }
+
+    const allLevelsPassed = [
+      "u1-easy",
+      "u1-medium",
+      "u1-hard"
+    ].every(id => badges.includes(id));
+
+    if (
+      allLevelsPassed &&
+      !badges.includes("u1-complete")
+    ) {
+      badges.push("u1-complete");
+    }
+
+    localStorage.setItem(
+      "informaticsBadges",
+      JSON.stringify(badges)
+    );
+
+    renderBadges();
 
     return {
       isNew,
       name: badgeNames[level]
     };
 
-  } catch (error) {
+  } catch(error) {
+
     console.error("تعذر حفظ الوسام:", error);
     return null;
+
   }
+}
+
+
+// عرض الأوسمة كبطاقات
+
+function renderBadges() {
+
+  const grid = document.getElementById("badgesGrid");
+  const progress = document.getElementById("badgesProgress");
+
+  if (!grid || !progress) return;
+
+  let badges = [];
+
+  try {
+    badges = JSON.parse(
+      localStorage.getItem("informaticsBadges") || "[]"
+    );
+
+    if (!Array.isArray(badges)) badges = [];
+
+  } catch(e) {
+    badges = [];
+  }
+
+  const badgeList = [
+
+    {
+      id: "u1-easy",
+      icon: "⭐",
+      name: "نجمة المعرفة"
+    },
+
+    {
+      id: "u1-medium",
+      icon: "📘",
+      name: "الباحث المتميز"
+    },
+
+    {
+      id: "u1-hard",
+      icon: "🎓",
+      name: "بطل المعلوماتية"
+    },
+
+    {
+      id: "u1-complete",
+      icon: "🏆",
+      name: "إنجاز الوحدة الأولى"
+    }
+
+  ];
+
+  grid.innerHTML = "";
+
+  badgeList.forEach(badge => {
+
+    const earned = badges.includes(badge.id);
+
+    const card = document.createElement("div");
+
+    card.className =
+      "badge-item" + (earned ? " earned" : "");
+
+    card.innerHTML = `
+      <div class="badge-icon">${badge.icon}</div>
+
+      <div class="badge-name">
+        ${badge.name}
+      </div>
+
+      <div class="badge-status">
+        ${earned
+          ? "✓ تم الحصول عليه"
+          : "🔒 لم يُكتسب بعد"}
+      </div>
+    `;
+
+    grid.appendChild(card);
+
+  });
+
+  const count = badgeList.filter(
+    badge => badges.includes(badge.id)
+  ).length;
+
+  progress.textContent =
+    "الإنجازات المحققة: " + count + " من 4";
+
 }
  
 
@@ -1275,6 +1467,7 @@ if (earnedBadge && earnedBadge.isNew) {
 }
 
 reshuffleQuiz();
+renderBadges();
 </script>
 
 </body>
