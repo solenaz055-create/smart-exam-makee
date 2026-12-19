@@ -106,6 +106,97 @@ body {
   color: var(--navy-deep);
 }
 
+/* زر العودة وشرح الأوسمة */
+.quiz-top-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 14px 0;
+}
+
+.back-tests-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  background: linear-gradient(to left, #0a1128, #1e40af, #0284c7);
+  color: #fff;
+  text-decoration: none;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 900;
+  border: 0;
+  box-shadow: 0 5px 13px rgba(30,64,175,.18);
+  cursor: pointer;
+}
+
+.back-tests-btn:hover {
+  transform: translateY(-2px);
+}
+
+.badges-guide {
+  flex: 1;
+  min-width: 220px;
+}
+
+.badges-guide summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 10px 15px;
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--navy-deep);
+  font-weight: 900;
+  font-size: 13.5px;
+  box-shadow: 0 4px 12px rgba(13,43,82,.04);
+}
+
+.badges-guide summary::-webkit-details-marker {
+  display: none;
+}
+
+.badges-guide summary::before {
+  content: "＋";
+  margin-left: 8px;
+  color: #0284c7;
+}
+
+.badges-guide[open] summary::before {
+  content: "−";
+}
+
+.badges-guide-content {
+  margin-top: 9px;
+  padding: 15px;
+  background: #fff;
+  border: 1px solid var(--border-soft);
+  border-radius: 13px;
+  color: var(--text-dark);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 2;
+}
+
+.badges-guide-content p {
+  margin-bottom: 5px;
+}
+
+@media(max-width:600px) {
+  .quiz-top-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .back-tests-btn {
+    width: 100%;
+  }
+}
+
 /* توزيع العمودين: الخارطة يساراً والسؤال يميناً */
 .two-col {
   display: grid;
@@ -723,6 +814,33 @@ body {
   </div>
   <div class="banner-tag">منصة المعلوماتية للجميع • الصف العاشر</div>
 </header>
+
+<!-- زر العودة وشرح الأوسمة -->
+<div class="quiz-top-actions">
+
+  <a href="index.html#tests" class="back-tests-btn">
+    ↩ العودة إلى صفحة الاختبارات
+  </a>
+
+  <details class="badges-guide">
+    <summary>🏆 كيف أحصل على الأوسمة؟</summary>
+
+    <div class="badges-guide-content">
+      <p>⭐ <strong>وسام المستوى السهل:</strong> اجتز المستوى السهل بنجاح.</p>
+
+      <p>📘 <strong>وسام المستوى المتوسط:</strong> اجتز المستوى المتوسط بنجاح.</p>
+
+      <p>🎓 <strong>وسام المستوى المتقدم:</strong> اجتز المستوى المتقدم بنجاح.</p>
+
+      <p>🏆 <strong>وسام إكمال الوحدة:</strong> احصل على أوسمة المستويات الثلاثة.</p>
+
+      <p>💡 يشترط الحصول على 80% على الأقل في كل مستوى لنيل وسامه. وبما أن كل مستوى يتضمن 3 أسئلة، يجب الإجابة عن الأسئلة الثلاثة إجابة صحيحة.</p>
+
+      <p>🌟 احتفظ بأوسمتك، واجمعها في ألبوم إنجازاتك!</p>
+    </div>
+  </details>
+
+</div>
 
 <div class="crumb-bar">
   <div>
