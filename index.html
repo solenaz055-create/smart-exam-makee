@@ -2515,7 +2515,17 @@ function showPage(pageId, btnEl) {
 
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
+// فتح صفحة الاختبارات مباشرة عند العودة من الاختبارات المستقلة
+window.addEventListener("DOMContentLoaded", function () {
+  const params = new URLSearchParams(window.location.search);
 
+  if (params.get("openTests") === "1") {
+    showPage("tests");
+
+    // إزالة معامل العودة من الرابط
+    window.history.replaceState({}, "", "index.html");
+  }
+});
 function setUnitTheme(unitNum) {
   const lessonsSection = document.getElementById("lessons");
   const banner = document.getElementById("unitsHeaderBanner");
