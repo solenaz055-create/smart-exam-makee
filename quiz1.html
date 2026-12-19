@@ -1159,6 +1159,69 @@ function saveAttemptToLocal(score, total, pct) {
     );
   } catch (e) {}
 }
+ 
+// ===== منح أوسمة الوحدة الأولى =====
+
+function awardQuizBadge(level, pct) {
+  // لا يمنح الوسام إلا عند تحقيق 80% على الأقل
+  if (pct < 80) return null;
+
+  const badgeIds = {
+    1: "u1-easy",
+    2: "u1-medium",
+    3: "u1-hard"
+  };
+
+  const badgeNames = {
+    1: "⭐ نجمة المعرفة",
+    2: "📘 الباحث المتميز",
+    3: "🎓 بطل المعلوماتية"
+  };
+
+  const badgeId = badgeIds[level];
+  if (!badgeId) return null;
+
+  try {
+    let badges = JSON.parse(
+      localStorage.getItem("informaticsBadges") || "[]"
+    );
+
+    if (!Array.isArray(badges)) badges = [];
+
+    const isNew = !badges.includes(badgeId);
+
+    if (isNew) {
+      badges.push(badgeId);
+
+      // عند جمع أوسمة المستويات الثلاثة
+      // يحصل الطالب على وسام إكمال الوحدة
+      const allLevelsPassed = [
+        "u1-easy",
+        "u1-medium",
+        "u1-hard"
+      ].every(id => badges.includes(id));
+
+      if (allLevelsPassed && !badges.includes("u1-complete")) {
+        badges.push("u1-complete");
+      }
+
+      localStorage.setItem(
+        "informaticsBadges",
+        JSON.stringify(badges)
+      );
+    }
+
+    return {
+      isNew,
+      name: badgeNames[level]
+    };
+
+  } catch (error) {
+    console.error("تعذر حفظ الوسام:", error);
+    return null;
+  }
+}
+ 
 
 function submitQuiz(timeExpired = false) {
   if (isSubmitted) return;
@@ -1179,10 +1242,13 @@ function submitQuiz(timeExpired = false) {
   });
 
   const total = renderedQuestions.length;
-  const pct = Math.round((score / total) * 100);
+  
+const pct = Math.round((score / total) * 100);
 
-  saveAttemptToLocal(score, total, pct);
+saveAttemptToLocal(score, total, pct);
 
+// منح وسام المستوى عند النجاح
+const earnedBadge = awardQuizBadge(currentLevel, pct);
   const res = document.getElementById('resultBox');
   res.style.display = 'block';
 
@@ -1198,7 +1264,13 @@ function submitQuiz(timeExpired = false) {
       : pct >= 50
         ? 'جيد جداً! راجع الأسئلة الحمراء للتعرف على التوضيح الصحيح.'
         : 'محاولة جيدة — تصفح التوضيحات ثم اضغط على إعادة خلط وترتيب الاختبار للمحاولة مجدداً.';
-
+if (earnedBadge && earnedBadge.isNew) {
+  document.getElementById('resultSub').textContent +=
+    " 🎉 مبروك! حصلت على وسام جديد: " + earnedBadge.name;
+} else if (earnedBadge && !earnedBadge.isNew) {
+  document.getElementById('resultSub').textContent +=
+    " 🌟 لقد حصلت على هذا الوسام سابقاً!";
+}
   renderQuiz();
 }
 
