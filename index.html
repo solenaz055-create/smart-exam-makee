@@ -1426,6 +1426,157 @@ main {
   .top-navbar, .main-footer, .plan-toolbar-card { display: none !important; }
   body { background: #ffffff !important; }
 }
+  
+/* ===== ألبوم الإنجازات ===== */
+.achievements-section {
+  margin-top: 35px;
+  padding: 28px;
+  border-radius: 24px;
+  background: linear-gradient(135deg,#f4f9ff,#edf8f5);
+  border: 1px solid #dce9f5;
+  box-shadow: 0 8px 25px rgba(30,70,110,.07);
+  direction: rtl;
+}
+
+.achievements-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.achievements-kicker {
+  color: #159b85;
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.achievements-header h2 {
+  color: #173c68;
+  margin: 8px 0;
+  font-size: 25px;
+}
+
+.achievements-header p {
+  color: #647a91;
+  margin: 0;
+  font-size: 14px;
+}
+
+.achievements-counter {
+  min-width: 75px;
+  text-align: center;
+  background: white;
+  padding: 12px;
+  border-radius: 16px;
+  box-shadow: 0 3px 12px #173c6815;
+}
+
+.achievements-counter strong {
+  display: block;
+  color: #159b85;
+  font-size: 27px;
+}
+
+.achievements-counter span {
+  color: #647a91;
+  font-size: 12px;
+}
+
+.achievements-progress {
+  margin: 25px 0;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  color: #36536f;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.progress-track {
+  height: 11px;
+  background: #dce8f1;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+#achievementBar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg,#159b85,#36c5a0);
+  border-radius: 20px;
+  transition: width .5s ease;
+}
+
+.badges-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(125px,1fr));
+  gap: 14px;
+}
+
+.achievement-badge {
+  background: white;
+  border: 1px solid #e0eaf2;
+  border-radius: 17px;
+  padding: 18px 10px;
+  text-align: center;
+  transition: .25s;
+}
+
+.achievement-badge.earned {
+  border-color: #b6e4d7;
+  box-shadow: 0 5px 15px #159b8515;
+}
+
+.achievement-badge.locked {
+  filter: grayscale(1);
+  opacity: .48;
+}
+
+.achievement-icon {
+  font-size: 37px;
+  display: block;
+  margin-bottom: 9px;
+}
+
+.achievement-badge strong {
+  display: block;
+  color: #234667;
+  font-size: 13px;
+}
+
+.achievement-badge small {
+  display: block;
+  margin-top: 6px;
+  color: #8293a5;
+  font-size: 11px;
+}
+
+.album-note {
+  text-align: center;
+  color: #159b85;
+  font-size: 13px;
+  font-weight: 700;
+  margin: 22px 0 0;
+}
+
+@media(max-width:600px) {
+  .achievements-section {
+    padding: 18px;
+  }
+
+  .achievements-header h2 {
+    font-size: 20px;
+  }
+
+  .badges-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+}
+
 </style>
 </head>
 
@@ -1820,6 +1971,38 @@ main {
       <h2 class="tests-hero-title"><span>📋</span><span>الاختبارات التفاعلية</span></h2>
       <p class="tests-hero-subtitle">اختر اختبار الوحدة لقياس فهمك واستيعابك للمفاهيم الأساسية</p>
     </div>
+    
+<!-- ===== ألبوم الإنجازات ===== -->
+<div class="achievements-section">
+  <div class="achievements-header">
+    <div>
+      <span class="achievements-kicker">رحلة التميز</span>
+      <h2>🏆 أوسمتي وإنجازاتي</h2>
+      <p>كل تحدٍّ تنجح فيه يضيف إنجازاً جديداً إلى ألبومك!</p>
+    </div>
+    <div class="achievements-counter">
+      <strong id="earnedCount">0</strong>
+      <span>إنجازات</span>
+    </div>
+  </div>
+
+  <div class="achievements-progress">
+    <div class="progress-label">
+      <span>تقدمك في جمع الأوسمة</span>
+      <strong id="achievementPercent">0%</strong>
+    </div>
+    <div class="progress-track">
+      <div id="achievementBar"></div>
+    </div>
+  </div>
+
+  <div class="badges-grid" id="badgesGrid"></div>
+
+  <p class="album-note">
+    ✨ واصل التعلم، واجمع أوسمتك لتصبح بطل المعلوماتية!
+  </p>
+</div>
+
     <div class="quiz-bento-grid">
       <div class="quiz-bento-card quiz-card-u1"><div><div class="quiz-card-top"><span class="quiz-unit-pill">الوحدة الأولى</span><span class="quiz-illustration-badge">🗄️</span></div><h3>قواعد المعطيات (Microsoft Access)</h3><div class="quiz-meta-chips"><span class="quiz-chip">4 دروس</span><span class="quiz-chip">أسئلة متنوعة</span></div></div><p>اختبر معلوماتك في الجداول، المفاتيح الأساسية والأجنبية، والعلاقات بين البيانات.</p><a class="quiz-start-btn" href="quiz1.html">ابدأ الاختبار ←</a></div>
       <div class="quiz-bento-card quiz-card-u2"><div><div class="quiz-card-top"><span class="quiz-unit-pill">الوحدة الثانية</span><span class="quiz-illustration-badge">💻</span></div><h3>البرمجة بلغة C#</h3><div class="quiz-meta-chips"><span class="quiz-chip">5 دروس</span><span class="quiz-chip">خوارزميات وتوابع</span></div></div><p>اختبر قدرتك على تتبع الخوارزميات، التعليمات الشرطية، التوابع العودية، وواجهات GUI.</p><a class="quiz-start-btn" href="quiz2.html">ابدأ الاختبار ←</a></div>
@@ -2535,6 +2718,86 @@ document.addEventListener("DOMContentLoaded", () => {
   renderStudentResults();
   renderQuestionBank("all");
 });
+
+// ===== نظام ألبوم الإنجازات =====
+
+const achievementItems = [
+  {id:"u1-easy",icon:"⭐",name:"نجمة المعرفة",unit:"الوحدة الأولى"},
+  {id:"u1-medium",icon:"📘",name:"الباحث المتميز",unit:"الوحدة الأولى"},
+  {id:"u1-hard",icon:"🎓",name:"بطل المعلوماتية",unit:"الوحدة الأولى"},
+  {id:"u1-complete",icon:"🏆",name:"وسام الوحدة الأولى",unit:"إكمال الوحدة"},
+
+  {id:"u2-easy",icon:"⭐",name:"نجمة المعرفة",unit:"الوحدة الثانية"},
+  {id:"u2-medium",icon:"📘",name:"الباحث المتميز",unit:"الوحدة الثانية"},
+  {id:"u2-hard",icon:"🎓",name:"بطل المعلوماتية",unit:"الوحدة الثانية"},
+  {id:"u2-complete",icon:"🏆",name:"وسام الوحدة الثانية",unit:"إكمال الوحدة"},
+
+  {id:"u3-easy",icon:"⭐",name:"نجمة المعرفة",unit:"الوحدة الثالثة"},
+  {id:"u3-medium",icon:"📘",name:"الباحث المتميز",unit:"الوحدة الثالثة"},
+  {id:"u3-hard",icon:"🎓",name:"بطل المعلوماتية",unit:"الوحدة الثالثة"},
+  {id:"u3-complete",icon:"🏆",name:"وسام الوحدة الثالثة",unit:"إكمال الوحدة"},
+
+  {id:"u4-easy",icon:"⭐",name:"نجمة المعرفة",unit:"الوحدة الرابعة"},
+  {id:"u4-medium",icon:"📘",name:"الباحث المتميز",unit:"الوحدة الرابعة"},
+  {id:"u4-hard",icon:"🎓",name:"بطل المعلوماتية",unit:"الوحدة الرابعة"},
+  {id:"u4-complete",icon:"🏆",name:"وسام الوحدة الرابعة",unit:"إكمال الوحدة"},
+
+  {id:"u5-easy",icon:"⭐",name:"نجمة المعرفة",unit:"الوحدة الخامسة"},
+  {id:"u5-medium",icon:"📘",name:"الباحث المتميز",unit:"الوحدة الخامسة"},
+  {id:"u5-hard",icon:"🎓",name:"بطل المعلوماتية",unit:"الوحدة الخامسة"},
+  {id:"u5-complete",icon:"🏆",name:"وسام الوحدة الخامسة",unit:"إكمال الوحدة"}
+];
+
+function renderAchievements() {
+  const grid = document.getElementById("badgesGrid");
+  if (!grid) return;
+
+  let earned = [];
+
+  try {
+    earned = JSON.parse(
+      localStorage.getItem("informaticsBadges") || "[]"
+    );
+  } catch(e) {
+    earned = [];
+  }
+
+  grid.innerHTML = "";
+
+  achievementItems.forEach(item => {
+    const isEarned = earned.includes(item.id);
+
+    const card = document.createElement("div");
+    card.className = "achievement-badge " +
+      (isEarned ? "earned" : "locked");
+
+    card.innerHTML = `
+      <span class="achievement-icon">${item.icon}</span>
+      <strong>${item.name}</strong>
+      <small>${item.unit}</small>
+      <small>${isEarned ? "✓ تم الحصول عليه" : "🔒 لم يُفتح بعد"}</small>
+    `;
+
+    grid.appendChild(card);
+  });
+
+  const count = earned.filter(id =>
+    achievementItems.some(item => item.id === id)
+  ).length;
+
+  const percent = Math.round(
+    count / achievementItems.length * 100
+  );
+
+  document.getElementById("earnedCount").textContent = count;
+  document.getElementById("achievementPercent").textContent =
+    percent + "%";
+  document.getElementById("achievementBar").style.width =
+    percent + "%";
+}
+
+renderAchievements();
+ 
 </script>
 
 </body>
