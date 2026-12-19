@@ -1576,7 +1576,55 @@ main {
     grid-template-columns: repeat(2,1fr);
   }
 }
+/* ===== بطاقة أوسمتي وإنجازاتي ===== */
 
+.quiz-card-achievements {
+  background: linear-gradient(135deg, #7652a5 0%, #49306f 100%) !important;
+  border: 1px solid rgba(226, 204, 255, 0.65);
+  color: #fff !important;
+  box-shadow: 0 8px 22px rgba(80, 48, 120, 0.25);
+}
+
+.quiz-card-achievements h3,
+.quiz-card-achievements p {
+  color: #fff !important;
+}
+
+.quiz-card-achievements .quiz-unit-pill {
+  background: rgba(255, 255, 255, 0.17);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.quiz-card-achievements .quiz-chip {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+
+.quiz-card-achievements .quiz-illustration-badge {
+  background: rgba(255, 255, 255, 0.18);
+  color: #f7df9b;
+}
+
+.quiz-card-achievements .quiz-start-btn {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.quiz-card-achievements .quiz-start-btn:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/* إخفاء ألبوم الإنجازات قبل الضغط على البطاقة */
+#achievementsAlbum[hidden] {
+  display: none !important;
+}
+
+/* تنسيق المسافة بين البطاقات وألبوم الإنجازات */
+#achievementsAlbum {
+  margin-top: 25px;
+}
 </style>
 </head>
 
@@ -1962,54 +2010,165 @@ main {
     </div>
     <div class="pdf-frame-wrap"><iframe id="planPdfFrame" title="ملف الخطة الدرسية PDF"></iframe></div>
   </div>
-</div>
-
-<!-- ===== صفحة الاختبارات ===== -->
+<<!-- ===== صفحة الاختبارات ===== -->
 <div id="tests" class="page hidden">
   <div class="section">
+
     <div class="tests-hero-banner">
-      <h2 class="tests-hero-title"><span>📋</span><span>الاختبارات التفاعلية</span></h2>
-      <p class="tests-hero-subtitle">اختر اختبار الوحدة لقياس فهمك واستيعابك للمفاهيم الأساسية</p>
+      <h2 class="tests-hero-title">
+        <span>📋</span>
+        <span>الاختبارات التفاعلية</span>
+      </h2>
+      <p class="tests-hero-subtitle">
+        اختر اختبار الوحدة لقياس فهمك واستيعابك للمفاهيم الأساسية
+      </p>
     </div>
-    
-<!-- ===== ألبوم الإنجازات ===== -->
-<div class="achievements-section">
-  <div class="achievements-header">
-    <div>
-      <span class="achievements-kicker">رحلة التميز</span>
-      <h2>🏆 أوسمتي وإنجازاتي</h2>
-      <p>كل تحدٍّ تنجح فيه يضيف إنجازاً جديداً إلى ألبومك!</p>
-    </div>
-    <div class="achievements-counter">
-      <strong id="earnedCount">0</strong>
-      <span>إنجازات</span>
-    </div>
-  </div>
 
-  <div class="achievements-progress">
-    <div class="progress-label">
-      <span>تقدمك في جمع الأوسمة</span>
-      <strong id="achievementPercent">0%</strong>
-    </div>
-    <div class="progress-track">
-      <div id="achievementBar"></div>
-    </div>
-  </div>
-
-  <div class="badges-grid" id="badgesGrid"></div>
-
-  <p class="album-note">
-    ✨ واصل التعلم، واجمع أوسمتك لتصبح بطل المعلوماتية!
-  </p>
-</div>
-
+    <!-- ===== بطاقات الاختبارات ===== -->
     <div class="quiz-bento-grid">
-      <div class="quiz-bento-card quiz-card-u1"><div><div class="quiz-card-top"><span class="quiz-unit-pill">الوحدة الأولى</span><span class="quiz-illustration-badge">🗄️</span></div><h3>قواعد المعطيات (Microsoft Access)</h3><div class="quiz-meta-chips"><span class="quiz-chip">4 دروس</span><span class="quiz-chip">أسئلة متنوعة</span></div></div><p>اختبر معلوماتك في الجداول، المفاتيح الأساسية والأجنبية، والعلاقات بين البيانات.</p><a class="quiz-start-btn" href="quiz1.html">ابدأ الاختبار ←</a></div>
-      <div class="quiz-bento-card quiz-card-u2"><div><div class="quiz-card-top"><span class="quiz-unit-pill">الوحدة الثانية</span><span class="quiz-illustration-badge">💻</span></div><h3>البرمجة بلغة C#</h3><div class="quiz-meta-chips"><span class="quiz-chip">5 دروس</span><span class="quiz-chip">خوارزميات وتوابع</span></div></div><p>اختبر قدرتك على تتبع الخوارزميات، التعليمات الشرطية، التوابع العودية، وواجهات GUI.</p><a class="quiz-start-btn" href="quiz2.html">ابدأ الاختبار ←</a></div>
-      <div class="quiz-bento-card quiz-card-u3"><div><div class="quiz-card-top"><span class="quiz-unit-pill">الوحدة الثالثة</span><span class="quiz-illustration-badge">📱</span></div><h3>الأجهزة الذكية وتطبيقاتها</h3><div class="quiz-meta-chips"><span class="quiz-chip">4 دروس</span><span class="quiz-chip">أنظمة وتطبيقات</span></div></div><p>اختبر معرفتك بأنظمة تشغيل الأجهزة الذكية، الحساسات، وبناء التطبيقات عبر App Inventor.</p><a class="quiz-start-btn" href="quiz3.html">ابدأ الاختبار ←</a></div>
-      <div class="quiz-bento-card quiz-card-u4"><div><div class="quiz-card-top"><span class="quiz-unit-pill">الوحدة الرابعة</span><span class="quiz-illustration-badge">🌐</span></div><h3>الشبكات الحاسوبية والاتصالات</h3><div class="quiz-meta-chips"><span class="quiz-chip">4 دروس</span><span class="quiz-chip">اتصال وعناوين IP</span></div></div><p>اختبر معلوماتك في أنواع الشبكات، مشاركة الموارد، الاتصال بين الأجهزة، وعناوين الشبكة.</p><a class="quiz-start-btn" href="quiz4.html">ابدأ الاختبار ←</a></div>
-      <div class="quiz-bento-card quiz-card-u5"><div><div class="quiz-card-top"><span class="quiz-unit-pill">الوحدة الخامسة</span><span class="quiz-illustration-badge">🛒🔐</span></div><h3>التجارة الإلكترونية واعتبارات الأمان</h3><div class="quiz-meta-chips"><span class="quiz-chip">4 دروس</span><span class="quiz-chip">تجارة وأمان رقمي</span></div></div><p>اختبر فهمك لأنماط التجارة الإلكترونية، التشفير، وحماية البيانات والخصوصية الرقمية.</p><a class="quiz-start-btn" href="quiz5.html">ابدأ الاختبار ←</a></div>
+
+      <div class="quiz-bento-card quiz-card-u1">
+        <div>
+          <div class="quiz-card-top">
+            <span class="quiz-unit-pill">الوحدة الأولى</span>
+            <span class="quiz-illustration-badge">🗄️</span>
+          </div>
+          <h3>قواعد المعطيات (Microsoft Access)</h3>
+          <div class="quiz-meta-chips">
+            <span class="quiz-chip">4 دروس</span>
+            <span class="quiz-chip">أسئلة متنوعة</span>
+          </div>
+        </div>
+        <p>اختبر معلوماتك في الجداول، المفاتيح الأساسية والأجنبية، والعلاقات بين البيانات.</p>
+        <a class="quiz-start-btn" href="quiz1.html">ابدأ الاختبار ←</a>
+      </div>
+
+      <div class="quiz-bento-card quiz-card-u2">
+        <div>
+          <div class="quiz-card-top">
+            <span class="quiz-unit-pill">الوحدة الثانية</span>
+            <span class="quiz-illustration-badge">💻</span>
+          </div>
+          <h3>البرمجة بلغة C#</h3>
+          <div class="quiz-meta-chips">
+            <span class="quiz-chip">5 دروس</span>
+            <span class="quiz-chip">خوارزميات وتوابع</span>
+          </div>
+        </div>
+        <p>اختبر قدرتك على تتبع الخوارزميات، التعليمات الشرطية، التوابع العودية، وواجهات GUI.</p>
+        <a class="quiz-start-btn" href="quiz2.html">ابدأ الاختبار ←</a>
+      </div>
+
+      <div class="quiz-bento-card quiz-card-u3">
+        <div>
+          <div class="quiz-card-top">
+            <span class="quiz-unit-pill">الوحدة الثالثة</span>
+            <span class="quiz-illustration-badge">📱</span>
+          </div>
+          <h3>الأجهزة الذكية وتطبيقاتها</h3>
+          <div class="quiz-meta-chips">
+            <span class="quiz-chip">4 دروس</span>
+            <span class="quiz-chip">أنظمة وتطبيقات</span>
+          </div>
+        </div>
+        <p>اختبر معرفتك بأنظمة تشغيل الأجهزة الذكية، الحساسات، وبناء التطبيقات عبر App Inventor.</p>
+        <a class="quiz-start-btn" href="quiz3.html">ابدأ الاختبار ←</a>
+      </div>
+
+      <div class="quiz-bento-card quiz-card-u4">
+        <div>
+          <div class="quiz-card-top">
+            <span class="quiz-unit-pill">الوحدة الرابعة</span>
+            <span class="quiz-illustration-badge">🌐</span>
+          </div>
+          <h3>الشبكات الحاسوبية والاتصالات</h3>
+          <div class="quiz-meta-chips">
+            <span class="quiz-chip">4 دروس</span>
+            <span class="quiz-chip">اتصال وعناوين IP</span>
+          </div>
+        </div>
+        <p>اختبر معلوماتك في أنواع الشبكات، مشاركة الموارد، الاتصال بين الأجهزة، وعناوين الشبكة.</p>
+        <a class="quiz-start-btn" href="quiz4.html">ابدأ الاختبار ←</a>
+      </div>
+
+      <div class="quiz-bento-card quiz-card-u5">
+        <div>
+          <div class="quiz-card-top">
+            <span class="quiz-unit-pill">الوحدة الخامسة</span>
+            <span class="quiz-illustration-badge">🛒🔐</span>
+          </div>
+          <h3>التجارة الإلكترونية واعتبارات الأمان</h3>
+          <div class="quiz-meta-chips">
+            <span class="quiz-chip">4 دروس</span>
+            <span class="quiz-chip">تجارة وأمان رقمي</span>
+          </div>
+        </div>
+        <p>اختبر فهمك لأنماط التجارة الإلكترونية، التشفير، وحماية البيانات والخصوصية الرقمية.</p>
+        <a class="quiz-start-btn" href="quiz5.html">ابدأ الاختبار ←</a>
+      </div>
+
+      <!-- ===== البطاقة السادسة: أوسمتي وإنجازاتي ===== -->
+      <div class="quiz-bento-card quiz-card-achievements">
+        <div>
+          <div class="quiz-card-top">
+            <span class="quiz-unit-pill">رحلة التميز</span>
+            <span class="quiz-illustration-badge">🏆</span>
+          </div>
+
+          <h3>أوسمتي وإنجازاتي</h3>
+
+          <div class="quiz-meta-chips">
+            <span class="quiz-chip">أوسمة التميز</span>
+            <span class="quiz-chip">سجل إنجازاتي</span>
+          </div>
+        </div>
+
+        <p>اكتشف الأوسمة التي حصلت عليها، وتابع تقدمك في تحديات المعلوماتية.</p>
+
+        <a class="quiz-start-btn"
+           href="#achievementsAlbum"
+           onclick="toggleAchievementsAlbum(event)">
+          استعرض إنجازاتك ←
+        </a>
+      </div>
+
     </div>
+
+    <!-- ===== ألبوم الإنجازات: يظهر عند الضغط على البطاقة ===== -->
+    <div class="achievements-section" id="achievementsAlbum" hidden>
+
+      <div class="achievements-header">
+        <div>
+          <span class="achievements-kicker">رحلة التميز</span>
+          <h2>🏆 أوسمتي وإنجازاتي</h2>
+          <p>كل تحدٍّ تنجح فيه يضيف إنجازاً جديداً إلى ألبومك!</p>
+        </div>
+
+        <div class="achievements-counter">
+          <strong id="earnedCount">0</strong>
+          <span>إنجازات</span>
+        </div>
+      </div>
+
+      <div class="achievements-progress">
+        <div class="progress-label">
+          <span>تقدمك في جمع الأوسمة</span>
+          <strong id="achievementPercent">0%</strong>
+        </div>
+
+        <div class="progress-track">
+          <div id="achievementBar"></div>
+        </div>
+      </div>
+
+      <div class="badges-grid" id="badgesGrid"></div>
+
+      <p class="album-note">
+        ✨ واصل التعلم، واجمع أوسمتك لتصبح بطل المعلوماتية!
+      </p>
+
+    </div>
+
   </div>
 </div>
 
@@ -2797,7 +2956,22 @@ function renderAchievements() {
 }
 
 renderAchievements();
- 
+ function toggleAchievementsAlbum(event) {
+  event.preventDefault();
+
+  const album = document.getElementById("achievementsAlbum");
+
+  if (!album) return;
+
+  album.hidden = !album.hidden;
+
+  if (!album.hidden) {
+    album.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  }
+ }
 </script>
 
 </body>
