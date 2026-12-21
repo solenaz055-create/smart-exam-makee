@@ -28,7 +28,7 @@ body {
   margin: auto;
 }
 
-/* رأس الاختبار: الأخضر الغامق يميناً */
+/* رأس الاختبار */
 .header {
   background: linear-gradient(to left, #075b3d 0%, #10965e 60%, #20b77b 100%);
   color: white;
@@ -172,12 +172,25 @@ body {
   }
 }
 
-/* التخطيط */
+/* التخطيط الرئيسي */
 .quiz-layout {
   display: grid;
-  grid-template-columns: 220px 1fr;
+  grid-template-columns: minmax(0, 1fr) 220px;
   gap: 13px;
   align-items: start;
+  direction: ltr;
+}
+
+.quiz-layout > aside {
+  grid-column: 2;
+  direction: rtl;
+  min-width: 0;
+}
+
+.quiz-layout > main {
+  grid-column: 1;
+  direction: rtl;
+  min-width: 0;
 }
 
 .sidebar {
@@ -517,7 +530,7 @@ body {
 }
 
 /* الهاتف */
-@media(max-width: 650px) {
+@media(max-width:650px) {
   body {
     padding: 9px;
   }
@@ -537,6 +550,12 @@ body {
 
   .quiz-layout {
     grid-template-columns: 1fr;
+    direction: rtl;
+  }
+
+  .quiz-layout > aside,
+  .quiz-layout > main {
+    grid-column: 1;
   }
 
   .sidebar {
@@ -566,7 +585,7 @@ body {
   }
 }
 
-@media(max-width: 380px) {
+@media(max-width:380px) {
   .sidebar {
     grid-template-columns: 1fr;
   }
@@ -606,19 +625,13 @@ onclick="window.location.href='index.html?openTests=1'">
 
     <div class="badges-guide-content">
       <p>⭐ <strong>وسام المستوى السهل:</strong> اجتز المستوى السهل بنجاح.</p>
-
       <p>📘 <strong>وسام المستوى المتوسط:</strong> اجتز المستوى المتوسط بنجاح.</p>
-
       <p>🎓 <strong>وسام المستوى المتقدم:</strong> اجتز المستوى المتقدم بنجاح.</p>
-
       <p>🏆 <strong>وسام إكمال الوحدة:</strong> احصل على أوسمة المستويات الثلاثة.</p>
-
       <p>💡 يشترط تحقيق 80% على الأقل في كل مستوى للحصول على وسامه. وبما أن المستوى يتضمن 3 أسئلة، يجب الإجابة عن الأسئلة الثلاثة إجابة صحيحة.</p>
-
       <p>🌟 اجمع أوسمتك وكن بطل المعلوماتية!</p>
     </div>
   </details>
-
 </div>
 
   <div class="info-bar">
@@ -1040,6 +1053,7 @@ function calculateScore() {
 
   return score;
 }
+
 function submitQuiz(timeExpired = false) {
   if (isSubmitted) return;
 
@@ -1050,7 +1064,7 @@ function submitQuiz(timeExpired = false) {
   const total = renderedQuestions.length;
   const percentage = Math.round((score / total) * 100);
 
-  // ===== تسجيل أوسمة الوحدة الثانية =====
+  // تسجيل أوسمة الوحدة الثانية
   if (score === total) {
     const levelBadges = {
       1: "u2-easy",
