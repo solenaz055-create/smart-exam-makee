@@ -21,6 +21,7 @@
   --green: #16835d;
   --red: #bd4141;
 }
+
 * { box-sizing: border-box; }
 
 body {
@@ -37,6 +38,7 @@ header {
   padding: 27px 12px;
   border-bottom: 5px solid var(--gold);
 }
+
 header h1 { margin: 0 0 5px; font-size: 25px; }
 header p { margin: 0; font-size: 14px; }
 
@@ -379,7 +381,7 @@ footer {
 }
 </style>
 </head>
-</script>
+
 <body>
 
 <header>
@@ -459,12 +461,12 @@ footer {
     </div>
 
     <div class="buttons">
-      <button class="primary" onclick="addStudent()">＋ إضافة طالب</button>
-      <button class="green" onclick="exportData()">💾 حفظ نسخة على الهاتف</button>
-      <button class="green" onclick="exportToExcel()">📊 تصدير إلى Excel</button>
-      <button class="gold" onclick="previewResults()">👁️ معاينة</button>
-      <button class="gold" onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
-      <button class="gray" onclick="location.href='index.html'">🏠 العودة للمنصة</button>
+      <button type="button" class="primary" onclick="addStudent()">＋ إضافة طالب</button>
+      <button type="button" class="green" onclick="exportData()">💾 حفظ نسخة على الهاتف</button>
+      <button type="button" class="green" onclick="exportToExcel()">📊 تصدير إلى Excel</button>
+      <button type="button" class="gold" onclick="previewResults()">👁️ معاينة</button>
+      <button type="button" class="gold" onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
+      <button type="button" class="gray" onclick="location.href='index.html'">🏠 العودة للمنصة</button>
     </div>
 
     <div class="hint">
@@ -504,6 +506,8 @@ footer {
 </footer>
 
 <script>
+"use strict";
+
 const STORAGE_KEY = "schoolStudentResults2026";
 const studentsBody = document.getElementById("students");
 
@@ -526,6 +530,7 @@ function makeStudent(data = {}) {
   };
 }
 
+/* إضافة طالب */
 function addStudent(data = {}) {
   const student = makeStudent(data);
   students.push(student);
@@ -533,6 +538,7 @@ function addStudent(data = {}) {
   saveData(false);
 }
 
+/* عرض الجدول */
 function renderStudents() {
   studentsBody.innerHTML = "";
 
@@ -577,7 +583,8 @@ function renderStudents() {
       <td class="final-total" id="final-${s.id}">—</td>
 
       <td class="delete-column">
-        <button class="delete-btn" onclick="deleteStudent(${s.id})">✕</button>
+        <button type="button" class="delete-btn"
+          onclick="deleteStudent(${s.id})">✕</button>
       </td>
     `;
 
@@ -588,6 +595,7 @@ function renderStudents() {
   updateSummary();
 }
 
+/* حماية أسماء الطلاب */
 function escapeAttr(value) {
   return String(value).replace(/[&<>"']/g, function(char) {
     return {
@@ -600,6 +608,7 @@ function escapeAttr(value) {
   });
 }
 
+/* تحديث بيانات الطالب */
 function updateStudent(id, field, value) {
   const student = students.find(s => s.id === id);
   if (!student) return;
@@ -625,6 +634,7 @@ function updateStudent(id, field, value) {
   saveData(false);
 }
 
+/* حساب درجة الأعمال والمحصلة */
 function calculateStudent(id) {
   const s = students.find(item => item.id === id);
   if (!s) return;
@@ -636,12 +646,14 @@ function calculateStudent(id) {
   const examPresent = s.exam !== "";
 
   const workComplete = workFields.every(v => v !== "");
+
   const work = workComplete
     ? Number(s.oral) + Number(s.jobs) + Number(s.study)
     : null;
 
   if (workCell) {
-    workCell.textContent = work === null ? "—" : formatNumber(work);
+    workCell.textContent =
+      work === null ? "—" : formatNumber(work);
   }
 
   if (finalCell) {
@@ -654,12 +666,14 @@ function calculateStudent(id) {
   }
 }
 
+/* تنسيق الأرقام */
 function formatNumber(number) {
   return Number.isInteger(number)
     ? number
     : number.toFixed(2).replace(/0+$/, "").replace(/\.$/, "");
 }
 
+/* حذف طالب */
 function deleteStudent(id) {
   if (!confirm("هل تريدين حذف هذا الطالب من السجل؟")) return;
 
@@ -668,7 +682,7 @@ function deleteStudent(id) {
   saveData(false);
 }
 
-/* إحصاءات الطلاب والنجاح والرسوب */
+/* إحصاءات الطلاب */
 function updateSummary() {
   const namedStudents = students.filter(s =>
     s.name.trim() !== ""
@@ -709,6 +723,7 @@ function updateSummary() {
     failed;
 }
 
+/* الحفظ التلقائي على الجهاز */
 function saveData(showMessage = true) {
   const data = {
     meta: {},
@@ -721,6 +736,7 @@ function saveData(showMessage = true) {
 
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+
     if (showMessage) {
       alert("تم حفظ البيانات داخل المتصفح بنجاح 💙");
     }
@@ -731,6 +747,7 @@ function saveData(showMessage = true) {
   }
 }
 
+/* تنزيل نسخة احتياطية */
 async function exportData() {
   const data = {
     version: 2,
@@ -745,6 +762,7 @@ async function exportData() {
   });
 
   const content = JSON.stringify(data, null, 2);
+
   const blob = new Blob([content], {
     type: "application/json;charset=utf-8"
   });
@@ -765,46 +783,46 @@ async function exportData() {
       await writable.write(blob);
       await writable.close();
 
-      alert("تم حفظ نسخة السجل في المكان الذي اخترته بنجاح 💙");
+      alert("تم حفظ نسخة السجل بنجاح 💙");
       return;
     }
 
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
+
     link.href = url;
     link.download = filename;
+
     document.body.appendChild(link);
     link.click();
     link.remove();
 
     setTimeout(() => URL.revokeObjectURL(url), 2000);
 
-    alert("تم تجهيز نسخة السجل للتنزيل. يمكنك العثور عليها في مجلد التنزيلات في هاتفك.");
+    alert("تم تجهيز النسخة الاحتياطية للتنزيل.");
   } catch (error) {
     if (error.name === "AbortError") return;
     alert("تعذر إنشاء النسخة الاحتياطية. حاولي مرة أخرى.");
   }
 }
 
-/* تصدير السجل إلى Excel */
+/* تصدير Excel */
 function exportToExcel() {
   if (typeof XLSX === "undefined") {
-    alert("تعذر تحميل مكتبة Excel. تأكدي من اتصال الإنترنت ثم حاولي مجدداً.");
+    alert("تعذر تحميل مكتبة Excel. تأكدي من اتصال الإنترنت.");
     return;
   }
 
-  const studentData = [
-    [
-      "التسلسل",
-      "اسم الطالب الثلاثي",
-      "الشفهي (50)",
-      "الوظائف (50)",
-      "المذاكرة (100)",
-      "درجة الأعمال (200)",
-      "امتحان الفصل (200)",
-      "محصلة الفصل (200)"
-    ]
-  ];
+  const studentData = [[
+    "التسلسل",
+    "اسم الطالب الثلاثي",
+    "الشفهي (50)",
+    "الوظائف (50)",
+    "المذاكرة (100)",
+    "درجة الأعمال (200)",
+    "امتحان الفصل (200)",
+    "محصلة الفصل (200)"
+  ]];
 
   let serial = 1;
 
@@ -862,15 +880,14 @@ function exportToExcel() {
     "محصلات الطلاب"
   );
 
-  const filename = "سجل محصلات الطلاب.xlsx";
-
   try {
-    XLSX.writeFile(workbook, filename);
+    XLSX.writeFile(workbook, "سجل محصلات الطلاب.xlsx");
   } catch (error) {
-    alert("حدث خطأ أثناء إنشاء ملف Excel. حاولي مرة أخرى.");
+    alert("حدث خطأ أثناء إنشاء ملف Excel.");
   }
 }
 
+/* معاينة الكشف */
 function previewResults() {
   const w = window.open("", "_blank");
 
@@ -882,33 +899,43 @@ function previewResults() {
   const get = id => document.getElementById(id).value;
 
   const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;",
-    '"': "&quot;", "'": "&#39;"
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
   })[c]);
 
-  const rows = students.filter(s => s.name.trim()).map((s, i) => {
-    const complete = [s.oral, s.jobs, s.study, s.exam].every(v => v !== "");
+  const rows = students
+    .filter(s => s.name.trim())
+    .map((s, i) => {
+      const workComplete =
+        [s.oral, s.jobs, s.study].every(v => v !== "");
 
-    const work = complete
-      ? Number(s.oral) + Number(s.jobs) + Number(s.study)
-      : "—";
+      const complete =
+        workComplete && s.exam !== "";
 
-    const result = complete
-      ? formatNumber((work + Number(s.exam)) / 2)
-      : "—";
+      const work = workComplete
+        ? Number(s.oral) + Number(s.jobs) + Number(s.study)
+        : "—";
 
-    return `
-      <tr>
-        <td>${i + 1}</td>
-        <td>${esc(s.name)}</td>
-        <td>${esc(s.oral)}</td>
-        <td>${esc(s.jobs)}</td>
-        <td>${esc(s.study)}</td>
-        <td>${work}</td>
-        <td>${esc(s.exam)}</td>
-        <td>${result}</td>
-      </tr>`;
-  }).join("");
+      const result = complete
+        ? formatNumber((work + Number(s.exam)) / 2)
+        : "—";
+
+      return `
+        <tr>
+          <td>${i + 1}</td>
+          <td>${esc(s.name)}</td>
+          <td>${esc(s.oral)}</td>
+          <td>${esc(s.jobs)}</td>
+          <td>${esc(s.study)}</td>
+          <td>${work}</td>
+          <td>${esc(s.exam)}</td>
+          <td>${result}</td>
+        </tr>
+      `;
+    }).join("");
 
   const fields = [
     ["المدرسة", "school"],
@@ -925,11 +952,92 @@ function previewResults() {
   ).join("");
 
   w.document.open();
+
   w.document.write(`
+    <!DOCTYPE html>
+    <html lang="ar" dir="rtl">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <title>معاينة محصلات الطلاب</title>
+      <style>
+        body {
+          font-family: Arial, sans-serif;
+          padding: 20px;
+          color: #26384d;
+        }
+        h2 {
+          text-align: center;
+          color: #174b80;
+        }
+        .details {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 12px;
+          margin: 20px 0;
+        }
+        table {
+          width: 100%;
+          border-collapse: collapse;
+          text-align: center;
+        }
+        th, td {
+          border: 1px solid #999;
+          padding: 8px 4px;
+        }
+        th {
+          background: #174b80;
+          color: white;
+        }
+        .print {
+          margin: 20px 0;
+          padding: 10px 20px;
+          background: #174b80;
+          color: white;
+          border: none;
+          cursor: pointer;
+        }
+        @media print {
+          .print { display: none; }
+        }
+      </style>
+    </head>
+    <body>
+      <h2>📊 سجل محصلات الطلاب</h2>
+
+      <div class="details">
+        ${details}
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>التسلسل</th>
+            <th>اسم الطالب</th>
+            <th>شفهي</th>
+            <th>وظائف</th>
+            <th>مذاكرة</th>
+            <th>درجة الأعمال</th>
+            <th>امتحان الفصل</th>
+            <th>محصلة الفصل</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rows}
+        </tbody>
+      </table>
+
+      <button class="print" onclick="window.print()">
+        🖨️ طباعة
+      </button>
+    </body>
+    </html>
+  `);
 
   w.document.close();
 }
 
+/* تحميل البيانات المحفوظة */
 function loadData() {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
@@ -940,7 +1048,8 @@ function loadData() {
       if (data.meta) {
         metaIds.forEach(id => {
           document.getElementById(id).value =
-            data.meta[id] ?? document.getElementById(id).value;
+            data.meta[id] ??
+            document.getElementById(id).value;
         });
       }
 
@@ -959,11 +1068,18 @@ function loadData() {
   }
 }
 
+/* حفظ بيانات المدرسة تلقائياً */
 metaIds.forEach(id => {
-  document.getElementById(id).addEventListener("input", () => saveData(false));
-  document.getElementById(id).addEventListener("change", () => saveData(false));
+  document.getElementById(id).addEventListener("input", () => {
+    saveData(false);
+  });
+
+  document.getElementById(id).addEventListener("change", () => {
+    saveData(false);
+  });
 });
 
+/* إخفاء الصفوف الفارغة عند الطباعة */
 window.addEventListener("beforeprint", () => {
   document.querySelectorAll("#students tr").forEach(row => {
     const name = row.querySelector(".student-name").value.trim();
@@ -977,8 +1093,9 @@ window.addEventListener("afterprint", () => {
   });
 });
 
+/* تشغيل الصفحة */
 loadData();
 
-
+</script>
 </body>
 </html>
