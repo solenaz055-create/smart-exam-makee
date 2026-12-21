@@ -93,14 +93,16 @@ body{
   direction: ltr;
 }
 
-.two-col > aside {
-  grid-column: 2;
-  direction: rtl;
-}
-
-.two-col > div {
+.main-content {
   grid-column: 1;
   direction: rtl;
+  min-width: 0;
+}
+
+.side-stack {
+  grid-column: 2;
+  direction: rtl;
+  min-width: 0;
 }
 .main-card{
   background:#fff;border:1px solid var(--border-soft);
@@ -338,7 +340,7 @@ body{
 
 <div class="two-col">
 
-  
+  <div class="main-content">
     <div class="main-card">
       <div class="card-accent"></div>
       <div class="card-body">
@@ -372,7 +374,7 @@ body{
   <div id="resultSub" class="result-sub"></div>
 </div>
     
-  
+  </div>
 
   <aside class="side-stack">
 
