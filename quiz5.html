@@ -1100,6 +1100,7 @@ function changeQuestion(direction) {
   renderAll();
 }
 
+
 function submitQuiz(timeExpired = false) {
   if (isSubmitted) return;
 
@@ -1118,6 +1119,49 @@ function submitQuiz(timeExpired = false) {
   const percentage = Math.round((score / total) * 100);
 
   finalScore = score;
+
+  // ===== تسجيل أوسمة الوحدة الخامسة =====
+  if (percentage >= 80) {
+    const levelBadges = {
+      1: "u5-easy",
+      2: "u5-medium",
+      3: "u5-hard"
+    };
+
+    try {
+      let earned = JSON.parse(
+        localStorage.getItem("informaticsBadges") || "[]"
+      );
+
+      const badgeId = levelBadges[currentLevel];
+
+      if (badgeId && !earned.includes(badgeId)) {
+        earned.push(badgeId);
+      }
+
+      // منح وسام إكمال الوحدة بعد اجتياز المستويات الثلاثة
+      const allLevelsCompleted = [
+        "u5-easy",
+        "u5-medium",
+        "u5-hard"
+      ].every(id => earned.includes(id));
+
+      if (
+        allLevelsCompleted &&
+        !earned.includes("u5-complete")
+      ) {
+        earned.push("u5-complete");
+      }
+
+      localStorage.setItem(
+        "informaticsBadges",
+        JSON.stringify(earned)
+      );
+
+    } catch (e) {
+      console.error("تعذر حفظ أوسمة الوحدة الخامسة", e);
+    }
+  }
 
   document.getElementById('submitBtn').disabled = true;
   document.getElementById('submitBtn').textContent =
