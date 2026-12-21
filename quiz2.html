@@ -443,6 +443,26 @@ body {
   cursor: default;
 }
 
+.feedback-box {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.feedback-box.ok {
+  background: #edfaf3;
+  border: 1px solid #a7e4bf;
+  color: #126039;
+}
+
+.feedback-box.err {
+  background: #fff2f2;
+  border: 1px solid #f3b8b8;
+  color: #9c2020;
+}
+
 /* التنقل */
 .navigation {
   display: flex;
@@ -813,6 +833,7 @@ let currentLevel = 1;
 let currentQuestion = 0;
 let renderedQuestions = [];
 let userSelections = {};
+let checkedQuestions = {};
 let remainingSeconds = DEFAULT_SECONDS;
 let timerInterval = null;
 let isSubmitted = false;
@@ -903,6 +924,7 @@ function reshuffleQuiz() {
   isSubmitted = false;
   currentQuestion = 0;
   userSelections = {};
+  checkedQuestions = {};
 
   renderedQuestions = shuffleArray(quizData[currentLevel]).map(item => ({
     q: item.q,
@@ -923,6 +945,7 @@ function renderQuestion() {
   if (!item) return;
 
   const chosen = userSelections[currentQuestion];
+  const isChecked = Boolean(checkedQuestions[currentQuestion]) || isSubmitted;
 
   document.getElementById("levelInfo").textContent = levelNames[currentLevel];
   document.getElementById("questionInfo").textContent =
@@ -942,7 +965,7 @@ function renderQuestion() {
     let className = "opt-btn";
     if (chosen === option) className += " selected";
 
-    if (isSubmitted) {
+    if (isChecked) {
       if (option === item.answer) className += " correct";
       else if (option === chosen) className += " wrong";
     }
@@ -951,7 +974,7 @@ function renderQuestion() {
       <button
         type="button"
         class="${className}"
-        ${isSubmitted ? "disabled" : ""}
+        ${isChecked ? "disabled" : ""}
         onclick="pickOption(${currentQuestion}, ${index})">
         ${letters[index]} &nbsp; ${option}
       </button>
@@ -960,19 +983,13 @@ function renderQuestion() {
 
   html += "</div>";
 
-  if (isSubmitted) {
+  if (isChecked) {
+    const isCorrect = chosen === item.answer;
     html += `
-      <div style="
-        margin-top:12px;
-        padding:10px;
-        background:#edfaf3;
-        border:1px solid #a7e4bf;
-        border-radius:10px;
-        color:#126039;
-        font-size:12px;
-        font-weight:800;
-      ">
-        ✓ الإجابة الصحيحة: ${item.answer}
+      <div class="feedback-box ${isCorrect ? "ok" : "err"}">
+        ${isCorrect
+          ? "✓ إجابة صحيحة!"
+          : `✗ إجابة غير صحيحة. الإجابة الصحيحة هي: ${item.answer}`}
       </div>
     `;
   }
@@ -987,8 +1004,9 @@ function renderQuestion() {
 }
 
 function pickOption(questionIndex, optionIndex) {
-  if (isSubmitted) return;
+  if (isSubmitted || checkedQuestions[questionIndex]) return;
   userSelections[questionIndex] = renderedQuestions[questionIndex].options[optionIndex];
+  checkedQuestions[questionIndex] = true;
   renderQuestion();
 }
 
@@ -1025,8 +1043,7 @@ function updateProgress() {
   document.getElementById("progressFill").style.width = (answered / total * 100) + "%";
   document.getElementById("progressText").textContent =
     "التقدم: " + answered + " من " + total + " أسئلة مجابة";
-  document.getElementById("scoreValue").textContent =
-    isSubmitted ? calculateScore() + " نقطة" : "0 نقطة";
+  document.getElementById("scoreValue").textContent = calculateScore() + " نقطة";
 }
 
 function calculateScore() {
