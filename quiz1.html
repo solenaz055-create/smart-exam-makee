@@ -351,18 +351,10 @@ body{
         onclick="submitQuiz()">✓ احتساب النتيجة</button>
     </div>
 
-    <div id="resultBox" class="result-banner">
-      <div class="achievements-card">
-        <div class="achievements-header">🏆 أوسمتي وإنجازاتي</div>
-        <div class="achievements-body">
-          <div id="badgesGrid" class="badges-grid"></div>
-          <div class="badges-progress" id="badgesProgress">
-            الإنجازات المحققة: 0 من 4
-          </div>
-        </div>
-      </div>
-      <div id="resultMain" class="result-main"></div>
-      <div id="resultSub" class="result-sub"></div>
+<div id="resultBox" class="result-banner">
+  <div id="resultMain" class="result-main"></div>
+  <div id="resultSub" class="result-sub"></div>
+</div>
     </div>
   </div>
 
@@ -979,17 +971,23 @@ function submitQuiz(timeExpired = false) {
 
   saveAttemptToLocal(score, total, pct);
 
-  // تسجيل إنهاء المستوى مهما كانت النتيجة
-  completedLevels[currentLevel] = true;
+  // النجاح شرط فتح المستوى التالي
+  const passed = pct >= 80;
 
-  // فتح المستوى التالي عند إنهاء الحالي
-  if (currentLevel < 3) {
-    unlockedLevel = Math.max(unlockedLevel, currentLevel + 1);
+  if (passed) {
+    completedLevels[currentLevel] = true;
+
+    if (currentLevel < 3) {
+      unlockedLevel = Math.max(
+        unlockedLevel,
+        currentLevel + 1
+      );
+    }
   }
 
   updateLevelButtons();
 
-  // الوسام يُمنح فقط عند تحقيق 80% على الأقل
+  // منح الوسام عند النجاح فقط
   const earnedBadge = awardQuizBadge(currentLevel, pct);
 
   const res = document.getElementById("resultBox");
@@ -1001,32 +999,31 @@ function submitQuiz(timeExpired = false) {
     prefix + "النتيجة: " + score + " من " + total +
     " (" + pct + "%) • " + (score * 100) + " نقطة";
 
-  let message = pct >= 80
-    ? "أداء متميز! يمكنك التنقل بين الأسئلة عبر الخارطة لقراءة الشروحات."
-    : pct >= 50
-      ? "جيد جداً! راجع الأسئلة الحمراء للتعرف على التوضيح الصحيح."
-      : "محاولة جيدة — تصفح التوضيحات ثم أعد المحاولة لتحسين نتيجتك.";
+  let message = "";
 
-  if (earnedBadge && earnedBadge.isNew) {
-    message += " 🎉 مبروك! حصلت على وسام جديد: " + earnedBadge.name;
-  } else if (earnedBadge && !earnedBadge.isNew) {
-    message += " 🌟 لقد حصلت على هذا الوسام سابقاً!";
-  } else {
-    message += " 🔎 لم تحصل على وسام هذا المستوى بعد؛ تحتاج إلى 80% على الأقل.";
-  }
+  if (passed) {
+    message = "🎉 ممتاز! لقد اجتزت المستوى بنجاح.";
 
-  if (currentLevel < 3) {
-    message += " 🔓 أصبح المستوى " + (currentLevel + 1) + " متاحاً الآن!";
+    if (earnedBadge && earnedBadge.isNew) {
+      message += " حصلت على وسام جديد: " + earnedBadge.name;
+    } else {
+      message += " يمكنك الانتقال إلى المستوى التالي.";
+    }
+
+    if (currentLevel < 3) {
+      message += " 🔓 تم فتح المستوى " + (currentLevel + 1) + ".";
+    } else {
+      message += " 🏆 أتممت مستويات الوحدة الثلاثة!";
+    }
+
   } else {
-    message += " 🏆 لقد أنهيت المستويات الثلاثة!";
+    message =
+      "لم تجتز المستوى بعد. تحتاج إلى 3 إجابات صحيحة من أصل 3 للحصول على 80% على الأقل. راجع التوضيحات ثم أعد المحاولة. 🔄";
   }
 
   document.getElementById("resultSub").textContent = message;
 
   renderQuiz();
-
-  // إظهار الأوسمة بعد إنهاء المستوى
-  renderBadges();
 }
 
 // بدء الاختبار
