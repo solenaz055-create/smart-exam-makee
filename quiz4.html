@@ -882,6 +882,7 @@ function updateProgress(){
    :"0 نقطة";
 }
 
+
 function submitQuiz(timeExpired=false){
  if(isSubmitted) return;
 
@@ -891,6 +892,46 @@ function submitQuiz(timeExpired=false){
  const score=calculateScore();
  const total=renderedQuestions.length;
  const percentage=Math.round(score/total*100);
+
+ // ===== تسجيل أوسمة الوحدة الرابعة =====
+ if(percentage >= 80){
+  const levelBadges = {
+   1: "u4-easy",
+   2: "u4-medium",
+   3: "u4-hard"
+  };
+
+  try {
+   let earned = JSON.parse(
+    localStorage.getItem("informaticsBadges") || "[]"
+   );
+
+   const badgeId = levelBadges[currentLevel];
+
+   if(badgeId && !earned.includes(badgeId)){
+    earned.push(badgeId);
+   }
+
+   // منح وسام إكمال الوحدة بعد اجتياز المستويات الثلاثة
+   const allLevelsCompleted = [
+    "u4-easy",
+    "u4-medium",
+    "u4-hard"
+   ].every(id => earned.includes(id));
+
+   if(allLevelsCompleted && !earned.includes("u4-complete")){
+    earned.push("u4-complete");
+   }
+
+   localStorage.setItem(
+    "informaticsBadges",
+    JSON.stringify(earned)
+   );
+
+  } catch(e) {
+   console.error("تعذر حفظ أوسمة الوحدة الرابعة", e);
+  }
+ }
 
  document.getElementById("submitBtn").disabled=true;
 
