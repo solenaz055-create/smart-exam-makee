@@ -85,23 +85,21 @@ body{
   color:var(--text-dark);font-size:13px;font-weight:700;line-height:2;
 }
 .badges-guide-content p{margin-bottom:5px}
-
 .two-col {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 310px;
-  grid-template-areas: "main side";
+  grid-template-columns: 310px minmax(0, 1fr);
   gap: 18px;
   align-items: start;
   direction: ltr;
 }
 
 .two-col > aside {
-  grid-area: side;
+  grid-column: 1;
   direction: rtl;
 }
 
 .two-col > div {
-  grid-area: main;
+  grid-column: 2;
   direction: rtl;
 }
 .main-card{
