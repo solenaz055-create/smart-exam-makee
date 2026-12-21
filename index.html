@@ -3158,6 +3158,14 @@ function renderAchievements() {
 
   alert("تمت إعادة ضبط الأوسمة! يمكنك البدء برحلة جديدة 🏆");
   }
+  document.addEventListener("DOMContentLoaded", function () {
+  const params = new URLSearchParams(window.location.search);
+
+  if (params.get("openTests") === "1") {
+    showPage("tests");
+    window.history.replaceState({}, document.title, window.location.pathname);
+  }
+});
 </script>
 
 </body>
