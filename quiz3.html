@@ -759,6 +759,7 @@ function updateProgress(){
   isSubmitted?calculateScore()+" نقطة":"0 نقطة";
 }
 
+
 function submitQuiz(timeExpired=false){
  if(isSubmitted) return;
 
@@ -768,6 +769,46 @@ function submitQuiz(timeExpired=false){
  const score=calculateScore();
  const total=renderedQuestions.length;
  const percentage=Math.round(score/total*100);
+
+ // ===== تسجيل أوسمة الوحدة الثالثة =====
+ if(percentage >= 80){
+  const levelBadges = {
+   1: "u3-easy",
+   2: "u3-medium",
+   3: "u3-hard"
+  };
+
+  try {
+   let earned = JSON.parse(
+    localStorage.getItem("informaticsBadges") || "[]"
+   );
+
+   const badgeId = levelBadges[currentLevel];
+
+   if(badgeId && !earned.includes(badgeId)){
+    earned.push(badgeId);
+   }
+
+   // منح وسام إكمال الوحدة بعد اجتياز المستويات الثلاثة
+   const allLevelsCompleted = [
+    "u3-easy",
+    "u3-medium",
+    "u3-hard"
+   ].every(id => earned.includes(id));
+
+   if(allLevelsCompleted && !earned.includes("u3-complete")){
+    earned.push("u3-complete");
+   }
+
+   localStorage.setItem(
+    "informaticsBadges",
+    JSON.stringify(earned)
+   );
+
+  } catch(e) {
+   console.error("تعذر حفظ أوسمة الوحدة الثالثة", e);
+  }
+ }
 
  document.getElementById("submitBtn").disabled=true;
 
@@ -792,6 +833,7 @@ function submitQuiz(timeExpired=false){
  document.getElementById("scoreValue").textContent=score+" نقطة";
  document.getElementById("progressText").textContent="تم إنهاء الاختبار";
 }
+
 
 reshuffleQuiz();
 </script>
