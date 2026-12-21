@@ -85,13 +85,25 @@ body{
   color:var(--text-dark);font-size:13px;font-weight:700;line-height:2;
 }
 .badges-guide-content p{margin-bottom:5px}
-.two-col{
-  display:grid;direction:ltr;
-  grid-template-columns:310px minmax(0,1fr);
-  grid-template-areas:"side main";gap:18px;align-items:start;
+
+.two-col {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  grid-template-areas: "main side";
+  gap: 18px;
+  align-items: start;
+  direction: ltr;
 }
-.two-col>div{grid-area:main;direction:rtl;min-width:0}
-.two-col>aside{grid-area:side;direction:rtl;min-width:0}
+
+.two-col > aside {
+  grid-area: side;
+  direction: rtl;
+}
+
+.two-col > div {
+  grid-area: main;
+  direction: rtl;
+}
 .main-card{
   background:#fff;border:1px solid var(--border-soft);
   border-radius:20px;overflow:hidden;
@@ -271,6 +283,12 @@ body{
   .crumb-bar{padding:10px 12px}
   .quiz-top-actions{flex-direction:column;align-items:stretch}
   .back-tests-btn{width:100%}
+  .two-col {
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "main"
+    "side";
+  }
 }
 @media(max-width:450px){
   .badges-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
