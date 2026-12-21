@@ -87,19 +87,19 @@ body{
 .badges-guide-content p{margin-bottom:5px}
 .two-col {
   display: grid;
-  grid-template-columns: 310px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) 310px;
   gap: 18px;
   align-items: start;
   direction: ltr;
 }
 
 .two-col > aside {
-  grid-column: 1;
+  grid-column: 2;
   direction: rtl;
 }
 
 .two-col > div {
-  grid-column: 2;
+  grid-column: 1;
   direction: rtl;
 }
 .main-card{
