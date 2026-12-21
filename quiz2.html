@@ -162,6 +162,16 @@ body {
 }
 
 @media(max-width:600px) {
+  .quiz-layout {
+  display: flex;
+  flex-direction: column;
+  direction: rtl;
+}
+
+.quiz-layout > aside,
+.quiz-layout > main {
+  width: 100%;
+}
   .quiz-top-actions {
     flex-direction: column;
     align-items: stretch;
@@ -171,14 +181,13 @@ body {
     width: 100%;
   }
 }
-
 /* التخطيط الرئيسي */
 .quiz-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 220px;
   gap: 13px;
   align-items: start;
-  direction: ltr;
+  direction: rtl;
 }
 
 .quiz-layout > aside {
@@ -187,6 +196,11 @@ body {
   min-width: 0;
 }
 
+.quiz-layout > main {
+  grid-column: 1;
+  direction: rtl;
+  min-width: 0;
+}
 .quiz-layout > main {
   grid-column: 1;
   direction: rtl;
