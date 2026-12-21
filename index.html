@@ -2336,6 +2336,23 @@ main {
         <div class="progress-track"><div id="achievementBar"></div></div>
       </div>
       <div class="badges-grid" id="badgesGrid"></div>
+   <div style="text-align:center; margin:25px 0 12px;">
+  <button
+    type="button"
+    onclick="resetAchievements()"
+    style="
+      background:linear-gradient(135deg,#b45353,#8f3030);
+      color:white;
+      padding:11px 25px;
+      border-radius:30px;
+      font-family:inherit;
+      font-size:14px;
+      font-weight:800;
+      box-shadow:0 4px 12px rgba(143,48,48,0.2);
+    ">
+    🗑️ إعادة ضبط الأوسمة
+  </button>
+   </div>
       <p class="album-note">✨ واصل التعلم، واجمع أوسمتك لتصبح بطل المعلوماتية!</p>
     </div>
   </div>
@@ -3128,6 +3145,19 @@ function renderAchievements() {
 
 
   renderAchievements();
+  function resetAchievements() {
+  const confirmReset = confirm(
+    "هل أنت متأكد من إعادة ضبط الأوسمة؟ سيتم حذف جميع الأوسمة التي حصلت عليها والبدء من جديد."
+  );
+
+  if (!confirmReset) return;
+
+  localStorage.removeItem("informaticsBadges");
+
+  renderAchievements();
+
+  alert("تمت إعادة ضبط الأوسمة! يمكنك البدء برحلة جديدة 🏆");
+  }
 </script>
 
 </body>
