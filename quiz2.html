@@ -712,361 +712,7 @@ onclick="window.location.href='index.html?openTests=1'">
   </div>
 </div>
 
-<script>
-const quizData = {
-  1: [
-    {
-      q: "ما الشرط الضروري لانتهاء الخوارزمية؟",
-      options: [
-        "الانتهاء بعدد محدود ومحدد من الخطوات",
-        "الدوران في حلقة غير منتهية",
-        "عدم وجود مدخلات أو مخرجات",
-        "الاعتماد على التخمين العشوائي"
-      ],
-      answer: "الانتهاء بعدد محدود ومحدد من الخطوات"
-    },
-    {
-      q: "أي تعليمة تُستخدم لتنفيذ كود معين بناءً على تحقق شرط منطقي؟",
-      options: [
-        "جملة الشرط (if)",
-        "تعليمة إغلاق الجهاز",
-        "تعليمة تنسيق القرص",
-        "تعليمة طباعة الشاشة فقط"
-      ],
-      answer: "جملة الشرط (if)"
-    },
-    {
-      q: "ما وظيفة الحلقات التكرارية في البرمجة؟",
-      options: [
-        "تكرار تنفيذ مجموعة تعليمات طالما تحقق شرط أو لعدد محدد",
-        "إطفاء شاشة الحاسوب",
-        "حذف المتغيرات الثابتة",
-        "تغيير لغة لوحة المفاتيح"
-      ],
-      answer: "تكرار تنفيذ مجموعة تعليمات طالما تحقق شرط أو لعدد محدد"
-    }
-  ],
 
-  2: [
-    {
-      q: "ما فائدة التابع (Function) في لغة C#؟",
-      options: [
-        "تنظيم الكود وإعادة استخدامه وتقسيم المهام",
-        "تعطيل المتغيرات",
-        "حذف المشروع",
-        "إبطاء التنفيذ"
-      ],
-      answer: "تنظيم الكود وإعادة استخدامه وتقسيم المهام"
-    },
-    {
-      q: "ما الذي يمنع التابع العودي (Recursive Function) من الاستدعاء اللانهائي؟",
-      options: [
-        "وجود حالة توقف (Base Case)",
-        "حذف المعاملات",
-        "إزالة جمل الإرجاع",
-        "تكرار الاستدعاء دون تغيير"
-      ],
-      answer: "وجود حالة توقف (Base Case)"
-    },
-    {
-      q: "ما الفرق بين تمرير قيمة (Value) وتمرير معامل إلى تابع؟",
-      options: [
-        "المعاملات تستقبل القيم المرسلة لمعالجتها وإرجاع نتيجة عند الحاجة",
-        "التابع لا يمكنه استقبال أي قيم مطلقاً",
-        "المعاملات تحذف الكود بعد التنفيذ",
-        "لا يوجد أي دور للمعاملات"
-      ],
-      answer: "المعاملات تستقبل القيم المرسلة لمعالجتها وإرجاع نتيجة عند الحاجة"
-    }
-  ],
-
-  3: [
-    {
-      q: "ماذا يمثل الحدث (Event) في واجهة المستخدم الرسومية (GUI)؟",
-      options: [
-        "تفاعلاً أو إجراءً يقع مثل النقر على زر",
-        "نوعاً من كابلات الشبكة",
-        "مساحة القرص الصلب",
-        "نظام ملفات"
-      ],
-      answer: "تفاعلاً أو إجراءً يقع مثل النقر على زر"
-    },
-    {
-      q: "ما وظيفة أدوات التحكم (Controls) مثل Button و TextBox؟",
-      options: [
-        "تمكين المستخدم من إدخال البيانات وتنفيذ الأوامر",
-        "تبريد المعالج",
-        "تغيير جهد الكهرباء",
-        "إدارة الاتصال اللاسلكي"
-      ],
-      answer: "تمكين المستخدم من إدخال البيانات وتنفيذ الأوامر"
-    },
-    {
-      q: "ماذا يحدث عند النقر على زر مربوط بمعالج حدث في C#؟",
-      options: [
-        "يُستدعى الكود البرمجي المخصص لهذا الحدث وينفّذ",
-        "يُعاد ضبط المصنع للجهاز",
-        "تُحذف واجهة المستخدم",
-        "يتوقف مترجم اللغة عن العمل"
-      ],
-      answer: "يُستدعى الكود البرمجي المخصص لهذا الحدث وينفّذ"
-    }
-  ]
-};
-
-const levelNames = {
-  1: "المستوى 1: الخوارزميات والتعليمات",
-  2: "المستوى 2: التوابع والعودية",
-  3: "المستوى 3: واجهة المستخدم والأحداث"
-};
-
-const DEFAULT_SECONDS = 180;
-
-let currentLevel = 1;
-let currentQuestion = 0;
-let renderedQuestions = [];
-let userSelections = {};
-let remainingSeconds = DEFAULT_SECONDS;
-let timerInterval = null;
-let isSubmitted = false;
-
-function formatTime(seconds) {
-  const mins = String(Math.floor(seconds / 60)).padStart(2, "0");
-  const secs = String(seconds % 60).padStart(2, "0");
-  return mins + ":" + secs;
-}
-
-function shuffleArray(array) {
-  const copy = array.slice();
-
-  for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
-  }
-
-  return copy;
-}
-
-function updateTimer() {
-  const card = document.getElementById("timerCard");
-  document.getElementById("timerValue").textContent =
-    formatTime(remainingSeconds);
-
-  card.classList.remove("warn", "danger");
-
-  if (remainingSeconds <= 20) {
-    card.classList.add("danger");
-  } else if (remainingSeconds <= 45) {
-    card.classList.add("warn");
-  }
-}
-
-function startTimer() {
-  clearInterval(timerInterval);
-  remainingSeconds = DEFAULT_SECONDS;
-  updateTimer();
-
-  timerInterval = setInterval(() => {
-    if (isSubmitted) {
-      clearInterval(timerInterval);
-      return;
-    }
-
-    remainingSeconds--;
-    updateTimer();
-
-    if (remainingSeconds <= 0) {
-      clearInterval(timerInterval);
-      submitQuiz(true);
-    }
-  }, 1000);
-}
-
-function setLevel(level, button) {
-  if (isSubmitted) return;
-
-  renderQuestion();
-  startTimer();
-}
-
-function renderQuestion() {
-  const item = renderedQuestions[currentQuestion];
-  const chosen = userSelections[currentQuestion];
-
-  document.getElementById("levelInfo").textContent =
-    levelNames[currentLevel];
-
-  document.getElementById("questionInfo").textContent =
-    "السؤال " + (currentQuestion + 1) + " من " + renderedQuestions.length;
-
-  let html = `
-    <div class="question-heading">
-      <div class="question-title">
-        ${item.q}
-      </div>
-      <span class="question-number">
-        س ${currentQuestion + 1}
-      </span>
-    </div>
-
-    <div class="opts">
-  `;
-
-  const letters = ["أ", "ب", "ج", "د"];
-
-  item.options.forEach((option, index) => {
-    let className = "opt-btn";
-
-    if (chosen === option) {
-      className += " selected";
-    }
-
-    if (isSubmitted) {
-      if (option === item.answer) {
-        className += " correct";
-      } else if (option === chosen) {
-        className += " wrong";
-      }
-    }
-
-    html += `
-      <button
-        type="button"
-        class="${className}"
-        ${isSubmitted ? "disabled" : ""}
-        onclick="pickOption(${currentQuestion}, ${index})">
-        ${letters[index]} &nbsp; ${option}
-      </button>
-    `;
-  });
-
-  html += "</div>";
-
-  document.getElementById("quizContainer").innerHTML = html;
-
-  document.getElementById("prevBtn").disabled =
-    currentQuestion === 0;
-
-  document.getElementById("nextBtn").disabled =
-    currentQuestion === renderedQuestions.length - 1 || isSubmitted;
-
-  renderMap();
-  updateProgress();
-}
-
-function pickOption(questionIndex, optionIndex) {
-  if (isSubmitted) return;
-
-  const option = renderedQuestions[questionIndex].options[optionIndex];
-
-  userSelections[questionIndex] = option;
-
-  renderQuestion();
-}
-
-function moveQuestion(direction) {
-  if (isSubmitted) return;
-
-  const next = currentQuestion + direction;
-
-  if (next < 0 || next >= renderedQuestions.length) return;
-
-  currentQuestion = next;
-  renderQuestion();
-}
-
-function goToQuestion(index) {
-  if (isSubmitted) return;
-
-  currentQuestion = index;
-  renderQuestion();
-}
-
-function renderMap() {
-  const map = document.getElementById("questionMap");
-
-  map.innerHTML = renderedQuestions.map((item, index) => {
-    let classes = "map-btn";
-
-    if (index === currentQuestion) classes += " current";
-    if (userSelections[index] !== undefined) classes += " answered";
-
-    return `
-      <button
-        class="${classes}"
-        onclick="goToQuestion(${index})">
-        ${index + 1}
-      </button>
-    `;
-  }).join("");
-}
-
-function updateProgress() {
-  const answered = Object.keys(userSelections).length;
-  const total = renderedQuestions.length;
-  const percent = (answered / total) * 100;
-
-  document.getElementById("progressFill").style.width =
-    percent + "%";
-
-  document.getElementById("progressText").textContent =
-    "التقدم: " + answered + " من 3 أسئلة مجابة";
-
-  document.getElementById("scoreValue").textContent =
-    isSubmitted ? calculateScore() + " نقطة" : "0 نقطة";
-}
-
-function calculateScore() {
-  let score = 0;
-
-  renderedQuestions.forEach((item, index) => {
-    if (userSelections[index] === item.answer) {
-      score++;
-    }
-  });
-
-  return score;
-}
-
-function submitQuiz(timeExpired = false) {
-  if (isSubmitted) return;
-
-  isSubmitted = true;
-  clearInterval(timerInterval);
-
-  const score = calculateScore();
-  const total = renderedQuestions.length;
-  const percentage = Math.round((score / total) * 100);
-
-  // تسجيل أوسمة الوحدة الثانية
-  if (score === total) {
-    const levelBadges = {
-      1: "u2-easy",
-      2: "u2-medium",
-      3: "u2-hard"
-    };
-
-    try {
-      let earned = JSON.parse(
-        localStorage.getItem("informaticsBadges") || "[]"
-      );
-
-      const badgeId = levelBadges[currentLevel];
-
-      if (badgeId && !earned.includes(badgeId)) {
-        earned.push(badgeId);
-      }
-
-      // منح وسام إكمال الوحدة عند الحصول على أوسمة المستويات الثلاثة
-      const allLevelsCompleted = [
-        "u2-easy",
-        "u2-medium",
-        "u2-hard"
-      ].every(id => earned.includes(id));
-
-      if (allLevelsCompleted && !earned.includes("u2-complete")) {
-        earned.push("u2-complete");
-  
 <script>
 const quizData = {
   1: [
@@ -1187,33 +833,25 @@ let remainingSeconds = DEFAULT_SECONDS;
 let timerInterval = null;
 let isSubmitted = false;
 
-/* قراءة آخر مستوى مفتوح */
 function getSavedUnlockedLevel() {
   try {
     const saved = Number(localStorage.getItem(UNLOCK_KEY));
-
-    if (saved >= 1 && saved <= 3) {
-      return saved;
-    }
+    return saved >= 1 && saved <= 3 ? saved : 1;
   } catch (e) {
-    console.error("تعذر قراءة المستويات المفتوحة", e);
+    return 1;
   }
-
-  return 1;
 }
 
 let unlockedLevel = getSavedUnlockedLevel();
 
-/* حفظ المستوى المفتوح */
 function saveUnlockedLevel() {
   try {
     localStorage.setItem(UNLOCK_KEY, String(unlockedLevel));
   } catch (e) {
-    console.error("تعذر حفظ المستوى المفتوح", e);
+    console.error(e);
   }
 }
 
-/* تحديث أزرار المستويات */
 function updateLevelButtons() {
   document.querySelectorAll(".lvl-btn").forEach((btn, index) => {
     const level = index + 1;
@@ -1221,23 +859,18 @@ function updateLevelButtons() {
     btn.disabled = level > unlockedLevel;
     btn.classList.toggle("active", level === currentLevel);
 
-    if (level > unlockedLevel) {
-      btn.title = "أكمل المستوى السابق أولاً";
-    } else {
-      btn.title = "";
-    }
+    btn.title = level > unlockedLevel
+      ? "أكمل المستوى السابق أولاً"
+      : "";
   });
 }
 
-/* تنسيق الوقت */
 function formatTime(seconds) {
   const mins = String(Math.floor(seconds / 60)).padStart(2, "0");
   const secs = String(seconds % 60).padStart(2, "0");
-
   return mins + ":" + secs;
 }
 
-/* خلط الأسئلة والخيارات */
 function shuffleArray(array) {
   const copy = array.slice();
 
@@ -1249,7 +882,6 @@ function shuffleArray(array) {
   return copy;
 }
 
-/* تحديث شكل المؤقت */
 function updateTimer() {
   const card = document.getElementById("timerCard");
 
@@ -1265,7 +897,6 @@ function updateTimer() {
   }
 }
 
-/* تشغيل المؤقت */
 function startTimer() {
   clearInterval(timerInterval);
 
@@ -1285,28 +916,20 @@ function startTimer() {
       remainingSeconds = 0;
       updateTimer();
       clearInterval(timerInterval);
-
       submitQuiz(true);
     }
   }, 1000);
 }
 
-/* الانتقال إلى مستوى مفتوح */
+/* اختيار مستوى مفتوح */
 function setLevel(level) {
-  if (isSubmitted === false && level > unlockedLevel) {
-    return;
-  }
-
-  if (level < 1 || level > 3 || level > unlockedLevel) {
-    return;
-  }
+  if (level < 1 || level > 3 || level > unlockedLevel) return;
 
   currentLevel = level;
-  updateLevelButtons();
   reshuffleQuiz();
 }
 
-/* إعادة خلط الاختبار */
+/* إعادة الاختبار */
 function reshuffleQuiz() {
   clearInterval(timerInterval);
 
@@ -1331,6 +954,9 @@ function reshuffleQuiz() {
 /* عرض السؤال */
 function renderQuestion() {
   const item = renderedQuestions[currentQuestion];
+
+  if (!item) return;
+
   const chosen = userSelections[currentQuestion];
 
   document.getElementById("levelInfo").textContent =
@@ -1342,13 +968,8 @@ function renderQuestion() {
 
   let html = `
     <div class="question-heading">
-      <div class="question-title">
-        ${item.q}
-      </div>
-
-      <span class="question-number">
-        س ${currentQuestion + 1}
-      </span>
+      <div class="question-title">${item.q}</div>
+      <span class="question-number">س ${currentQuestion + 1}</span>
     </div>
 
     <div class="opts">
@@ -1386,7 +1007,6 @@ function renderQuestion() {
 
   html += "</div>";
 
-  /* إظهار الإجابة الصحيحة بعد التصحيح */
   if (isSubmitted) {
     html += `
       <div style="
@@ -1423,27 +1043,25 @@ function pickOption(questionIndex, optionIndex) {
   const option = renderedQuestions[questionIndex].options[optionIndex];
 
   userSelections[questionIndex] = option;
-
   renderQuestion();
 }
 
-/* التنقل بين الأسئلة */
+/* التنقل */
 function moveQuestion(direction) {
   if (isSubmitted) return;
 
   const next = currentQuestion + direction;
 
-  if (next < 0 || next >= renderedQuestions.length) {
-    return;
-  }
+  if (next < 0 || next >= renderedQuestions.length) return;
 
   currentQuestion = next;
   renderQuestion();
 }
 
-/* الانتقال من خريطة الأسئلة */
 function goToQuestion(index) {
   if (isSubmitted) return;
+
+  if (index < 0 || index >= renderedQuestions.length) return;
 
   currentQuestion = index;
   renderQuestion();
@@ -1456,38 +1074,30 @@ function renderMap() {
   map.innerHTML = renderedQuestions.map((item, index) => {
     let classes = "map-btn";
 
-    if (index === currentQuestion) {
-      classes += " current";
-    }
-
-    if (userSelections[index] !== undefined) {
-      classes += " answered";
-    }
+    if (index === currentQuestion) classes += " current";
+    if (userSelections[index] !== undefined) classes += " answered";
 
     return `
       <button
         type="button"
         class="${classes}"
         onclick="goToQuestion(${index})">
-
         ${index + 1}
-
       </button>
     `;
   }).join("");
 }
 
-/* تحديث شريط التقدم */
+/* التقدم */
 function updateProgress() {
   const answered = Object.keys(userSelections).length;
   const total = renderedQuestions.length;
-  const percent = (answered / total) * 100;
 
   document.getElementById("progressFill").style.width =
-    percent + "%";
+    (answered / total * 100) + "%";
 
   document.getElementById("progressText").textContent =
-    "التقدم: " + answered + " من 3 أسئلة مجابة";
+    "التقدم: " + answered + " من " + total + " أسئلة مجابة";
 
   document.getElementById("scoreValue").textContent =
     isSubmitted ? calculateScore() + " نقطة" : "0 نقطة";
@@ -1498,15 +1108,13 @@ function calculateScore() {
   let score = 0;
 
   renderedQuestions.forEach((item, index) => {
-    if (userSelections[index] === item.answer) {
-      score++;
-    }
+    if (userSelections[index] === item.answer) score++;
   });
 
   return score;
 }
 
-/* حفظ الوسام */
+/* حفظ الأوسمة */
 function saveLevelBadge() {
   const levelBadges = {
     1: "u2-easy",
@@ -1519,13 +1127,11 @@ function saveLevelBadge() {
       localStorage.getItem("informaticsBadges") || "[]"
     );
 
-    if (!Array.isArray(earned)) {
-      earned = [];
-    }
+    if (!Array.isArray(earned)) earned = [];
 
     const badgeId = levelBadges[currentLevel];
 
-    if (badgeId && !earned.includes(badgeId)) {
+    if (!earned.includes(badgeId)) {
       earned.push(badgeId);
     }
 
@@ -1548,11 +1154,11 @@ function saveLevelBadge() {
     );
 
   } catch (e) {
-    console.error("تعذر حفظ أوسمة الوحدة الثانية", e);
+    console.error("تعذر حفظ الأوسمة", e);
   }
 }
 
-/* إنهاء الاختبار واحتساب النتيجة */
+/* إنهاء الاختبار */
 function submitQuiz(timeExpired = false) {
   if (isSubmitted) return;
 
@@ -1561,12 +1167,11 @@ function submitQuiz(timeExpired = false) {
 
   const score = calculateScore();
   const total = renderedQuestions.length;
-  const percentage = Math.round((score / total) * 100);
+  const percentage = Math.round(score / total * 100);
 
-  /* النجاح بدرجتين من أصل ثلاث */
   const passed = score >= PASS_SCORE;
 
-  /* فتح المستوى التالي عند النجاح */
+  /* فتح المستوى التالي */
   if (passed && currentLevel < 3) {
     unlockedLevel = Math.max(
       unlockedLevel,
@@ -1576,7 +1181,7 @@ function submitQuiz(timeExpired = false) {
     saveUnlockedLevel();
   }
 
-  /* منح الوسام عند العلامة الكاملة فقط */
+  /* الوسام عند العلامة الكاملة */
   if (score === total) {
     saveLevelBadge();
   }
@@ -1587,7 +1192,6 @@ function submitQuiz(timeExpired = false) {
   renderQuestion();
 
   const result = document.getElementById("resultBox");
-  result.style.display = "block";
 
   let message = "";
 
@@ -1608,8 +1212,7 @@ function submitQuiz(timeExpired = false) {
   result.innerHTML = `
     ${timeExpired ? "⏰ انتهى الوقت!<br>" : ""}
 
-    🏆 نتيجتك: ${score} من ${total}
-    (${percentage}%)
+    🏆 نتيجتك: ${score} من ${total} (${percentage}%)
 
     <small>${message}</small>
 
@@ -1620,6 +1223,8 @@ function submitQuiz(timeExpired = false) {
     </small>
   `;
 
+  result.style.display = "block";
+
   document.getElementById("scoreValue").textContent =
     score + " نقطة";
 
@@ -1627,10 +1232,15 @@ function submitQuiz(timeExpired = false) {
     "تم إنهاء الاختبار";
 }
 
-/* بدء الاختبار */
+/* تشغيل الاختبار */
 updateLevelButtons();
 reshuffleQuiz();
+
 </script>
+
+
+
+
     }
 
 </body>
