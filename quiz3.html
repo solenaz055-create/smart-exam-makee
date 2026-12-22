@@ -356,7 +356,6 @@ body{
  <div class="header-tag">منصة المعلوماتية للجميع • الصف العاشر</div>
 </header>
 
-<!-- زر العودة وشرح الأوسمة -->
 <div class="quiz-top-actions">
 
 <button type="button" class="back-tests-btn"
@@ -647,7 +646,6 @@ function updateLevelButtons(){
   ];
 
   btn.textContent=(level>unlockedLevel?"🔒 ":"")+names[index];
- });
 }
 
 /* الانتقال إلى مستوى مفتوح */
@@ -680,6 +678,7 @@ function reshuffleQuiz(){
  startTimer();
 }
 
+/* عرض السؤال والتصحيح */
 function renderQuestion(){
  const item=renderedQuestions[currentQuestion];
  const chosen=userSelections[currentQuestion];
@@ -703,9 +702,14 @@ function renderQuestion(){
 
   if(chosen===option) className+=" selected";
 
-  if(isSubmitted){
-   if(option===item.answer) className+=" correct";
-   else if(option===chosen) className+=" wrong";
+  /* إظهار الصحيح والخاطئ فور اختيار الإجابة */
+  if(chosen!==undefined){
+   if(option===item.answer){
+    className+=" correct";
+   }
+   else if(option===chosen){
+    className+=" wrong";
+   }
   }
 
   html+=`
@@ -719,7 +723,8 @@ function renderQuestion(){
 
  html+="</div>";
 
- if(isSubmitted){
+ /* عرض التصحيح مباشرة بعد اختيار الإجابة أو بعد إنهاء المستوى */
+ if(chosen!==undefined || isSubmitted){
   const correct=chosen===item.answer;
 
   html+=`
@@ -755,6 +760,8 @@ function pickOption(questionIndex,optionIndex){
  if(isSubmitted) return;
 
  userSelections[questionIndex]=renderedQuestions[questionIndex].options[optionIndex];
+
+ /* إعادة عرض السؤال فوراً لإظهار التصحيح */
  renderQuestion();
 }
 
