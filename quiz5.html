@@ -762,6 +762,7 @@ onclick="window.location.href='index.html?openTests=1'">
   </main>
 </div>
 
+
 <script>
 const quizData = {
   1: [
@@ -864,7 +865,26 @@ const quizData = {
   ]
 };
 
-const DEFAULT_SECONDS = 180;
+const levelNames = {
+  1: "المستوى 1: التجارة الإلكترونية",
+  2: "المستوى 2: أمن المعلومات",
+  3: "المستوى 3: الممارسات الآمنة"
+};
+
+const DEFAULT_SECONDS = 60;
+const UNLOCK_KEY = "informaticsU5UnlockedLevel";
+
+let unlockedLevel = 1;
+
+try {
+  const savedLevel = parseInt(localStorage.getItem(UNLOCK_KEY), 10);
+
+  if (Number.isFinite(savedLevel)) {
+    unlockedLevel = Math.max(1, Math.min(3, savedLevel));
+  }
+} catch (e) {
+  console.error("تعذر قراءة تقدم المستويات", e);
+}
 
 let currentLevel = 1;
 let currentIndex = 0;
@@ -888,22 +908,23 @@ function shuffleArray(arr) {
 
 function formatTime(seconds) {
   const s = Math.max(0, seconds);
-  const mins = String(Math.floor(s / 60)).padStart(2, '0');
-  const secs = String(s % 60).padStart(2, '0');
-  return mins + ':' + secs;
+  const mins = String(Math.floor(s / 60)).padStart(2, "0");
+  const secs = String(s % 60).padStart(2, "0");
+
+  return mins + ":" + secs;
 }
 
 function updateTimerDisplay() {
-  const badge = document.getElementById('timerBadge');
+  const badge = document.getElementById("timerBadge");
 
-  badge.textContent = '⏱️ ' + formatTime(remainingSeconds);
+  badge.textContent = "⏱️ " + formatTime(remainingSeconds);
 
-  badge.classList.remove('warn', 'danger');
+  badge.classList.remove("warn", "danger");
 
   if (remainingSeconds <= 20) {
-    badge.classList.add('danger');
+    badge.classList.add("danger");
   } else if (remainingSeconds <= 45) {
-    badge.classList.add('warn');
+    badge.classList.add("warn");
   }
 }
 
@@ -929,17 +950,26 @@ function startTimer() {
   }, 1000);
 }
 
-function setLevel(level, btn) {
-  currentLevel = level;
+function updateLevelButtons() {
+  document.querySelectorAll(".lvl-btn").forEach((button, index) => {
+    const level = index + 1;
 
-  document.querySelectorAll('.lvl-btn').forEach(button => {
-    button.classList.remove('active');
+    button.disabled = level > unlockedLevel;
+    button.classList.toggle("active", level === currentLevel);
+
+    button.textContent =
+      (level > unlockedLevel ? "🔒 " : "") + levelNames[level];
   });
+}
 
-  if (btn) {
-    btn.classList.add('active');
+function setLevel(level, btn) {
+  if (level < 1 || level > 3 || level > unlockedLevel) {
+    return;
   }
 
+  currentLevel = level;
+
+  updateLevelButtons();
   reshuffleQuiz();
 }
 
@@ -951,11 +981,11 @@ function reshuffleQuiz() {
   isSubmitted = false;
   finalScore = null;
 
-  document.getElementById('resultBox').style.display = 'none';
-  document.getElementById('sideScore').textContent = '—';
+  document.getElementById("resultBox").style.display = "none";
+  document.getElementById("sideScore").textContent = "—";
 
-  document.getElementById('submitBtn').disabled = false;
-  document.getElementById('submitBtn').textContent = '✅ احتساب النتيجة';
+  document.getElementById("submitBtn").disabled = false;
+  document.getElementById("submitBtn").textContent = "✅ احتساب النتيجة";
 
   renderedQuestions = shuffleArray(quizData[currentLevel]).map(item => ({
     q: item.q,
@@ -963,6 +993,7 @@ function reshuffleQuiz() {
     options: shuffleArray(item.options)
   }));
 
+  updateLevelButtons();
   renderAll();
   startTimer();
 }
@@ -974,49 +1005,48 @@ function renderAll() {
 }
 
 function renderQuestion() {
-  const container = document.getElementById('quizContainer');
+  const container = document.getElementById("quizContainer");
   const item = renderedQuestions[currentIndex];
+  const chosen = userSelections[currentIndex];
 
-  container.innerHTML = '';
+  container.innerHTML = "";
 
-  const box = document.createElement('div');
-  box.className = 'q-box';
+  const box = document.createElement("div");
+  box.className = "q-box";
 
-  const number = document.createElement('div');
-  number.className = 'q-number';
+  const number = document.createElement("div");
+  number.className = "q-number";
   number.textContent =
-    'السؤال ' + (currentIndex + 1) + ' من ' + renderedQuestions.length;
+    "السؤال " + (currentIndex + 1) + " من " + renderedQuestions.length;
 
-  const title = document.createElement('div');
-  title.className = 'q-title';
+  const title = document.createElement("div");
+  title.className = "q-title";
   title.textContent = item.q;
 
-  const options = document.createElement('div');
-  options.className = 'opts';
+  const options = document.createElement("div");
+  options.className = "opts";
 
   item.options.forEach((option, index) => {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'opt-btn';
-    button.textContent = ['أ','ب','ج','د'][index] + ' ـ ' + option;
+    const button = document.createElement("button");
 
-    if (userSelections[currentIndex] === option) {
-      button.classList.add('selected');
+    button.type = "button";
+    button.className = "opt-btn";
+    button.textContent = ["أ", "ب", "ج", "د"][index] + " ـ " + option;
+
+    if (chosen === option) {
+      button.classList.add("selected");
+    }
+
+    if (chosen !== undefined) {
+      if (option === item.answer) {
+        button.classList.add("correct");
+      } else if (option === chosen) {
+        button.classList.add("wrong");
+      }
     }
 
     if (isSubmitted) {
       button.disabled = true;
-
-      if (option === item.answer) {
-        button.classList.add('correct');
-      }
-
-      if (
-        option === userSelections[currentIndex] &&
-        option !== item.answer
-      ) {
-        button.classList.add('wrong');
-      }
     } else {
       button.onclick = () => pickOption(option);
     }
@@ -1027,13 +1057,46 @@ function renderQuestion() {
   box.appendChild(number);
   box.appendChild(title);
   box.appendChild(options);
+
+  // إظهار التصحيح مباشرة بعد اختيار الإجابة
+  if (chosen !== undefined) {
+    const isCorrect = chosen === item.answer;
+
+    const feedback = document.createElement("div");
+    feedback.className = "answer-feedback";
+
+    feedback.style.marginTop = "12px";
+    feedback.style.padding = "10px 12px";
+    feedback.style.borderRadius = "10px";
+    feedback.style.fontSize = "12px";
+    feedback.style.fontWeight = "800";
+    feedback.style.lineHeight = "1.9";
+
+    if (isCorrect) {
+      feedback.style.background = "#dcfce7";
+      feedback.style.border = "1px solid #86d6a0";
+      feedback.style.color = "#14532d";
+      feedback.textContent = "✓ إجابة صحيحة، أحسنت!";
+    } else {
+      feedback.style.background = "#fee2e2";
+      feedback.style.border = "1px solid #f3a5a5";
+      feedback.style.color = "#7f1d1d";
+      feedback.textContent = "✗ إجابة غير صحيحة. الإجابة الصحيحة هي: " + item.answer;
+    }
+
+    box.appendChild(feedback);
+  }
+
   container.appendChild(box);
 
-  document.getElementById('prevBtn').disabled =
-    currentIndex === 0;
+  document.getElementById("prevBtn").disabled =
+    currentIndex === 0 || isSubmitted;
 
-  document.getElementById('nextBtn').disabled =
-    currentIndex === renderedQuestions.length - 1;
+  document.getElementById("nextBtn").disabled =
+    currentIndex === renderedQuestions.length - 1 || isSubmitted;
+
+  renderMap();
+  updateProgress();
 }
 
 function pickOption(option) {
@@ -1041,30 +1104,32 @@ function pickOption(option) {
 
   userSelections[currentIndex] = option;
 
-  renderQuestion();
-  renderMap();
-  updateProgress();
+  renderAll();
 }
 
 function renderMap() {
-  const map = document.getElementById('questionMap');
-  map.innerHTML = '';
+  const map = document.getElementById("questionMap");
+  map.innerHTML = "";
 
   renderedQuestions.forEach((item, index) => {
-    const button = document.createElement('button');
+    const button = document.createElement("button");
 
-    button.className = 'map-btn';
+    button.className = "map-btn";
     button.textContent = index + 1;
 
     if (index === currentIndex) {
-      button.classList.add('current');
+      button.classList.add("current");
     }
 
-    if (userSelections[index]) {
-      button.classList.add('answered');
+    if (userSelections[index] !== undefined) {
+      button.classList.add("answered");
     }
+
+    button.disabled = isSubmitted;
 
     button.onclick = () => {
+      if (isSubmitted) return;
+
       currentIndex = index;
       renderAll();
     };
@@ -1077,19 +1142,21 @@ function updateProgress() {
   const total = renderedQuestions.length;
   const answered = Object.keys(userSelections).length;
 
-  document.getElementById('questionCounter').textContent =
-    'السؤال ' + (currentIndex + 1) + ' من ' + total;
+  document.getElementById("questionCounter").textContent =
+    "السؤال " + (currentIndex + 1) + " من " + total;
 
-  document.getElementById('answeredCounter').textContent =
-    answered + ' / ' + total;
+  document.getElementById("answeredCounter").textContent =
+    answered + " / " + total;
 
   const percentage = (answered / total) * 100;
 
-  document.getElementById('progressFill').style.width =
-    percentage + '%';
+  document.getElementById("progressFill").style.width =
+    percentage + "%";
 }
 
 function changeQuestion(direction) {
+  if (isSubmitted) return;
+
   const next = currentIndex + direction;
 
   if (next < 0 || next >= renderedQuestions.length) {
@@ -1100,13 +1167,7 @@ function changeQuestion(direction) {
   renderAll();
 }
 
-
-function submitQuiz(timeExpired = false) {
-  if (isSubmitted) return;
-
-  isSubmitted = true;
-  clearInterval(timerInterval);
-
+function calculateScore() {
   let score = 0;
 
   renderedQuestions.forEach((item, index) => {
@@ -1115,93 +1176,148 @@ function submitQuiz(timeExpired = false) {
     }
   });
 
+  return score;
+}
+
+function saveLevelBadge(score) {
+  // لا يُمنح الوسام إلا عند تحقيق 3 من 3
+  if (score !== 3) return;
+
+  const levelBadges = {
+    1: "u5-easy",
+    2: "u5-medium",
+    3: "u5-hard"
+  };
+
+  try {
+    let earned = JSON.parse(
+      localStorage.getItem("informaticsBadges") || "[]"
+    );
+
+    if (!Array.isArray(earned)) {
+      earned = [];
+    }
+
+    const badgeId = levelBadges[currentLevel];
+
+    if (badgeId && !earned.includes(badgeId)) {
+      earned.push(badgeId);
+    }
+
+    const allLevelsCompleted = [
+      "u5-easy",
+      "u5-medium",
+      "u5-hard"
+    ].every(id => earned.includes(id));
+
+    if (
+      allLevelsCompleted &&
+      !earned.includes("u5-complete")
+    ) {
+      earned.push("u5-complete");
+    }
+
+    localStorage.setItem(
+      "informaticsBadges",
+      JSON.stringify(earned)
+    );
+
+  } catch (e) {
+    console.error("تعذر حفظ أوسمة الوحدة الخامسة", e);
+  }
+}
+
+function submitQuiz(timeExpired = false) {
+  if (isSubmitted) return;
+
+  isSubmitted = true;
+  clearInterval(timerInterval);
+
+  const score = calculateScore();
   const total = renderedQuestions.length;
   const percentage = Math.round((score / total) * 100);
 
   finalScore = score;
 
-  // ===== تسجيل أوسمة الوحدة الخامسة =====
-  if (percentage >= 80) {
-    const levelBadges = {
-      1: "u5-easy",
-      2: "u5-medium",
-      3: "u5-hard"
-    };
+  // فتح المستوى التالي عند تحقيق درجتين صحيحتين على الأقل
+  let unlockedNext = false;
+
+  if (score >= 2 && currentLevel < 3 && currentLevel >= unlockedLevel) {
+    unlockedLevel = currentLevel + 1;
+    unlockedNext = true;
 
     try {
-      let earned = JSON.parse(
-        localStorage.getItem("informaticsBadges") || "[]"
-      );
-
-      const badgeId = levelBadges[currentLevel];
-
-      if (badgeId && !earned.includes(badgeId)) {
-        earned.push(badgeId);
-      }
-
-      // منح وسام إكمال الوحدة بعد اجتياز المستويات الثلاثة
-      const allLevelsCompleted = [
-        "u5-easy",
-        "u5-medium",
-        "u5-hard"
-      ].every(id => earned.includes(id));
-
-      if (
-        allLevelsCompleted &&
-        !earned.includes("u5-complete")
-      ) {
-        earned.push("u5-complete");
-      }
-
-      localStorage.setItem(
-        "informaticsBadges",
-        JSON.stringify(earned)
-      );
-
+      localStorage.setItem(UNLOCK_KEY, String(unlockedLevel));
     } catch (e) {
-      console.error("تعذر حفظ أوسمة الوحدة الخامسة", e);
+      console.error("تعذر حفظ تقدم المستويات", e);
     }
   }
 
-  document.getElementById('submitBtn').disabled = true;
-  document.getElementById('submitBtn').textContent =
-    'تم احتساب النتيجة ✓';
+  // منح الوسام عند العلامة الكاملة فقط
+  saveLevelBadge(score);
 
-  document.getElementById('sideScore').textContent =
-    score + ' / ' + total;
+  updateLevelButtons();
 
-  document.getElementById('resultScore').textContent =
-    score + ' من ' + total + ' — ' + percentage + '%';
+  document.getElementById("submitBtn").disabled = true;
+  document.getElementById("submitBtn").textContent = "تم احتساب النتيجة ✓";
 
-  let message = '';
+  document.getElementById("sideScore").textContent =
+    score + " / " + total;
+
+  document.getElementById("resultScore").textContent =
+    score + " من " + total + " — " + percentage + "%";
+
+  let message = "";
 
   if (percentage === 100) {
-    message = '🌟 ممتاز! إجابات رائعة، أحسنت!';
-  } else if (percentage >= 70) {
-    message = '👏 أحسنت! مستوى جيد جداً، واصل التقدم.';
-  } else if (percentage >= 50) {
-    message = '👍 نتيجة جيدة، راجع بعض المعلومات وحاول مجدداً.';
+    message = "🌟 ممتاز! علامة كاملة، أحسنت!";
+  } else if (score >= 2) {
+    message = "👏 أحسنت! لقد اجتزت المستوى بنجاح.";
   } else {
-    message = '💪 لا تستسلم! راجع الدروس وأعد التحدي.';
+    message = "💪 تحتاج إلى إجابتين صحيحتين على الأقل لاجتياز المستوى. راجع الدروس وحاول مجدداً.";
   }
+
+  let progressMessage = "";
+
+  if (score >= 2) {
+    if (currentLevel < 3) {
+      progressMessage = unlockedNext
+        ? "🔓 أحسنت! تم فتح المستوى التالي."
+        : "المستوى التالي مفتوح مسبقاً.";
+    } else {
+      progressMessage = "🎉 لقد أنهيت جميع مستويات الوحدة الخامسة!";
+    }
+  } else {
+    progressMessage = "🔒 بقي المستوى التالي مغلقاً. تحتاج إلى درجتين صحيحتين على الأقل.";
+  }
+
+  let badgeMessage = score === 3
+    ? "🏅 حصلت على وسام هذا المستوى!"
+    : "للحصول على وسام المستوى، أجب عن الأسئلة الثلاثة إجابة صحيحة.";
 
   if (timeExpired) {
-    message = '⏰ انتهى الوقت! ' + message;
+    message = "⏰ انتهى الوقت! " + message;
   }
 
-  document.getElementById('resultMessage').textContent = message;
-  document.getElementById('resultBox').style.display = 'block';
+  document.getElementById("resultMessage").innerHTML =
+    message + "<br>" + progressMessage + "<br>" + badgeMessage;
+
+  document.getElementById("resultBox").style.display = "block";
 
   renderAll();
 
-  document.getElementById('resultBox').scrollIntoView({
-    behavior: 'smooth',
-    block: 'center'
+  document.getElementById("resultBox").scrollIntoView({
+    behavior: "smooth",
+    block: "center"
   });
 }
 
+updateLevelButtons();
 reshuffleQuiz();
 </script>
+
+
+    
 
 </body>
 </html>
