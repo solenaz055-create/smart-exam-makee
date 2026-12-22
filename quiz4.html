@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -109,7 +110,7 @@ body{
  color:var(--dark);cursor:pointer;transition:.2s;
 }
 
-.lvl-btn:hover:not(.active){
+.lvl-btn:hover:not(.active):not(:disabled){
  background:#e2f5f2;
 }
 
@@ -228,6 +229,32 @@ body{
 
 .opt-btn:disabled{cursor:default}
 
+.answer-feedback{
+ margin-top:12px;
+ padding:10px 12px;
+ border-radius:10px;
+ font-size:12px;
+ font-weight:800;
+ line-height:1.9;
+}
+
+.answer-feedback.correct-feedback{
+ background:#dcfce7;
+ border:1px solid #86d6a0;
+ color:#14532d;
+}
+
+.answer-feedback.wrong-feedback{
+ background:#fee2e2;
+ border:1px solid #f3a5a5;
+ color:#7f1d1d;
+}
+
+.answer-feedback strong{
+ display:block;
+ margin-top:3px;
+}
+
 .navigation{
  display:flex;justify-content:space-between;
  align-items:center;gap:10px;margin-top:17px;
@@ -319,7 +346,8 @@ body{
  .timer-side,.score-side{grid-column:auto}
  .header-tag{display:none}
 }
- /* زر العودة وشرح الأوسمة */
+
+/* زر العودة وشرح الأوسمة */
 .quiz-top-actions {
   display: flex;
   align-items: center;
@@ -418,7 +446,7 @@ body{
  </div>
  <div class="header-tag">منصة المعلوماتية للجميع • الصف العاشر</div>
 </header>
-<!-- زر العودة وشرح الأوسمة -->
+
 <div class="quiz-top-actions">
 <button type="button" class="back-tests-btn"
 onclick="window.location.href='index.html?openTests=1'">
@@ -429,23 +457,16 @@ onclick="window.location.href='index.html?openTests=1'">
     <summary>🏆 كيف أحصل على الأوسمة؟</summary>
 
     <div class="badges-guide-content">
-
       <p>⭐ <strong>وسام المستوى السهل:</strong> اجتز المستوى الأول بنجاح.</p>
-
       <p>📘 <strong>وسام المستوى المتوسط:</strong> اجتز المستوى الثاني بنجاح.</p>
-
       <p>🎓 <strong>وسام المستوى المتقدم:</strong> اجتز المستوى الثالث بنجاح.</p>
-
       <p>🏆 <strong>وسام إكمال الوحدة:</strong> احصل على أوسمة المستويات الثلاثة.</p>
-
       <p>💡 يشترط تحقيق 80% على الأقل في كل مستوى للحصول على وسامه. وبما أن كل مستوى يتضمن 3 أسئلة، يجب الإجابة عن الأسئلة الثلاثة إجابة صحيحة.</p>
-
       <p>🌟 اجمع أوسمتك وكن بطل المعلوماتية!</p>
-
     </div>
   </details>
-
 </div>
+
 <div class="info-bar">
  <span id="levelInfo">المستوى 1: أساسيات الشبكات</span>
  <span id="questionInfo">السؤال 1 من 3</span>
@@ -453,13 +474,12 @@ onclick="window.location.href='index.html?openTests=1'">
 
 <div class="quiz-layout">
 
-<!-- العمود الجانبي على اليمين -->
 <aside class="sidebar">
 
  <div class="side-card timer-side">
   <div class="timer-card" id="timerCard">
    <span>⏱️ الوقت المتبقي</span>
-   <span class="timer-value" id="timerValue">03:00</span>
+   <span class="timer-value" id="timerValue">01:00</span>
   </div>
  </div>
 
@@ -500,7 +520,6 @@ onclick="window.location.href='index.html?openTests=1'">
 
 </aside>
 
-<!-- الأسئلة على اليسار -->
 <main>
 
  <div class="main-card">
@@ -650,7 +669,19 @@ const levelNames = {
  3:"المستوى 3: عناوين الشبكة"
 };
 
-const DEFAULT_SECONDS = 180;
+const DEFAULT_SECONDS = 60;
+const UNLOCK_KEY = "informaticsU4UnlockedLevel";
+
+let unlockedLevel = 1;
+
+try {
+ const savedLevel = parseInt(localStorage.getItem(UNLOCK_KEY),10);
+ if(Number.isFinite(savedLevel)){
+  unlockedLevel = Math.max(1,Math.min(3,savedLevel));
+ }
+} catch(e) {
+ console.error("تعذر قراءة تقدم المستويات",e);
+}
 
 let currentLevel = 1;
 let currentQuestion = 0;
@@ -715,15 +746,28 @@ function startTimer(){
  },1000);
 }
 
-function setLevel(level,button){
- currentLevel=level;
+function updateLevelButtons(){
+ document.querySelectorAll(".lvl-btn").forEach((btn,index)=>{
+  const level=index+1;
 
- document.querySelectorAll(".lvl-btn").forEach(btn=>{
-  btn.classList.remove("active");
+  btn.disabled=level>unlockedLevel;
+  btn.classList.toggle("active",level===currentLevel);
+
+  const names={
+   1:"المستوى 1: أساسيات الشبكات",
+   2:"المستوى 2: المشاركة والاتصال",
+   3:"المستوى 3: عناوين الشبكة"
+  };
+
+  btn.textContent=(level>unlockedLevel?"🔒 ":"")+names[level];
  });
+}
 
- if(button) button.classList.add("active");
+function setLevel(level,button){
+ if(level>unlockedLevel || level<1 || level>3) return;
 
+ currentLevel=level;
+ updateLevelButtons();
  reshuffleQuiz();
 }
 
@@ -743,6 +787,7 @@ function reshuffleQuiz(){
  document.getElementById("resultBox").style.display="none";
  document.getElementById("submitBtn").disabled=false;
 
+ updateLevelButtons();
  renderQuestion();
  startTimer();
 }
@@ -774,7 +819,7 @@ function renderQuestion(){
    className+=" selected";
   }
 
-  if(isSubmitted){
+  if(chosen!==undefined){
    if(option===item.answer){
     className+=" correct";
    }else if(option===chosen){
@@ -792,6 +837,17 @@ function renderQuestion(){
  });
 
  html+="</div>";
+
+ if(chosen!==undefined){
+  const correct=chosen===item.answer;
+
+  html+=`
+   <div class="answer-feedback ${correct?"correct-feedback":"wrong-feedback"}">
+    ${correct?"✓ إجابة صحيحة، أحسنت!":"✗ إجابة غير صحيحة، حاول تذكر الإجابة الصحيحة:"}
+    <strong>الإجابة الصحيحة: ${item.answer}</strong>
+   </div>
+  `;
+ }
 
  document.getElementById("quizContainer").innerHTML=html;
 
@@ -882,6 +938,48 @@ function updateProgress(){
    :"0 نقطة";
 }
 
+function saveLevelBadge(score){
+ // الوسام يُمنح فقط عند الإجابة الصحيحة عن الأسئلة الثلاثة
+ if(score!==3) return;
+
+ const levelBadges={
+  1:"u4-easy",
+  2:"u4-medium",
+  3:"u4-hard"
+ };
+
+ try{
+  let earned=JSON.parse(
+   localStorage.getItem("informaticsBadges")||"[]"
+  );
+
+  if(!Array.isArray(earned)) earned=[];
+
+  const badgeId=levelBadges[currentLevel];
+
+  if(badgeId && !earned.includes(badgeId)){
+   earned.push(badgeId);
+  }
+
+  const allLevelsCompleted=[
+   "u4-easy",
+   "u4-medium",
+   "u4-hard"
+  ].every(id=>earned.includes(id));
+
+  if(allLevelsCompleted && !earned.includes("u4-complete")){
+   earned.push("u4-complete");
+  }
+
+  localStorage.setItem(
+   "informaticsBadges",
+   JSON.stringify(earned)
+  );
+
+ }catch(e){
+  console.error("تعذر حفظ أوسمة الوحدة الرابعة",e);
+ }
+}
 
 function submitQuiz(timeExpired=false){
  if(isSubmitted) return;
@@ -893,45 +991,24 @@ function submitQuiz(timeExpired=false){
  const total=renderedQuestions.length;
  const percentage=Math.round(score/total*100);
 
- // ===== تسجيل أوسمة الوحدة الرابعة =====
- if(percentage >= 80){
-  const levelBadges = {
-   1: "u4-easy",
-   2: "u4-medium",
-   3: "u4-hard"
-  };
+ // فتح المستوى التالي عند تحقيق درجتين صحيحتين على الأقل
+ let unlockedNext=false;
 
-  try {
-   let earned = JSON.parse(
-    localStorage.getItem("informaticsBadges") || "[]"
-   );
+ if(score>=2 && currentLevel<3 && currentLevel>=unlockedLevel){
+  unlockedLevel=currentLevel+1;
+  unlockedNext=true;
 
-   const badgeId = levelBadges[currentLevel];
-
-   if(badgeId && !earned.includes(badgeId)){
-    earned.push(badgeId);
-   }
-
-   // منح وسام إكمال الوحدة بعد اجتياز المستويات الثلاثة
-   const allLevelsCompleted = [
-    "u4-easy",
-    "u4-medium",
-    "u4-hard"
-   ].every(id => earned.includes(id));
-
-   if(allLevelsCompleted && !earned.includes("u4-complete")){
-    earned.push("u4-complete");
-   }
-
-   localStorage.setItem(
-    "informaticsBadges",
-    JSON.stringify(earned)
-   );
-
-  } catch(e) {
-   console.error("تعذر حفظ أوسمة الوحدة الرابعة", e);
+  try{
+   localStorage.setItem(UNLOCK_KEY,String(unlockedLevel));
+  }catch(e){
+   console.error("تعذر حفظ تقدم المستويات",e);
   }
  }
+
+ // منح الوسام عند تحقيق العلامة الكاملة فقط
+ saveLevelBadge(score);
+
+ updateLevelButtons();
 
  document.getElementById("submitBtn").disabled=true;
 
@@ -950,11 +1027,31 @@ function submitQuiz(timeExpired=false){
   message="جيد، واصل التدريب لتحسين نتيجتك. 💪";
  }
 
+ let progressMessage="";
+
+ if(score>=2){
+  if(currentLevel<3){
+   progressMessage=unlockedNext
+    ?"🔓 أحسنت! تم فتح المستوى التالي."
+    :"المستوى التالي مفتوح مسبقاً.";
+  }else{
+   progressMessage="🎉 لقد أنهيت جميع مستويات الوحدة الرابعة!";
+  }
+ }else{
+  progressMessage="🔒 تحتاج إلى درجتين صحيحتين على الأقل لفتح المستوى التالي.";
+ }
+
+ let badgeMessage=score===3
+  ?"🏅 حصلت على وسام هذا المستوى!"
+  :"للحصول على وسام المستوى، أجب عن الأسئلة الثلاثة إجابة صحيحة.";
+
  result.innerHTML=`
   <h2>${timeExpired?"⏰ انتهى الوقت!":"🎉 انتهى التحدي!"}</h2>
   <div class="result-score">${score} / ${total}</div>
   <p>نسبتك: ${percentage}%</p>
   <p>${message}</p>
+  <p>${progressMessage}</p>
+  <p>${badgeMessage}</p>
   <p>يمكنك مراجعة الإجابات الصحيحة بالعودة إلى الأسئلة.</p>
  `;
 
@@ -967,6 +1064,7 @@ function submitQuiz(timeExpired=false){
  result.scrollIntoView({behavior:"smooth",block:"center"});
 }
 
+updateLevelButtons();
 reshuffleQuiz();
 </script>
 
