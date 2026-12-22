@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -254,7 +255,8 @@ body{
  .timer-side,.score-side{grid-column:auto}
  .header-tag{display:none}
 }
- /* زر العودة وشرح الأوسمة */
+
+/* زر العودة وشرح الأوسمة */
 .quiz-top-actions {
   display: flex;
   align-items: center;
@@ -353,6 +355,7 @@ body{
  </div>
  <div class="header-tag">منصة المعلوماتية للجميع • الصف العاشر</div>
 </header>
+
 <!-- زر العودة وشرح الأوسمة -->
 <div class="quiz-top-actions">
 
@@ -382,6 +385,7 @@ onclick="window.location.href='index.html?openTests=1'">
   </details>
 
 </div>
+
 <div class="info-bar">
  <span id="levelInfo">المستوى 1: الأجهزة والأنظمة</span>
  <span id="questionInfo">السؤال 1 من 3</span>
@@ -394,7 +398,7 @@ onclick="window.location.href='index.html?openTests=1'">
  <div class="side-card timer-side">
   <div class="timer-card" id="timerCard">
    <span>⏱️ الوقت المتبقي</span>
-   <span class="timer-value" id="timerValue">03:00</span>
+   <span class="timer-value" id="timerValue">01:00</span>
   </div>
  </div>
 
@@ -561,7 +565,9 @@ const levelNames = {
  3:"المستوى 3: App Inventor"
 };
 
-const DEFAULT_SECONDS = 180;
+const DEFAULT_SECONDS = 60;
+const UNLOCK_KEY = "informaticsU3UnlockedLevel";
+
 let currentLevel = 1;
 let currentQuestion = 0;
 let renderedQuestions = [];
@@ -569,6 +575,17 @@ let userSelections = {};
 let remainingSeconds = DEFAULT_SECONDS;
 let timerInterval = null;
 let isSubmitted = false;
+
+let unlockedLevel = 1;
+
+try {
+ const savedLevel = Number(localStorage.getItem(UNLOCK_KEY));
+ if(savedLevel >= 1 && savedLevel <= 3){
+  unlockedLevel = savedLevel;
+ }
+} catch(e) {
+ console.error("تعذر قراءة المستويات المفتوحة",e);
+}
 
 function formatTime(seconds){
  const mins=String(Math.floor(seconds/60)).padStart(2,"0");
@@ -590,8 +607,8 @@ function updateTimer(){
  document.getElementById("timerValue").textContent=formatTime(remainingSeconds);
  card.classList.remove("warn","danger");
 
- if(remainingSeconds<=20) card.classList.add("danger");
- else if(remainingSeconds<=45) card.classList.add("warn");
+ if(remainingSeconds<=10) card.classList.add("danger");
+ else if(remainingSeconds<=20) card.classList.add("warn");
 }
 
 function startTimer(){
@@ -615,17 +632,32 @@ function startTimer(){
  },1000);
 }
 
+/* تحديث أزرار المستويات */
+function updateLevelButtons(){
+ document.querySelectorAll(".lvl-btn").forEach((btn,index)=>{
+  const level=index+1;
+
+  btn.disabled=level>unlockedLevel;
+  btn.classList.toggle("active",level===currentLevel);
+
+  const names=[
+   "المستوى 1: الأجهزة والأنظمة",
+   "المستوى 2: التطبيقات والحساسات",
+   "المستوى 3: App Inventor"
+  ];
+
+  btn.textContent=(level>unlockedLevel?"🔒 ":"")+names[index];
+ });
+}
+
+/* الانتقال إلى مستوى مفتوح */
 function setLevel(level,button){
- if(isSubmitted===false){
-  currentLevel=level;
+ if(level>unlockedLevel) return;
+ if(level<1||level>3) return;
 
-  document.querySelectorAll(".lvl-btn").forEach(btn=>{
-   btn.classList.remove("active");
-  });
-
-  if(button) button.classList.add("active");
-  reshuffleQuiz();
- }
+ currentLevel=level;
+ updateLevelButtons();
+ reshuffleQuiz();
 }
 
 function reshuffleQuiz(){
@@ -643,6 +675,7 @@ function reshuffleQuiz(){
  document.getElementById("resultBox").style.display="none";
  document.getElementById("submitBtn").disabled=false;
 
+ updateLevelButtons();
  renderQuestion();
  startTimer();
 }
@@ -685,9 +718,32 @@ function renderQuestion(){
  });
 
  html+="</div>";
+
+ if(isSubmitted){
+  const correct=chosen===item.answer;
+
+  html+=`
+   <div style="
+    margin-top:12px;
+    padding:10px 12px;
+    border-radius:10px;
+    background:${correct?"#edfaf3":"#fff7e8"};
+    border:1px solid ${correct?"#a7e4bf":"#f1d49a"};
+    color:${correct?"#145c35":"#805313"};
+    font-size:11px;
+    font-weight:800;
+    line-height:1.9;
+   ">
+    ${correct?"✅ إجابتك صحيحة":"❌ إجابتك غير صحيحة"}
+    <br>
+    الإجابة الصحيحة: ${item.answer}
+   </div>
+  `;
+ }
+
  document.getElementById("quizContainer").innerHTML=html;
 
- document.getElementById("prevBtn").disabled=currentQuestion===0;
+ document.getElementById("prevBtn").disabled=currentQuestion===0||isSubmitted;
  document.getElementById("nextBtn").disabled=
   currentQuestion===renderedQuestions.length-1||isSubmitted;
 
@@ -759,7 +815,50 @@ function updateProgress(){
   isSubmitted?calculateScore()+" نقطة":"0 نقطة";
 }
 
+function saveUnlockedLevel(){
+ try {
+  localStorage.setItem(UNLOCK_KEY,String(unlockedLevel));
+ } catch(e) {
+  console.error("تعذر حفظ المستوى المفتوح",e);
+ }
+}
 
+function saveLevelBadge(score){
+ if(score!==3) return;
+
+ const levelBadges={
+  1:"u3-easy",
+  2:"u3-medium",
+  3:"u3-hard"
+ };
+
+ try {
+  let earned=JSON.parse(localStorage.getItem("informaticsBadges")||"[]");
+
+  const badgeId=levelBadges[currentLevel];
+
+  if(badgeId&&!earned.includes(badgeId)){
+   earned.push(badgeId);
+  }
+
+  const allLevelsCompleted=[
+   "u3-easy",
+   "u3-medium",
+   "u3-hard"
+  ].every(id=>earned.includes(id));
+
+  if(allLevelsCompleted&&!earned.includes("u3-complete")){
+   earned.push("u3-complete");
+  }
+
+  localStorage.setItem("informaticsBadges",JSON.stringify(earned));
+
+ } catch(e) {
+  console.error("تعذر حفظ أوسمة الوحدة الثالثة",e);
+ }
+}
+
+/* إنهاء المستوى وفتح المستوى التالي */
 function submitQuiz(timeExpired=false){
  if(isSubmitted) return;
 
@@ -769,49 +868,20 @@ function submitQuiz(timeExpired=false){
  const score=calculateScore();
  const total=renderedQuestions.length;
  const percentage=Math.round(score/total*100);
+ const passed=score>=2;
 
- // ===== تسجيل أوسمة الوحدة الثالثة =====
- if(percentage >= 80){
-  const levelBadges = {
-   1: "u3-easy",
-   2: "u3-medium",
-   3: "u3-hard"
-  };
-
-  try {
-   let earned = JSON.parse(
-    localStorage.getItem("informaticsBadges") || "[]"
-   );
-
-   const badgeId = levelBadges[currentLevel];
-
-   if(badgeId && !earned.includes(badgeId)){
-    earned.push(badgeId);
-   }
-
-   // منح وسام إكمال الوحدة بعد اجتياز المستويات الثلاثة
-   const allLevelsCompleted = [
-    "u3-easy",
-    "u3-medium",
-    "u3-hard"
-   ].every(id => earned.includes(id));
-
-   if(allLevelsCompleted && !earned.includes("u3-complete")){
-    earned.push("u3-complete");
-   }
-
-   localStorage.setItem(
-    "informaticsBadges",
-    JSON.stringify(earned)
-   );
-
-  } catch(e) {
-   console.error("تعذر حفظ أوسمة الوحدة الثالثة", e);
+ if(passed&&currentLevel<3){
+  if(unlockedLevel<currentLevel+1){
+   unlockedLevel=currentLevel+1;
+   saveUnlockedLevel();
   }
  }
 
+ saveLevelBadge(score);
+
  document.getElementById("submitBtn").disabled=true;
 
+ updateLevelButtons();
  renderQuestion();
 
  const result=document.getElementById("resultBox");
@@ -819,23 +889,40 @@ function submitQuiz(timeExpired=false){
 
  let message="";
 
- if(percentage===100) message="ممتاز! أحسنت، إجاباتك كلها صحيحة 🏆";
- else if(percentage>=66) message="أحسنت! أداء جيد جداً 🌟";
- else if(percentage>=33) message="جيد، واصل التدريب لتحسين نتيجتك 💪";
- else message="لا بأس، حاول مرة أخرى وستحقق نتيجة أفضل 📚";
+ if(score===3){
+  message="ممتاز! جميع إجاباتك صحيحة، حصلت على وسام المستوى 🏆";
+ }
+ else if(passed){
+  message="أحسنت! اجتزت المستوى بنجاح، وأصبح المستوى التالي مفتوحاً 🌟";
+ }
+ else {
+  message="لم تجتز المستوى بعد. راجع الإجابات الصحيحة وحاول مرة أخرى 💪";
+ }
+
+ if(currentLevel===3&&passed){
+  message=score===3
+   ?"رائع! اجتزت المستوى المتقدم وأكملت الوحدة الثالثة 🏆"
+   :"أحسنت! اجتزت المستوى المتقدم بنجاح 🌟";
+ }
 
  result.innerHTML=`
   ${timeExpired?"⏰ انتهى الوقت!<br>":""}
   🏆 نتيجتك: ${score} من ${total} (${percentage}%)
   <small>${message}</small>
+  <small>
+   ${passed
+    ?"يمكنك الآن الانتقال إلى المستوى التالي."
+    :"تحتاج إلى إجابتين صحيحتين على الأقل لاجتياز المستوى."}
+  </small>
  `;
 
  document.getElementById("scoreValue").textContent=score+" نقطة";
- document.getElementById("progressText").textContent="تم إنهاء الاختبار";
+ document.getElementById("progressText").textContent="تم إنهاء المستوى";
 }
 
-
+updateLevelButtons();
 reshuffleQuiz();
 </script>
+
 </body>
 </html>
