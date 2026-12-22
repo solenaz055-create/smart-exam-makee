@@ -367,19 +367,12 @@ onclick="window.location.href='index.html?openTests=1'">
     <summary>🏆 كيف أحصل على الأوسمة؟</summary>
 
     <div class="badges-guide-content">
-
       <p>⭐ <strong>وسام المستوى السهل:</strong> اجتز المستوى الأول بنجاح.</p>
-
       <p>📘 <strong>وسام المستوى المتوسط:</strong> اجتز المستوى الثاني بنجاح.</p>
-
       <p>🎓 <strong>وسام المستوى المتقدم:</strong> اجتز المستوى الثالث بنجاح.</p>
-
       <p>🏆 <strong>وسام إكمال الوحدة:</strong> احصل على أوسمة المستويات الثلاثة.</p>
-
       <p>💡 يشترط تحقيق 80% على الأقل في كل مستوى للحصول على وسامه. وبما أن كل مستوى يتضمن 3 أسئلة، يجب الإجابة عن الأسئلة الثلاثة إجابة صحيحة.</p>
-
       <p>🌟 اجمع أوسمتك وكن بطل المعلوماتية!</p>
-
     </div>
   </details>
 
@@ -646,6 +639,7 @@ function updateLevelButtons(){
   ];
 
   btn.textContent=(level>unlockedLevel?"🔒 ":"")+names[index];
+ });
 }
 
 /* الانتقال إلى مستوى مفتوح */
@@ -702,7 +696,7 @@ function renderQuestion(){
 
   if(chosen===option) className+=" selected";
 
-  /* إظهار الصحيح والخاطئ فور اختيار الإجابة */
+  /* تلوين الإجابة الصحيحة والخاطئة فور الاختيار */
   if(chosen!==undefined){
    if(option===item.answer){
     className+=" correct";
@@ -723,8 +717,8 @@ function renderQuestion(){
 
  html+="</div>";
 
- /* عرض التصحيح مباشرة بعد اختيار الإجابة أو بعد إنهاء المستوى */
- if(chosen!==undefined || isSubmitted){
+ /* إظهار الإجابة الصحيحة فور اختيار الطالب */
+ if(chosen!==undefined){
   const correct=chosen===item.answer;
 
   html+=`
@@ -761,7 +755,6 @@ function pickOption(questionIndex,optionIndex){
 
  userSelections[questionIndex]=renderedQuestions[questionIndex].options[optionIndex];
 
- /* إعادة عرض السؤال فوراً لإظهار التصحيح */
  renderQuestion();
 }
 
