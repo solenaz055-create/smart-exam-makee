@@ -1960,81 +1960,65 @@ main {
   </section>
 </div>
 
-<!-- ===== قسم الوحدات والدروس ===== -->
-<div id="lessonsSection" class="section">
-  <div class="section-header-row">
-    <h2 id="unitTitle">الوحدات والدروس</h2>
-    <button type="button" class="action action-secondary" onclick="backUnits()">← العودة للوحدات</button>
-  </div>
 
-  <!-- أزرار تجريبية سريعة (يمكن استبدالها ببطاقاتك الحالية) -->
-  <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
-    <button type="button" class="action" onclick="openLessonPdf('unit1.pdf', 'الوحدة الأولى')">الوحدة 1</button>
-    <button type="button" class="action" onclick="openLessonPdf('الدرس الاول.pdf', 'الدرس الأول')">الدرس الأول</button>
-    <button type="button" class="action" onclick="openLessonPdf('data1.pdf', 'قواعد المعطيات 1')">قواعد المعطيات 1</button>
-    <button type="button" class="action" onclick="openLessonPdf('c1.pdf', 'البرمجة بلغة C# - 1')">C# - 1</button>
-  </div>
-
-  <div id="lessonList" class="lessons-grid"></div>
-
-  <div id="lessonView" class="section hidden">
-    <div class="section-header-row">
-      <h2 id="lessonTitle"></h2>
-      <button type="button" class="action action-secondary" onclick="backLessons()">← العودة للدروس</button>
+<!-- ===== صفحة الكتاب المدرسي ===== -->
+<div id="book" class="page hidden">
+  <div class="book-hero-banner">
+    <div>
+      <h2>📚 الكتاب المدرسي المعتمد — الصف العاشر </h2>
+      <p>كتاب تكنولوجيا المعلومات والاتصالات للمرحلة الثانوية — الجمهورية العربية السورية، متاح للتصفح المباشر والتحميل والطباعة.</p>
+      <div class="book-meta-badges">
+        <span class="book-meta-badge">5 وحدات دراسية</span>
+        <span class="book-meta-badge">21 درساً تعليمياً</span>
+        <span class="book-meta-badge">نسخة PDF عالية الوضوح</span>
+      </div>
+      <div class="book-cta-row">
+        <a class="action action-secondary" href="book10.pdf" target="_blank" rel="noopener noreferrer">↗ فتح في تبويب جديد</a>
+        <a class="action action-secondary" href="book10.pdf" download="كتاب-المعلوماتية-الصف-العاشر.pdf">⬇ تحميل الكتاب PDF</a>
+      </div>
     </div>
-    <div id="lessonContent"></div>
+    <div class="book-cover-showcase">
+      <div class="book-cover-emblem">📘</div>
+      <div class="book-cover-label">تكنولوجيا المعلومات والاتصالات</div>
+      <div class="book-cover-sub">الصف العاشر — المنهاج السوري</div>
+    </div>
   </div>
+
+  <div class="book-toc-grid">
+    <div class="book-toc-card"><span class="book-toc-num">الوحدة 1</span><h4>قواعد المعطيات (Access)</h4><p>الجداول، المفاتيح، العلاقات والاستعلامات</p><a href="#" class="book-toc-link" onclick="event.preventDefault(); openUnit(1);">الانتقال إلى الوحدة ←</a></div>
+    <div class="book-toc-card"><span class="book-toc-num">الوحدة 2</span><h4>البرمجة بلغة C#</h4><p>الخوارزميات، الحلقات، التوابع وواجهات GUI</p><a href="#" class="book-toc-link" onclick="event.preventDefault(); openUnit(2);">الانتقال إلى الوحدة ←</a></div>
+    <div class="book-toc-card"><span class="book-toc-num">الوحدة 3</span><h4>الأجهزة الذكية وتطبيقاتها</h4><p>أنظمة التشغيل والتصميم عبر App Inventor</p><a href="#" class="book-toc-link" onclick="event.preventDefault(); openUnit(3);">الانتقال إلى الوحدة ←</a></div>
+    <div class="book-toc-card"><span class="book-toc-num">الوحدة 4</span><h4>الشبكات الحاسوبية</h4><p>مشاركة الموارد، الاتصال وعناوين IP</p><a href="#" class="book-toc-link" onclick="event.preventDefault(); openUnit(4);">الانتقال إلى الوحدة ←</a></div>
+    <div class="book-toc-card"><span class="book-toc-num">الوحدة 5</span><h4>التجارة الإلكترونية والأمان</h4><p>أنماط التجارة، التشفير وحماية البيانات</p><a href="#" class="book-toc-link" onclick="event.preventDefault(); openUnit(5);">الانتقال إلى الوحدة ←</a></div>
+  </div>
+
+  <div class="section" id="bookViewerSection">
+    <div class="section-header-row">
+      <h3>📖 الكتاب المدرسي — الصف العاشر</h3>
+      <a class="action" href="./book10.pdf" download="كتاب-المعلوماتية-الصف-العاشر.pdf">⬇ تحميل الكتاب</a>
+    </div>
+<!-- إطار عرض الكتاب المدرسي مباشرة داخل المنصة -->
+<div style="width: 100%; height: 650px; border: 2px solid #C7DDD4; border-radius: 12px; overflow: hidden; margin: 20px 0;">
+  <iframe 
+    src="https://docs.google.com/viewer?url=https://solenaz055-create.github.io/smart-exam-makee/book10.pdf&embedded=true"
+
+    width="100%" 
+    height="100%" 
+    style="border: none;"
+    title="الكتاب المدرسي">
+    <p>متصفحك لا يدعم عرض الملف مباشرة، يمكنك <a href="book10.pdf" target="_blank">فتح الكتاب أو تحميله من هنا</a>.</p>
+  </iframe>
 </div>
 
-<script>
-  const PDF_BASE_URL = 'https://solenaz055-create.github.io/smart-exam-makee/';
-
-  function openLessonPdf(fileName, title = 'الدرس') {
-    const lessonList = document.getElementById('lessonList');
-    const lessonView = document.getElementById('lessonView');
-    const lessonTitle = document.getElementById('lessonTitle');
-    const lessonContent = document.getElementById('lessonContent');
-    if (!lessonContent) return;
-
-    if (lessonList) lessonList.classList.add('hidden');
-    if (lessonTitle) lessonTitle.textContent = title;
-    if (lessonView) lessonView.classList.remove('hidden');
-
-    const encodedFile = encodeURIComponent(fileName);
-    const fullPdfUrl = `${PDF_BASE_URL}${encodedFile}`;
-    const viewerUrl = `https://docs.google.com/viewer?url=${encodeURIComponent(fullPdfUrl)}&embedded=true`;
-
-    lessonContent.innerHTML = `
-      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
-        <button type="button" class="action action-secondary" id="reloadLessonBtn">↻ إعادة تحميل العارض</button>
-        <a class="action action-secondary" href="./${encodedFile}" target="_blank" rel="noopener noreferrer">↗ فتح في تبويب جديد</a>
-        <a class="action" href="./${encodedFile}" download="${fileName}">⬇ تحميل الدرس PDF</a>
+    
+      <div id="pdfPageArea">
+        <div id="pdfLoading">جارٍ تحميل الكتاب المدرسي...</div>
+        <canvas id="pdfCanvas"></canvas>
       </div>
-      <div style="width:100%; height:75vh; min-height:520px; border:2px solid #C7DDD4; border-radius:12px; overflow:hidden; margin:12px 0; background:#EEF4F1;">
-        <iframe
-          id="lessonIframe"
-          src="${viewerUrl}"
-          width="100%"
-          height="100%"
-          style="border:none;"
-          loading="lazy"
-          title="${title}">
-          <p>متصفحك لا يدعم عرض الملف مباشرة، يمكنك <a href="./${encodedFile}" target="_blank" rel="noopener noreferrer">فتح الدرس من هنا</a>.</p>
-        </iframe>
-      </div>
-    `;
-
-    document.getElementById('reloadLessonBtn')?.addEventListener('click', () => {
-      const frame = document.getElementById('lessonIframe');
-      if (frame) frame.src = `${viewerUrl}&t=${Date.now()}`;
-    });
-
-    lessonView?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-
-  
-</script>
-
+      <div id="pdfError" style="display:none;">تعذر تحميل الكتاب. تأكد من وجود ملف book10.pdf في المستودع.</div>
+    </div>
+  </div>
+</div>
 
 <!-- ===== صفحة الكتاب المدرسي ===== -->
 <div id="book" class="page hidden">
@@ -3051,6 +3035,32 @@ const achievementItems = [
   {id:"u5-hard",icon:"🎓",name:"بطل المعلوماتية",unit:"الوحدة الخامسة"},
   {id:"u5-complete",icon:"🏆",name:"وسام الوحدة الخامسة",unit:"إكمال الوحدة"}
 ];
+  function backUnits() {
+  currentUnit = null;
+  currentLessonObj = null;
+  setUnitTheme(null);
+  const lessonContent = document.getElementById("lessonContent");
+  if (lessonContent) lessonContent.innerHTML = "";
+  document.getElementById("lessons").classList.add("hidden");
+  document.getElementById("lessonView").classList.add("hidden");
+  document.getElementById("searchResultsSection").classList.add("hidden");
+  document.getElementById("unitsSection").classList.remove("hidden");
+  updateProgressUI();
+}
+
+function backLessons() {
+  currentLessonObj = null;
+  const lessonContent = document.getElementById("lessonContent");
+  if (lessonContent) lessonContent.innerHTML = "";
+  document.getElementById("lessonView").classList.add("hidden");
+  if (currentUnit) {
+    document.getElementById("lessons").classList.remove("hidden");
+    renderUnitLessons(currentUnit);
+  } else {
+    backUnits();
+  }
+}
+
 
 function renderAchievements() {
   const grid = document.getElementById("badgesGrid");
