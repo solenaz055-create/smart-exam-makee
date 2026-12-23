@@ -119,7 +119,7 @@ footer{text-align:center;color:#71869a;padding:20px;font-size:13px}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 'use strict';
-
+  
 // تعريف الوحدات والدروس
 const units=[
 {id:1,name:'الوحدة الأولى: قواعد المعطيات – Access',lessons:['مفهوم قاعدة المعطيات','Microsoft Access ومكونات القاعدة','الجداول والحقول والسجلات','المفتاح الأساسي والمفتاح الأجنبي','العلاقات والاستعلامات']},
@@ -199,17 +199,17 @@ const SUPABASE_URL = "https://fivmbweptbwvsyvyohgv.supabase.co";
 const SUPABASE_KEY = "sb_publishable_q_xHARbKvcgnSbcirTGtAw_l6dlsgtA";
 
 let supabaseClient = null;
-if (window.supabase && typeof window.supabase.createClient === 'function') {
+if (window.supabase&&typeof window.supabase.createClient === 'function') {
   supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 }
 
 // اختصارات العناصر
-const $ = id => document.getElementById(id);
+const $ = id =>document.getElementById(id);
 const unitSel = $('unitFilter');
 const lessonSel = $('lessonFilter');
 
 // تعبئة قائمة الوحدات
-units.forEach(u => {
+units.forEach(u =>{
   const option = document.createElement('option');
   option.value = String(u.id);
   option.textContent = u.name;
@@ -242,7 +242,7 @@ function createPill(text) {
 }
 
 // عرض الأسئلة
-function render() {
+  function render() {
   const selectedUnit = unitSel.value;
   const selectedLesson = lessonSel.value;
   const selectedLevel = $('levelFilter').value;
@@ -339,18 +339,18 @@ function render() {
 }
 
 // تشغيل التصفية
-[unitSel, lessonSel, $('levelFilter'), $('typeFilter')].forEach(element => {
+[unitSel, lessonSel, $('levelFilter'), $('typeFilter')].forEach(element =>{
   element.addEventListener('change', () => {
     if (element === unitSel) updateLessons();
     render();
   });
 });
-
+  
 // البحث
 $('searchBox').addEventListener('input', render);
 
 // إعادة ضبط التصفية
-$('resetBtn').addEventListener('click', () => {
+$('resetBtn').addEventListener('click', () =>{
   unitSel.value = 'all';
   updateLessons();
   lessonSel.value = 'all';
