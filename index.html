@@ -3035,32 +3035,6 @@ const achievementItems = [
   {id:"u5-hard",icon:"🎓",name:"بطل المعلوماتية",unit:"الوحدة الخامسة"},
   {id:"u5-complete",icon:"🏆",name:"وسام الوحدة الخامسة",unit:"إكمال الوحدة"}
 ];
-  function backUnits() {
-  currentUnit = null;
-  currentLessonObj = null;
-  setUnitTheme(null);
-  const lessonContent = document.getElementById("lessonContent");
-  if (lessonContent) lessonContent.innerHTML = "";
-  document.getElementById("lessons").classList.add("hidden");
-  document.getElementById("lessonView").classList.add("hidden");
-  document.getElementById("searchResultsSection").classList.add("hidden");
-  document.getElementById("unitsSection").classList.remove("hidden");
-  updateProgressUI();
-}
-
-function backLessons() {
-  currentLessonObj = null;
-  const lessonContent = document.getElementById("lessonContent");
-  if (lessonContent) lessonContent.innerHTML = "";
-  document.getElementById("lessonView").classList.add("hidden");
-  if (currentUnit) {
-    document.getElementById("lessons").classList.remove("hidden");
-    renderUnitLessons(currentUnit);
-  } else {
-    backUnits();
-  }
-}
-
 
 function renderAchievements() {
   const grid = document.getElementById("badgesGrid");
