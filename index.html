@@ -2129,30 +2129,36 @@ main {
   <div class="section" id="bookViewerSection">
     <div class="section-header-row">
       <h3>📖 الكتاب المدرسي — الصف العاشر</h3>
-      <a class="action" href="./book10.pdf" download="كتاب-المعلوماتية-الصف-العاشر.pdf">⬇ تحميل الكتاب</a>
-    </div>
-<!-- إطار عرض الكتاب المدرسي مباشرة داخل المنصة -->
-<div style="width: 100%; height: 650px; border: 2px solid #C7DDD4; border-radius: 12px; overflow: hidden; margin: 20px 0;">
-  <iframe 
-    src="https://docs.google.com/viewer?url=https://solenaz055-create.github.io/smart-exam-makee/book10.pdf&embedded=true"
-
-    width="100%" 
-    height="100%" 
-    style="border: none;"
-    title="الكتاب المدرسي">
-    <p>متصفحك لا يدعم عرض الملف مباشرة، يمكنك <a href="book10.pdf" target="_blank">فتح الكتاب أو تحميله من هنا</a>.</p>
-  </iframe>
-</div>
-
-    
-      <div id="pdfPageArea">
-        <div id="pdfLoading">جارٍ تحميل الكتاب المدرسي...</div>
-        <canvas id="pdfCanvas"></canvas>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="action action-secondary" onclick="reloadBookViewer()">↻ إعادة تحميل العارض</button>
+        <a class="action" href="./book10.pdf" download="كتاب-المعلوماتية-الصف-العاشر.pdf">⬇ تحميل الكتاب</a>
       </div>
-      <div id="pdfError" style="display:none;">تعذر تحميل الكتاب. تأكد من وجود ملف book10.pdf في المستودع.</div>
+    </div>
+
+    <div style="width: 100%; height: 75vh; min-height: 520px; border: 2px solid #C7DDD4; border-radius: 12px; overflow: hidden; margin: 16px 0; background: #EEF4F1;">
+      <iframe
+        id="bookIframe"
+        src="https://docs.google.com/viewer?url=https://solenaz055-create.github.io/smart-exam-makee/book10.pdf&embedded=true"
+        width="100%"
+        height="100%"
+        style="border: none;"
+        loading="lazy"
+        title="الكتاب المدرسي">
+        <p>متصفحك لا يدعم عرض الملف مباشرة، يمكنك <a href="book10.pdf" target="_blank" rel="noopener noreferrer">فتح الكتاب من هنا</a>.</p>
+      </iframe>
     </div>
   </div>
 </div>
+
+<script>
+  function reloadBookViewer() {
+    const frame = document.getElementById('bookIframe');
+    if (!frame) return;
+    const base = 'https://docs.google.com/viewer?url=https://solenaz055-create.github.io/smart-exam-makee/book10.pdf&embedded=true';
+    frame.src = base + '&t=' + Date.now();
+  }
+</script>
+
 
 <!-- ===== صفحة الخطة الدرسية ===== -->
 <div id="plan" class="page hidden">
