@@ -2744,28 +2744,51 @@ function openLesson(unitNum, lessonIdx) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+
 function renderLessonView(obj) {
   const { lesson } = obj;
   const completed = new Set(getCompletedLessons());
   const isDone = completed.has(lesson.id);
 
+  // تجهيز رابط الدرس لعرضه عبر Google Docs Viewer
+  const pdfUrl = new URL(lesson.file, window.location.href).href;
+  const viewerUrl =
+    "https://docs.google.com/gview?embedded=1&url=" +
+    encodeURIComponent(pdfUrl);
+
   document.getElementById("lessonTitle").textContent = lesson.title;
+
   document.getElementById("lessonContent").innerHTML = `
     <div class="pdf-viewer-container">
       <div class="pdf-toolbar">
         <div class="pdf-toolbar-right">
-          <span style="font-weight: 800; color: #092c5c;">📄 ملف الدرس: ${lesson.file}</span>
-          <button type="button" class="toggle-complete-btn ${isDone ? "active" : ""}" onclick="toggleLessonComplete('${lesson.id}', event)">
+          <span style="font-weight: 800; color: #092c5c;">
+            📄 ${lesson.title}
+          </span>
+
+          <button type="button"
+            class="toggle-complete-btn ${isDone ? "active" : ""}"
+            onclick="toggleLessonComplete('${lesson.id}', event)">
             ${isDone ? "✓ الدرس منجز" : "تحديد الدرس كمنجز"}
           </button>
         </div>
+
         <div class="pdf-toolbar-left">
-          <a href="${lesson.file}" target="_blank" rel="noopener noreferrer" class="action action-secondary">↗ فتح في نافذة جديدة</a>
-          <a href="${lesson.file}" download class="action">⬇ تحميل PDF</a>
+          <a href="${lesson.file}" download class="action">
+            ⬇ تحميل PDF
+          </a>
         </div>
       </div>
+
       <div class="pdf-frame-wrap">
-        <iframe src="${lesson.file}" title="${lesson.title}"></iframe>
+        <iframe
+          src="${viewerUrl}"
+          title="${lesson.title}"
+          width="100%"
+          height="100%"
+          style="border: none;"
+          loading="lazy">
+        </iframe>
       </div>
     </div>
   `;
