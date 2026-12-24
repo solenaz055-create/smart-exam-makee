@@ -2137,7 +2137,7 @@ main {
     <div style="width: 100%; height: 75vh; min-height: 520px; border: 2px solid #C7DDD4; border-radius: 12px; overflow: hidden; margin: 16px 0; background: #EEF4F1;">
       <iframe
         id="bookIframe"
-        src="https://docs.google.com/viewer?url=https://solenaz055-create.github.io/smart-exam-makee/book10.pdf&embedded=true"
+        src="https://docs.google.com/gview?embedded=1&url=https%3A%2F%2Fsolenaz055-create.github.io%2Fsmart-exam-makee%2Fbook10.pdf"
         width="100%"
         height="100%"
         style="border: none;"
@@ -2153,7 +2153,7 @@ main {
   function reloadBookViewer() {
     const frame = document.getElementById('bookIframe');
     if (!frame) return;
-    const base = 'https://docs.google.com/viewer?url=https://solenaz055-create.github.io/smart-exam-makee/book10.pdf&embedded=true';
+    const base = 'https://docs.google.com/gview?embedded=1&url=' + encodeURIComponent('https://solenaz055-create.github.io/smart-exam-makee/book10.pdf');
     frame.src = base + '&t=' + Date.now();
   }
 </script>
@@ -2744,51 +2744,35 @@ function openLesson(unitNum, lessonIdx) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+// إنشاء رابط عارض Google Docs لأي ملف PDF موجود في مستودع المنصة.
+function getGoogleDocsViewerUrl(filePath) {
+  const pdfUrl = new URL(filePath, window.location.href).href;
+  return `https://docs.google.com/gview?embedded=1&url=${encodeURIComponent(pdfUrl)}`;
+}
 
 function renderLessonView(obj) {
   const { lesson } = obj;
+  const viewerUrl = getGoogleDocsViewerUrl(lesson.file);
   const completed = new Set(getCompletedLessons());
   const isDone = completed.has(lesson.id);
 
-  // تجهيز رابط الدرس لعرضه عبر Google Docs Viewer
-  const pdfUrl = new URL(lesson.file, window.location.href).href;
-  const viewerUrl =
-    "https://docs.google.com/gview?embedded=1&url=" +
-    encodeURIComponent(pdfUrl);
-
   document.getElementById("lessonTitle").textContent = lesson.title;
-
   document.getElementById("lessonContent").innerHTML = `
     <div class="pdf-viewer-container">
       <div class="pdf-toolbar">
         <div class="pdf-toolbar-right">
-          <span style="font-weight: 800; color: #092c5c;">
-            📄 ${lesson.title}
-          </span>
-
-          <button type="button"
-            class="toggle-complete-btn ${isDone ? "active" : ""}"
-            onclick="toggleLessonComplete('${lesson.id}', event)">
+          <span style="font-weight: 800; color: #092c5c;">📄 ملف الدرس: ${lesson.file}</span>
+          <button type="button" class="toggle-complete-btn ${isDone ? "active" : ""}" onclick="toggleLessonComplete('${lesson.id}', event)">
             ${isDone ? "✓ الدرس منجز" : "تحديد الدرس كمنجز"}
           </button>
         </div>
-
         <div class="pdf-toolbar-left">
-          <a href="${lesson.file}" download class="action">
-            ⬇ تحميل PDF
-          </a>
+          <a href="${viewerUrl}" target="_blank" rel="noopener noreferrer" class="action action-secondary">↗ فتح في نافذة جديدة</a>
+          <a href="${lesson.file}" download class="action">⬇ تحميل PDF</a>
         </div>
       </div>
-
       <div class="pdf-frame-wrap">
-        <iframe
-          src="${viewerUrl}"
-          title="${lesson.title}"
-          width="100%"
-          height="100%"
-          style="border: none;"
-          loading="lazy">
-        </iframe>
+        <iframe src="${viewerUrl}" title="${lesson.title}" loading="lazy" allowfullscreen></iframe>
       </div>
     </div>
   `;
@@ -2865,6 +2849,7 @@ function searchLessons(query) {
 }
 
 function openFile(fileName) {
+  const viewerUrl = getGoogleDocsViewerUrl(fileName);
   const pageEl = document.getElementById("units");
   if (pageEl && pageEl.classList.contains("hidden")) showPage("units");
   document.getElementById("unitsSection").classList.add("hidden");
@@ -2877,11 +2862,11 @@ function openFile(fileName) {
       <div class="pdf-toolbar">
         <div class="pdf-toolbar-right"><span style="font-weight: 800; color: #092c5c;">📄 الملف: ${fileName}</span></div>
         <div class="pdf-toolbar-left">
-          <a href="${fileName}" target="_blank" rel="noopener noreferrer" class="action action-secondary">↗ فتح في نافذة جديدة</a>
+          <a href="${viewerUrl}" target="_blank" rel="noopener noreferrer" class="action action-secondary">↗ فتح في نافذة جديدة</a>
           <a href="${fileName}" download class="action">⬇ تحميل PDF</a>
         </div>
       </div>
-      <div class="pdf-frame-wrap"><iframe src="${fileName}" title="${fileName}"></iframe></div>
+      <div class="pdf-frame-wrap"><iframe src="${viewerUrl}" title="${fileName}" loading="lazy" allowfullscreen></iframe></div>
     </div>
   `;
 }
