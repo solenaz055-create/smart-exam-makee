@@ -2128,36 +2128,25 @@ main {
   <div class="section" id="bookViewerSection">
     <div class="section-header-row">
       <h3>📖 الكتاب المدرسي — الصف العاشر</h3>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button type="button" class="action action-secondary" onclick="reloadBookViewer()">↻ إعادة تحميل العارض</button>
-        <a class="action" href="./book10.pdf" download="كتاب-المعلوماتية-الصف-العاشر.pdf">⬇ تحميل الكتاب</a>
-      </div>
+      <a class="action" href="./book10.pdf" download="كتاب-المعلوماتية-الصف-العاشر.pdf">⬇ تحميل الكتاب</a>
     </div>
 
-    <div style="width: 100%; height: 75vh; min-height: 520px; border: 2px solid #C7DDD4; border-radius: 12px; overflow: hidden; margin: 16px 0; background: #EEF4F1;">
-      <iframe
-        id="bookIframe"
-        src="https://docs.google.com/gview?embedded=1&url=https%3A%2F%2Fraw.githubusercontent.com%2Fsolenaz055-create%2Fsmart-exam-makee%2Fmain%2Fbook10.pdf"
-        width="100%"
-        height="100%"
-        style="border: none;"
-        loading="lazy"
-        title="الكتاب المدرسي">
-        <p>متصفحك لا يدعم عرض الملف مباشرة، يمكنك <a href="book10.pdf" target="_blank" rel="noopener noreferrer">فتح الكتاب من هنا</a>.</p>
-      </iframe>
+    <div id="pdfViewer" dir="rtl">
+      <div class="pdf-toolbar">
+        <button type="button" onclick="previousBookPage()">السابق</button>
+        <span>الصفحة <span id="currentBookPage">1</span> / <span id="totalBookPages">...</span></span>
+        <button type="button" onclick="nextBookPage()">التالي</button>
+        <button type="button" onclick="zoomBook(1.2)">تكبير +</button>
+        <button type="button" onclick="zoomBook(0.8)">تصغير −</button>
+      </div>
+      <div id="pdfPageArea">
+        <div id="pdfLoading">جارٍ تحميل الكتاب المدرسي...</div>
+        <canvas id="pdfCanvas"></canvas>
+      </div>
+      <div id="pdfError" style="display:none;">تعذر تحميل الكتاب. تأكد من وجود ملف book10.pdf في المستودع.</div>
     </div>
   </div>
 </div>
-
-<script>
-  function reloadBookViewer() {
-    const frame = document.getElementById('bookIframe');
-    if (!frame) return;
-    const base = 'https://docs.google.com/gview?embedded=1&url=' + encodeURIComponent('https://raw.githubusercontent.com/solenaz055-create/smart-exam-makee/main/book10.pdf');
-    frame.src = base + '&t=' + Date.now();
-  }
-</script>
-
 
 <!-- ===== صفحة الخطة الدرسية ===== -->
 <div id="plan" class="page hidden">
@@ -2528,7 +2517,7 @@ const unitsData = {
       { id: "u2-l1", title: "درس 1: مفاهيم البرمجة والخوارزميات", file: "c1.pdf" },
       { id: "u2-l2", title: "درس 2: التعليمات الأساسية في C#", file: "c2.pdf" },
       { id: "u2-l3", title: "درس 3: التوابع Function", file: "c3.pdf" },
-      { id: "u2-l4", title: "درس 4: التوابع العودية", file: "c4.pdf" },
+      { id: "u2-l4", title: "درس 4: التوابع العودية", file: "u2-c4.pdf" },
       { id: "u2-l5", title: "درس 5: واجهة المستخدم GUI", file: "u2-l5.pdf" }
     ]
   },
@@ -2744,40 +2733,130 @@ function openLesson(unitNum, lessonIdx) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-// إنشاء رابط مباشر لملف PDF من مستودع GitHub (raw)، ثم تمريره إلى عارض Google Docs.
-function getGoogleDocsViewerUrl(filePath) {
-  const cleanPath = String(filePath || "").replace(/^\.\//, "").replace(/^\//, "");
-  const encodedPath = cleanPath.split("/").map(part => encodeURIComponent(part)).join("/");
-  const pdfUrl = `https://raw.githubusercontent.com/solenaz055-create/smart-exam-makee/main/${encodedPath}`;
-  return `https://docs.google.com/gview?embedded=1&url=${encodeURIComponent(pdfUrl)}`;
-}
-
 function renderLessonView(obj) {
   const { lesson } = obj;
-  const viewerUrl = getGoogleDocsViewerUrl(lesson.file);
   const completed = new Set(getCompletedLessons());
   const isDone = completed.has(lesson.id);
-
   document.getElementById("lessonTitle").textContent = lesson.title;
+  showLessonPdfViewer(lesson.file, lesson.title, isDone, lesson.id);
+}
+
+/* ===== عارض PDF.js للدروس والملفات التعليمية ===== */
+let lessonPdfDocument = null;
+let lessonPdfPage = 1;
+let lessonPdfZoom = 1;
+let lessonPdfRenderTask = null;
+let lessonPdfRequestId = 0;
+
+function showLessonPdfViewer(fileName, title, isDone = false, lessonId = "") {
+  const safeFile = escapeHtml(fileName);
+  const safeTitle = escapeHtml(title);
   document.getElementById("lessonContent").innerHTML = `
     <div class="pdf-viewer-container">
-      <div class="pdf-toolbar">
-        <div class="pdf-toolbar-right">
-          <span style="font-weight: 800; color: #092c5c;">📄 ملف الدرس: ${lesson.file}</span>
-          <button type="button" class="toggle-complete-btn ${isDone ? "active" : ""}" onclick="toggleLessonComplete('${lesson.id}', event)">
-            ${isDone ? "✓ الدرس منجز" : "تحديد الدرس كمنجز"}
-          </button>
+      <div class="pdf-toolbar" style="display:flex;flex-direction:column;gap:10px;padding:12px;background:#073b78;border-radius:12px;color:#fff;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;width:100%;">
+          <span style="font-weight:800;">📄 ${safeTitle}</span>
+          ${lessonId ? `<button type="button" class="toggle-complete-btn ${isDone ? "active" : ""}" onclick="toggleLessonComplete('${lessonId}', event)">${isDone ? "✓ الدرس منجز" : "تحديد الدرس كمنجز"}</button>` : ""}
         </div>
-        <div class="pdf-toolbar-left">
-          <a href="${viewerUrl}" target="_blank" rel="noopener noreferrer" class="action action-secondary">↗ فتح في نافذة جديدة</a>
-          <a href="${lesson.file}" download class="action">⬇ تحميل PDF</a>
+        <div style="display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;width:100%;">
+          <button type="button" onclick="previousLessonPage()">السابق</button>
+          <span>الصفحة <b id="currentLessonPage">1</b> / <b id="totalLessonPages">...</b></span>
+          <button type="button" onclick="nextLessonPage()">التالي</button>
+          <button type="button" onclick="zoomLessonPdf(1.2)">تكبير +</button>
+          <button type="button" onclick="zoomLessonPdf(0.8)">تصغير −</button>
+          <a href="${safeFile}" target="_blank" rel="noopener noreferrer" class="action action-secondary">↗ فتح منفرداً</a>
+          <a href="${safeFile}" download class="action">⬇ تحميل PDF</a>
         </div>
       </div>
-      <div class="pdf-frame-wrap">
-        <iframe src="${viewerUrl}" title="${lesson.title}" loading="lazy" allowfullscreen></iframe>
+      <div id="lessonPdfPageArea" style="min-height:55vh;margin-top:12px;background:#e8eef5;border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:auto;padding:10px;">
+        <div id="lessonPdfLoading" style="padding:30px;text-align:center;font-weight:800;color:#174b82;">جارٍ تحميل ملف الدرس...</div>
+        <canvas id="lessonPdfCanvas" style="display:none;max-width:100%;height:auto;background:#fff;box-shadow:0 3px 15px rgba(0,0,0,.15);"></canvas>
       </div>
+      <div id="lessonPdfError" style="display:none;margin-top:10px;padding:14px;border-radius:10px;background:#fff0f0;color:#9b1c1c;font-weight:800;">تعذر عرض ملف الدرس. تحقق من وجود ملف PDF في المستودع وأن اسمه صحيح.</div>
     </div>
   `;
+  loadLessonPdf(fileName);
+}
+
+async function loadLessonPdf(fileName) {
+  const requestId = ++lessonPdfRequestId;
+  lessonPdfDocument = null;
+  lessonPdfPage = 1;
+  lessonPdfZoom = 1;
+  if (lessonPdfRenderTask) {
+    try { lessonPdfRenderTask.cancel(); } catch (e) {}
+    lessonPdfRenderTask = null;
+  }
+  const loading = document.getElementById("lessonPdfLoading");
+  const errorBox = document.getElementById("lessonPdfError");
+  const canvas = document.getElementById("lessonPdfCanvas");
+  if (!window.pdfjsLib || !canvas) {
+    if (loading) loading.style.display = "none";
+    if (errorBox) { errorBox.style.display = "block"; errorBox.textContent = "تعذر تشغيل مكتبة PDF.js. تحقق من الاتصال بالإنترنت."; }
+    return;
+  }
+  pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  try {
+    const pdf = await pdfjsLib.getDocument(fileName).promise;
+    if (requestId !== lessonPdfRequestId) return;
+    lessonPdfDocument = pdf;
+    const total = document.getElementById("totalLessonPages");
+    if (total) total.textContent = pdf.numPages;
+    if (loading) loading.style.display = "none";
+    await renderLessonPdfPage();
+  } catch (error) {
+    if (requestId !== lessonPdfRequestId) return;
+    if (loading) loading.style.display = "none";
+    if (errorBox) errorBox.style.display = "block";
+    console.error("Lesson PDF loading error:", error);
+  }
+}
+
+async function renderLessonPdfPage() {
+  if (!lessonPdfDocument) return;
+  const canvas = document.getElementById("lessonPdfCanvas");
+  const area = document.getElementById("lessonPdfPageArea");
+  if (!canvas || !area) return;
+  const ctx = canvas.getContext("2d");
+  if (lessonPdfRenderTask) {
+    try { lessonPdfRenderTask.cancel(); } catch (e) {}
+  }
+  try {
+    const page = await lessonPdfDocument.getPage(lessonPdfPage);
+    const base = page.getViewport({ scale: 1 });
+    const availableWidth = Math.max(260, area.clientWidth - 20);
+    const scale = Math.min(availableWidth / base.width, 2) * lessonPdfZoom;
+    const viewport = page.getViewport({ scale });
+    const outputScale = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.floor(viewport.width * outputScale);
+    canvas.height = Math.floor(viewport.height * outputScale);
+    canvas.style.width = `${viewport.width}px`;
+    canvas.style.height = `${viewport.height}px`;
+    canvas.style.display = "block";
+    lessonPdfRenderTask = page.render({
+      canvasContext: ctx,
+      viewport,
+      transform: outputScale !== 1 ? [outputScale, 0, 0, outputScale, 0, 0] : null
+    });
+    await lessonPdfRenderTask.promise;
+    lessonPdfRenderTask = null;
+    const current = document.getElementById("currentLessonPage");
+    if (current) current.textContent = lessonPdfPage;
+  } catch (error) {
+    if (error && error.name !== "RenderingCancelledException") console.error("Lesson PDF render error:", error);
+  }
+}
+
+function previousLessonPage() {
+  if (lessonPdfDocument && lessonPdfPage > 1) { lessonPdfPage--; renderLessonPdfPage(); }
+}
+function nextLessonPage() {
+  if (lessonPdfDocument && lessonPdfPage < lessonPdfDocument.numPages) { lessonPdfPage++; renderLessonPdfPage(); }
+}
+function zoomLessonPdf(factor) {
+  if (!lessonPdfDocument) return;
+  lessonPdfZoom = Math.max(0.6, Math.min(2.5, lessonPdfZoom * factor));
+  renderLessonPdfPage();
 }
 
 function backUnits() {
@@ -2851,7 +2930,6 @@ function searchLessons(query) {
 }
 
 function openFile(fileName) {
-  const viewerUrl = getGoogleDocsViewerUrl(fileName);
   const pageEl = document.getElementById("units");
   if (pageEl && pageEl.classList.contains("hidden")) showPage("units");
   document.getElementById("unitsSection").classList.add("hidden");
@@ -2859,18 +2937,7 @@ function openFile(fileName) {
   document.getElementById("searchResultsSection").classList.add("hidden");
   document.getElementById("lessonView").classList.remove("hidden");
   document.getElementById("lessonTitle").textContent = `عرض الملف: ${fileName}`;
-  document.getElementById("lessonContent").innerHTML = `
-    <div class="pdf-viewer-container">
-      <div class="pdf-toolbar">
-        <div class="pdf-toolbar-right"><span style="font-weight: 800; color: #092c5c;">📄 الملف: ${fileName}</span></div>
-        <div class="pdf-toolbar-left">
-          <a href="${viewerUrl}" target="_blank" rel="noopener noreferrer" class="action action-secondary">↗ فتح في نافذة جديدة</a>
-          <a href="${fileName}" download class="action">⬇ تحميل PDF</a>
-        </div>
-      </div>
-      <div class="pdf-frame-wrap"><iframe src="${viewerUrl}" title="${fileName}" loading="lazy" allowfullscreen></iframe></div>
-    </div>
-  `;
+  showLessonPdfViewer(fileName, `الملف: ${fileName}`);
 }
 
 function openExternal(url) {
