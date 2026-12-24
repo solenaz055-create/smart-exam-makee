@@ -2137,7 +2137,7 @@ main {
     <div style="width: 100%; height: 75vh; min-height: 520px; border: 2px solid #C7DDD4; border-radius: 12px; overflow: hidden; margin: 16px 0; background: #EEF4F1;">
       <iframe
         id="bookIframe"
-        src="https://docs.google.com/gview?embedded=1&url=https%3A%2F%2Fsolenaz055-create.github.io%2Fsmart-exam-makee%2Fbook10.pdf"
+        src="https://docs.google.com/gview?embedded=1&url=https%3A%2F%2Fraw.githubusercontent.com%2Fsolenaz055-create%2Fsmart-exam-makee%2Fmain%2Fbook10.pdf"
         width="100%"
         height="100%"
         style="border: none;"
@@ -2153,7 +2153,7 @@ main {
   function reloadBookViewer() {
     const frame = document.getElementById('bookIframe');
     if (!frame) return;
-    const base = 'https://docs.google.com/gview?embedded=1&url=' + encodeURIComponent('https://solenaz055-create.github.io/smart-exam-makee/book10.pdf');
+    const base = 'https://docs.google.com/gview?embedded=1&url=' + encodeURIComponent('https://raw.githubusercontent.com/solenaz055-create/smart-exam-makee/main/book10.pdf');
     frame.src = base + '&t=' + Date.now();
   }
 </script>
@@ -2528,7 +2528,7 @@ const unitsData = {
       { id: "u2-l1", title: "درس 1: مفاهيم البرمجة والخوارزميات", file: "c1.pdf" },
       { id: "u2-l2", title: "درس 2: التعليمات الأساسية في C#", file: "c2.pdf" },
       { id: "u2-l3", title: "درس 3: التوابع Function", file: "c3.pdf" },
-      { id: "u2-l4", title: "درس 4: التوابع العودية", file: "u2-c4.pdf" },
+      { id: "u2-l4", title: "درس 4: التوابع العودية", file: "c4.pdf" },
       { id: "u2-l5", title: "درس 5: واجهة المستخدم GUI", file: "u2-l5.pdf" }
     ]
   },
@@ -2744,9 +2744,11 @@ function openLesson(unitNum, lessonIdx) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-// إنشاء رابط عارض Google Docs لأي ملف PDF موجود في مستودع المنصة.
+// إنشاء رابط مباشر لملف PDF من مستودع GitHub (raw)، ثم تمريره إلى عارض Google Docs.
 function getGoogleDocsViewerUrl(filePath) {
-  const pdfUrl = new URL(filePath, window.location.href).href;
+  const cleanPath = String(filePath || "").replace(/^\.\//, "").replace(/^\//, "");
+  const encodedPath = cleanPath.split("/").map(part => encodeURIComponent(part)).join("/");
+  const pdfUrl = `https://raw.githubusercontent.com/solenaz055-create/smart-exam-makee/main/${encodedPath}`;
   return `https://docs.google.com/gview?embedded=1&url=${encodeURIComponent(pdfUrl)}`;
 }
 
