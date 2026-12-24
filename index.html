@@ -1316,6 +1316,7 @@ main {
 
 /* ===== صفحة عن المنصة ===== */
 #about { direction: rtl; margin-top: 25px; }
+
 .about-hero-v2 {
   background: linear-gradient(125deg, #072247 0%, #0d3b75 55%, #15559e 100%);
   color: #ffffff;
@@ -1323,20 +1324,21 @@ main {
   padding: 32px 36px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 28px;
+  justify-content: flex-start;
   margin-bottom: 24px;
   text-align: right;
 }
-.about-hero-content { max-width: 640px; }
+.about-hero-content { max-width: 100%; width: 100%; }
 .about-badge-top { display: inline-block; background: rgba(255, 255, 255, 0.14); padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; margin-bottom: 12px; }
 .about-hero-v2 h1 { margin: 0 0 8px; font-size: 32px; font-weight: 900; color: #ffffff; }
 .about-hero-v2 h3 { margin: 0 0 12px; font-size: 17px; font-weight: 700; color: #cde2ff; }
 .about-hero-v2 p { margin: 0 0 16px; font-size: 15px; color: #eef6ff; }
 .about-hero-tags { display: flex; flex-wrap: wrap; gap: 10px; }
 .about-hero-tag { background: rgba(255, 255, 255, 0.12); padding: 6px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; }
-.about-hero-visual { background: rgba(255, 255, 255, 0.1); border-radius: 20px; padding: 16px; }
-.about-symbol-img { width: 210px; max-height: 175px; object-fit: contain; border-radius: 14px; display: block; }
+
+/* إخفاء الصورة الجانبية نهائياً */
+.about-hero-visual,
+.about-symbol-img { display: none !important; }
 
 .about-main-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 22px; margin-bottom: 24px; }
 .about-side-stack { display: flex; flex-direction: column; gap: 22px; }
@@ -1363,8 +1365,9 @@ main {
 .about-vision-block p { margin: 0; font-size: 13.5px; color: #e6f0fa; font-weight: 600; }
 .about-vision-pill { display: inline-block; margin-top: 4px; background: rgba(255, 255, 255, 0.14); color: #ffd166; padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 800; }
 
+/* القسم السفلي بلون كحلي ملكي متناسق مع المنصة */
 .about-teacher-banner {
-  background: linear-gradient(115deg, #2b2316 0%, #5c461e 52%, #8b6826 100%);
+  background: linear-gradient(125deg, #081d3d 0%, #0d2d54 55%, #123a6b 100%);
   color: #ffffff;
   border-radius: 20px;
   padding: 24px 30px;
@@ -1373,12 +1376,32 @@ main {
   justify-content: space-between;
   gap: 20px;
   text-align: right;
+  border: 1px solid rgba(255, 214, 112, 0.25);
 }
-.about-teacher-kicker { font-size: 13px; font-weight: 700; color: #ffe08a; }
+.about-teacher-kicker { font-size: 13px; font-weight: 700; color: #ffd670; }
 .about-teacher-name { font-size: 24px; font-weight: 900; color: #ffffff; }
 .about-teacher-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-.about-teacher-badge { background: rgba(0, 0, 0, 0.25); color: #fff3d1; padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700; }
-.emblem-hex { width: 78px; height: 78px; border-radius: 18px; background: rgba(255, 255, 255, 0.12); border: 2px solid rgba(255, 214, 112, 0.55); display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 900; color: #ffd670; }
+.about-teacher-badge { background: rgba(255, 255, 255, 0.1); color: #eef6ff; padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700; border: 1px solid rgba(255, 214, 112, 0.2); }
+
+/* أيقونة التخرج والبرمجة والريشة (بدون تحميل صورة) */
+.emblem-hex {
+  width: 96px;
+  height: 96px;
+  min-width: 96px;
+  border-radius: 20px;
+  background: #061830;
+  border: 2px solid rgba(255, 214, 112, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+.emblem-hex svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
 
 /* ===== التذييل السفلي ===== */
 .main-footer {
@@ -2426,15 +2449,12 @@ main {
     <div class="about-hero-content">
       <span class="about-badge-top">✨ عن المنصة التعليمية</span>
       <h1>منصة المعلوماتية للجميع</h1>
-      <h3>مادة تكنولوجيا المعلومات والاتصالات — الصف العاشر </h3>
+      <h3>مادة تكنولوجيا المعلومات والاتصالات — الصف العاشر</h3>
       <p>منصة تعليمية تفاعلية لدعم الطلاب في فهم الدروس ومراجعة المفاهيم والاستعداد للاختبارات</p>
       <div class="about-hero-tags">
         <span class="about-hero-tag">📘 المنهاج السوري المعتمد</span>
-        <span class="about-hero-tag">🎓 الصف العاشر </span>
+        <span class="about-hero-tag">🎓 الصف العاشر</span>
       </div>
-    </div>
-    <div class="about-hero-visual">
-      <img src="about-symbol.png" alt="رمز منصة المعلوماتية للجميع" class="about-symbol-img" loading="lazy" decoding="async">
     </div>
   </div>
 
@@ -2452,7 +2472,7 @@ main {
     <div class="about-side-stack">
       <div class="about-panel-card">
         <div class="about-panel-header"><span class="about-step-num">01</span><h2>نبذة عن المنصة</h2></div>
-        <p>تهدف منصة المعلوماتية للجميع إلى توفير بيئة تعليمية رقمية منظمة وسهلة الوصول لطلاب الصف العاشر  في مادة تكنولوجيا المعلومات والاتصالات.</p>
+        <p>تهدف منصة المعلوماتية للجميع إلى توفير بيئة تعليمية رقمية منظمة وسهلة الوصول لطلاب الصف العاشر في مادة تكنولوجيا المعلومات والاتصالات.</p>
         <p>تجمع المنصة بين الدروس المصنفة حسب الوحدات، والكتاب المدرسي، والخطة الدرسية، والاختبارات التفاعلية وبنك الأسئلة في مكان واحد.</p>
       </div>
       <div class="about-panel-card about-vision-dark-panel">
@@ -2466,17 +2486,62 @@ main {
 
   <div class="about-teacher-banner">
     <div class="about-teacher-info">
-      <span class="about-teacher-kicker">👩‍🏫 إعداد </span>
+      <span class="about-teacher-kicker">👩‍🏫 إعداد</span>
       <div class="about-teacher-name">المدرّسة سوليناز زفنكي</div>
-      <p>مادة المعلوماتية — الصف العاشر </p>
+      <p>مادة المعلوماتية — الصف العاشر</p>
       <div class="about-teacher-badges">
-        <span class="about-teacher-badge">📍  الحسكة- القامشلي</span>
+        <span class="about-teacher-badge">📍 الحسكة - القامشلي</span>
         <span class="about-teacher-badge">🏫 مادة المعلوماتية</span>
       </div>
     </div>
-    <div class="about-teacher-emblem" aria-hidden="true"><div class="emblem-hex">SZ</div></div>
+    <div class="about-teacher-emblem">
+      <div class="emblem-hex" aria-label="شعار المعلمة سوليناز زفنكي">
+        <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFE699"/>
+              <stop offset="50%" stop-color="#F2C14E"/>
+              <stop offset="100%" stop-color="#C89228"/>
+            </linearGradient>
+          </defs>
+
+          <!-- نجوم متلألئة حول الرمز -->
+          <path d="M26 32 L28 36 L32 38 L28 40 L26 44 L24 40 L20 38 L24 36 Z" fill="#FFE082"/>
+          <path d="M96 28 L97.5 31 L100.5 32.5 L97.5 34 L96 37 L94.5 34 L91.5 32.5 L94.5 31 Z" fill="#FFE082"/>
+          <path d="M22 68 L23.5 71 L26.5 72.5 L23.5 74 L22 77 L20.5 74 L17.5 72.5 L20.5 71 Z" fill="#FFE082"/>
+          <circle cx="98" cy="70" r="1.8" fill="#FFE082"/>
+          <circle cx="34" cy="24" r="1.4" fill="#FFE082"/>
+
+          <!-- قبعة التخرج -->
+          <path d="M60 16 L90 29 L60 42 L30 29 Z" stroke="url(#goldGrad)" stroke-width="2.5" stroke-linejoin="round" fill="rgba(242,193,78,0.12)"/>
+          <path d="M41 35 V47 C41 51 50 54 60 54 C70 54 79 51 79 47 V35" stroke="url(#goldGrad)" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M35 31 V48" stroke="url(#goldGrad)" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="35" cy="50" r="2.2" fill="url(#goldGrad)"/>
+
+          <!-- رمز البرمجة </> -->
+          <path d="M48 62 L40 69 L48 76" stroke="url(#goldGrad)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M64 62 L72 69 L64 76" stroke="url(#goldGrad)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M59 59 L53 79" stroke="url(#goldGrad)" stroke-width="2.6" stroke-linecap="round"/>
+
+          <!-- ريشة القلم المائلة -->
+          <g transform="translate(86, 62) rotate(32)">
+            <path d="M0 -18 L6 -2 L3 14 L0 18 L-3 14 L-6 -2 Z" stroke="url(#goldGrad)" stroke-width="1.8" fill="rgba(242,193,78,0.18)"/>
+            <line x1="0" y1="6" x2="0" y2="17" stroke="url(#goldGrad)" stroke-width="1.2"/>
+            <circle cx="0" cy="4" r="1.4" fill="url(#goldGrad)"/>
+          </g>
+
+          <!-- الاسم بخط توقيع رقيق -->
+          <text x="60" y="102" text-anchor="middle" fill="url(#goldGrad)" font-family="'Aref Ruqaa', 'Amiri', 'Traditional Arabic', serif" font-size="13.5" font-weight="400" letter-spacing="0.2">
+            سوليناز زفنكي
+          </text>
+          <!-- خط انسيابي خفيف تحت الاسم -->
+          <path d="M26 107 Q60 112 94 105" stroke="url(#goldGrad)" stroke-width="0.9" stroke-linecap="round" opacity="0.8"/>
+        </svg>
+      </div>
+    </div>
   </div>
 </div>
+
 
 </main>
 
