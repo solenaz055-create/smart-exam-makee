@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>بنك الأسئلة الشامل | منصة المعلوماتية للجميع</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{--blue:#1455a0;--blue2:#2677c9;--pale:#eef6ff;--ink:#18324d;--muted:#66788a;--line:#dce8f4;--green:#16845b}
-*{box-sizing:border-box}body{margin:0;background:#f4f8fc;color:var(--ink);font-family:'Cairo',sans-serif;line-height:1.85}
+*{box-sizing:border-box}body{margin:0;background:#f4f8fc;color:var(--ink);font-family:'Tajawal',sans-serif;font-size:16px;line-height:1.8}
 header{background:linear-gradient(130deg,#103d78,#2677c9);color:white;padding:28px 16px 34px;text-align:center}
-header .tag{display:inline-block;background:#ffffff20;border:1px solid #ffffff45;padding:4px 13px;border-radius:30px;font-size:13px}
+header .tag{display:inline-block;background:#ffffff20;border:1px solid #ffffff45;padding:4px 13px;border-radius:30px;font-size:14px}
 header h1{font-size:clamp(23px,5vw,34px);margin:10px 0 2px;font-weight:800}header p{margin:3px 0;color:#e5f1ff}
 main{width:min(980px,94%);margin:22px auto 50px}
 .intro,.panel,.question{background:white;border:1px solid var(--line);border-radius:16px;padding:17px;margin-bottom:15px;box-shadow:0 5px 18px #163c6410}
-.intro h2{margin:0 0 5px;color:var(--blue);font-size:20px}.intro p{margin:4px 0;color:var(--muted)}
+.intro h2{margin:0 0 5px;color:var(--blue);font-size:21px}.intro p{margin:4px 0;color:var(--muted)}
 .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:16px 0}
 input,select{width:100%;padding:12px 13px;border:1px solid #cbd9e8;border-radius:11px;background:white;font:inherit;color:var(--ink);outline:none}
 input:focus,select:focus{border-color:var(--blue2);box-shadow:0 0 0 3px #2677c91c}
@@ -21,18 +21,18 @@ input:focus,select:focus{border-color:var(--blue2);box-shadow:0 0 0 3px #2677c91
 .unit-btn,.small-btn{border:1px solid #cbdced;background:white;color:var(--blue);border-radius:11px;padding:9px 13px;font:inherit;font-weight:700;cursor:pointer}
 .unit-btn.active,.small-btn.primary{background:var(--blue);color:white;border-color:var(--blue)}
 .unit-btn:hover,.small-btn:hover{filter:brightness(.97)}
-.summary{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:14px;margin:10px 2px}
+.summary{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:15px;margin:10px 2px}
 .qhead{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
-.badge{font-size:12px;padding:2px 9px;border-radius:20px;background:#edf5ff;color:#185b9f;font-weight:700}
+.badge{font-size:13px;padding:2px 9px;border-radius:20px;background:#edf5ff;color:#185b9f;font-weight:700}
 .badge.level{background:#f1f3f6;color:#536477}.badge.type{background:#eaf7f1;color:#14744f}
-.question h3{font-size:16px;margin:7px 0 12px;color:#18324d}
+.question h3{font-size:17px;margin:7px 0 12px;color:#18324d}
 .answer{display:none;background:#f0f8f4;border-right:4px solid var(--green);padding:12px 14px;border-radius:10px;margin-top:12px}
 .answer.show{display:block}.answer strong{color:#116b4a}.answer p{margin:4px 0}
-.small-btn{padding:7px 13px;font-size:13px}
+.small-btn{padding:7px 13px;font-size:14px}
 .empty{text-align:center;padding:35px;color:var(--muted);background:white;border:1px dashed #b9cde0;border-radius:14px}
-footer{text-align:center;color:#718196;padding:20px;font-size:13px}
+footer{text-align:center;color:#718196;padding:20px;font-size:14px}
 .bank-navigation{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 16px;justify-content:center}
-.bank-nav-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border-radius:11px;text-decoration:none;font:700 13px 'Cairo',sans-serif;transition:filter .2s,transform .2s;box-shadow:0 3px 10px #163c6410}
+.bank-nav-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border-radius:11px;text-decoration:none;font:700 14px 'Tajawal',sans-serif;transition:filter .2s,transform .2s;box-shadow:0 3px 10px #163c6410}
 .bank-nav-btn:hover{filter:brightness(.96);transform:translateY(-1px)}
 .bank-home{background:#fff;color:#1455a0;border:1px solid #cbdced}
 .bank-units{background:#eaf5f0;color:#16704f;border:1px solid #c8e4d7}
