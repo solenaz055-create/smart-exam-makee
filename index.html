@@ -935,7 +935,8 @@ main {
   background: #f3f6fc;
 }
 
-/* ===== صفحة الكتاب المدرسي ===== */
+
+/* ===== صفحة الكتاب المدرسي - التصميم المطور ===== */
 
 .book-hero-banner {
   background: linear-gradient(
@@ -945,21 +946,23 @@ main {
     #1679b8 100%
   );
   border-radius: 18px;
-  padding: 16px 20px;
-  color: #ffffff;
+  padding: 18px 24px;
+  color: #fff;
   margin-bottom: 16px;
   display: grid;
-  grid-template-columns: 1.55fr 0.45fr;
+  grid-template-columns: 1.65fr 0.35fr;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
   box-shadow: 0 8px 22px rgba(7, 50, 112, 0.20);
+  overflow: hidden;
+  min-height: 175px;
 }
 
 .book-hero-banner h2 {
   font-size: 21px;
   font-weight: 900;
-  color: #ffffff;
-  margin-bottom: 4px;
+  color: #fff;
+  margin-bottom: 6px;
 }
 
 .book-hero-banner p {
@@ -967,65 +970,51 @@ main {
   color: #d9edff;
   font-weight: 600;
   margin-bottom: 10px;
+  line-height: 1.8;
 }
 
 .book-meta-badges {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-bottom: 10px;
+  margin-bottom: 4px;
 }
 
 .book-meta-badge {
   background: rgba(255,255,255,0.15);
   border: 1px solid rgba(255,255,255,0.28);
-  color: #ffffff;
+  color: #fff;
   font-size: 11.5px;
   font-weight: 800;
   padding: 4px 11px;
   border-radius: 50px;
 }
 
-.book-cta-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
+/* دمج الغلاف مع البنر */
 
 .book-cover-showcase {
-  background: rgba(255,255,255,0.12);
-  border: 1px solid rgba(255,255,255,0.25);
-  border-radius: 14px;
-  padding: 6px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
-  max-height: 165px;
+  overflow: visible;
+  max-height: 160px;
 }
 
 .book-cover-img {
-  width: auto;
-  max-width: 100%;
-  max-height: 152px;
-  height: auto;
-  object-fit: contain;
-  border-radius: 9px;
   display: block;
+  width: auto;
+  height: 150px;
+  max-width: 100%;
+  object-fit: contain;
+  border-radius: 5px;
+  box-shadow: 0 5px 16px rgba(0,0,0,0.22);
 }
 
-.book-cover-label {
-  font-size: 15px;
-  font-weight: 900;
-  color: #d9f5ee;
-}
-
-.book-cover-sub {
-  font-size: 12.5px;
-  font-weight: 700;
-  color: #e3f2fd;
-  margin-top: 2px;
-}
+/* بطاقات الوحدات */
 
 .book-toc-grid {
   display: grid;
@@ -1075,43 +1064,51 @@ main {
   color: #399b9b;
 }
 
+/* الأجهزة اللوحية */
+
 @media (max-width: 1050px) {
   .book-toc-grid {
     grid-template-columns: repeat(3, 1fr);
   }
 }
 
+/* الهواتف */
+
 @media (max-width: 650px) {
   .book-hero-banner {
-    grid-template-columns: 1fr auto;
-    padding: 14px 16px;
-    gap: 12px;
+    grid-template-columns: 1fr 95px;
+    padding: 14px 12px;
+    gap: 8px;
+    min-height: 145px;
   }
 
   .book-hero-banner h2 {
-    font-size: 17px;
+    font-size: 16px;
   }
 
   .book-hero-banner p {
-    font-size: 12px;
-    margin-bottom: 8px;
+    font-size: 11px;
+    line-height: 1.7;
+  }
+
+  .book-meta-badge {
+    font-size: 10px;
+    padding: 3px 7px;
   }
 
   .book-cover-showcase {
-    max-height: 138px;
-    padding: 5px;
+    max-height: 125px;
   }
 
   .book-cover-img {
-    max-height: 126px;
+    height: 120px;
+    max-width: 95px;
   }
 
   .book-toc-grid {
     grid-template-columns: 1fr;
   }
 }
-
-  
 
 
 
@@ -2220,12 +2217,13 @@ main {
     </div>
 
     <div class="book-cover-showcase">
-      <img
-        src="./book.jpg"
-        alt="غلاف كتاب تكنولوجيا المعلومات والاتصالات — الصف العاشر"
-        class="book-cover-img"
-        decoding="sync"
-      />
+  <img
+  src="./book.jpg"
+  alt="غلاف كتاب تكنولوجيا المعلومات والاتصالات — الصف العاشر"
+  class="book-cover-img"
+  fetchpriority="high"
+  decoding="async"
+/>
     </div>
   </div>
 
