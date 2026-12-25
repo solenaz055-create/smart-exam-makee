@@ -935,57 +935,103 @@ main {
   background: #f3f6fc;
 }
 
-/* ===== صفحة الكتاب المدرسي المميزة ===== */
+/* ===== صفحة الكتاب المدرسي ===== */
+
 .book-hero-banner {
-  background: linear-gradient(135deg, #073270 0%, #0e52ab 60%, #1565c0 100%);
-  border-radius: 22px;
-  padding: 28px 32px;
+  background: linear-gradient(
+    135deg,
+    #073270 0%,
+    #0e52ab 58%,
+    #1679b8 100%
+  );
+  border-radius: 18px;
+  padding: 16px 20px;
   color: #ffffff;
-  margin-bottom: 22px;
+  margin-bottom: 16px;
   display: grid;
-  grid-template-columns: 1.4fr 0.6fr;
+  grid-template-columns: 1.55fr 0.45fr;
   align-items: center;
-  gap: 20px;
-  box-shadow: 0 10px 26px rgba(7, 50, 112, 0.16);
+  gap: 16px;
+  box-shadow: 0 8px 22px rgba(7, 50, 112, 0.20);
 }
 
-.book-hero-banner h2 { font-size: 27px; font-weight: 900; color: #ffffff; margin-bottom: 6px; }
-.book-hero-banner p { font-size: 14px; color: #cfe4ff; font-weight: 600; margin-bottom: 14px; }
-.book-meta-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-.book-meta-badge {
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.25);
+.book-hero-banner h2 {
+  font-size: 21px;
+  font-weight: 900;
   color: #ffffff;
-  font-size: 12.5px;
+  margin-bottom: 4px;
+}
+
+.book-hero-banner p {
+  font-size: 13px;
+  color: #d9edff;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.book-meta-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.book-meta-badge {
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.28);
+  color: #ffffff;
+  font-size: 11.5px;
   font-weight: 800;
-  padding: 5px 13px;
+  padding: 4px 11px;
   border-radius: 50px;
 }
-.book-cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
 
-.book-cover-showcase {
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 20px;
-  padding: 22px 18px;
-  text-align: center;
+.book-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
-.book-cover-emblem { font-size: 56px; line-height: 1.1; margin-bottom: 8px; }
-.book-cover-label { font-size: 15px; font-weight: 900; color: #ffd54f; }
-.book-cover-sub { font-size: 12.5px; font-weight: 700; color: #e3f2fd; margin-top: 2px; }
+.book-cover-showcase {
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 14px;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  max-height: 165px;
+}
+
+.book-cover-img {
+  width: auto;
+  max-width: 100%;
+  max-height: 152px;
+  height: auto;
+  object-fit: contain;
+  border-radius: 9px;
+  display: block;
+}
+
+.book-cover-label {
+  font-size: 15px;
+  font-weight: 900;
+  color: #d9f5ee;
+}
+
+.book-cover-sub {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #e3f2fd;
+  margin-top: 2px;
+}
 
 .book-toc-grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 12px;
   margin-bottom: 22px;
-}
-
-@media (max-width: 1050px) { .book-toc-grid { grid-template-columns: repeat(3, 1fr); } }
-@media (max-width: 650px) {
-  .book-toc-grid { grid-template-columns: 1fr; }
-  .book-hero-banner { grid-template-columns: 1fr; }
 }
 
 .book-toc-card {
@@ -1010,93 +1056,29 @@ main {
   align-self: flex-start;
 }
 
-.book-toc-card h4 { font-size: 14.5px; font-weight: 900; color: #092c5c; }
-.book-toc-card p { font-size: 12px; font-weight: 600; color: var(--text-muted); margin: 0; }
-.book-toc-link { font-size: 12.5px; font-weight: 800; color: #78A98B; }
-.book-cover-showcase {
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 20px;
-  padding: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-
-.book-cover-img {
-  width: 100%;
-  max-width: 220px;
-  height: auto;
-  border-radius: 12px;
-  display: block;
-}
-/* ===== البنر العلوي المدمج مع لون الغلاف ===== */
-/* ===== البنر العلوي المدمج مع لون الغلاف ===== */
-.book-hero-banner {
-  background: linear-gradient(135deg, #2d3b32 0%, #445946 58%, #5b6d52 100%);
-  border-radius: 18px;
-  padding: 16px 20px;
-  color: #ffffff;
-  margin-bottom: 16px;
-  display: grid;
-  grid-template-columns: 1.55fr 0.45fr;
-  align-items: center;
-  gap: 16px;
-  box-shadow: 0 8px 20px rgba(34, 45, 37, 0.16);
-}
-
-.book-hero-banner h2 {
-  font-size: 21px;
+.book-toc-card h4 {
+  font-size: 14.5px;
   font-weight: 900;
-  color: #ffffff;
-  margin-bottom: 4px;
+  color: #092c5c;
 }
 
-.book-hero-banner p {
-  font-size: 13px;
-  color: #e6ece6;
+.book-toc-card p {
+  font-size: 12px;
   font-weight: 600;
-  margin-bottom: 10px;
+  color: var(--text-muted);
+  margin: 0;
 }
 
-.book-meta-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 0;
-}
-
-.book-meta-badge {
-  background: rgba(255, 255, 255, 0.15);
-  border: 1px solid rgba(255, 255, 255, 0.26);
-  color: #ffffff;
-  font-size: 11.5px;
+.book-toc-link {
+  font-size: 12.5px;
   font-weight: 800;
-  padding: 4px 11px;
-  border-radius: 50px;
+  color: #399b9b;
 }
 
-.book-cover-showcase {
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 14px;
-  padding: 6px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  max-height: 165px;
-}
-
-.book-cover-img {
-  width: auto;
-  max-width: 100%;
-  max-height: 152px;
-  height: auto;
-  object-fit: contain;
-  border-radius: 9px;
-  display: block;
+@media (max-width: 1050px) {
+  .book-toc-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 @media (max-width: 650px) {
@@ -1123,7 +1105,14 @@ main {
   .book-cover-img {
     max-height: 126px;
   }
+
+  .book-toc-grid {
+    grid-template-columns: 1fr;
+  }
 }
+
+  
+
 
 
 #pdfViewer .pdf-toolbar button {
