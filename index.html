@@ -2037,7 +2037,7 @@ main {
       <span class="card-pill-btn btn-green"><span>ابدأ الاختبار</span><span class="arrow-circle">←</span></span>
     </div>
 
-    <div class="feature-card card-orange" onclick="showPage('question-bank')">
+    <div class="feature-card card-orange" onclick="window.location.href='question-bank.html'">
       <div>
         <div class="feature-icon-box">🧠</div>
     
@@ -2480,21 +2480,11 @@ main {
 
 <!-- ===== صفحة بنك الأسئلة ===== -->
 <div id="question-bank" class="page hidden">
-  <div class="section">
-    <div class="section-header-row">
-      <h2>🧠 بنك الأسئلة الشامل لجميع الوحدات</h2>
-      <button class="action action-secondary" onclick="showPage('home')">← العودة للرئيسية</button>
-    </div>
-    <p style="margin-bottom: 16px; color: #4b6584; font-weight: 700;">اختر الوحدة الدراسية لتصفية الأسئلة، ثم اضغط على «إظهار الإجابة والحل» لمراجعة الحل النموذجي.</p>
-    <div class="bank-unit-filter" id="bankUnitFilter">
-      <button type="button" class="bank-filter-btn active" data-unit="all" onclick="filterQuestionBank('all', this)">الكل</button>
-      <button type="button" class="bank-filter-btn" data-unit="1" onclick="filterQuestionBank('1', this)">الوحدة 1: قواعد المعطيات</button>
-      <button type="button" class="bank-filter-btn" data-unit="2" onclick="filterQuestionBank('2', this)">الوحدة 2: البرمجة C#</button>
-      <button type="button" class="bank-filter-btn" data-unit="3" onclick="filterQuestionBank('3', this)">الوحدة 3: الأجهزة الذكية</button>
-      <button type="button" class="bank-filter-btn" data-unit="4" onclick="filterQuestionBank('4', this)">الوحدة 4: الشبكات</button>
-      <button type="button" class="bank-filter-btn" data-unit="5" onclick="filterQuestionBank('5', this)">الوحدة 5: التجارة والأمان</button>
-    </div>
-    <div id="bankQuestionsContainer" class="bank-questions-list"></div>
+  <div class="section" style="text-align:center;">
+    <h2 style="margin-bottom:12px;">📚 بنك الأسئلة الشامل</h2>
+    <p style="margin-bottom:18px;">افتح بنك الأسئلة المحدّث لمراجعة الأسئلة والإجابات حسب الوحدة والدرس.</p>
+    <button class="action-btn-main" type="button" onclick="window.location.href='question-bank.html'">فتح بنك الأسئلة ←</button>
+    <button class="action-btn-secondary" type="button" onclick="showPage('home')">العودة إلى الرئيسية</button>
   </div>
 </div>
 
@@ -2713,19 +2703,6 @@ const unitsData = {
   }
 };
 
-const questionBankData = [
-  { id: "q1", unit: 1, unitLabel: "الوحدة 1: قواعد المعطيات", question: "ما الفائدة الأساسية من استخدام المفتاح الأساسي (Primary Key) في جدول قاعدة البيانات؟", options: ["تلوين خلايا الجدول تلقائياً", "تمييز كل سجل بشكل فريد ومنع التكرار والقيم الفارغة في حقل التعريف", "حذف السجلات القديمة تلقائياً", "تحويل الجدول إلى عرض تقديمي"], answer: "الإجابة الصحيحة: تمييز كل سجل بشكل فريد ومنع التكرار والقيم الفارغة في حقل التعريف." },
-  { id: "q2", unit: 1, unitLabel: "الوحدة 1: قواعد المعطيات", question: "أي نوع من العلاقات يعبّر عن ارتباط كل سجل في الجدول الأول بعدة سجلات في الجدول الثاني؟", options: ["علاقة رأس برأس (One-to-One)", "علاقة رأس بأطراف (One-to-Many)", "علاقة عشوائية", "لا توجد علاقة بين الجداول"], answer: "الإجابة الصحيحة: علاقة رأس بأطراف (One-to-Many)." },
-  { id: "q3", unit: 2, unitLabel: "الوحدة 2: البرمجة C#", question: "ما المقصود بالتابع العودي (Recursive Function) في البرمجة؟", options: ["تابع لا يقبل أي معاملات مطلقاً", "تابع يستدعي نفسه مباشرة أو بصورة غير مباشرة لحل مسألة أصغر مع وجود شرط توقف", "تابع يعمل فقط في واجهات المستخدم الرسومية", "تابع يحذف المتغيرات بعد انتهاء الحلقة"], answer: "الإجابة الصحيحة: تابع يستدعي نفسه مع وجود شرط توقف لتجنب الاستدعاء اللانهائي." },
-  { id: "q4", unit: 2, unitLabel: "الوحدة 2: البرمجة C#", question: "ما دور واجهة المستخدم الرسومية (GUI) في برامج C#؟", options: ["تسهيل تفاعل المستخدم مع البرنامج عبر الأزرار والحقول والنوافذ بدلاً من الأوامر النصية فقط", "زيادة حجم ملف التثبيت دون فائدة وظيفية", "استبدال المعالج المركزي", "تعطيل الأحداث البرمجية"], answer: "الإجابة الصحيحة: تسهيل تفاعل المستخدم مع البرنامج عبر الأزرار والحقول والنوافذ." },
-  { id: "q5", unit: 3, unitLabel: "الوحدة 3: الأجهزة الذكية", question: "ما الوظيفة الرئيسية للحساسات (Sensors) في الأجهزة الذكية؟", options: ["تحسس المتغيرات الفيزيائية والبيئية وتحويلها إلى بيانات رقمية", "زيادة سعة البطارية كيميائياً", "طباعة المستندات ورقياً", "حذف نظام التشغيل"], answer: "الإجابة الصحيحة: تحسس المتغيرات الفيزيائية والبيئية وتحويلها إلى بيانات رقمية." },
-  { id: "q6", unit: 3, unitLabel: "الوحدة 3: الأجهزة الذكية", question: "بماذا تتميز بيئة MIT App Inventor في بناء تطبيقات الأجهزة الذكية؟", options: ["الاعتماد على البرمجة المرئية باللبنات (Blocks) وتصميم الواجهات بسهولة", "تتطلب كتابة نظام تشغيل كامل من الصفر", "تعمل على الحواسيب العملاقة فقط", "لا تدعم تصميم واجهات المستخدم"], answer: "الإجابة الصحيحة: الاعتماد على البرمجة المرئية باللبنات (Blocks) وتصميم الواجهات بسهولة." },
-  { id: "q7", unit: 4, unitLabel: "الوحدة 4: الشبكات", question: "ما الفائدة الأساسية من مشاركة الموارد في الشبكة المحلية؟", options: ["إتاحة استخدام الطابعات والملفات والاتصال المشترك بين عدة أجهزة", "فصل الأجهزة عن بعضها ومنع تبادل البيانات", "إتلاف الأقراص الصلبة", "إيقاف عمل بروتوكولات الاتصال"], answer: "الإجابة الصحيحة: إتاحة استخدام الطابعات والملفات والاتصال المشترك لتقليل التكلفة وتسهيل العمل." },
-  { id: "q8", unit: 4, unitLabel: "الوحدة 4: الشبكات", question: "ما وظيفة عنوان الشبكة (IP Address)؟", options: ["تحديد هوية الجهاز وعنوانه المنطقي ضمن الشبكة لتوجيه البيانات", "تحديد لون شاشة الحاسوب", "زيادة سرعة المروحة", "تشفير لوحة المفاتيح"], answer: "الإجابة الصحيحة: تحديد هوية الجهاز وعنوانه المنطقي ضمن الشبكة لتوجيه البيانات." },
-  { id: "q9", unit: 5, unitLabel: "الوحدة 5: التجارة والأمان", question: "ما أهمية التشفير (Encryption) في المعاملات الرقمية؟", options: ["تحويل البيانات المقروءة إلى صيغة مشفرة لحماية الخصوصية ومنع التنصت", "إبطاء المتصفح عمداً", "حذف سجل المشتريات", "إظهار كلمات المرور للجميع"], answer: "الإجابة الصحيحة: تحويل البيانات المقروءة إلى صيغة مشفرة لحماية الخصوصية." },
-  { id: "q10", unit: 5, unitLabel: "الوحدة 5: التجارة والأمان", question: "أي من الممارسات التالية يعزز الأمان الرقمي؟", options: ["استخدام كلمة مرور قوية والتحقق من موثوقية الموقع وتحديث النظام", "مشاركة كلمة المرور في الرسائل العامة", "تحميل ملفات مجهولة المصدر", "تجاهل تنبيهات الأمان"], answer: "الإجابة الصحيحة: استخدام كلمة مرور قوية والتحقق من موثوقية الموقع وتحديث النظام." }
-];
-
 const STORAGE_KEYS = {
   completedLessons: "inf10_completed_lessons_v1",
   studentResults: "inf10_student_results_v1"
@@ -2810,8 +2787,8 @@ function showPage(pageId, btnEl) {
   } else if (pageId === "achievements") {
     renderAchievements();
   } else if (pageId === "question-bank") {
-    const activeBtn = document.querySelector("#bankUnitFilter .bank-filter-btn.active");
-    renderQuestionBank(activeBtn ? activeBtn.getAttribute("data-unit") : "all");
+    window.location.href = "question-bank.html";
+    return;
   } else if (pageId === "results") {
     renderStudentResults();
   }
@@ -3134,49 +3111,6 @@ function togglePlanCompactView() {
   table.dataset.compact = isCompact ? "0" : "1";
 }
 
-function filterQuestionBank(unitFilter, btnEl) {
-  document.querySelectorAll("#bankUnitFilter .bank-filter-btn").forEach(b => b.classList.remove("active"));
-  if (btnEl) btnEl.classList.add("active");
-  renderQuestionBank(unitFilter);
-}
-
-function renderQuestionBank(unitFilter) {
-  const container = document.getElementById("bankQuestionsContainer");
-  if (!container) return;
-
-  const filtered = unitFilter === "all"
-    ? questionBankData
-    : questionBankData.filter(q => String(q.unit) === String(unitFilter));
-
-  container.innerHTML = "";
-  if (filtered.length === 0) {
-    container.innerHTML = `<p style="color:#4b6584; font-weight:700;">لا توجد أسئلة متاحة لهذه الوحدة حالياً.</p>`;
-    return;
-  }
-
-  filtered.forEach((item, idx) => {
-    const ansId = `bank-ans-${item.id}`;
-    const card = document.createElement("div");
-    card.className = "bank-q-card";
-    card.innerHTML = `
-      <span class="bank-q-meta">${item.unitLabel} — سؤال ${idx + 1}</span>
-      <div class="bank-q-text">${item.question}</div>
-      <ul class="bank-q-options">${item.options.map(opt => `<li>${opt}</li>`).join("")}</ul>
-      <button type="button" class="action action-secondary" onclick="toggleBankAnswer('${ansId}', this)">💡 إظهار الإجابة والحل</button>
-      <div id="${ansId}" class="bank-q-answer hidden">${item.answer}</div>
-    `;
-    container.appendChild(card);
-  });
-}
-
-function toggleBankAnswer(ansId, btnEl) {
-  const ansEl = document.getElementById(ansId);
-  if (!ansEl) return;
-  const willShow = ansEl.classList.contains("hidden");
-  ansEl.classList.toggle("hidden", !willShow);
-  if (btnEl) btnEl.textContent = willShow ? "🙈 إخفاء الإجابة والحل" : "💡 إظهار الإجابة والحل";
-}
-
 function getStudentResults() {
   try {
     const raw = localStorage.getItem(STORAGE_KEYS.studentResults);
@@ -3315,7 +3249,6 @@ function escapeHtml(str) {
 document.addEventListener("DOMContentLoaded", () => {
   updateProgressUI();
   renderStudentResults();
-  renderQuestionBank("all");
 
   // عند العودة من أي اختبار، افتح صفحة الاختبارات مباشرة
   const params = new URLSearchParams(window.location.search);
