@@ -12,7 +12,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <link rel="preload" as="image" href="logo.png" fetchpriority="high">
 <link rel="preload" as="image" href="hero-bg.jpg" fetchpriority="high">
@@ -49,11 +49,25 @@ html {
 }
 
 body {
-  font-family: 'Cairo', Tahoma, Arial, sans-serif;
+  font-family: 'IBM Plex Sans Arabic', Tahoma, Arial, sans-serif;
+  font-size: 15px;
   background-color: var(--bg-page);
   color: var(--text-dark);
-  line-height: 1.7;
+  line-height: 1.75;
   overflow-x: hidden;
+}
+
+/* تخصيص خط Alexandria للعناوين لإبراز الهوية الاحترافية */
+h1, h2, h3, h4,
+.nav-btn,
+.hero-cta-btn,
+.card-pill-btn,
+.stat-num,
+.stat-excellence,
+.unit-banner-title,
+.about-teacher-name,
+.quiz-start-btn {
+  font-family: 'Alexandria', 'IBM Plex Sans Arabic', sans-serif;
 }
 
 button, a {
@@ -1960,6 +1974,59 @@ main {
 
   #achievements .achievement-icon {
     font-size: 37px;
+  }
+}
+
+/* ===== تحسينات احترافية لأحجام الخطوط والتباين ===== */
+.unit-card-desc,
+.unit-mini-lessons li,
+.book-hero-banner p,
+.quiz-bento-card p {
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.book-toc-card p,
+.detailed-plan-table,
+.plan-btn-open,
+.plan-btn-download,
+.plan-btn-tool {
+  font-size: 13.5px;
+}
+
+/* منع أي نص من النزول تحت 12px لراحة العين */
+.unit-lessons-badge,
+.unit-footer-status,
+.lesson-number,
+.lesson-status-tag,
+.toggle-complete-btn,
+.book-meta-badge,
+.book-toc-num,
+.book-toc-link,
+.plan-summary-badge,
+.plan-page-tag,
+.plan-approval-role,
+.bank-q-meta,
+.quiz-unit-pill,
+.quiz-chip,
+.about-teacher-badge,
+.achievements-counter span,
+.achievement-badge small {
+  font-size: 12px !important;
+}
+
+/* تحسين القراءة على الهواتف */
+@media (max-width: 650px) {
+  .book-hero-banner h2 {
+    font-size: 17px;
+  }
+  .book-hero-banner p {
+    font-size: 12.5px;
+    line-height: 1.75;
+  }
+  .book-meta-badge {
+    font-size: 11.5px !important;
+    padding: 4px 8px;
   }
 }
 </style>
