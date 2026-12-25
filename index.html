@@ -1006,6 +1006,24 @@ main {
 .book-toc-card h4 { font-size: 14.5px; font-weight: 900; color: #092c5c; }
 .book-toc-card p { font-size: 12px; font-weight: 600; color: var(--text-muted); margin: 0; }
 .book-toc-link { font-size: 12.5px; font-weight: 800; color: #78A98B; }
+.book-cover-showcase {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 20px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.book-cover-img {
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+  border-radius: 12px;
+  display: block;
+}
 
 #pdfViewer {
   margin-top: 15px;
@@ -2129,15 +2147,15 @@ main {
         <span class="book-meta-badge">21 درساً تعليمياً</span>
         <span class="book-meta-badge">نسخة PDF عالية الوضوح</span>
       </div>
-      <div class="book-cta-row">
-        <a class="action action-secondary" href="book10.pdf" target="_blank" rel="noopener noreferrer">↗ فتح في تبويب جديد</a>
-        <a class="action action-secondary" href="book10.pdf" download="كتاب-المعلوماتية-الصف-العاشر.pdf">⬇ تحميل الكتاب PDF</a>
-      </div>
     </div>
+
     <div class="book-cover-showcase">
-      <div class="book-cover-emblem">📘</div>
-      <div class="book-cover-label">تكنولوجيا المعلومات والاتصالات</div>
-      <div class="book-cover-sub">الصف العاشر — المنهاج السوري</div>
+      <img
+        src="./book.jpg"
+        alt="غلاف كتاب تكنولوجيا المعلومات والاتصالات — الصف العاشر"
+        class="book-cover-img"
+        decoding="sync"
+      />
     </div>
   </div>
 
@@ -2181,6 +2199,7 @@ main {
     frame.src = base + '&t=' + Date.now();
   }
 </script>
+
 
 <!-- ===== صفحة الخطة الدرسية ===== -->
 <div id="plan" class="page hidden">
