@@ -151,26 +151,33 @@ a {
   color: #ffd54f;
   margin-top: 2px;
 }
-
 .brand-logo-wrap {
   width: 84px;
   height: 84px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: transparent;
-  box-shadow: none;
   border-radius: 50%;
   flex-shrink: 0;
-  overflow: hidden;
+
+  background: radial-gradient(
+    circle,
+    rgba(255,255,255,0.42) 0%,
+    rgba(151,235,229,0.35) 42%,
+    rgba(83,190,205,0.18) 65%,
+    transparent 78%
+  );
+
+  box-shadow:
+    0 0 14px rgba(255,255,255,0.35),
+    0 0 28px rgba(111,222,220,0.30);
 }
 
 .platform-logo {
-  display: block;
-  width: 84px;
-  height: 84px;
+  width: 80px;
+  height: 80px;
   object-fit: contain;
-  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.18));
+  filter: drop-shadow(0 0 6px rgba(255,255,255,0.65));
 }
 
 /* ===== الحاوية الرئيسية ===== */
