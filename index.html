@@ -158,19 +158,20 @@ a {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.42) 0%, rgba(255, 213, 79, 0.16) 52%, transparent 75%);
-  box-shadow: 0 0 18px rgba(255, 255, 255, 0.35), 0 0 28px rgba(255, 213, 79, 0.22);
+  background: transparent;
+  box-shadow: none;
   border-radius: 50%;
   flex-shrink: 0;
+  overflow: hidden;
 }
 
 .platform-logo {
-  height: 80px;
-  width: auto;
+  display: block;
+  width: 84px;
+  height: 84px;
   object-fit: contain;
   filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.18));
 }
-
 
 /* ===== الحاوية الرئيسية ===== */
 main {
@@ -1884,7 +1885,7 @@ main {
 <header class="top-navbar">
   <div class="brand-area">
     <div class="brand-logo-wrap">
-      <img src="logo.png" alt="شعار منصة المعلوماتية للجميع" class="platform-logo" width="76" height="76" decoding="sync" fetchpriority="high">
+      <img src="logo1.png" alt="شعار منصة المعلوماتية للجميع" class="platform-logo" width="76" height="76" decoding="sync" fetchpriority="high">
     </div>
     <div class="brand-titles">
       <h1>منصة المعلوماتية للجميع</h1>
