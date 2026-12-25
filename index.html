@@ -1024,6 +1024,98 @@ main {
   border-radius: 12px;
   display: block;
 }
+/* ===== البنر العلوي المدمج مع لون الغلاف ===== */
+.book-hero-banner {
+  background: linear-gradient(135deg, #2d3b32 0%, #445946 58%, #5b6d52 100%);
+  border-radius: 18px;
+  padding: 16px 20px;
+  color: #ffffff;
+  margin-bottom: 16px;
+  display: grid;
+  grid-template-columns: 1.55fr 0.45fr;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 8px 20px rgba(34, 45, 37, 0.16);
+}
+
+.book-hero-banner h2 {
+  font-size: 21px;
+  font-weight: 900;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.book-hero-banner p {
+  font-size: 13px;
+  color: #e6ece6;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.book-meta-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 0;
+}
+
+.book-meta-badge {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 4px 11px;
+  border-radius: 50px;
+}
+
+.book-cover-showcase {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 14px;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  max-height: 165px;
+}
+
+.book-cover-img {
+  width: auto;
+  max-width: 100%;
+  max-height: 152px;
+  height: auto;
+  object-fit: contain;
+  border-radius: 9px;
+  display: block;
+}
+
+@media (max-width: 650px) {
+  .book-hero-banner {
+    grid-template-columns: 1fr auto;
+    padding: 14px 16px;
+    gap: 12px;
+  }
+
+  .book-hero-banner h2 {
+    font-size: 17px;
+  }
+
+  .book-hero-banner p {
+    font-size: 12px;
+    margin-bottom: 8px;
+  }
+
+  .book-cover-showcase {
+    max-height: 138px;
+    padding: 5px;
+  }
+
+  .book-cover-img {
+    max-height: 126px;
+  }
+}
 
 #pdfViewer {
   margin-top: 15px;
