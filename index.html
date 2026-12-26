@@ -2198,6 +2198,61 @@ main {
       </div>
       <span class="card-pill-btn btn-blue"><span>ابدأ التعلّم</span><span class="arrow-circle">←</span></span>
     </div>
+
+    <div class="feature-card card-green" onclick="showPage('tests')">
+      <div>
+        <div class="feature-icon-box">📋</div>
+        <h3>اختبر معلوماتك</h3>
+        <p>تحديات واختبارات تفاعلية</p>
+      </div>
+      <span class="card-pill-btn btn-green"><span>ابدأ الاختبار</span><span class="arrow-circle">←</span></span>
+    </div>
+
+    <div class="feature-card card-orange" onclick="window.location.href='question-bank.html'">
+      <div>
+        <div class="feature-icon-box">🧠</div>
+    
+        
+        <a href="question-bank.html" class="card">
+  <h3>📚 بنك الأسئلة الشامل</h3>
+  <p>مرجع للمراجعة والفهم والتحضير للامتحان</p>
+  <span>استكشف بنك الأسئلة ←</span>
+        </a>
+      </div>
+      <span class="card-pill-btn btn-orange"><span>تصفّح البنك</span><span class="arrow-circle">←</span></span>
+    </div>
+
+<div class="feature-card card-purple" onclick="window.location.href='results.html'">
+      <div>
+        <div class="feature-icon-box">📊</div>
+        <h3>محصلات الطلاب</h3>
+        <p>متابعة الدرجات والنتائج</p>
+      </div>
+      <span class="card-pill-btn btn-purple"><span>عرض المحصلات</span><span class="arrow-circle">←</span></span>
+    </div>
+  </section>
+
+  <!-- ===== بطاقة خرائط المفاهيم المستقلة ===== -->
+  <section class="concept-map-promo" onclick="showPage('concept-maps')" role="button" tabindex="0"
+           onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showPage('concept-maps');}">
+    <div class="concept-map-promo-icon" aria-hidden="true">🧩</div>
+    <div class="concept-map-promo-text">
+      <span class="concept-map-eyebrow">تعلّم بصري • افهم • اربط • تذكّر</span>
+      <h2>خرائط المفاهيم</h2>
+      <p>اكتشف أفكار الوحدات الدراسية وروابطها من خلال خرائط مفاهيم منظمة وملونة.</p>
+    </div>
+    <span class="concept-map-promo-action">استكشف الخرائط <span aria-hidden="true">←</span></span>
+  </section>
+
+  <section class="unified-stats-bar">
+    <div class="stat-cell"><span class="stat-badge-icon">📘</span><div class="stat-info"><span class="stat-num">5</span><span class="stat-txt">وحدات تعليمية</span></div></div>
+    <div class="stat-cell"><span class="stat-badge-icon">📄</span><div class="stat-info"><span class="stat-num">21</span><span class="stat-txt">درساً تعليمياً</span></div></div>
+    <div class="stat-cell"><span class="stat-badge-icon">✅</span><div class="stat-info"><span class="stat-num">15</span><span class="stat-txt">مستوى اختبارياً</span></div></div>
+    <div class="stat-cell"><span class="stat-badge-icon">👥</span><div class="stat-info"><span class="stat-excellence">معاً نحو التميز</span></div></div>
+  </section>
+</div>
+
+
 <!-- ===== أنماط صفحة خرائط المفاهيم ===== -->
 <style>
 .concept-maps-header{margin:25px 0 20px;padding:22px;border-radius:20px;background:linear-gradient(120deg,#496f8c,#7898b2);color:#fff;display:flex;align-items:center;gap:15px;flex-wrap:wrap;box-shadow:0 7px 18px rgba(65,100,130,.13)}
@@ -2264,105 +2319,6 @@ main {
     </article>
   </section>
 </div>
-
-    <div class="feature-card card-green" onclick="showPage('tests')">
-      <div>
-        <div class="feature-icon-box">📋</div>
-        <h3>اختبر معلوماتك</h3>
-        <p>تحديات واختبارات تفاعلية</p>
-      </div>
-      <span class="card-pill-btn btn-green"><span>ابدأ الاختبار</span><span class="arrow-circle">←</span></span>
-    </div>
-
-    <div class="feature-card card-orange" onclick="window.location.href='question-bank.html'">
-      <div>
-        <div class="feature-icon-box">🧠</div>
-    
-        
-        <a href="question-bank.html" class="card">
-  <h3>📚 بنك الأسئلة الشامل</h3>
-  <p>مرجع للمراجعة والفهم والتحضير للامتحان</p>
-  <span>استكشف بنك الأسئلة ←</span>
-        </a>
-      </div>
-      <span class="card-pill-btn btn-orange"><span>تصفّح البنك</span><span class="arrow-circle">←</span></span>
-    </div>
-
-<div class="feature-card card-purple" onclick="window.location.href='results.html'">
-      <div>
-        <div class="feature-icon-box">📊</div>
-        <h3>محصلات الطلاب</h3>
-        <p>متابعة الدرجات والنتائج</p>
-      </div>
-      <span class="card-pill-btn btn-purple"><span>عرض المحصلات</span><span class="arrow-circle">←</span></span>
-    </div>
-  </section>
-
-  <!-- ===== بطاقة خرائط المفاهيم المستقلة ===== -->
-  <section class="concept-map-promo" onclick="showPage('concept-maps')" role="button" tabindex="0"
-           onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showPage('concept-maps');}">
-    <div class="concept-map-promo-icon" aria-hidden="true">🧩</div>
-    <div class="concept-map-promo-text">
-      <span class="concept-map-eyebrow">تعلّم بصري • افهم • اربط • تذكّر</span>
-      <h2>خرائط المفاهيم</h2>
-      <p>اكتشف أفكار الوحدات الدراسية وروابطها من خلال خرائط مفاهيم منظمة وملونة.</p>
-    </div>
-    <span class="concept-map-promo-action">استكشف الخرائط <span aria-hidden="true">←</span></span>
-  </section>
-
-  <section class="unified-stats-bar">
-    <div class="stat-cell"><span class="stat-badge-icon">📘</span><div class="stat-info"><span class="stat-num">5</span><span class="stat-txt">وحدات تعليمية</span></div></div>
-    <div class="stat-cell"><span class="stat-badge-icon">📄</span><div class="stat-info"><span class="stat-num">21</span><span class="stat-txt">درساً تعليمياً</span></div></div>
-    <div class="stat-cell"><span class="stat-badge-icon">✅</span><div class="stat-info"><span class="stat-num">15</span><span class="stat-txt">مستوى اختبارياً</span></div></div>
-    <div class="stat-cell"><span class="stat-badge-icon">👥</span><div class="stat-info"><span class="stat-excellence">معاً نحو التميز</span></div></div>
-  </section>
-</div>
-
-<!-- ===== صفحة خرائط المفاهيم ===== -->
-<div id="concept-maps" class="page hidden">
-  <section class="concept-maps-header">
-    <div class="concept-maps-header-icon" aria-hidden="true">🧩</div>
-    <div>
-      <h2>خرائط المفاهيم</h2>
-      <p>ملخصات بصرية تساعدك على تنظيم المعلومات وربط المفاهيم في كل وحدة دراسية.</p>
-    </div>
-    <button type="button" class="concept-maps-back" onclick="showPage('home')">← العودة للرئيسية</button>
-  </section>
-
-  <div class="concept-maps-intro">
-    <strong>اختر الوحدة الدراسية</strong>
-    <span>سيتم عرض خارطة المفاهيم الخاصة بكل وحدة هنا بعد تجهيزها.</span>
-  </div>
-
-  <section class="concept-maps-grid" aria-label="خرائط الوحدات الدراسية">
-    <article class="concept-map-unit concept-map-unit-1">
-      <span class="concept-map-unit-icon">🗄️</span>
-      <div><small>الوحدة الأولى</small><h3>قواعد المعطيات</h3></div>
-      <span class="concept-map-status">قيد الإعداد</span>
-    </article>
-    <article class="concept-map-unit concept-map-unit-2">
-      <span class="concept-map-unit-icon">💻</span>
-      <div><small>الوحدة الثانية</small><h3>البرمجة بلغة C#</h3></div>
-      <span class="concept-map-status">قيد الإعداد</span>
-    </article>
-    <article class="concept-map-unit concept-map-unit-3">
-      <span class="concept-map-unit-icon">📱</span>
-      <div><small>الوحدة الثالثة</small><h3>الأجهزة الذكية</h3></div>
-      <span class="concept-map-status">قيد الإعداد</span>
-    </article>
-    <article class="concept-map-unit concept-map-unit-4">
-      <span class="concept-map-unit-icon">🌐</span>
-      <div><small>الوحدة الرابعة</small><h3>شبكات الحاسوب</h3></div>
-      <span class="concept-map-status">قيد الإعداد</span>
-    </article>
-    <article class="concept-map-unit concept-map-unit-5">
-      <span class="concept-map-unit-icon">🛒</span>
-      <div><small>الوحدة الخامسة</small><h3>التجارة الإلكترونية واعتبارات الأمان</h3></div>
-      <span class="concept-map-status">قيد الإعداد</span>
-    </article>
-  </section>
-</div>
-
 <!-- ===== صفحة الوحدات والدروس ===== -->
 <div id="units" class="page hidden">
   <div class="units-header-card" id="unitsHeaderBanner">
