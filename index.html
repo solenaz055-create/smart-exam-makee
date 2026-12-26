@@ -921,31 +921,68 @@ main {
   box-shadow: 0 9px 20px rgba(6, 41, 92, 0.32);
   filter: brightness(1.06);
 }
+.wordart-banner,
+.wordart-banner.is-lit {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.55);
+  border: none;
+}
+
+.wordart-banner .wordart-icon,
 .wordart-banner.is-lit .wordart-icon {
-  filter: drop-shadow(0 0 10px rgba(245, 180, 0, 0.65))
-          drop-shadow(0 0 22px rgba(34, 211, 238, 0.35));
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 10px rgba(13, 148, 136, 0.55));
+  animation: floatIcon 3s ease-in-out infinite;
 }
 
+.wordart-banner .wordart-text,
 .wordart-banner.is-lit .wordart-text {
-  background: linear-gradient(to left, #fff3b0 0%, #ffd54f 45%, #38bdf8 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 0 8px rgba(245, 180, 0, 0.75))
-          drop-shadow(0 0 18px rgba(14, 165, 233, 0.55));
-  animation: glowPulse 2.8s ease-in-out infinite;
+  font-size: clamp(32px, 6.5vw, 48px);
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: 0.2px;
+  /* لون تركوازي غامق موحّد للجملة كاملة بدون قصّ تدرج ذهبي */
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  -webkit-text-fill-color: #0b5d5b !important;
+  color: #0b5d5b !important;
+  /* إطار أبيض ناعم + إضاءة تركوازية حول الكلمات */
+  text-shadow:
+    -1.5px -1.5px 0 #ffffff,
+     1.5px -1.5px 0 #ffffff,
+    -1.5px  1.5px 0 #ffffff,
+     1.5px  1.5px 0 #ffffff,
+     0 0 12px rgba(20, 184, 166, 0.85),
+     0 0 26px rgba(13, 148, 136, 0.55);
+  animation: tealHaloGlow 2.8s ease-in-out infinite;
 }
 
-@keyframes glowPulse {
+@keyframes tealHaloGlow {
   0%, 100% {
-    filter: drop-shadow(0 0 7px rgba(245, 180, 0, 0.65))
-            drop-shadow(0 0 14px rgba(14, 165, 233, 0.4));
+    text-shadow:
+      -1.5px -1.5px 0 #ffffff,
+       1.5px -1.5px 0 #ffffff,
+      -1.5px  1.5px 0 #ffffff,
+       1.5px  1.5px 0 #ffffff,
+       0 0 10px rgba(20, 184, 166, 0.75),
+       0 0 22px rgba(13, 148, 136, 0.45);
   }
   50% {
-    filter: drop-shadow(0 0 14px rgba(245, 180, 0, 0.95))
-            drop-shadow(0 0 26px rgba(34, 211, 238, 0.75));
+    text-shadow:
+      -1.5px -1.5px 0 #ffffff,
+       1.5px -1.5px 0 #ffffff,
+      -1.5px  1.5px 0 #ffffff,
+       1.5px  1.5px 0 #ffffff,
+       0 0 16px rgba(45, 212, 191, 0.95),
+       0 0 34px rgba(15, 118, 110, 0.75);
   }
 }
+
 
 </style>
 </head>
