@@ -2140,12 +2140,12 @@ main {
   }
 }
   /* ===== عبارة معاً نصنع الفرق ===== */
+
 .hero-team-slogan {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 16px;
-  position: relative;
   margin-top: 22px;
   padding: 8px 0;
   background: transparent;
@@ -2162,18 +2162,32 @@ main {
 }
 
 .team-icon svg {
-  width: 62px;
-  height: 62px;
+  width: 68px;
+  height: 68px;
 }
 
 .team-slogan-text {
-  color: #ffffff;
+  color: #D9B66F;
   font-family: "Cairo", sans-serif;
   font-size: 22px;
   font-weight: 800;
-  letter-spacing: .2px;
-  text-shadow: 0 2px 5px rgba(0, 0, 0, .18);
+  text-shadow: 0 1px 3px rgba(0,0,0,.15);
   white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .hero-team-slogan {
+    gap: 12px;
+  }
+
+  .team-icon svg {
+    width: 58px;
+    height: 58px;
+  }
+
+  .team-slogan-text {
+    font-size: 18px;
+  }
 }
 
 /* ملاءمة الهواتف */
@@ -2239,8 +2253,8 @@ main {
         <p class="hero-subtitle">تعلّم .. اختبر .. وحقق أهدافك</p>
         <div class="hero-team-slogan">
   <span class="team-icon" aria-hidden="true">
-    <svg viewBox="0 0 64 64" width="38" height="38" fill="none">
-      <circle cx="32" cy="13" r="7" fill="#D9B66F"/>
+    <svg viewBox="0 0 64 64" width="64" height="64" fill="none">
+      <circle cx="32" cy="15" r="7" fill="#D9B66F"/>
       <circle cx="13" cy="25" r="6" fill="#78A98B"/>
       <circle cx="51" cy="25" r="6" fill="#78A98B"/>
       <path d="M18 53c0-11 6-17 14-17s14 6 14 17" fill="#668BA5"/>
