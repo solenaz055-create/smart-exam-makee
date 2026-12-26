@@ -860,32 +860,32 @@ main {
   border: none;
 }
 
-.wordart-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  filter: drop-shadow(0 5px 10px rgba(6, 41, 92, 0.22));
-  animation: floatIcon 3s ease-in-out infinite;
+.wordart-banner.is-lit .wordart-icon {
+  filter: drop-shadow(0 0 10px rgba(15, 118, 110, 0.7))
+          drop-shadow(0 0 20px rgba(45, 212, 191, 0.45));
 }
 
-.wordart-text {
-  font-size: clamp(26px, 4.5vw, 36px);
-  font-weight: 900;
-  line-height: 1.2;
-  letter-spacing: 0.3px;
-  background: linear-gradient(to left, #06295c 0%, #0c4da2 48%, #f59e0b 100%);
+.wordart-banner.is-lit .wordart-text {
+  background: linear-gradient(to left, #042f2e 0%, #0f766e 52%, #14b8a6 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 3px 0 rgba(255, 255, 255, 0.95))
-          drop-shadow(0 6px 12px rgba(6, 41, 92, 0.22));
-  position: relative;
+  filter: drop-shadow(0 0 6px rgba(20, 184, 166, 0.75))
+          drop-shadow(0 0 16px rgba(15, 118, 110, 0.5));
+  animation: tealGlowPulse 2.8s ease-in-out infinite;
 }
 
-@keyframes floatIcon {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-4px); }
+@keyframes tealGlowPulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 6px rgba(20, 184, 166, 0.65))
+            drop-shadow(0 0 14px rgba(15, 118, 110, 0.45));
+  }
+  50% {
+    filter: drop-shadow(0 0 12px rgba(45, 212, 191, 0.95))
+            drop-shadow(0 0 24px rgba(13, 148, 136, 0.75));
+  }
 }
+
 /* شبكة الاختبارات: بطاقتان في كل صف حتى على الموبايل المتوسط */
 .quiz-bento-grid {
   display: grid;
