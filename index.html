@@ -921,6 +921,31 @@ main {
   box-shadow: 0 9px 20px rgba(6, 41, 92, 0.32);
   filter: brightness(1.06);
 }
+.wordart-banner.is-lit .wordart-icon {
+  filter: drop-shadow(0 0 10px rgba(245, 180, 0, 0.65))
+          drop-shadow(0 0 22px rgba(34, 211, 238, 0.35));
+}
+
+.wordart-banner.is-lit .wordart-text {
+  background: linear-gradient(to left, #fff3b0 0%, #ffd54f 45%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 8px rgba(245, 180, 0, 0.75))
+          drop-shadow(0 0 18px rgba(14, 165, 233, 0.55));
+  animation: glowPulse 2.8s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 7px rgba(245, 180, 0, 0.65))
+            drop-shadow(0 0 14px rgba(14, 165, 233, 0.4));
+  }
+  50% {
+    filter: drop-shadow(0 0 14px rgba(245, 180, 0, 0.95))
+            drop-shadow(0 0 26px rgba(34, 211, 238, 0.75));
+  }
+}
 
 </style>
 </head>
@@ -968,7 +993,8 @@ main {
         <h2>رحلتك في عالم المعلوماتية<br><span>تبدأ من هنا</span></h2>
         <p class="hero-subtitle">تعلّم .. اختبر .. وحقق أهدافك</p>
        <div class="hero-cta-row">
-  <div class="wordart-banner" aria-label="معاً نصنع الفرق">
+<div class="wordart-banner is-lit" aria-label="معاً نصنع الفرق">
+
     <span class="wordart-icon" aria-hidden="true">
       <svg viewBox="0 0 64 64" width="46" height="46" fill="none">
         <!-- لابتوب -->
