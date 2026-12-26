@@ -794,6 +794,42 @@ main {
   .top-navbar, .main-footer, .plan-toolbar-card { display: none !important; }
   body { background: #ffffff !important; }
 }
+ .wordart-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 4px;
+  background: none;
+  border: none;
+}
+
+.wordart-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 5px 10px rgba(6, 41, 92, 0.22));
+  animation: floatIcon 3s ease-in-out infinite;
+}
+
+.wordart-text {
+  font-size: clamp(26px, 4.5vw, 36px);
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: 0.3px;
+  background: linear-gradient(to left, #06295c 0%, #0c4da2 48%, #f59e0b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 0 rgba(255, 255, 255, 0.95))
+          drop-shadow(0 6px 12px rgba(6, 41, 92, 0.22));
+  position: relative;
+}
+
+@keyframes floatIcon {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
 </style>
 </head>
 
@@ -839,13 +875,31 @@ main {
       <div class="hero-text-box">
         <h2>رحلتك في عالم المعلوماتية<br><span>تبدأ من هنا</span></h2>
         <p class="hero-subtitle">تعلّم .. اختبر .. وحقق أهدافك</p>
-        <div class="hero-cta-row">
-          <button class="hero-cta-btn" onclick="showPage('units')">
-            <span>🚀</span><span>ابدأ رحلتك الآن</span>
-          </button>
-          <img src="together-badge.png" alt="معاً نصنع الفرق" class="hero-together-badge" onerror="this.style.display='none'">
-        </div>
-      </div>
+       <div class="hero-cta-row">
+  <div class="wordart-banner" aria-label="معاً نصنع الفرق">
+    <span class="wordart-icon" aria-hidden="true">
+      <svg viewBox="0 0 64 64" width="46" height="46" fill="none">
+        <!-- لابتوب -->
+        <rect x="10" y="26" width="38" height="24" rx="4" fill="#0c4da2" stroke="#06295c" stroke-width="2.5"/>
+        <rect x="14" y="30" width="30" height="16" rx="2" fill="#e0f2fe"/>
+        <path d="M4 52H54L50 56H8L4 52Z" fill="#06295c"/>
+        <!-- علامة برمجة </> -->
+        <path d="M24 35L20 38L24 41M34 35L38 38L34 41M30 33L28 43" stroke="#0c4da2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- صاروخ الانطلاق -->
+        <g transform="translate(46, 18) rotate(35)">
+          <path d="M0 -14 C5 -7 6 3 4 10 L-4 10 C-6 3 -5 -7 0 -14Z" fill="#f5b400" stroke="#9a3412" stroke-width="1.5"/>
+          <circle cx="0" cy="-2" r="2.5" fill="#ffffff"/>
+          <path d="M-3 10 L0 16 L3 10 Z" fill="#f97316"/>
+        </g>
+        <!-- قبعة تخرج -->
+        <path d="M22 14L34 9L46 14L34 19L22 14Z" fill="#06295c"/>
+        <path d="M27 16.5V22C27 23.5 30 25 34 25C38 25 41 23.5 41 22V16.5" stroke="#f5b400" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </span>
+    <span class="wordart-text">معاً نصنع الفرق</span>
+  </div>
+</div>
+ 
       <div class="hero-visual-spacer" aria-hidden="true"></div>
     </div>
     <div class="hero-dots" aria-hidden="true">
@@ -1327,11 +1381,38 @@ main {
 
 <footer class="main-footer">
   <div class="footer-container">
-    <div class="footer-social">
-      <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="فيسبوك">f</a>
-      <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="إنستغرام">ig</a>
-      <a href="https://whatsapp.com" target="_blank" rel="noopener noreferrer" aria-label="واتساب">wa</a>
-    </div>
+    <div class="footer-social" aria-label="روابط التواصل">
+  <!-- فيسبوك -->
+  <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="فيسبوك" title="فيسبوك">
+    <svg viewBox="0 0 24 24" fill="#1877F2">
+      <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/>
+    </svg>
+  </a>
+
+  <!-- إنستغرام -->
+  <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="إنستغرام" title="إنستغرام">
+    <svg viewBox="0 0 24 24">
+      <defs>
+        <linearGradient id="igGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#f09433"/>
+          <stop offset="25%" stop-color="#e6683c"/>
+          <stop offset="50%" stop-color="#dc2743"/>
+          <stop offset="75%" stop-color="#cc2366"/>
+          <stop offset="100%" stop-color="#bc1888"/>
+        </linearGradient>
+      </defs>
+      <path fill="url(#igGrad)" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+    </svg>
+  </a>
+
+  <!-- واتساب (استبدلي الرقم برقمك مع رمز الدولة بدون + أو أصفار) -->
+  <a href="https://wa.me/963951668765" target="_blank" rel="noopener noreferrer" aria-label="واتساب" title="واتساب">
+    <svg viewBox="0 0 24 24" fill="#25D366">
+      <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.763.461 3.484 1.336 4.999l-1.422 5.195 5.316-1.395c1.461.8 3.109 1.219 4.739 1.219 5.516 0 9.969-4.453 9.969-9.969s-4.453-9.968-9.969-9.968zm5.828 14.125c-.242.68-1.406 1.305-1.93 1.383-.5.078-1.148.109-1.844-.109-.422-.141-.969-.313-1.672-.609-2.938-1.266-4.859-4.219-5.008-4.414-.148-.195-1.188-1.578-1.188-3.016s.75-2.141 1.016-2.438c.266-.297.578-.375.766-.375.188 0 .375.016.547.016.172 0 .406-.063.641.484.234.563.797 1.953.867 2.094.07.141.117.313.016.5-.094.188-.141.297-.281.469-.141.156-.297.359-.422.484-.141.141-.281.297-.125.578.156.281.703 1.156 1.516 1.875 1.047.938 1.922 1.219 2.203 1.359.281.141.438.109.609-.063.172-.188.734-.859.938-1.156.188-.297.391-.25.656-.156.266.094 1.703.805 1.984.953.281.141.469.219.531.344.078.125.078.719-.164 1.398z"/>
+    </svg>
+  </a>
+</div>
+
     <div class="footer-center">
       <p>منصة المعلوماتية للجميع – الصف العاشر | جميع الحقوق محفوظة © 2026</p>
     </div>
