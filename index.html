@@ -2139,6 +2139,66 @@ main {
     font-size: 37px;
   }
 }
+  /* ===== عبارة معاً نصنع الفرق ===== */
+.hero-team-slogan {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  position: relative;
+  margin-top: 22px;
+  padding: 14px 28px;
+  isolation: isolate;
+}
+
+.hero-team-slogan::before {
+  content: "";
+  position: absolute;
+  inset: 5px 0;
+  background: linear-gradient(
+    110deg,
+    #456b85 0%,
+    #668ba5 55%,
+    #78a98b 100%
+  );
+  border-radius: 48% 12px 45% 14px;
+  transform: rotate(-1.5deg);
+  z-index: -1;
+  box-shadow: 0 7px 17px rgba(45, 75, 95, .18);
+}
+
+.team-icon {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.team-slogan-text {
+  color: #ffffff;
+  font-family: "Cairo", sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: .2px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, .15);
+  white-space: nowrap;
+}
+
+/* ملاءمة الهواتف */
+@media (max-width: 600px) {
+  .hero-team-slogan {
+    gap: 8px;
+    padding: 12px 20px;
+  }
+
+  .team-slogan-text {
+    font-size: 18px;
+  }
+
+  .team-icon svg {
+    width: 32px;
+    height: 32px;
+  }
+}
 </style>
 </head>
 
@@ -2184,9 +2244,19 @@ main {
       <div class="hero-text-box">
         <h2>رحلتك في عالم المعلوماتية<br><span>تبدأ من هنا</span></h2>
         <p class="hero-subtitle">تعلّم .. اختبر .. وحقق أهدافك</p>
-        <button class="hero-cta-btn" onclick="showPage('units')">
-          <span>🚀</span><span>معاً نصنع الفرق</span>
-        </button>
+        <div class="hero-team-slogan">
+  <span class="team-icon" aria-hidden="true">
+    <svg viewBox="0 0 64 64" width="38" height="38" fill="none">
+      <circle cx="32" cy="13" r="7" fill="#D9B66F"/>
+      <circle cx="13" cy="25" r="6" fill="#78A98B"/>
+      <circle cx="51" cy="25" r="6" fill="#78A98B"/>
+      <path d="M18 53c0-11 6-17 14-17s14 6 14 17" fill="#668BA5"/>
+      <path d="M2 54c0-10 4-15 11-15 4 0 7 2 9 5M62 54c0-10-4-15-11-15-4 0-7 2-9 5" stroke="#78A98B" stroke-width="6" stroke-linecap="round"/>
+      <path d="m49 3 2 4 4 1-4 2-2 4-2-4-4-2 4-1z" fill="#D9B66F"/>
+    </svg>
+  </span>
+  <span class="team-slogan-text">معاً نصنع الفرق</span>
+        </div>
       </div>
       <div class="hero-visual-spacer" aria-hidden="true"></div>
     </div>
