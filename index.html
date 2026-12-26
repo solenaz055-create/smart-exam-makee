@@ -3729,20 +3729,25 @@ function showConceptMap(unitNum) {
   image.src = `images/map-unit${unitNum}.jpg`;
   image.alt = "خارطة مفاهيم " + titles[unitNum];
 
-  cards.hidden = true;
-  viewer.hidden = false;
+  cards.style.display = "none";
+viewer.hidden = false;
+viewer.style.display = "block";
   viewer.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 // ===== العودة إلى بطاقات الوحدات =====
-function backToConceptMaps() {
-  document.getElementById("conceptMapViewer").hidden = true;
-  document.getElementById("conceptMapCards").hidden = false;
-  document.getElementById("conceptMapCards").scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
-}
+  function backToConceptMaps() {
+  const viewer = document.getElementById("conceptMapViewer");
+  const cards = document.getElementById("conceptMapCards");
+
+  viewer.style.display = "none";
+  viewer.hidden = true;
+
+  cards.style.display = "grid";
+  cards.hidden = false;
+
+  cards.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
 
 </script>
 
