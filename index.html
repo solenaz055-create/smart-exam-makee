@@ -2198,6 +2198,72 @@ main {
       </div>
       <span class="card-pill-btn btn-blue"><span>ابدأ التعلّم</span><span class="arrow-circle">←</span></span>
     </div>
+<!-- ===== أنماط صفحة خرائط المفاهيم ===== -->
+<style>
+.concept-maps-header{margin:25px 0 20px;padding:22px;border-radius:20px;background:linear-gradient(120deg,#496f8c,#7898b2);color:#fff;display:flex;align-items:center;gap:15px;flex-wrap:wrap;box-shadow:0 7px 18px rgba(65,100,130,.13)}
+.concept-maps-header-icon{width:58px;height:58px;flex:0 0 58px;display:grid;place-items:center;border-radius:16px;background:rgba(255,255,255,.18);font-size:32px}
+.concept-maps-header>div:nth-child(2){flex:1}
+.concept-maps-header h2{color:#fff;font-size:24px;font-weight:900;margin:0 0 4px}
+.concept-maps-header p{color:#edf5fb;font-size:13px;font-weight:600;margin:0}
+.concept-maps-back{color:#fff;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);border-radius:11px;padding:9px 14px;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.concept-maps-intro{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:15px 18px;margin-bottom:17px;background:#fff;border:1px solid #dce8f0;border-radius:15px;color:#294b68}
+.concept-maps-intro strong{font-size:16px;font-weight:900;color:#294b68}
+.concept-maps-intro span{color:#71869a;font-size:12px;font-weight:600}
+.concept-maps-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-bottom:25px}
+.concept-map-unit{overflow:hidden;border-radius:18px;background:#fff;border:1px solid #dce6ee;box-shadow:0 5px 16px rgba(35,65,90,.08)}
+.concept-map-unit-heading{display:flex;align-items:center;gap:10px;padding:13px 16px;background:#f3f7fa;border-bottom:1px solid #e3ebf1}
+.concept-map-unit-heading>div{flex:1}
+.concept-map-unit small{display:block;color:#71869a;font-size:11px;font-weight:800}
+.concept-map-unit h3{color:#294b68;font-size:15px;font-weight:900;line-height:1.6;margin:1px 0 0}
+.concept-map-unit-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:13px;background:#e6eef4;font-size:23px}
+.concept-map-image{display:block;width:100%;height:auto;background:#fff}
+.concept-map-unit-1{border-top:3px solid #78a5c5}.concept-map-unit-2{border-top:3px solid #83aa9a}.concept-map-unit-3{border-top:3px solid #9a8ab5}.concept-map-unit-4{border-top:3px solid #79aeb5}.concept-map-unit-5{border-top:3px solid #c4a27c}
+@media(max-width:700px){.concept-maps-header{padding:17px}.concept-maps-header h2{font-size:21px}.concept-maps-grid{grid-template-columns:1fr}.concept-map-unit-heading{padding:12px}}
+</style>
+
+<!-- ===== صفحة خرائط المفاهيم ===== -->
+<div id="concept-maps" class="page hidden">
+  <section class="concept-maps-header">
+    <div class="concept-maps-header-icon" aria-hidden="true">🧩</div>
+    <div>
+      <h2>خرائط المفاهيم</h2>
+      <p>ملخصات بصرية تساعدك على تنظيم المعلومات وربط المفاهيم في كل وحدة دراسية.</p>
+    </div>
+    <button type="button" class="concept-maps-back" onclick="showPage('home')">← العودة للرئيسية</button>
+  </section>
+
+  <div class="concept-maps-intro">
+    <strong>خرائط الوحدات الدراسية</strong>
+    <span>استعرض الخرائط المصوّرة للوحدات الخمس بالترتيب الدراسي.</span>
+  </div>
+
+  <section class="concept-maps-grid" aria-label="خرائط الوحدات الدراسية">
+    <article class="concept-map-unit concept-map-unit-1">
+      <div class="concept-map-unit-heading"><span class="concept-map-unit-icon">🗄️</span><div><small>الوحدة الأولى</small><h3>قواعد المعطيات (Access)</h3></div></div>
+      <img class="concept-map-image" src="images/map-unit1.jpg" alt="خارطة مفاهيم الوحدة الأولى: قواعد المعطيات" loading="lazy">
+    </article>
+
+    <article class="concept-map-unit concept-map-unit-2">
+      <div class="concept-map-unit-heading"><span class="concept-map-unit-icon">💻</span><div><small>الوحدة الثانية</small><h3>البرمجة بلغة C#</h3></div></div>
+      <img class="concept-map-image" src="images/map-unit2.jpg" alt="خارطة مفاهيم الوحدة الثانية: البرمجة بلغة C Sharp" loading="lazy">
+    </article>
+
+    <article class="concept-map-unit concept-map-unit-3">
+      <div class="concept-map-unit-heading"><span class="concept-map-unit-icon">📱</span><div><small>الوحدة الثالثة</small><h3>الأجهزة الخلوية الذكية</h3></div></div>
+      <img class="concept-map-image" src="images/map-unit3.jpg" alt="خارطة مفاهيم الوحدة الثالثة: الأجهزة الخلوية الذكية" loading="lazy">
+    </article>
+
+    <article class="concept-map-unit concept-map-unit-4">
+      <div class="concept-map-unit-heading"><span class="concept-map-unit-icon">🌐</span><div><small>الوحدة الرابعة</small><h3>الشبكات والاتصال عن بُعد</h3></div></div>
+      <img class="concept-map-image" src="images/map-unit4.jpg" alt="خارطة مفاهيم الوحدة الرابعة: الشبكات والاتصال عن بعد" loading="lazy">
+    </article>
+
+    <article class="concept-map-unit concept-map-unit-5">
+      <div class="concept-map-unit-heading"><span class="concept-map-unit-icon">🛒</span><div><small>الوحدة الخامسة</small><h3>التجارة الإلكترونية واعتبارات الأمان</h3></div></div>
+      <img class="concept-map-image" src="images/map-unit5.jpg" alt="خارطة مفاهيم الوحدة الخامسة: التجارة الإلكترونية واعتبارات الأمان" loading="lazy">
+    </article>
+  </section>
+</div>
 
     <div class="feature-card card-green" onclick="showPage('tests')">
       <div>
