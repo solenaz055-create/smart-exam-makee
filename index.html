@@ -12,7 +12,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <link rel="preload" as="image" href="logo.png" fetchpriority="high">
 <link rel="preload" as="image" href="hero-bg.jpg" fetchpriority="high">
@@ -49,8 +49,7 @@ html {
 }
 
 body {
-  font-family: 'Tajawal', Tahoma, Arial, sans-serif;
-  font-size: 16px;
+  font-family: 'Cairo', Tahoma, Arial, sans-serif;
   background-color: var(--bg-page);
   color: var(--text-dark);
   line-height: 1.7;
@@ -103,7 +102,7 @@ a {
   gap: 8px;
   padding: 8px 18px;
   border-radius: 50px;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
   color: #ffffff;
   background: rgba(255, 255, 255, 0.1);
@@ -418,6 +417,177 @@ main {
 .btn-orange .arrow-circle { color: #9a3412; }
 .btn-purple { background: linear-gradient(180deg, #673ab7, #3b1c8c); }
 .btn-purple .arrow-circle { color: #3b1c8c; }
+
+/* ===== بطاقة خرائط المفاهيم المستقلة ===== */
+.concept-map-promo {
+  margin: 0 0 24px;
+  padding: 20px 25px;
+  border-radius: 22px;
+  border: 1px solid #a9cdb8;
+  background: linear-gradient(110deg, #f3faf5 0%, #e4f1e8 55%, #d7eadf 100%);
+  box-shadow: 0 8px 22px rgba(45, 93, 66, 0.09);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  cursor: pointer;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.concept-map-promo:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 13px 27px rgba(45, 93, 66, 0.14);
+}
+.concept-map-promo-icon {
+  width: 70px;
+  height: 70px;
+  flex: 0 0 70px;
+  display: grid;
+  place-items: center;
+  border-radius: 19px;
+  background: rgba(255,255,255,.78);
+  font-size: 38px;
+  box-shadow: inset 0 0 0 1px rgba(65,107,85,.12);
+}
+.concept-map-promo-text { flex: 1; text-align: right; }
+.concept-map-eyebrow {
+  display: block;
+  color: #527a61;
+  font-size: 12px;
+  font-weight: 800;
+  margin-bottom: 3px;
+}
+.concept-map-promo-text h2 {
+  color: #244d35;
+  font-size: 23px;
+  font-weight: 900;
+  margin: 0 0 3px;
+}
+.concept-map-promo-text p {
+  color: #496653;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0;
+}
+.concept-map-promo-action {
+  white-space: nowrap;
+  color: #fff;
+  background: linear-gradient(135deg, #5f9271, #416b55);
+  border: 1px solid rgba(255,255,255,.45);
+  border-radius: 30px;
+  padding: 10px 18px;
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: 0 4px 10px rgba(65,107,85,.18);
+}
+
+/* ===== صفحة خرائط المفاهيم ===== */
+.concept-maps-header {
+  margin: 25px 0 20px;
+  padding: 25px;
+  border-radius: 22px;
+  background: linear-gradient(120deg, #073270, #0e52ab);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  flex-wrap: wrap;
+  box-shadow: 0 8px 22px rgba(7,50,112,.15);
+}
+.concept-maps-header-icon {
+  width: 62px;
+  height: 62px;
+  flex: 0 0 62px;
+  display: grid;
+  place-items: center;
+  border-radius: 17px;
+  background: rgba(255,255,255,.15);
+  font-size: 34px;
+}
+.concept-maps-header > div:nth-child(2) { flex: 1; }
+.concept-maps-header h2 { color: #fff; font-size: 25px; font-weight: 900; margin: 0 0 4px; }
+.concept-maps-header p { color: #d9eaff; font-size: 13px; font-weight: 600; margin: 0; }
+.concept-maps-back {
+  color: #fff;
+  background: rgba(255,255,255,.14);
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 11px;
+  padding: 9px 14px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+}
+.concept-maps-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 16px 19px;
+  margin-bottom: 17px;
+  background: #fff;
+  border: 1px solid #dceaf7;
+  border-radius: 15px;
+  color: #244063;
+}
+.concept-maps-intro strong { font-size: 16px; font-weight: 900; color: #092c5c; }
+.concept-maps-intro span { color: #61758d; font-size: 12px; font-weight: 600; }
+.concept-maps-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 25px;
+}
+.concept-map-unit {
+  min-height: 112px;
+  padding: 17px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  border-radius: 18px;
+  background: #fff;
+  border: 1px solid #dceaf7;
+  box-shadow: 0 5px 16px rgba(13,43,82,.06);
+}
+.concept-map-unit > div { flex: 1; }
+.concept-map-unit small { color: #60758c; font-size: 11px; font-weight: 800; }
+.concept-map-unit h3 { color: #173b62; font-size: 15px; font-weight: 900; line-height: 1.6; }
+.concept-map-unit-icon {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: #f0f6fb;
+  font-size: 25px;
+}
+.concept-map-status {
+  color: #567461;
+  background: #edf5ef;
+  border: 1px solid #d4e5d9;
+  border-radius: 30px;
+  padding: 5px 9px;
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.concept-map-unit-1 { border-right: 4px solid #1976d2; }
+.concept-map-unit-2 { border-right: 4px solid #78A98B; }
+.concept-map-unit-3 { border-right: 4px solid #7b1fa2; }
+.concept-map-unit-4 { border-right: 4px solid #00838f; }
+.concept-map-unit-5 { border-right: 4px solid #9a6b45; }
+
+@media (max-width: 700px) {
+  .concept-map-promo { padding: 16px; gap: 12px; flex-wrap: wrap; }
+  .concept-map-promo-icon { width: 55px; height: 55px; flex-basis: 55px; font-size: 30px; }
+  .concept-map-promo-text { min-width: calc(100% - 75px); }
+  .concept-map-promo-text h2 { font-size: 19px; }
+  .concept-map-promo-text p { font-size: 12px; }
+  .concept-map-promo-action { margin-right: auto; }
+  .concept-maps-header { padding: 18px; }
+  .concept-maps-header h2 { font-size: 21px; }
+  .concept-maps-grid { grid-template-columns: 1fr; }
+  .concept-map-unit { padding: 14px; }
+}
 
 /* ===== شريط الإحصائيات الموحد ===== */
 .unified-stats-bar {
@@ -2062,11 +2232,68 @@ main {
     </div>
   </section>
 
+  <!-- ===== بطاقة خرائط المفاهيم المستقلة ===== -->
+  <section class="concept-map-promo" onclick="showPage('concept-maps')" role="button" tabindex="0"
+           onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showPage('concept-maps');}">
+    <div class="concept-map-promo-icon" aria-hidden="true">🧩</div>
+    <div class="concept-map-promo-text">
+      <span class="concept-map-eyebrow">تعلّم بصري • افهم • اربط • تذكّر</span>
+      <h2>خرائط المفاهيم</h2>
+      <p>اكتشف أفكار الوحدات الدراسية وروابطها من خلال خرائط مفاهيم منظمة وملونة.</p>
+    </div>
+    <span class="concept-map-promo-action">استكشف الخرائط <span aria-hidden="true">←</span></span>
+  </section>
+
   <section class="unified-stats-bar">
     <div class="stat-cell"><span class="stat-badge-icon">📘</span><div class="stat-info"><span class="stat-num">5</span><span class="stat-txt">وحدات تعليمية</span></div></div>
     <div class="stat-cell"><span class="stat-badge-icon">📄</span><div class="stat-info"><span class="stat-num">21</span><span class="stat-txt">درساً تعليمياً</span></div></div>
     <div class="stat-cell"><span class="stat-badge-icon">✅</span><div class="stat-info"><span class="stat-num">15</span><span class="stat-txt">مستوى اختبارياً</span></div></div>
     <div class="stat-cell"><span class="stat-badge-icon">👥</span><div class="stat-info"><span class="stat-excellence">معاً نحو التميز</span></div></div>
+  </section>
+</div>
+
+<!-- ===== صفحة خرائط المفاهيم ===== -->
+<div id="concept-maps" class="page hidden">
+  <section class="concept-maps-header">
+    <div class="concept-maps-header-icon" aria-hidden="true">🧩</div>
+    <div>
+      <h2>خرائط المفاهيم</h2>
+      <p>ملخصات بصرية تساعدك على تنظيم المعلومات وربط المفاهيم في كل وحدة دراسية.</p>
+    </div>
+    <button type="button" class="concept-maps-back" onclick="showPage('home')">← العودة للرئيسية</button>
+  </section>
+
+  <div class="concept-maps-intro">
+    <strong>اختر الوحدة الدراسية</strong>
+    <span>سيتم عرض خارطة المفاهيم الخاصة بكل وحدة هنا بعد تجهيزها.</span>
+  </div>
+
+  <section class="concept-maps-grid" aria-label="خرائط الوحدات الدراسية">
+    <article class="concept-map-unit concept-map-unit-1">
+      <span class="concept-map-unit-icon">🗄️</span>
+      <div><small>الوحدة الأولى</small><h3>قواعد المعطيات</h3></div>
+      <span class="concept-map-status">قيد الإعداد</span>
+    </article>
+    <article class="concept-map-unit concept-map-unit-2">
+      <span class="concept-map-unit-icon">💻</span>
+      <div><small>الوحدة الثانية</small><h3>البرمجة بلغة C#</h3></div>
+      <span class="concept-map-status">قيد الإعداد</span>
+    </article>
+    <article class="concept-map-unit concept-map-unit-3">
+      <span class="concept-map-unit-icon">📱</span>
+      <div><small>الوحدة الثالثة</small><h3>الأجهزة الذكية</h3></div>
+      <span class="concept-map-status">قيد الإعداد</span>
+    </article>
+    <article class="concept-map-unit concept-map-unit-4">
+      <span class="concept-map-unit-icon">🌐</span>
+      <div><small>الوحدة الرابعة</small><h3>شبكات الحاسوب</h3></div>
+      <span class="concept-map-status">قيد الإعداد</span>
+    </article>
+    <article class="concept-map-unit concept-map-unit-5">
+      <span class="concept-map-unit-icon">🛒</span>
+      <div><small>الوحدة الخامسة</small><h3>التجارة الإلكترونية واعتبارات الأمان</h3></div>
+      <span class="concept-map-status">قيد الإعداد</span>
+    </article>
   </section>
 </div>
 
