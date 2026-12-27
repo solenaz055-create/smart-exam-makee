@@ -1025,43 +1025,40 @@ main {
   order: 1;
   text-align: right;
 }
-/* فرض لون أزرق فاتح هادئ على صفحة "عن المنصة" فقط */
-#about,
-#about > section,
-#about > div,
+
+/* تدرج أزرق سماوي هادئ مستوحى من ألوان واجهة المنصة */
+#about {
+  background: linear-gradient(to left, #9fc9ef 0%, #c6e1f8 50%, #e1f0fc 100%) !important;
+  color: #0b2d52 !important;
+}
+
+/* تلوين جميع البطاقات والأقسام الداخلية بنفس الروح الهادئة مع الحفاظ على بانر المعلمة */
+#about > section:not(.about-teacher-banner),
+#about > div:not(.about-teacher-banner),
 #about .about-body,
 #about .section-card,
 #about .about-card,
 #about .card,
-#about .info-card {
-  background: #eef6fd !important;
-  background-image: linear-gradient(180deg, #f7fbff 0%, #e8f3fc 100%) !important;
-  color: #16324f !important;
-  border-color: #d4e7f7 !important;
+#about .info-card,
+#about [class*="card"]:not(.about-teacher-banner):not(.about-teacher-banner *) {
+  background: linear-gradient(to left, rgba(190, 222, 250, 0.88) 0%, rgba(225, 240, 252, 0.94) 100%) !important;
+  border: 1px solid #9ec5ea !important;
+  color: #0b2d52 !important;
+  box-shadow: 0 6px 18px rgba(12, 77, 162, 0.08) !important;
 }
 
-/* إبقاء بانر المعلمة وشعارها والفوتر على حالهما */
-#about .about-teacher-banner,
-#about .about-teacher-banner *,
-footer,
-footer * {
-  background-image: revert;
+/* العناوين والنصوص بأزرق كحلي مريح للقراءة */
+#about h2:not(.about-teacher-banner *),
+#about h3:not(.about-teacher-banner *),
+#about h4:not(.about-teacher-banner *),
+#about .about-title:not(.about-teacher-banner *) {
+  color: #06356b !important;
 }
 
-/* تهدئة ألوان النصوص والعناوين الداخلية */
-#about h2,
-#about h3,
-#about h4,
-#about .about-title {
-  color: #0f3d68 !important;
+#about p:not(.about-teacher-banner *),
+#about li:not(.about-teacher-banner *) {
+  color: #163d66 !important;
 }
-
-#about p,
-#about li,
-#about span:not(.emblem-hex *) {
-  color: #2b4c6b !important;
-}
-
 
 
 
