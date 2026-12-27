@@ -1127,6 +1127,48 @@ footer .social-btn.instagram svg * {
 .mindmap-view .units-heading {
   display: none !important;
 }
+/* تثبيت اتجاه الشبكة وترتيب الوحدات من 1 إلى 5 مع تمديد الخامسة */
+#concept-maps .concept-maps-grid {
+  direction: rtl;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+#concept-maps .concept-map-unit {
+  order: 0;
+  position: relative;
+  text-align: right;
+  border-radius: 16px;
+  border: 1px solid #c6dff5;
+  border-top: 4px solid #0c4da2;
+  background: linear-gradient(180deg, #ffffff 0%, #f3f9ff 100%);
+  box-shadow: 0 6px 18px rgba(12, 77, 162, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#concept-maps .concept-map-unit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(12, 77, 162, 0.14);
+}
+
+#concept-maps .concept-map-unit:nth-child(1) { border-top-color: #0c4da2; }
+#concept-maps .concept-map-unit:nth-child(2) { border-top-color: #0284c7; }
+#concept-maps .concept-map-unit:nth-child(3) { border-top-color: #0ea5e9; }
+#concept-maps .concept-map-unit:nth-child(4) { border-top-color: #1d4ed8; }
+#concept-maps .concept-map-unit:nth-child(5) {
+  border-top-color: #d4a024;
+  grid-column: 1 / -1;
+}
+
+/* تهذيب زر العودة داخل رأس الخرائط */
+#concept-maps .concept-maps-back {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 240, 179, 0.55);
+  color: #fff3c4;
+  border-radius: 999px;
+  padding: 6px 14px;
+}
 
 </style>
 </head>
