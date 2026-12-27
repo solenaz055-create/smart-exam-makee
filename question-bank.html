@@ -6,71 +6,314 @@
 <title>بنك الأسئلة الشامل | منصة المعلوماتية للجميع</title>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--blue:#1455a0;--blue2:#2677c9;--pale:#eef6ff;--ink:#18324d;--muted:#66788a;--line:#dce8f4;--green:#16845b}
-*{box-sizing:border-box}body{margin:0;background:#f4f8fc;color:var(--ink);font-family:'Tajawal',sans-serif;font-size:16px;line-height:1.8}
-header{background:linear-gradient(130deg,#103d78,#2677c9);color:white;padding:28px 16px 34px;text-align:center}
-header .tag{display:inline-block;background:#ffffff20;border:1px solid #ffffff45;padding:4px 13px;border-radius:30px;font-size:14px}
-header h1{font-size:clamp(23px,5vw,34px);margin:10px 0 2px;font-weight:800}header p{margin:3px 0;color:#e5f1ff}
-main{width:min(980px,94%);margin:22px auto 50px}
-.intro,.panel,.question{background:white;border:1px solid var(--line);border-radius:16px;padding:17px;margin-bottom:15px;box-shadow:0 5px 18px #163c6410}
-.intro h2{margin:0 0 5px;color:var(--blue);font-size:21px}.intro p{margin:4px 0;color:var(--muted)}
-.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:16px 0}
-input,select{width:100%;padding:12px 13px;border:1px solid #cbd9e8;border-radius:11px;background:white;font:inherit;color:var(--ink);outline:none}
-input:focus,select:focus{border-color:var(--blue2);box-shadow:0 0 0 3px #2677c91c}
-.unit-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
-.unit-btn,.small-btn{border:1px solid #cbdced;background:white;color:var(--blue);border-radius:11px;padding:9px 13px;font:inherit;font-weight:700;cursor:pointer}
-.unit-btn.active,.small-btn.primary{background:var(--blue);color:white;border-color:var(--blue)}
-.unit-btn:hover,.small-btn:hover{filter:brightness(.97)}
-.summary{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:15px;margin:10px 2px}
-.qhead{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
-.badge{font-size:13px;padding:2px 9px;border-radius:20px;background:#edf5ff;color:#185b9f;font-weight:700}
-.badge.level{background:#f1f3f6;color:#536477}.badge.type{background:#eaf7f1;color:#14744f}
-.question h3{font-size:17px;margin:7px 0 12px;color:#18324d}
-.answer{display:none;background:#f0f8f4;border-right:4px solid var(--green);padding:12px 14px;border-radius:10px;margin-top:12px}
-.answer.show{display:block}.answer strong{color:#116b4a}.answer p{margin:4px 0}
-.small-btn{padding:7px 13px;font-size:14px}
-.empty{text-align:center;padding:35px;color:var(--muted);background:white;border:1px dashed #b9cde0;border-radius:14px}
-footer{text-align:center;color:#718196;padding:20px;font-size:14px}
-.bank-navigation{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 16px;justify-content:center}
-.bank-nav-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border-radius:11px;text-decoration:none;font:700 14px 'Tajawal',sans-serif;transition:filter .2s,transform .2s;box-shadow:0 3px 10px #163c6410}
-.bank-nav-btn:hover{filter:brightness(.96);transform:translateY(-1px)}
-.bank-home{background:#fff;color:#1455a0;border:1px solid #cbdced}
-.bank-units{background:#eaf5f0;color:#16704f;border:1px solid #c8e4d7}
-.bank-tests{background:#eef3ff;color:#315b9b;border:1px solid #d2def3}
-@media(max-width:520px){.bank-navigation{display:grid;grid-template-columns:1fr}.bank-nav-btn{width:100%}}
+:root{
+  --navy:#0b3d7a;
+  --blue:#0e63b8;
+  --sky:#eef6ff;
+  --bg:#f2f7fc;
+  --ink:#0f2942;
+  --muted:#52687d;
+  --line:#d5e4f3;
+  --gold:#c9941a;
+  --gold-soft:#fff7e3;
+  --green:#147a52;
+  --green-soft:#e6f6ee;
+  --red:#b23131;
+  --red-soft:#fdecec;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Tajawal',sans-serif;
+  font-size:16px;
+  line-height:1.75;
+}
+header{
+  background:linear-gradient(135deg,#093266 0%,#0e63b8 65%,#2b8ce0 100%);
+  color:#fff;
+  padding:28px 16px 36px;
+  text-align:center;
+  box-shadow:0 8px 24px rgba(9,50,102,.18);
+}
+header .tag{
+  display:inline-block;
+  background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,243,196,.55);
+  color:#fff6d6;
+  padding:4px 14px;
+  border-radius:999px;
+  font-size:13.5px;
+  font-weight:600;
+}
+header h1{
+  font-size:clamp(24px,5vw,34px);
+  margin:10px 0 4px;
+  font-weight:800;
+  letter-spacing:-.2px;
+}
+header p{margin:2px 0;color:#e4f1ff;font-size:15px}
+main{width:min(980px,94%);margin:-18px auto 52px;position:relative;z-index:2}
 
-@media(max-width:520px){header{padding:22px 12px 28px}.intro,.panel,.question{padding:13px}.controls{grid-template-columns:1fr 1fr}.controls input{grid-column:1/-1}}
+/* أزرار التنقل العلوية */
+.bank-navigation{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin:0 0 16px;
+  justify-content:center;
+}
+.bank-nav-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  padding:9px 16px;
+  border-radius:999px;
+  text-decoration:none;
+  font:700 14px 'Tajawal',sans-serif;
+  background:#fff;
+  border:1px solid var(--line);
+  box-shadow:0 5px 14px rgba(11,61,122,.09);
+  transition:transform .2s,box-shadow .2s,background .2s;
+}
+.bank-nav-btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(11,61,122,.14)}
+.bank-home{color:var(--navy)}
+.bank-units{color:var(--green);background:#f3fbf7;border-color:#c6e6d6}
+.bank-tests{color:#214e94;background:#f2f6ff;border-color:#cddbf5}
+
+/* بطاقة الترحيب والملاحظة */
+.intro{
+  background:linear-gradient(135deg,#fff 0%,var(--sky) 100%);
+  border:1px solid var(--line);
+  border-right:5px solid var(--gold);
+  border-radius:18px;
+  padding:18px 20px;
+  margin-bottom:16px;
+  box-shadow:0 8px 24px rgba(11,61,122,.06);
+}
+.intro h2{margin:0 0 6px;color:var(--navy);font-size:21px;font-weight:800}
+.intro p{margin:5px 0;color:var(--muted);font-size:15px}
+.intro .note{
+  display:block;
+  margin-top:10px;
+  padding:9px 12px;
+  background:var(--gold-soft);
+  border:1px solid #eed9a2;
+  border-radius:11px;
+  color:#755300;
+  font-size:14px;
+}
+
+/* شريط الوحدات */
+.unit-tabs{
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  padding:4px 2px 10px;
+  margin:6px 0 8px;
+  scrollbar-width:thin;
+}
+.unit-btn{
+  flex:0 0 auto;
+  border:1px solid var(--line);
+  background:#fff;
+  color:var(--ink);
+  border-radius:12px;
+  padding:9px 15px;
+  font:700 14.5px 'Tajawal',sans-serif;
+  cursor:pointer;
+  box-shadow:0 3px 10px rgba(11,61,122,.05);
+  transition:all .2s;
+}
+.unit-btn:hover{border-color:var(--blue);color:var(--blue)}
+.unit-btn.active{
+  background:linear-gradient(135deg,var(--navy),var(--blue));
+  color:#fff;
+  border-color:transparent;
+  box-shadow:0 6px 16px rgba(14,99,184,.25);
+}
+
+/* لوحة البحث والفلاتر الموحدة */
+.filter-panel{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:15px;
+  margin-bottom:14px;
+  box-shadow:0 6px 20px rgba(11,61,122,.05);
+}
+.controls{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:10px;
+}
+@media(min-width:720px){
+  .controls{grid-template-columns:1.8fr repeat(3,1fr);align-items:center}
+}
+input,select{
+  width:100%;
+  padding:11px 13px;
+  border:1px solid #c7d9eb;
+  border-radius:12px;
+  background:#f8fbff;
+  font:500 15px 'Tajawal',sans-serif;
+  color:var(--ink);
+  outline:none;
+  transition:border-color .2s,box-shadow .2s,background .2s;
+}
+input:focus,select:focus{
+  border-color:var(--blue);
+  background:#fff;
+  box-shadow:0 0 0 3px rgba(14,99,184,.12);
+}
+.summary{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:12px;
+  padding-top:10px;
+  border-top:1px solid #e6eff8;
+  color:var(--muted);
+  font-size:14.5px;
+  font-weight:600;
+}
+.small-btn{
+  border:1px solid #c7d9eb;
+  background:#fff;
+  color:var(--navy);
+  border-radius:11px;
+  padding:7px 14px;
+  font:700 14px 'Tajawal',sans-serif;
+  cursor:pointer;
+  transition:all .2s;
+}
+.small-btn:hover{background:var(--sky);border-color:var(--blue)}
+.small-btn.primary{
+  background:linear-gradient(135deg,var(--navy),var(--blue));
+  color:#fff;
+  border:none;
+  padding:9px 18px;
+  box-shadow:0 5px 14px rgba(11,61,122,.2);
+}
+.small-btn.primary:hover{filter:brightness(1.06);transform:translateY(-1px)}
+
+/* بطاقات الأسئلة */
+.question{
+  background:#fff;
+  border:1px solid var(--line);
+  border-top:4px solid var(--blue);
+  border-radius:16px;
+  padding:17px 18px;
+  margin-bottom:14px;
+  box-shadow:0 6px 18px rgba(11,61,122,.05);
+  transition:transform .2s,box-shadow .2s;
+}
+.question:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(11,61,122,.1)}
+.question.u-0{border-top-color:#0b3d7a}
+.question.u-1{border-top-color:#0284c7}
+.question.u-2{border-top-color:#0ea5e9}
+.question.u-3{border-top-color:#1d4ed8}
+.question.u-4{border-top-color:#c9941a}
+
+.qhead{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.badge{
+  font-size:12.5px;
+  padding:3px 10px;
+  border-radius:999px;
+  background:#ebf4ff;
+  color:#0e539e;
+  font-weight:700;
+}
+.badge.level-easy{background:var(--green-soft);color:var(--green)}
+.badge.level-medium{background:var(--gold-soft);color:#936400}
+.badge.level-hard{background:var(--red-soft);color:var(--red)}
+.badge.type{background:#f1f5f9;color:#3d5368}
+
+.lesson-name{font-size:12.5px;color:#6c8094;font-weight:600;margin-bottom:4px}
+.question h3{font-size:17px;font-weight:800;margin:6px 0 13px;color:var(--ink);line-height:1.55}
+
+.answer{
+  display:none;
+  background:var(--green-soft);
+  border-right:4px solid var(--green);
+  padding:12px 15px;
+  border-radius:12px;
+  margin-top:12px;
+  color:#11422e;
+}
+.answer.show{display:block}
+.answer strong{color:#0f6141}
+.answer p{margin:4px 0;font-size:15px}
+
+.empty{
+  text-align:center;
+  padding:36px 20px;
+  color:var(--muted);
+  background:#fff;
+  border:1.5px dashed #b9cde0;
+  border-radius:16px;
+}
+footer{
+  text-align:center;
+  color:#607488;
+  padding:22px 16px 32px;
+  font-size:14px;
+  font-weight:600;
+}
+
+@media(max-width:520px){
+  header{padding:24px 12px 32px}
+  .intro,.filter-panel,.question{padding:14px}
+  .bank-navigation{gap:7px}
+  .bank-nav-btn{padding:8px 12px;font-size:13px}
+  .controls{grid-template-columns:1fr 1fr}
+  .controls input{grid-column:1/-1}
+}
 </style>
 </head>
 <body>
 <header>
- <span class="tag">المنهاج السوري · الصف العاشر</span>
- <h1>📚 بنك الأسئلة الشامل</h1>
- <p>منصة المعلوماتية للجميع</p>
- <p>مرجع للمراجعة والفهم والتحضير للامتحان</p>
+  <span class="tag">المنهاج السوري · الصف العاشر</span>
+  <h1>📚 بنك الأسئلة الشامل</h1>
+  <p>منصة المعلوماتية للجميع</p>
+  <p>مرجع للمراجعة والفهم والتحضير للامتحان</p>
 </header>
 <main>
- <nav class="bank-navigation" aria-label="التنقل بين أقسام المنصة">
-  <a class="bank-nav-btn bank-home" href="index.html">⌂ العودة إلى الصفحة الرئيسية</a>
-  <a class="bank-nav-btn bank-units" href="index.html?openUnits=1">📚 العودة إلى الوحدات والدروس</a>
-  <a class="bank-nav-btn bank-tests" href="index.html?openTests=1">📝 العودة إلى الاختبارات</a>
- </nav>
- <section class="intro">
-  <h2>أهلاً بك في بنك الأسئلة</h2>
-  <p>اختر الوحدة والدرس ونوع السؤال أو ابحث بكلمة مفتاحية. حاول الإجابة أولاً، ثم اضغط «عرض الإجابة» للاطلاع على الحل والتوضيح.</p>
-  <p><b>ملاحظة:</b> هذا القسم مرجع للتعلّم والمراجعة، أما الاختبارات والدرجات فتجدها في قسم الاختبارات بالمنصة.</p>
- </section>
- <div class="unit-tabs" id="unitTabs"></div>
- <div class="controls">
-  <input id="search" type="search" placeholder="🔎 ابحث في الأسئلة..." aria-label="بحث">
-  <select id="lesson"><option value="">كل الدروس</option></select>
-  <select id="level"><option value="">كل المستويات</option><option>سهل</option><option>متوسط</option><option>متقدم</option></select>
-  <select id="kind"><option value="">كل أنواع الأسئلة</option><option>تعريف</option><option>اختيار من متعدد</option><option>صح أو خطأ</option><option>أكمل</option><option>علّل</option><option>قارن</option><option>تطبيق</option></select>
- </div>
- <div class="summary"><span id="count">جاري عرض الأسئلة...</span><button class="small-btn" id="reset">إعادة ضبط التصفية</button></div>
- <section id="questions"></section>
+  <nav class="bank-navigation" aria-label="التنقل بين أقسام المنصة">
+    <a class="bank-nav-btn bank-home" href="index.html">⌂ الصفحة الرئيسية</a>
+    <a class="bank-nav-btn bank-units" href="index.html?openUnits=1">📚 الوحدات والدروس</a>
+    <a class="bank-nav-btn bank-tests" href="index.html?openTests=1">📝 الاختبارات</a>
+  </nav>
+
+  <section class="intro">
+    <h2>أهلاً بك في بنك الأسئلة</h2>
+    <p>اختر الوحدة والدرس ونوع السؤال أو ابحث بكلمة مفتاحية. حاول الإجابة أولاً، ثم اضغط «عرض الإجابة» للاطلاع على الحل والتوضيح.</p>
+    <span class="note"><b>ملاحظة:</b> هذا القسم مرجع للتعلّم والمراجعة، أما الاختبارات والدرجات فتجدها في قسم الاختبارات بالمنصة.</span>
+  </section>
+
+  <div class="unit-tabs" id="unitTabs"></div>
+
+  <section class="filter-panel" aria-label="تصفية الأسئلة">
+    <div class="controls">
+      <input id="search" type="search" placeholder="🔎 ابحث في الأسئلة أو الإجابات..." aria-label="بحث">
+      <select id="lesson"><option value="">كل الدروس</option></select>
+      <select id="level"><option value="">كل المستويات</option><option>سهل</option><option>متوسط</option><option>متقدم</option></select>
+      <select id="kind"><option value="">كل أنواع الأسئلة</option><option>تعريف</option><option>اختيار من متعدد</option><option>صح أو خطأ</option><option>أكمل</option><option>علّل</option><option>قارن</option><option>تطبيق</option></select>
+    </div>
+    <div class="summary">
+      <span id="count">جاري عرض الأسئلة...</span>
+      <button class="small-btn" id="reset">↺ إعادة ضبط التصفية</button>
+    </div>
+  </section>
+
+  <section id="questions"></section>
 </main>
 <footer>إعداد المدرّسة سوليناز زفنكي · منصة المعلوماتية للجميع</footer>
+
 <script>
 const units=[
 { name:"الوحدة الأولى: قواعد المعطيات – Access", lessons:["مفهوم قاعدة المعطيات","برنامج Access ومكوناته","الجداول والحقول والسجلات","المفتاح الأساسي والعلاقات","الاستعلامات"]},
@@ -142,26 +385,65 @@ add(4,3,"متقدم","علّل","ما علاقة التشفير بالتوقيع
 add(4,3,"سهل","تعريف","ما جدار النار Firewall؟","نظام يوفر حماية للشبكة ويراقب حركة البيانات وينظم الاتصالات وفق قواعد محددة.","يسمح ببعض الاتصالات ويحظر الاتصالات غير المرغوب بها.");
 add(4,3,"متوسط","صح أو خطأ","وجود جدار النار يعني أن الحاسوب أصبح محمياً من جميع المخاطر.","خطأ.","جدار النار يوفر طبقة حماية، لكنه لا يزيل جميع المخاطر؛ لذلك نحتاج إلى وسائل حماية أخرى وتحديث البرامج والحذر.");
 add(4,3,"متقدم","قارن","ما الفرق بين الشهادة الرقمية والتوقيع الرقمي؟","الشهادة الرقمية وثيقة تساعد على التحقق من هوية جهة أو موقع، أما التوقيع الرقمي فيساعد على التحقق من هوية الموقّع وصحة التوقيع وسلامة المحتوى.","لكل منهما وظيفة مختلفة ضمن الثقة والأمان في التعاملات الرقمية.");
+
 let selectedUnit=-1;
 const tabs=document.getElementById('unitTabs'),lessonSel=document.getElementById('lesson');
+function levelClass(lvl){
+  if(lvl==='سهل') return 'level-easy';
+  if(lvl==='متوسط') return 'level-medium';
+  return 'level-hard';
+}
 function buildTabs(){
- tabs.innerHTML='<button class="unit-btn active" data-u="-1">كل الوحدات</button>'+units.map((u,i)=>`<button class="unit-btn" data-u="${i}">الوحدة ${i+1}</button>`).join('');
- tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>{selectedUnit=Number(b.dataset.u);tabs.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));buildLessons();render()});
+  tabs.innerHTML='<button class="unit-btn active" data-u="-1">كل الوحدات</button>'+units.map((u,i)=>`<button class="unit-btn" data-u="${i}">الوحدة ${i+1}</button>`).join('');
+  tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    selectedUnit=Number(b.dataset.u);
+    tabs.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));
+    buildLessons();render();
+  });
 }
 function buildLessons(){
- const opts=selectedUnit<0?units.flatMap((u,i)=>u.lessons.map((l,j)=>({v:`${i}-${j}`,t:`الوحدة ${i+1} – ${l}`}))):units[selectedUnit].lessons.map((l,j)=>({v:`${selectedUnit}-${j}`,t:l}));
- lessonSel.innerHTML='<option value="">كل الدروس</option>'+opts.map(o=>`<option value="${o.v}">${o.t}</option>`).join('');
+  const opts=selectedUnit<0
+    ? units.flatMap((u,i)=>u.lessons.map((l,j)=>({v:`${i}-${j}`,t:`الوحدة ${i+1} – ${l}`})))
+    : units[selectedUnit].lessons.map((l,j)=>({v:`${selectedUnit}-${j}`,t:l}));
+  lessonSel.innerHTML='<option value="">كل الدروس</option>'+opts.map(o=>`<option value="${o.v}">${o.t}</option>`).join('');
 }
 function render(){
- const s=document.getElementById('search').value.trim().toLowerCase(),lev=document.getElementById('level').value,k=document.getElementById('kind').value,l=lessonSel.value;
- const arr=Q.filter(x=>(selectedUnit<0||x.u===selectedUnit)&&(!s||(x.q+' '+x.a+' '+x.why).toLowerCase().includes(s))&&(!lev||x.level===lev)&&(!k||x.kind===k)&&(!l||`${x.u}-${x.l}`===l));
- document.getElementById('count').textContent=`عدد الأسئلة المعروضة: ${arr.length} من أصل ${Q.length}`;
- const root=document.getElementById('questions');
- if(!arr.length){root.innerHTML='<div class="empty">لا توجد أسئلة تطابق خيارات البحث. جرّب تغيير التصفية.</div>';return}
- root.innerHTML=arr.map((x,i)=>`<article class="question"><div class="qhead"><span class="badge">الوحدة ${x.u+1}</span><span class="badge level">${x.level}</span><span class="badge type">${x.kind}</span></div><div style="font-size:12px;color:#718196">${units[x.u].lessons[x.l]}</div><h3>${i+1}. ${x.q}</h3><button class="small-btn primary" onclick="this.nextElementSibling.classList.toggle('show');this.textContent=this.nextElementSibling.classList.contains('show')?'إخفاء الإجابة':'عرض الإجابة'">عرض الإجابة</button><div class="answer"><strong>الإجابة النموذجية:</strong><p>${x.a}</p><p><strong>توضيح:</strong> ${x.why}</p></div></article>`).join('');
+  const s=document.getElementById('search').value.trim().toLowerCase(),
+        lev=document.getElementById('level').value,
+        k=document.getElementById('kind').value,
+        l=lessonSel.value;
+  const arr=Q.filter(x=>(selectedUnit<0||x.u===selectedUnit)&&(!s||(x.q+' '+x.a+' '+x.why).toLowerCase().includes(s))&&(!lev||x.level===lev)&&(!k||x.kind===k)&&(!l||`${x.u}-${x.l}`===l));
+  document.getElementById('count').textContent=`عدد الأسئلة المعروضة: ${arr.length} من أصل ${Q.length}`;
+  const root=document.getElementById('questions');
+  if(!arr.length){
+    root.innerHTML='<div class="empty">لا توجد أسئلة تطابق خيارات البحث. جرّب تغيير التصفية.</div>';
+    return;
+  }
+  root.innerHTML=arr.map((x,i)=>`
+    <article class="question u-${x.u}">
+      <div class="qhead">
+        <span class="badge">الوحدة ${x.u+1}</span>
+        <span class="badge ${levelClass(x.level)}">${x.level}</span>
+        <span class="badge type">${x.kind}</span>
+      </div>
+      <div class="lesson-name">${units[x.u].lessons[x.l]}</div>
+      <h3>${i+1}. ${x.q}</h3>
+      <button class="small-btn primary" onclick="this.nextElementSibling.classList.toggle('show');this.textContent=this.nextElementSibling.classList.contains('show')?'إخفاء الإجابة':'عرض الإجابة'">عرض الإجابة</button>
+      <div class="answer">
+        <strong>الإجابة النموذجية:</strong>
+        <p>${x.a}</p>
+        <p><strong>توضيح:</strong> ${x.why}</p>
+      </div>
+    </article>`).join('');
 }
 ['search','level','kind','lesson'].forEach(id=>document.getElementById(id).addEventListener(id==='search'?'input':'change',render));
-document.getElementById('reset').onclick=()=>{selectedUnit=-1;document.getElementById('search').value='';document.getElementById('level').value='';document.getElementById('kind').value='';buildTabs();buildLessons();render()};
+document.getElementById('reset').onclick=()=>{
+  selectedUnit=-1;
+  document.getElementById('search').value='';
+  document.getElementById('level').value='';
+  document.getElementById('kind').value='';
+  buildTabs();buildLessons();render();
+};
 buildTabs();buildLessons();render();
 </script>
 </body>
