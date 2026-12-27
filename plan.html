@@ -211,6 +211,71 @@ footer {
     page-break-inside: avoid;
   }
 }
+ /* تحسين أزرار الإجراءات والجدول في صفحة الخطة الدرسية */
+.plan-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  align-items: center;
+}
+
+.plan-actions .density-toggle {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+.plan-table th {
+  background: #eaf3fc;
+  color: #0b3d7a;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.plan-table td {
+  vertical-align: middle;
+  border-color: #e2ecf6;
+}
+
+/* منع انكسار C# وتلوين خفيف حسب الوحدة */
+.plan-table tr[data-unit="1"] { border-right: 4px solid #0b3d7a; }
+.plan-table tr[data-unit="2"] { border-right: 4px solid #0284c7; background: #fafdff; }
+.plan-table tr[data-unit="3"] { border-right: 4px solid #0ea5e9; }
+.plan-table tr[data-unit="4"] { border-right: 4px solid #1d4ed8; background: #fafdff; }
+.plan-table tr[data-unit="5"] { border-right: 4px solid #c9941a; background: #fffdf6; }
+
+@media (max-width: 600px) {
+  .plan-table {
+    font-size: 13px;
+  }
+  .plan-table th,
+  .plan-table td {
+    padding: 8px 6px;
+  }
+}
+/* صفوف ملخص الوحدات داخل جدول الخطة الدرسية */
+.plan-table tr.unit-summary-row td {
+  background: linear-gradient(90deg, #eef6ff 0%, #f8fbff 100%);
+  color: #0b3d7a;
+  font-weight: 800;
+  border-top: 2px solid #9cc2e6;
+  border-bottom: 2px solid #9cc2e6;
+  padding: 9px 10px;
+}
+
+.plan-table tr.unit-summary-row[data-unit="5"] td {
+  background: linear-gradient(90deg, #fff6dc 0%, #fffdf5 100%);
+  color: #7c5800;
+  border-top-color: #e3be62;
+  border-bottom-color: #e3be62;
+}
+
+.plan-table .nowrap-code {
+  white-space: nowrap;
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+
 </style>
 </head>
 
@@ -444,6 +509,77 @@ footer {
   منصة المعلوماتية للجميع<br>
   إعداد المدرّسة سوليناز زفنكي
 </footer>
+<script>
+(function enhanceStudyPlanTable() {
+  const table = document.querySelector('.plan-table, table');
+  if (!table || !table.tBodies.length) return;
+  const tbody = table.tBodies[0];
+  const rows = Array.from(tbody.rows).filter(r => !r.classList.contains('unit-summary-row'));
+  if (!rows.length) return;
+
+  // حماية C# من الانكسار على الموبايل
+  rows.forEach(row => {
+    Array.from(row.cells).forEach(cell => {
+      cell.innerHTML = cell.innerHTML.replace(
+        /(\bC#|\u202b?#C\b)/g,
+        '<span class="nowrap-code">C#</span>'
+      );
+    });
+  });
+
+  // تجميع الصفوف حسب الوحدة الدراسية
+  const groups = [];
+  const map = new Map();
+
+  rows.forEach(row => {
+    const unitCellText = (row.cells[1]?.textContent || row.cells[0]?.textContent || '').trim();
+    const match = unitCellText.match(/الوحدة\s*(\d+|الأولى|الثانية|الثالثة|الرابعة|الخامسة)/);
+    const key = match ? match[0] : unitCellText;
+
+    if (!map.has(key)) {
+      const group = { key, rows: [] };
+      map.set(key, group);
+      groups.push(group);
+    }
+    map.get(key).rows.push(row);
+  });
+
+  // إعادة بناء الجدول مع صف ملخص بعد كل وحدة
+  const fragment = document.createDocumentFragment();
+  const colCount = rows[0].cells.length || 6;
+
+  groups.forEach((group, idx) => {
+    let totalLessons = 0;
+
+    group.rows.forEach(row => {
+      row.setAttribute('data-unit', String(idx + 1));
+      fragment.appendChild(row);
+
+      // محاولة استخراج عدد الحصص من العمود المناسب (غالباً العمود الثالث أو الرابع)
+      const cellsText = Array.from(row.cells).map(c => c.textContent.trim());
+      const hoursMatch = cellsText.find(t => /(\d+)\s*حص/.test(t));
+      if (hoursMatch) {
+        totalLessons += parseInt(hoursMatch.match(/\d+/)[0], 10);
+      }
+    });
+
+    const summaryRow = document.createElement('tr');
+    summaryRow.className = 'unit-summary-row';
+    summaryRow.setAttribute('data-unit', String(idx + 1));
+
+    const summaryCell = document.createElement('td');
+    summaryCell.colSpan = colCount;
+    const hoursLabel = totalLessons > 0 ? ` · إجمالي الحصص: ${totalLessons}` : '';
+    summaryCell.textContent = `ملخص ${group.key} · عدد الدروس/الأنشطة: ${group.rows.length}${hoursLabel}`;
+
+    summaryRow.appendChild(summaryCell);
+    fragment.appendChild(summaryRow);
+  });
+
+  tbody.innerHTML = '';
+  tbody.appendChild(fragment);
+})();
+</script>
 
 </body>
 </html>
