@@ -273,6 +273,78 @@ footer{
   .controls{grid-template-columns:1fr 1fr}
   .controls input{grid-column:1/-1}
 }
+/* ===== تعديل الإطارات الواضحة والحواف المستطيلة وتكبير الخط ===== */
+body {
+  font-size: 17px;
+  line-height: 1.85;
+}
+
+/* الأزرار العلوية: مستطيل مستدير الحواف + إطار واضح + خط أكبر */
+.bank-nav-btn {
+  border-radius: 12px;
+  border: 1.5px solid #8fb4d9;
+  padding: 10px 18px;
+  font-size: 15.5px;
+}
+.bank-units {
+  border-color: #7cc4a2;
+}
+.bank-tests {
+  border-color: #93b3e8;
+}
+
+/* مستطيل البحث وقوائم الفلاتر: إطار واضح + خط أكبر */
+input,
+select {
+  border: 1.5px solid #94b8db;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 16px;
+}
+input:focus,
+select:focus {
+  border-color: #0e63b8;
+  box-shadow: 0 0 0 3px rgba(14, 99, 184, 0.16);
+}
+
+/* زر إعادة ضبط التصفية + أزرار الوحدات */
+#reset,
+.unit-btn {
+  border: 1.5px solid #94b8db;
+  border-radius: 12px;
+  padding: 9px 16px;
+  font-size: 15.5px;
+}
+
+/* تكبير خط البطاقات والنصوص */
+.intro h2 { font-size: 22px; }
+.intro p,
+.intro .note,
+.summary,
+.answer p {
+  font-size: 16px;
+}
+.question h3 {
+  font-size: 18.5px;
+}
+.small-btn.primary {
+  font-size: 15.5px;
+  padding: 10px 20px;
+}
+.badge {
+  font-size: 13.5px;
+}
+.lesson-name {
+  font-size: 13.5px;
+}
+
+@media (max-width: 520px) {
+  .bank-nav-btn {
+    padding: 9px 14px;
+    font-size: 14.5px;
+  }
+}
+
 </style>
 </head>
 <body>
