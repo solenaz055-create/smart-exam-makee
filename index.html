@@ -1128,46 +1128,118 @@ footer .social-btn.instagram svg * {
   display: none !important;
 }
 /* تثبيت اتجاه الشبكة وترتيب الوحدات من 1 إلى 5 مع تمديد الخامسة */
+/* تنسيق صفحة خرائط المفاهيم المطابق للصورة تماماً */
 #concept-maps .concept-maps-grid {
   direction: rtl;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
+  margin-top: 14px;
 }
 
 #concept-maps .concept-map-unit {
   order: 0;
   position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   text-align: right;
+  padding: 16px 14px;
   border-radius: 16px;
   border: 1px solid #c6dff5;
-  border-top: 4px solid #0c4da2;
-  background: linear-gradient(180deg, #ffffff 0%, #f3f9ff 100%);
+  border-top: 5px solid #0c4da2;
+  background: linear-gradient(180deg, #ffffff 0%, #f4f9ff 100%);
   box-shadow: 0 6px 18px rgba(12, 77, 162, 0.08);
+  cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 #concept-maps .concept-map-unit:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(12, 77, 162, 0.14);
+  box-shadow: 0 10px 24px rgba(12, 77, 162, 0.15);
 }
 
-#concept-maps .concept-map-unit:nth-child(1) { border-top-color: #0c4da2; }
-#concept-maps .concept-map-unit:nth-child(2) { border-top-color: #0284c7; }
-#concept-maps .concept-map-unit:nth-child(3) { border-top-color: #0ea5e9; }
-#concept-maps .concept-map-unit:nth-child(4) { border-top-color: #1d4ed8; }
-#concept-maps .concept-map-unit:nth-child(5) {
-  border-top-color: #d4a024;
+/* رأس البطاقة: الأيقونة + اسم الوحدة */
+#concept-maps .unit-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  width: 100%;
+}
+
+#concept-maps .unit-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  color: #ffffff;
+  background: #0c4da2;
+  flex-shrink: 0;
+  box-shadow: 0 4px 10px rgba(12, 77, 162, 0.22);
+}
+
+#concept-maps .concept-map-unit small {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #334155;
+}
+
+/* تكبير خط عنوان الوحدة ووضوحه */
+#concept-maps .concept-map-unit h3 {
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: #0b2d52;
+  line-height: 1.45;
+  margin: 0 0 12px 0;
+}
+
+#concept-maps .unit-action {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #0c4da2;
+  margin-top: auto;
+}
+
+/* ألوان مخصصة لكل وحدة */
+#concept-maps .unit-1 { border-top-color: #0c4da2; }
+#concept-maps .unit-1 .unit-icon { background: #0c4da2; }
+
+#concept-maps .unit-2 { border-top-color: #0284c7; }
+#concept-maps .unit-2 .unit-icon { background: #0284c7; }
+
+#concept-maps .unit-3 { border-top-color: #0ea5e9; }
+#concept-maps .unit-3 .unit-icon { background: #0ea5e9; }
+
+#concept-maps .unit-4 { border-top-color: #1d4ed8; }
+#concept-maps .unit-4 .unit-icon { background: #1d4ed8; }
+
+/* الوحدة الخامسة: عرض كامل مع تدرج ذهبي دافئ خفيف */
+#concept-maps .unit-5 {
   grid-column: 1 / -1;
+  border-top-color: #d4a024;
+  border-color: #ead79c;
+  background: linear-gradient(180deg, #fffdf5 0%, #fdf5dc 100%);
+}
+#concept-maps .unit-5 .unit-icon {
+  background: #c89211;
+  box-shadow: 0 4px 10px rgba(200, 146, 17, 0.25);
+}
+#concept-maps .unit-5 .unit-action {
+  color: #8a6200;
 }
 
-/* تهذيب زر العودة داخل رأس الخرائط */
+/* تهذيب زر العودة في الهيدر الداخلي */
 #concept-maps .concept-maps-back {
   background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 240, 179, 0.55);
-  color: #fff3c4;
+  border: 1.5px solid rgba(255, 240, 179, 0.65);
+  color: #fff5cc;
   border-radius: 999px;
-  padding: 6px 14px;
+  padding: 7px 16px;
+  font-size: 0.9rem;
+  font-weight: 600;
 }
 
 </style>
@@ -1332,12 +1404,81 @@ footer .social-btn.instagram svg * {
   </div>
 
   <section class="concept-maps-grid" id="conceptMapCards">
-    <button class="concept-map-unit" onclick="showConceptMap(1)"><small>الوحدة الأولى</small><h3>قواعد المعطيات (Access)</h3><span>اضغط لاستعراض الخارطة ←</span></button>
-    <button class="concept-map-unit" onclick="showConceptMap(2)"><small>الوحدة الثانية</small><h3>البرمجة بلغة C#</h3><span>اضغط لاستعراض الخارطة ←</span></button>
-    <button class="concept-map-unit" onclick="showConceptMap(3)"><small>الوحدة الثالثة</small><h3>الأجهزة الخلوية الذكية</h3><span>اضغط لاستعراض الخارطة ←</span></button>
-    <button class="concept-map-unit" onclick="showConceptMap(4)"><small>الوحدة الرابعة</small><h3>الشبكات والاتصال عن بُعد</h3><span>اضغط لاستعراض الخارطة ←</span></button>
-    <button class="concept-map-unit" onclick="showConceptMap(5)"><small>الوحدة الخامسة</small><h3>التجارة الإلكترونية واعتبارات الأمان</h3><span>اضغط لاستعراض الخارطة ←</span></button>
-  </section>
+  <button type="button" class="concept-map-unit unit-1" onclick="showConceptMap(1)">
+    <div class="unit-head">
+      <span class="unit-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <ellipse cx="12" cy="5" rx="8" ry="3"></ellipse>
+          <path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5"></path>
+          <path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"></path>
+        </svg>
+      </span>
+      <small>الوحدة الأولى</small>
+    </div>
+    <h3>قواعد المعطيات (Access)</h3>
+    <span class="unit-action">اضغط لاستعراض الخارطة ←</span>
+  </button>
+
+  <button type="button" class="concept-map-unit unit-2" onclick="showConceptMap(2)">
+    <div class="unit-head">
+      <span class="unit-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="8 7 3 12 8 17"></polyline>
+          <polyline points="16 7 21 12 16 17"></polyline>
+          <line x1="14" y1="5" x2="10" y2="19"></line>
+        </svg>
+      </span>
+      <small>الوحدة الثانية</small>
+    </div>
+    <h3>البرمجة بلغة C#</h3>
+    <span class="unit-action">اضغط لاستعراض الخارطة ←</span>
+  </button>
+
+  <button type="button" class="concept-map-unit unit-3" onclick="showConceptMap(3)">
+    <div class="unit-head">
+      <span class="unit-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="6" y="2" width="12" height="20" rx="2.5"></rect>
+          <line x1="12" y1="18" x2="12.01" y2="18"></line>
+        </svg>
+      </span>
+      <small>الوحدة الثالثة</small>
+    </div>
+    <h3>الأجهزة الخلوية الذكية</h3>
+    <span class="unit-action">اضغط لاستعراض الخارطة ←</span>
+  </button>
+
+  <button type="button" class="concept-map-unit unit-4" onclick="showConceptMap(4)">
+    <div class="unit-head">
+      <span class="unit-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="5" r="2.5"></circle>
+          <circle cx="5" cy="18" r="2.5"></circle>
+          <circle cx="19" cy="18" r="2.5"></circle>
+          <path d="M12 7.5v4.5M12 12l-5.5 4M12 12l5.5 4"></path>
+        </svg>
+      </span>
+      <small>الوحدة الرابعة</small>
+    </div>
+    <h3>الشبكات والاتصال عن بُعد</h3>
+    <span class="unit-action">اضغط لاستعراض الخارطة ←</span>
+  </button>
+
+  <button type="button" class="concept-map-unit unit-5" onclick="showConceptMap(5)">
+    <div class="unit-head">
+      <span class="unit-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2l7 3v5c0 5-3.5 9-7 11-3.5-2-7-6-7-11V5l7-3z"></path>
+          <path d="M9 12l2 2 4-4"></path>
+        </svg>
+      </span>
+      <small>الوحدة الخامسة</small>
+    </div>
+    <h3>التجارة الإلكترونية واعتبارات الأمان</h3>
+    <span class="unit-action">اضغط لاستعراض الخارطة ←</span>
+  </button>
+</section>
+
 
   <section id="conceptMapViewer" hidden>
 
