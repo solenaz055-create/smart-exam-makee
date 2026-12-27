@@ -694,22 +694,6 @@ main {
   .book-toc-grid { grid-template-columns: 1fr; }
 }
 
-.plan-banner-card { padding: 24px 28px; margin-bottom: 20px; }
-.plan-banner-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 14px; margin-bottom: 12px; }
-.plan-toolbar-card, .plan-sheet-card { background: #fff; border: 1px solid var(--card-border); border-radius: 18px; padding: 16px 20px; margin-bottom: 20px; }
-.plan-toolbar-card { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
-.plan-toolbar-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-.plan-btn-open, .plan-btn-download, .plan-btn-tool { padding: 8px 15px; border-radius: 10px; font-size: 13px; font-weight: 800; color: #fff; }
-.plan-btn-open { background: var(--grad-rtl); }
-.plan-btn-download { background: linear-gradient(to left, #245243, #3b7a64); }
-.plan-btn-tool { background: #f4f9fe; color: var(--navy-dark); border: 1px solid var(--card-border); }
-.plan-table-wrap { overflow-x: auto; border-radius: 14px; border: 1px solid var(--card-border); }
-.detailed-plan-table { width: 100%; border-collapse: collapse; min-width: 860px; font-size: 13.5px; text-align: right; }
-.detailed-plan-table thead th { background: #eef5fc; color: var(--navy-dark); padding: 12px 14px; border-bottom: 2px solid var(--card-border); }
-.detailed-plan-table tbody td { padding: 11px 14px; border-bottom: 1px solid #e6eff8; font-weight: 700; }
-.plan-approvals-box { margin-top: 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; text-align: center; }
-.plan-approval-item { background: #f8fbff; border: 1px solid var(--card-border); border-radius: 14px; padding: 14px; }
-
 .tests-hero-banner { text-align: center; padding-bottom: 20px; margin-bottom: 18px; border-bottom: 1px solid var(--card-border); }
 .quiz-bento-card {
   border-radius: 20px;
@@ -1660,81 +1644,6 @@ footer .social-btn.instagram svg * {
   </div>
 </div>
 
-<!-- ===== صفحة الخطة الدرسية ===== -->
-<div id="plan" class="page hidden">
-  <div class="plan-banner-card">
-    <div class="plan-banner-top">
-      <div>
-        <h2>📋 الخطة الدرسية التفصيلية — مادة المعلوماتية</h2>
-        <p>الصف العاشر | إعداد المدرّسة: سوليناز زفنكي</p>
-      </div>
-      <span class="plan-semester-pill">العام الدراسي: 2025 – 2026</span>
-    </div>
-    <div class="plan-summary-badges">
-      <span class="plan-summary-badge">5 وحدات دراسية</span>
-      <span class="plan-summary-badge">21 درساً مقررّاً</span>
-      <span class="plan-summary-badge">توزيع أسبوعي ومنهجي معتمد</span>
-    </div>
-  </div>
-
-  <div class="plan-toolbar-card">
-    <div class="plan-toolbar-actions">
-      <button type="button" class="plan-btn-open" onclick="openPlanPdfModal()">📄 فتح ملف الخطة PDF</button>
-      <a href="plan10.pdf" download class="plan-btn-download">⬇ تحميل الخطة PDF</a>
-    </div>
-    <div class="plan-toolbar-actions">
-      <button type="button" class="plan-btn-tool" onclick="window.print()">🖨️ طباعة الخطة</button>
-      <button type="button" class="plan-btn-tool" onclick="togglePlanCompactView()">↕️ تبديل كثافة العرض</button>
-    </div>
-  </div>
-
-  <div class="plan-sheet-card" id="planSheetCard">
-    <div class="plan-table-wrap">
-      <table class="detailed-plan-table" id="detailedPlanTable">
-        <thead>
-          <tr><th>م</th><th>الوحدة الدراسية</th><th>موضوع الدرس / النشاط التعليمي</th><th>عدد الحصص</th><th>الفترة الزمنية</th><th>الوسائل والأدوات</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>1</td><td>الوحدة 1: قواعد المعطيات</td><td>مقدمة في قواعد المعطيات والجداول</td><td>2 حصة</td><td>الأسبوع 1 – 2</td><td>حاسوب + عرض تقديمي</td></tr>
-          <tr><td>2</td><td>الوحدة 1: قواعد المعطيات</td><td>برنامج Microsoft Access وإنشاء الجداول</td><td>2 حصة</td><td>الأسبوع 3</td><td>مخبر الحاسوب + Access</td></tr>
-          <tr><td>3</td><td>الوحدة 1: قواعد المعطيات</td><td>المفاتيح الأساسية والأجنبية والعلاقات</td><td>2 حصة</td><td>الأسبوع 4</td><td>مخططات توضيحية + Access</td></tr>
-          <tr><td>4</td><td>الوحدة 1: قواعد المعطيات</td><td>إنشاء العلاقات وتطبيقات عملية</td><td>2 حصة</td><td>الأسبوع 5</td><td>مخبر الحاسوب + أوراق عمل</td></tr>
-          <tr><td>5</td><td>الوحدة 2: البرمجة بلغة C#</td><td>مفاهيم البرمجة والخوارزميات والمخططات</td><td>2 حصة</td><td>الأسبوع 6</td><td>سبورة + مخططات انسيابية</td></tr>
-          <tr><td>6</td><td>الوحدة 2: البرمجة بلغة C#</td><td>التعليمات الأساسية والمتغيرات والشروط في C#</td><td>3 حصص</td><td>الأسبوع 7 – 8</td><td>بيئة Visual Studio / C#</td></tr>
-          <tr><td>7</td><td>الوحدة 2: البرمجة بلغة C#</td><td>التوابع (Functions) وتمرير الوسائط</td><td>2 حصة</td><td>الأسبوع 9</td><td>مخبر الحاسوب + تطبيقات C#</td></tr>
-          <tr><td>8</td><td>الوحدة 2: البرمجة بلغة C#</td><td>التوابع العودية (Recursion) وحل المسائل</td><td>2 حصة</td><td>الأسبوع 10</td><td>مخبر الحاسوب + أمثلة محلولة</td></tr>
-          <tr><td>9</td><td>الوحدة 2: البرمجة بلغة C#</td><td>تصميم واجهة المستخدم الرسومية (GUI)</td><td>2 حصة</td><td>الأسبوع 11</td><td>Windows Forms + C#</td></tr>
-          <tr><td>10</td><td>الوحدة 3: الأجهزة الذكية</td><td>مقدمة عن الأجهزة الذكية وأنواعها ومكوناتها</td><td>2 حصة</td><td>الأسبوع 12</td><td>عرض مرئي + أجهزة ذكية</td></tr>
-          <tr><td>11</td><td>الوحدة 3: الأجهزة الذكية</td><td>أنظمة تشغيل الأجهزة الذكية ومقارنتها</td><td>2 حصة</td><td>الأسبوع 13</td><td>عرض تقديمي + مقارنة أنظمة</td></tr>
-          <tr><td>12</td><td>الوحدة 3: الأجهزة الذكية</td><td>تطبيقات الأجهزة الذكية والحساسات</td><td>2 حصة</td><td>الأسبوع 14</td><td>أمثلة تطبيقية + محاكيات</td></tr>
-          <tr><td>13</td><td>الوحدة 3: الأجهزة الذكية</td><td>بناء تطبيقات ذكية باستخدام App Inventor</td><td>3 حصص</td><td>الأسبوع 15 – 16</td><td>MIT App Inventor + متصفح</td></tr>
-          <tr><td>14</td><td>الوحدة 4: الشبكات</td><td>مقدمة في الشبكات الحاسوبية وأنواعها</td><td>2 حصة</td><td>الأسبوع 17</td><td>مخططات شبكية + عرض مرئي</td></tr>
-          <tr><td>15</td><td>الوحدة 4: الشبكات</td><td>مشاركة الموارد والملفات والطابعات عبر الشبكة</td><td>2 حصة</td><td>الأسبوع 18</td><td>مخبر الشبكة المحلية LAN</td></tr>
-          <tr><td>16</td><td>الوحدة 4: الشبكات</td><td>الاتصال بين الأجهزة وبروتوكولات النقل</td><td>2 حصة</td><td>الأسبوع 19</td><td>محاكاة شبكات + شروحات</td></tr>
-          <tr><td>17</td><td>الوحدة 4: الشبكات</td><td>عناوين الشبكة (IP) وأقنعة الشبكة الفرعية</td><td>2 حصة</td><td>الأسبوع 20</td><td>تمارين حسابية + أمثلة IP</td></tr>
-          <tr><td>18</td><td>الوحدة 5: التجارة والأمان</td><td>التجارة الإلكترونية (1): المفهوم والأنماط</td><td>2 حصة</td><td>الأسبوع 21</td><td>دراسة حالة + عرض تقديمي</td></tr>
-          <tr><td>19</td><td>الوحدة 5: التجارة والأمان</td><td>التجارة الإلكترونية (2): الدفع والخدمات</td><td>2 حصة</td><td>الأسبوع 22</td><td>نقاش صفي + نماذج واقعية</td></tr>
-          <tr><td>20</td><td>الوحدة 5: التجارة والأمان</td><td>اعتبارات الأمان الرقمي (1): التهديدات والوقاية</td><td>2 حصة</td><td>الأسبوع 23</td><td>إرشادات أمان + سيناريوهات</td></tr>
-          <tr><td>21</td><td>الوحدة 5: التجارة والأمان</td><td>اعتبارات الأمان الرقمي (2): التشفير والخصوصية</td><td>2 حصة</td><td>الأسبوع 24</td><td>تطبيقات تشفير + مراجعة شاملة</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="plan-approvals-box">
-      <div class="plan-approval-item"><div>إعداد وتنفيذ المدرّسة</div><strong>سوليناز زفنكي</strong></div>
-      <div class="plan-approval-item"><div>التخصّص والمادة الدراسية</div><strong>المعلوماتية — الصف العاشر</strong></div>
-      <div class="plan-approval-item"><div>المرجع المعتمد</div><strong>المنهاج السوري المقرر</strong></div>
-    </div>
-  </div>
-
-  <div id="planPdfModal" class="hidden" style="margin-top:16px;background:#fff;border:1px solid var(--card-border);border-radius:16px;overflow:hidden;">
-    <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#eef5fc;">
-      <strong>📄 معاينة ملف الخطة الدرسية (plan10.pdf)</strong>
-      <button type="button" class="action action-secondary" onclick="closePlanPdfModal()">✕ إغلاق</button>
-    </div>
-    <iframe id="planPdfFrame" style="width:100%;height:620px;border:none;" title="ملف الخطة PDF"></iframe>
-  </div>
-</div>
-
 <!-- ===== صفحة الاختبارات ===== -->
 <div id="tests" class="page hidden">
   <div class="section">
@@ -2094,9 +2003,7 @@ function searchLessons(q) {
 function openFile(fileName) { if (document.getElementById("units").classList.contains("hidden")) showPage("units"); document.getElementById("unitsSection").classList.add("hidden"); document.getElementById("lessons").classList.add("hidden"); document.getElementById("lessonView").classList.remove("hidden"); document.getElementById("lessonTitle").textContent = fileName; showLessonPdfViewer(fileName, fileName); }
 function openExternal(url) { window.open(url, "_blank", "noopener,noreferrer"); }
 function reloadBookViewer() { const f = document.getElementById("bookIframe"); if (f) f.src = "https://docs.google.com/viewer?url=https://solenaz055-create.github.io/smart-exam-makee/book10.pdf&embedded=true&t=" + Date.now(); }
-function openPlanPdfModal() { const m = document.getElementById("planPdfModal"), f = document.getElementById("planPdfFrame"); if (m && f) { f.src = "plan10.pdf"; m.classList.remove("hidden"); } }
-function closePlanPdfModal() { const m = document.getElementById("planPdfModal"); if (m) m.classList.add("hidden"); }
-function togglePlanCompactView() { const t = document.getElementById("detailedPlanTable"); if (!t) return; const c = t.dataset.compact === "1"; t.querySelectorAll("th,td").forEach(el => el.style.padding = c ? "11px 14px" : "6px 10px"); t.dataset.compact = c ? "0" : "1"; }
+
 
 function getStudentResults() { try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.studentResults) || "[]"); } catch (e) { return []; } }
 function saveStudentResults(list) { try { localStorage.setItem(STORAGE_KEYS.studentResults, JSON.stringify(list)); } catch (e) {} }
