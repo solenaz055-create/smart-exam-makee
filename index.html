@@ -1087,6 +1087,14 @@ main {
   #about .about-teacher-banner .emblem-hex svg {
   filter: drop-shadow(0 0 1px rgba(11, 45, 82, 0.35));
 }
+/* تقوية وضوح الشعار الذهبي المعتّق فوق الخلفية الفاتحة */
+#about .about-teacher-banner .emblem-hex svg {
+  filter: drop-shadow(0 1px 2px rgba(107, 71, 0, 0.25)) !important;
+}
+
+#about .about-teacher-banner .emblem-hex {
+  border: 1.5px solid rgba(166, 113, 0, 0.55) !important;
+}
 
 
 </style>
@@ -1690,8 +1698,12 @@ main {
   <!-- إنستغرام -->
   <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="إنستغرام" title="إنستغرام">
     <svg viewBox="0 0 24 24">
-      <defs>
-        <linearGradient id="igGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <defs><linearGradient id="goldEmblemGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+  <stop offset="0%" stop-color="#D49A1A"/>
+  <stop offset="50%" stop-color="#A67100"/>
+  <stop offset="100%" stop-color="#6B4700"/>
+</linearGradient>
+
           <stop offset="0%" stop-color="#f09433"/>
           <stop offset="25%" stop-color="#e6683c"/>
           <stop offset="50%" stop-color="#dc2743"/>
