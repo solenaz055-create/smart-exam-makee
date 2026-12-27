@@ -1963,40 +1963,46 @@ const CONCEPT_MAPS = {
   3: { title: 'الوحدة الثالثة: الأجهزة الخلوية الذكية', src: 'assets/maps/unit3.png' },
   4: { title: 'الوحدة الرابعة: الشبكات والاتصال عن بُعد', src: 'assets/maps/unit4.png' },
   5: { title: 'الوحدة الخامسة: التجارة الإلكترونية واعتبارات الأمان', src: 'assets/maps/unit5.png' }
-};
+};function showConceptMap(unitNum) {
+  const titles = {
+    1: "قواعد المعطيات (Access)",
+    2: "البرمجة بلغة C#",
+    3: "الأجهزة الخلوية الذكية",
+    4: "الشبكات والاتصال عن بُعد",
+    5: "التجارة الإلكترونية واعتبارات الأمان"
+  };
 
-function showConceptMap(unitNum) {
-  const data = CONCEPT_MAPS[unitNum];
-  if (!data) return;
+  const cards = document.getElementById("conceptMapCards");
+  const viewer = document.getElementById("conceptMapViewer");
+  const image = document.getElementById("conceptMapViewerImage");
+  const title = document.getElementById("conceptMapViewerTitle");
 
-  const grid = document.getElementById('conceptMapCards');
-  const intro = document.querySelector('#concept-maps .concept-maps-intro');
-  const viewer = document.getElementById('conceptMapViewer');
-  const img = document.getElementById('conceptMapViewerImage');
-  const title = document.getElementById('conceptMapViewerTitle');
+  if (!cards || !viewer || !image || !title) return;
 
-  if (grid) grid.hidden = true;
-  if (intro) intro.hidden = true;
+  title.textContent = titles[unitNum];
+  image.src = `images/map-unit${unitNum}.jpg`;
+  image.alt = "خارطة مفاهيم " + titles[unitNum];
 
-  if (title) title.textContent = data.title;
-  if (img) {
-    img.src = data.src;
-    img.alt = data.title;
+  cards.style.display = "none";
+viewer.hidden = false;
+viewer.style.display = "block";
+  viewer.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+// ===== العودة إلى بطاقات الوحدات =====
+  function backToConceptMaps() {
+  const viewer = document.getElementById("conceptMapViewer");
+  const cards = document.getElementById("conceptMapCards");
+
+  viewer.style.display = "none";
+  viewer.hidden = true;
+
+  cards.style.display = "grid";
+  cards.hidden = false;
+
+  cards.scrollIntoView({ behavior: "smooth", block: "start" });
   }
-  if (viewer) viewer.hidden = false;
-}
 
-function backToConceptMaps() {
-  const grid = document.getElementById('conceptMapCards');
-  const intro = document.querySelector('#concept-maps .concept-maps-intro');
-  const viewer = document.getElementById('conceptMapViewer');
-  const title = document.getElementById('conceptMapViewerTitle');
-
-  if (viewer) viewer.hidden = true;
-  if (title) title.textContent = '';
-  if (grid) grid.hidden = false;
-  if (intro) intro.hidden = false;
-}
 
 </script>
 </body>
