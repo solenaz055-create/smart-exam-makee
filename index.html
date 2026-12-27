@@ -1957,24 +1957,47 @@ function renderAchievements() {
 }
 function resetAchievements() { if (!confirm("هل أنت متأكد من إعادة ضبط الأوسمة؟")) return; localStorage.removeItem("informaticsBadges"); renderAchievements(); }
 
+const CONCEPT_MAPS = {
+  1: { title: 'الوحدة الأولى: قواعد المعطيات (Access)', src: 'assets/maps/unit1.png' },
+  2: { title: 'الوحدة الثانية: البرمجة بلغة C#', src: 'assets/maps/unit2.png' },
+  3: { title: 'الوحدة الثالثة: الأجهزة الخلوية الذكية', src: 'assets/maps/unit3.png' },
+  4: { title: 'الوحدة الرابعة: الشبكات والاتصال عن بُعد', src: 'assets/maps/unit4.png' },
+  5: { title: 'الوحدة الخامسة: التجارة الإلكترونية واعتبارات الأمان', src: 'assets/maps/unit5.png' }
+};
+
 function showConceptMap(unitNum) {
-  const titles = { 1:"قواعد المعطيات (Access)", 2:"البرمجة بلغة C#", 3:"الأجهزة الخلوية الذكية", 4:"الشبكات والاتصال عن بُعد", 5:"التجارة الإلكترونية واعتبارات الأمان" };
-  document.getElementById("conceptMapViewerTitle").textContent = titles[unitNum];
-  document.getElementById("conceptMapViewerImage").src = `images/map-unit${unitNum}.jpg`;
-  document.getElementById("conceptMapCards").style.display = "none";
-  const v = document.getElementById("conceptMapViewer"); v.hidden = false; v.style.display = "block";
-}
-function backToConceptMaps() {
-  const v = document.getElementById("conceptMapViewer"), c = document.getElementById("conceptMapCards");
-  v.style.display = "none"; v.hidden = true; c.style.display = "grid";
+  const data = CONCEPT_MAPS[unitNum];
+  if (!data) return;
+
+  const grid = document.getElementById('conceptMapCards');
+  const intro = document.querySelector('#concept-maps .concept-maps-intro');
+  const viewer = document.getElementById('conceptMapViewer');
+  const img = document.getElementById('conceptMapViewerImage');
+  const title = document.getElementById('conceptMapViewerTitle');
+
+  if (grid) grid.hidden = true;
+  if (intro) intro.hidden = true;
+
+  if (title) title.textContent = data.title;
+  if (img) {
+    img.src = data.src;
+    img.alt = data.title;
+  }
+  if (viewer) viewer.hidden = false;
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-  updateProgressUI(); renderStudentResults(); renderAchievements();
-  const params = new URLSearchParams(window.location.search);
-  if (params.get("openTests") === "1") showPage("tests");
-  else if (params.get("openUnits") === "1") showPage("units");
-});
+function backToConceptMaps() {
+  const grid = document.getElementById('conceptMapCards');
+  const intro = document.querySelector('#concept-maps .concept-maps-intro');
+  const viewer = document.getElementById('conceptMapViewer');
+  const title = document.getElementById('conceptMapViewerTitle');
+
+  if (viewer) viewer.hidden = true;
+  if (title) title.textContent = '';
+  if (grid) grid.hidden = false;
+  if (intro) intro.hidden = false;
+}
+
 </script>
 </body>
 </html>
