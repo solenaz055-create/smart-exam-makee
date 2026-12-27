@@ -1059,6 +1059,29 @@ main {
 #about li:not(.about-teacher-banner *) {
   color: #163d66 !important;
 }
+/* دمج بطاقة تعريف المعلمة مع الصفحة لتجنب مظهر الفوتر المزدوج */
+#about .about-teacher-banner {
+  background: linear-gradient(to left, #d8ecfc 0%, #eef7fe 100%) !important;
+  border: 1px solid #a9cfee !important;
+  border-right: 4px solid #d4a024 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 6px 18px rgba(15, 76, 129, 0.08) !important;
+  color: #0b2d52 !important;
+}
+
+#about .about-teacher-banner,
+#about .about-teacher-banner h2,
+#about .about-teacher-banner h3,
+#about .about-teacher-banner p,
+#about .about-teacher-banner span:not(.emblem-hex *) {
+  color: #0b2d52 !important;
+}
+
+/* إبقاء الشعار الذهبي واضحاً فوق البطاقة الفاتحة */
+#about .about-teacher-banner .emblem-hex {
+  background: rgba(11, 45, 82, 0.88) !important;
+  border-color: rgba(242, 193, 78, 0.75) !important;
+}
 
 
 
