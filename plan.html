@@ -47,7 +47,7 @@ header p {
 
 .info {
   background: white;
-  border-right: 5px solid #2878bd;
+  border-right: 5px solid #c9941a;
   padding: 15px;
   border-radius: 10px;
   margin-bottom: 22px;
@@ -72,21 +72,24 @@ header p {
 table {
   width: 100%;
   min-width: 720px;
-  border-collapse: collapse;
+  border-collapse: collapse !important;
+  border: 2px solid #0b3d7a !important;
   text-align: center;
-  font-size: 14px;
+  font-size: 14.5px;
 }
 
 th, td {
-  border: 1px solid #aebed0;
+  border: 1.5px solid #5a8bb8 !important;
   padding: 11px 8px;
   line-height: 1.8;
+  vertical-align: middle;
 }
 
 th {
   background: #1c568e;
   color: white;
   font-weight: 800;
+  border-bottom: 2.5px solid #0b3d7a !important;
 }
 
 tr:nth-child(even) td {
@@ -94,6 +97,14 @@ tr:nth-child(even) td {
 }
 
 td:first-child {
+  font-weight: 700;
+}
+
+.nowrap-code {
+  white-space: nowrap;
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
   font-weight: 700;
 }
 
@@ -111,11 +122,12 @@ td:first-child {
 
 .note {
   background: #e8f2fc;
-  padding: 13px;
+  border-right: 4px solid #c9941a;
+  padding: 13px 15px;
   border-radius: 9px;
   margin: 20px 0;
   line-height: 1.9;
-  font-size: 14px;
+  font-size: 14.5px;
 }
 
 .buttons {
@@ -166,6 +178,10 @@ footer {
 
   .container {
     width: 96%;
+  }
+
+  table {
+    font-size: 13.5px;
   }
 }
 
@@ -246,7 +262,7 @@ footer {
         <tr>
           <td>الأسبوع الأول / أيلول</td>
           <td>الثانية</td>
-          <td>المتحولات والثوابت C#</td>
+          <td>المتحولات والثوابت <span class="nowrap-code">C#</span></td>
           <td></td>
         </tr>
         <tr>
@@ -258,7 +274,7 @@ footer {
         <tr>
           <td>الأسبوع الثالث / أيلول</td>
           <td>الثانية</td>
-          <td>بنى الاختيار والحلقات C#</td>
+          <td>بنى الاختيار والحلقات <span class="nowrap-code">C#</span></td>
           <td></td>
         </tr>
         <tr>
@@ -270,7 +286,7 @@ footer {
         <tr>
           <td>الأسبوع الأول / تشرين 1</td>
           <td>الثانية</td>
-          <td>التوابع C#</td>
+          <td>التوابع <span class="nowrap-code">C#</span></td>
           <td></td>
         </tr>
         <tr>
@@ -288,7 +304,7 @@ footer {
         <tr>
           <td>الأسبوع الرابع / تشرين 1</td>
           <td></td>
-          <td>الخوارزميات العودية C#</td>
+          <td>الخوارزميات العودية <span class="nowrap-code">C#</span></td>
           <td></td>
         </tr>
         <tr>
@@ -348,77 +364,95 @@ footer {
         </tr>
       </thead>
       <tbody>
-        <tr class="exam">
-          <td>الأسبوع الرابع / كانون 2</td>
-          <td colspan="3">الامتحان النصفي للفصل الأول</td>
+        <tr>
+          <td>الأسبوع الثالث / كانون 2</td>
+          <td>الثالثة</td>
+          <td>تطبيقات الأجهزة الذكية</td>
+          <td></td>
         </tr>
-        <tr class="vacation">
+        <tr>
+          <td>الأسبوع الرابع / كانون 2</td>
+          <td>الرابعة</td>
+          <td>التجارة الإلكترونية 1</td>
+          <td></td>
+        </tr>
+        <tr>
           <td>الأسبوع الخامس / كانون 2</td>
-          <td colspan="3">العطلة الانتصافية</td>
+          <td>الثالثة</td>
+          <td></td>
+          <td>App Inventor 3</td>
         </tr>
         <tr>
           <td>الأسبوع الأول / شباط</td>
-          <td></td>
-          <td>التقويم</td>
+          <td>الرابعة</td>
+          <td>التجارة الإلكترونية 2</td>
           <td></td>
         </tr>
         <tr>
           <td>الأسبوع الثاني / شباط</td>
           <td>الثالثة</td>
           <td></td>
-          <td>مهارات البحث في الشبكة 1</td>
+          <td>App Inventor 4</td>
         </tr>
         <tr>
           <td>الأسبوع الثالث / شباط</td>
+          <td>الرابعة</td>
+          <td>التقويم</td>
           <td></td>
-          <td></td>
-          <td>حفظ الصور والصفحات</td>
         </tr>
         <tr>
           <td>الأسبوع الرابع / شباط</td>
           <td>الثالثة</td>
           <td></td>
-          <td>مهارات البحث في الشبكة 2</td>
+          <td>App Inventor</td>
         </tr>
         <tr>
           <td>الأسبوع الأول / آذار</td>
+          <td>الرابعة</td>
+          <td>اعتبارات الأمان 1</td>
           <td></td>
-          <td>حل ورقة العمل</td>
-          <td>المشروع</td>
         </tr>
         <tr>
           <td>الأسبوع الثاني / آذار</td>
-          <td>الرابعة</td>
-          <td>المتغيرات والثوابت C++</td>
+          <td></td>
+          <td>اعتبارات الأمان 2</td>
           <td></td>
         </tr>
         <tr>
           <td>الأسبوع الثالث / آذار</td>
-          <td></td>
+          <td>الرابعة</td>
           <td>مذاكرة النظري</td>
           <td></td>
         </tr>
         <tr>
-          <td>الأسبوع الرابع / آذار</td>
-          <td>الخامسة</td>
-          <td>كتل التحكم C++</td>
-          <td>الجداول الإلكترونية</td>
+          <td>الأسبوع الرابع / آذار – الأسبوع الأول / نيسان</td>
+          <td>الرابعة</td>
+          <td>تقويم الوحدة</td>
+          <td>الشبكات 1</td>
         </tr>
         <tr>
-          <td>الأسبوع الأول / نيسان</td>
+          <td>الأسبوع الثالث / نيسان</td>
           <td>الرابعة</td>
-          <td>الحلقات التكرارية</td>
           <td></td>
+          <td>الشبكات 2</td>
+        </tr>
+        <tr>
+          <td>الأسبوع الرابع / نيسان</td>
+          <td>الرابعة</td>
+          <td></td>
+          <td>الشبكات 3</td>
         </tr>
         <tr>
           <td>أسبوع مشترك / نيسان – أيار</td>
           <td></td>
-          <td>التقويم</td>
           <td></td>
+          <td>مذاكرة عملي</td>
         </tr>
-        <tr class="exam">
+        <tr>
           <td>الأسبوع الثاني / أيار</td>
-          <td colspan="3">امتحان عملي</td>
+          <td></td>
+          <td></td>
+          <td>الشبكات 4</td>
         </tr>
         <tr class="exam">
           <td>الأسبوعان الثالث والرابع / أيار</td>
@@ -430,7 +464,7 @@ footer {
 
   <div class="note">
     <strong>ملاحظة:</strong>
-    تم عرض موضوعات الخطة وفق الجدول المخصص للصف العاشر في ملف التوزيع، مع إبقاء الخانات غير المحددة فارغة.
+    تم عرض موضوعات الخطة وفق الجدول المخصص للصف العاشر في ملف التوزيع للعام الدراسي 2026–2027، مع إبقاء الخانات غير المحددة فارغة.
   </div>
 
   <div class="buttons">
