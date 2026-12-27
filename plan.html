@@ -69,7 +69,7 @@ header p {
   margin-bottom: 25px;
 }
 
-table {
+table.plan-table {
   width: 100%;
   min-width: 720px;
   border-collapse: collapse !important;
@@ -78,25 +78,26 @@ table {
   font-size: 14.5px;
 }
 
-th, td {
+.plan-table th,
+.plan-table td {
   border: 1.5px solid #5a8bb8 !important;
   padding: 11px 8px;
   line-height: 1.8;
   vertical-align: middle;
 }
 
-th {
+.plan-table th {
   background: #1c568e;
   color: white;
   font-weight: 800;
   border-bottom: 2.5px solid #0b3d7a !important;
 }
 
-tr:nth-child(even) td {
+.plan-table tr:nth-child(even) td {
   background: #f1f6fc;
 }
 
-td:first-child {
+.plan-table td:first-child {
   font-weight: 700;
 }
 
@@ -118,6 +119,14 @@ td:first-child {
   background: #e9d8fa !important;
   font-weight: 700;
   color: #58377c;
+}
+
+.unit-summary-row td {
+  background: linear-gradient(90deg, #e8f2fc 0%, #f7fbff 100%) !important;
+  color: #0b3d7a;
+  font-weight: 800;
+  border-top: 2px solid #0b3d7a !important;
+  border-bottom: 2px solid #0b3d7a !important;
 }
 
 .note {
@@ -180,12 +189,17 @@ footer {
     width: 96%;
   }
 
-  table {
+  table.plan-table {
     font-size: 13.5px;
   }
 }
 
 @media print {
+  @page {
+    size: landscape;
+    margin: 8mm;
+  }
+
   body {
     background: white;
   }
@@ -202,7 +216,7 @@ footer {
 
   .container {
     width: 100%;
-    margin: 10px auto;
+    margin: 0 auto;
   }
 
   .table-wrap {
@@ -210,13 +224,14 @@ footer {
     box-shadow: none;
   }
 
-  table {
+  table.plan-table {
     min-width: 0;
     font-size: 10px;
   }
 
-  th, td {
-    padding: 5px 3px;
+  .plan-table th,
+  .plan-table td {
+    padding: 5px 4px;
   }
 
   .section-title {
@@ -249,7 +264,7 @@ footer {
   <h2 class="section-title">📘 الفصل الدراسي الأول</h2>
 
   <div class="table-wrap">
-    <table>
+    <table class="plan-table">
       <thead>
         <tr>
           <th>التاريخ</th>
@@ -347,6 +362,9 @@ footer {
           <td>الأسبوعان الأول والثاني / كانون 2</td>
           <td colspan="3">الامتحان النصفي للفصل الأول والعطلة الانتصافية</td>
         </tr>
+        <tr class="unit-summary-row">
+          <td colspan="4">ملخص الفصل الأول · 13 محطة دراسية · امتحان عملي واحد · فترة نصفي/عطلة</td>
+        </tr>
       </tbody>
     </table>
   </div>
@@ -354,7 +372,7 @@ footer {
   <h2 class="section-title">📗 الفصل الدراسي الثاني</h2>
 
   <div class="table-wrap">
-    <table>
+    <table class="plan-table">
       <thead>
         <tr>
           <th>التاريخ</th>
@@ -457,6 +475,9 @@ footer {
         <tr class="exam">
           <td>الأسبوعان الثالث والرابع / أيار</td>
           <td colspan="3">الامتحان النهائي للفصل الثاني</td>
+        </tr>
+        <tr class="unit-summary-row">
+          <td colspan="4">ملخص الفصل الثاني · 15 محطة دراسية · امتحان نهائي واحد</td>
         </tr>
       </tbody>
     </table>
