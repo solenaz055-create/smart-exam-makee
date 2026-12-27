@@ -1114,6 +1114,19 @@ main {
   font-size: 0.9em;
   opacity: 0.92;
 }
+footer .social-btn.instagram svg,
+footer .social-btn.instagram svg * {
+  color: inherit;
+}
+/* إخفاء زر العودة إلى الوحدات وعنوان الوحدات في صفحات الخرائط الخمس */
+.map-page .back-to-units,
+.map-page .units-heading,
+[data-page^="map-"] .back-to-units,
+[data-page^="map-"] .units-heading,
+.mindmap-view .back-to-units,
+.mindmap-view .units-heading {
+  display: none !important;
+}
 
 </style>
 </head>
@@ -1284,8 +1297,7 @@ main {
   </section>
 
   <section id="conceptMapViewer" hidden>
-    <button type="button" class="concept-maps-back" style="color:#06295c;border-color:#cfe1f5;background:#eef5fc;" onclick="backToConceptMaps()">← العودة إلى الوحدات</button>
-    <h2 id="conceptMapViewerTitle" style="text-align:center;margin:16px 0;"></h2>
+
     <img id="conceptMapViewerImage" class="concept-map-image" src="" alt="خارطة مفاهيم الوحدة">
   </section>
 </div>
@@ -1714,24 +1726,14 @@ main {
   </a>
 
   <!-- إنستغرام -->
-  <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="إنستغرام" title="إنستغرام">
-    <svg viewBox="0 0 24 24">
-      <defs><linearGradient id="goldEmblemGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-  <stop offset="0%" stop-color="#D49A1A"/>
-  <stop offset="50%" stop-color="#A67100"/>
-  <stop offset="100%" stop-color="#6B4700"/>
-</linearGradient>
+  <a class="social-btn instagram" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="إنستغرام">
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <rect x="2.5" y="2.5" width="19" height="19" rx="5"></rect>
+    <circle cx="12" cy="12" r="4.2"></circle>
+    <circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"></circle>
+  </svg>
+</a>
 
-          <stop offset="0%" stop-color="#f09433"/>
-          <stop offset="25%" stop-color="#e6683c"/>
-          <stop offset="50%" stop-color="#dc2743"/>
-          <stop offset="75%" stop-color="#cc2366"/>
-          <stop offset="100%" stop-color="#bc1888"/>
-        </linearGradient>
-      </defs>
-      <path fill="url(#igGrad)" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-    </svg>
-  </a>
 
   <!-- واتساب (استبدلي الرقم برقمك مع رمز الدولة بدون + أو أصفار) -->
   <a href="https://wa.me/963951668765" target="_blank" rel="noopener noreferrer" aria-label="واتساب" title="واتساب">
