@@ -252,6 +252,35 @@ footer {
     padding: 8px 6px;
   }
 }
+/* توضيح خطوط شبكة الجدول بشكل أنيق ومتماسك */
+.plan-table,
+table {
+  border-collapse: collapse;
+  border: 1.5px solid #8eb5da;
+}
+
+.plan-table th,
+.plan-table td,
+table th,
+table td {
+  border: 1px solid #b4cfe8;
+}
+
+.plan-table th,
+table th {
+  border-bottom: 2px solid #0b3d7a;
+}
+
+/* الحفاظ على وضوح الحدود حتى مع صفوف الملخص */
+.plan-table tr.unit-summary-row td {
+  border-left: 1px solid #9cc2e6;
+  border-right: 1px solid #9cc2e6;
+}
+
+.plan-table tr.unit-summary-row[data-unit="5"] td {
+  border-left-color: #d6ad48;
+  border-right-color: #d6ad48;
+}
 
 
 </style>
