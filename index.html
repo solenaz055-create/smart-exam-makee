@@ -1025,33 +1025,44 @@ main {
   order: 1;
   text-align: right;
 }
-/* تهدئة ألوان صفحة "عن المنصة" مع الإبقاء على البنر والفوتر */
+/* فرض لون أزرق فاتح هادئ على صفحة "عن المنصة" فقط */
+#about,
+#about > section,
+#about > div,
 #about .about-body,
 #about .section-card,
-#about .about-card {
-  background: linear-gradient(180deg, #f3f9ff 0%, #e7f3fe 100%);
-  color: #0f2942;
-  border: 1px solid #cfe4f7;
-  box-shadow: 0 8px 24px rgba(15, 76, 129, 0.06);
+#about .about-card,
+#about .card,
+#about .info-card {
+  background: #eef6fd !important;
+  background-image: linear-gradient(180deg, #f7fbff 0%, #e8f3fc 100%) !important;
+  color: #16324f !important;
+  border-color: #d4e7f7 !important;
 }
 
+/* إبقاء بانر المعلمة وشعارها والفوتر على حالهما */
+#about .about-teacher-banner,
+#about .about-teacher-banner *,
+footer,
+footer * {
+  background-image: revert;
+}
+
+/* تهدئة ألوان النصوص والعناوين الداخلية */
 #about h2,
 #about h3,
+#about h4,
 #about .about-title {
-  color: #0b3c6d;
+  color: #0f3d68 !important;
 }
 
 #about p,
-#about li {
-  color: #274766;
+#about li,
+#about span:not(.emblem-hex *) {
+  color: #2b4c6b !important;
 }
 
-#about .about-highlight,
-#about .info-pill {
-  background: #dceeff;
-  color: #0c4da2;
-  border-color: #b7d8f6;
-}
+
 
 
 </style>
