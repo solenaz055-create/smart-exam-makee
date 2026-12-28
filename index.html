@@ -1383,85 +1383,103 @@ footer .social-btn.instagram svg * {
     
 
 <span class="wordart-icon" aria-hidden="true">
-<svg viewBox="0 0 100 90" width="54" height="54" xmlns="http://www.w3.org/2000/svg">
-<defs>
-  <linearGradient id="teamBlue" x1="0" y1="0" x2="1" y2="1">
-    <stop stop-color="#a4e7ff"/>
-    <stop offset=".5" stop-color="#258ed2"/>
-    <stop offset="1" stop-color="#07518b"/>
-  </linearGradient>
-  <linearGradient id="teamGreen" x1="0" y1="0" x2="1" y2="1">
-    <stop stop-color="#c9f3b4"/>
-    <stop offset=".5" stop-color="#69bd83"/>
-    <stop offset="1" stop-color="#267447"/>
-  </linearGradient>
-  <linearGradient id="teamGold" x1="0" y1="0" x2="1" y2="1">
-    <stop stop-color="#fff1b5"/>
-    <stop offset=".5" stop-color="#f0c45b"/>
-    <stop offset="1" stop-color="#b77b22"/>
-  </linearGradient>
-  <filter id="teamShadow" x="-30%" y="-30%" width="160%" height="170%">
-    <feGaussianBlur stdDeviation="2.5"/>
-  </filter>
-</defs>
 
-<!-- ظل -->
-<ellipse cx="50" cy="80" rx="34" ry="5" fill="#06295c" opacity=".2" filter="url(#teamShadow)"/>
+<svg viewBox="0 0 120 120" width="58" height="58"
+     xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="skinA" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#ffe0d8"/>
+      <stop offset=".55" stop-color="#f2bdb5"/>
+      <stop offset="1" stop-color="#d9918c"/>
+    </linearGradient>
+    <linearGradient id="skinB" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#ffe7df"/>
+      <stop offset=".6" stop-color="#f4c4bd"/>
+      <stop offset="1" stop-color="#d9948d"/>
+    </linearGradient>
+    <linearGradient id="blueCuff" x2="1" y2="1">
+      <stop stop-color="#3976ff"/>
+      <stop offset=".55" stop-color="#1746ce"/>
+      <stop offset="1" stop-color="#092b8e"/>
+    </linearGradient>
+    <linearGradient id="greenCuff" x2="1" y2="1">
+      <stop stop-color="#52e0a0"/>
+      <stop offset=".55" stop-color="#13a86c"/>
+      <stop offset="1" stop-color="#087348"/>
+    </linearGradient>
+    <linearGradient id="purpleCuff" x2="1" y2="1">
+      <stop stop-color="#c77cff"/>
+      <stop offset=".55" stop-color="#8738c8"/>
+      <stop offset="1" stop-color="#55218d"/>
+    </linearGradient>
+    <filter id="handShadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feGaussianBlur stdDeviation="2.2"/>
+    </filter>
+  </defs>
 
-<!-- اليد الزرقاء: ذراع وكف وأصابع -->
-<path d="M7 68 L18 57 L30 44 L37 39
- C40 37 44 39 44 42
- L42 49 L50 54 L45 64 L29 78 L13 78 Z"
- fill="url(#teamBlue)" stroke="#07518b" stroke-width="1.5"/>
+  <ellipse cx="61" cy="104" rx="39" ry="7"
+           fill="#183653" opacity=".16" filter="url(#handShadow)"/>
 
-<path d="M30 46 L22 32 Q20 28 23 26 Q27 24 30 29
- L38 40 L35 27 Q34 22 38 21 Q42 21 43 26
- L47 41 L47 25 Q47 20 51 20 Q55 21 54 26
- L54 43 L59 32 Q61 28 65 30 Q68 33 65 37
- L57 53 L46 62 L35 59 Z"
- fill="url(#teamBlue)" stroke="#07518b" stroke-width="1.5"/>
+  <!-- اليد اليسرى -->
+  <g transform="rotate(-13 34 39)">
+    <path d="M17 36 C22 27 35 25 46 32
+             L66 45 C73 50 75 58 69 63
+             C64 68 57 65 51 61
+             L36 53 L32 72
+             C30 82 22 82 19 74
+             L12 55 C9 48 11 41 17 36Z"
+          fill="url(#skinA)"/>
+    <path d="M8 16 L27 7 L43 29 L23 42 L5 31Z"
+          fill="url(#blueCuff)" stroke="#17419b" stroke-width="1"/>
+    <path d="M22 9 L28 12 L45 31 L39 35Z" fill="#fff" opacity=".9"/>
+    <path d="M12 19 L25 11" stroke="#8eb5ff" stroke-width="2"
+          stroke-linecap="round" opacity=".7"/>
+  </g>
 
-<!-- اليد الخضراء -->
-<path d="M93 68 L82 57 L70 44 L63 39
- C60 37 56 39 56 42
- L58 49 L50 54 L55 64 L71 78 L87 78 Z"
- fill="url(#teamGreen)" stroke="#267447" stroke-width="1.5"/>
+  <!-- اليد اليمنى -->
+  <g transform="rotate(13 83 38)">
+    <path d="M103 35 C97 27 85 25 74 31
+             L54 44 C47 49 45 57 51 62
+             C56 67 63 64 69 60
+             L84 52 L88 71
+             C90 81 98 81 101 73
+             L108 54 C111 47 109 40 103 35Z"
+          fill="url(#skinB)"/>
+    <path d="M77 29 L94 7 L113 17 L116 32 L96 42Z"
+          fill="url(#greenCuff)" stroke="#087348" stroke-width="1"/>
+    <path d="M94 10 L100 8 L117 29 L110 33Z" fill="#fff" opacity=".9"/>
+    <path d="M101 14 L112 21" stroke="#9df2c9" stroke-width="2"
+          stroke-linecap="round" opacity=".7"/>
+  </g>
 
-<path d="M70 46 L78 32 Q80 28 77 26 Q73 24 70 29
- L62 40 L65 27 Q66 22 62 21 Q58 21 57 26
- L53 41 L53 25 Q53 20 49 20 Q45 21 46 26
- L46 43 L41 32 Q39 28 35 30 Q32 33 35 37
- L43 53 L54 62 L65 59 Z"
- fill="url(#teamGreen)" stroke="#267447" stroke-width="1.5"/>
+  <!-- اليد الثالثة من الأسفل -->
+  <g>
+    <path d="M48 105 L43 88
+             C39 77 35 66 38 59
+             C40 54 46 55 49 61
+             L57 77 L53 53
+             C52 45 60 42 64 50
+             L72 73 L68 51
+             C67 43 75 41 79 49
+             L87 73 L84 58
+             C83 51 91 49 95 56
+             C100 65 97 82 92 94
+             L86 109Z"
+          fill="url(#skinB)"/>
+    <path d="M69 104 L94 91 L109 110 L84 120 L66 113Z"
+          fill="url(#purpleCuff)" stroke="#652a9d" stroke-width="1"/>
+    <path d="M68 104 L75 101 L99 91 L104 97 L81 109Z"
+          fill="#fff" opacity=".92"/>
+    <path d="M79 112 L100 103" stroke="#d7a2ff" stroke-width="2"
+          stroke-linecap="round" opacity=".8"/>
+  </g>
 
-<!-- اليد الذهبية في المقدمة -->
-<path d="M38 78 L36 65 L38 52 L41 40
- Q42 36 46 37 Q50 38 49 43
- L48 50 L51 39 Q52 35 56 36
- Q60 37 58 42 L56 52
- L62 44 Q65 41 68 44 Q71 47 67 51
- L61 60 L57 78 Z"
- fill="url(#teamGold)" stroke="#a87519" stroke-width="1.5"/>
-
-<!-- خطوط الكفوف -->
-<g fill="none" stroke="#ffffff" stroke-width="1.5" opacity=".65" stroke-linecap="round">
- <path d="M18 61 Q26 57 32 61"/>
- <path d="M82 61 Q74 57 68 61"/>
- <path d="M43 57 Q48 53 53 57"/>
- <path d="M25 31 L29 36"/>
- <path d="M75 31 L71 36"/>
- <path d="M43 42 L45 46"/>
- <path d="M57 42 L55 46"/>
-</g>
-
-<!-- لمعات -->
-<g fill="#ffffff" opacity=".65">
- <ellipse cx="29" cy="27" rx="3" ry="1.5" transform="rotate(35 29 27)"/>
- <ellipse cx="71" cy="27" rx="3" ry="1.5" transform="rotate(-35 71 27)"/>
- <ellipse cx="48" cy="40" rx="3" ry="1.5"/>
-</g>
+  <!-- لمسات إضاءة ناعمة -->
+  <path d="M28 37 Q39 31 51 42 M77 40 Q89 30 98 38"
+        fill="none" stroke="#fff" stroke-width="2"
+        stroke-linecap="round" opacity=".38"/>
 </svg>
-</span>
+
 
 
     <span class="wordart-text">معاً نصنع الفرق</span>
