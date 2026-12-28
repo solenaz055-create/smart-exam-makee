@@ -242,6 +242,51 @@ footer {
     page-break-inside: avoid;
   }
 }
+/* وضع أزرار التحكم بجانب عنوان الفصل الأول */
+.section-heading-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 28px 0 12px;
+}
+
+.section-heading-row .section-title {
+  margin: 0;
+}
+
+.section-heading-row .buttons {
+  margin: 0;
+  gap: 8px;
+}
+
+.section-heading-row button {
+  padding: 9px 16px;
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .section-heading-row {
+    align-items: flex-start;
+  }
+
+  .section-heading-row .buttons {
+    width: 100%;
+  }
+
+  .section-heading-row button {
+    flex: 1;
+    padding: 9px 10px;
+    font-size: 12px;
+  }
+}
+
+@media print {
+  .section-heading-row .buttons {
+    display: none;
+  }
+}
 </style>
 </head>
 
@@ -260,8 +305,10 @@ footer {
     العام الدراسي 2026–2027<br>
     وفق خطة توزيع مناهج مادة تكنولوجيا المعلومات والاتصالات الصادرة عن وزارة التربية والتعليم.
   </div>
-
+<div class="section-heading-row">
   <h2 class="section-title">📘 الفصل الدراسي الأول</h2>
+
+</div>
 
   <div class="table-wrap">
     <table class="plan-table">
