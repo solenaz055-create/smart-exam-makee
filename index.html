@@ -974,7 +974,37 @@ main {
   justify-content: space-between;
   gap: 20px;
 }
+  /* إطار أبيض ناعم + إضاءة تركوازية حول الكلمات */
+  text-shadow:
+    -1.5px -1.5px 0 #ffffff,
+     1.5px -1.5px 0 #ffffff,
+    -1.5px  1.5px 0 #ffffff,
+     1.5px  1.5px 0 #ffffff,
+     0 0 12px rgba(20, 184, 166, 0.85),
+     0 0 26px rgba(13, 148, 136, 0.55);
+  animation: tealHaloGlow 2.8s ease-in-out infinite;
+}
 
+@keyframes tealHaloGlow {
+  0%, 100% {
+    text-shadow:
+      -1.5px -1.5px 0 #ffffff,
+       1.5px -1.5px 0 #ffffff,
+      -1.5px  1.5px 0 #ffffff,
+       1.5px  1.5px 0 #ffffff,
+       0 0 10px rgba(20, 184, 166, 0.75),
+       0 0 22px rgba(13, 148, 136, 0.45);
+  }
+  50% {
+    text-shadow:
+      -1.5px -1.5px 0 #ffffff,
+       1.5px -1.5px 0 #ffffff,
+      -1.5px  1.5px 0 #ffffff,
+       1.5px  1.5px 0 #ffffff,
+       0 0 16px rgba(45, 212, 191, 0.95),
+       0 0 34px rgba(15, 118, 110, 0.75);
+  }
+}
 /* دفع أيقونة المعلمة إلى أقصى اليسار */
 .about-teacher-emblem,
 .emblem-hex {
