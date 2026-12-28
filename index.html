@@ -1491,7 +1491,142 @@ footer .social-btn.instagram svg * {
 
     <div class="feature-card" onclick="window.location.href='results.html'">
       <div>
-        <div class="feature-icon-box">📊</div>
+        <div class="feature-icon-box">
+  <svg class="feature-illustration"
+       viewBox="0 0 120 110"
+       xmlns="http://www.w3.org/2000/svg">
+
+    <defs>
+      <!-- تدرجات الأعمدة -->
+      <linearGradient id="barBlue" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#65d5ff"/>
+        <stop offset=".5" stop-color="#168bd5"/>
+        <stop offset="1" stop-color="#07509a"/>
+      </linearGradient>
+
+      <linearGradient id="barGreen" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#9ce8bd"/>
+        <stop offset=".5" stop-color="#39b77d"/>
+        <stop offset="1" stop-color="#13734b"/>
+      </linearGradient>
+
+      <linearGradient id="barTeal" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#75e8e1"/>
+        <stop offset=".5" stop-color="#20b9b4"/>
+        <stop offset="1" stop-color="#087b83"/>
+      </linearGradient>
+
+      <!-- تدرج الكأس الذهبي -->
+      <linearGradient id="trophyGold" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#fff3a6"/>
+        <stop offset=".35" stop-color="#ffd34e"/>
+        <stop offset=".7" stop-color="#e99a16"/>
+        <stop offset="1" stop-color="#a95b08"/>
+      </linearGradient>
+
+      <linearGradient id="trophyBase" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="#ffe88a"/>
+        <stop offset="1" stop-color="#b87512"/>
+      </linearGradient>
+
+      <filter id="achievementShadow" x="-30%" y="-30%" width="160%" height="170%">
+        <feGaussianBlur stdDeviation="3"/>
+      </filter>
+    </defs>
+
+    <!-- الظل الأرضي -->
+    <ellipse cx="60" cy="99" rx="43" ry="6"
+             fill="#123d68" opacity=".18"
+             filter="url(#achievementShadow)"/>
+
+    <!-- قاعدة المنصة -->
+    <path d="M12 84 L91 84 L108 91 L29 99 Z"
+          fill="#07509a"/>
+    <path d="M12 84 L91 84 L91 91 L29 99 L12 91 Z"
+          fill="#168bd5"/>
+    <path d="M29 99 L91 91 L108 91 L46 104 Z"
+          fill="#063c78"/>
+    <path d="M20 85 L89 85"
+          stroke="#a9e5ff" stroke-width="2"
+          stroke-linecap="round"/>
+
+    <!-- العمود الأول -->
+    <path d="M20 64 L38 57 L38 84 L20 89 Z"
+          fill="#06477e"/>
+    <path d="M20 64 L31 59 L31 83 L20 87 Z"
+          fill="url(#barBlue)"/>
+    <path d="M20 64 L31 59 L38 57 L27 63 Z"
+          fill="#9ce5ff"/>
+
+    <!-- العمود الثاني -->
+    <path d="M43 49 L61 42 L61 84 L43 89 Z"
+          fill="#08734e"/>
+    <path d="M43 49 L54 44 L54 85 L43 88 Z"
+          fill="url(#barGreen)"/>
+    <path d="M43 49 L54 44 L61 42 L50 48 Z"
+          fill="#c1ffd5"/>
+
+    <!-- العمود الثالث -->
+    <path d="M66 34 L84 27 L84 84 L66 89 Z"
+          fill="#08747c"/>
+    <path d="M66 34 L77 29 L77 86 L66 89 Z"
+          fill="url(#barTeal)"/>
+    <path d="M66 34 L77 29 L84 27 L73 33 Z"
+          fill="#b3fff5"/>
+
+    <!-- كأس التفوق -->
+    <g>
+      <!-- مقابض الكأس -->
+      <path d="M49 12 C37 8 36 27 50 30"
+            fill="none" stroke="#b87512"
+            stroke-width="6" stroke-linecap="round"/>
+      <path d="M71 12 C83 8 84 27 70 30"
+            fill="none" stroke="#b87512"
+            stroke-width="6" stroke-linecap="round"/>
+
+      <path d="M49 12 C39 10 41 23 50 25"
+            fill="none" stroke="#ffe88a"
+            stroke-width="3" stroke-linecap="round"/>
+      <path d="M71 12 C81 10 79 23 70 25"
+            fill="none" stroke="#ffe88a"
+            stroke-width="3" stroke-linecap="round"/>
+
+      <!-- جسم الكأس -->
+      <path d="M48 8 H72 L69 25
+               C68 34 62 39 60 39
+               C58 39 52 34 51 25 Z"
+            fill="url(#trophyGold)"
+            stroke="#bd7a13" stroke-width="1.5"/>
+
+      <!-- لمعة الكأس -->
+      <path d="M52 11 L59 11 L57 28"
+            fill="none" stroke="#ffffff"
+            stroke-width="3" opacity=".65"
+            stroke-linecap="round"/>
+
+      <!-- ساق الكأس -->
+      <path d="M57 37 H63 L65 46 H55 Z"
+            fill="url(#trophyBase)"/>
+
+      <!-- قاعدة الكأس -->
+      <path d="M51 46 H69 L73 52 H47 Z"
+            fill="url(#trophyGold)"
+            stroke="#b87512" stroke-width="1"/>
+
+      <path d="M55 48 H65"
+            stroke="#fff4b7" stroke-width="2"
+            stroke-linecap="round"/>
+    </g>
+
+    <!-- نجمة صغيرة للتألق -->
+    <path d="M91 13 L94 20 L101 23 L94 26 L91 33 L88 26 L81 23 L88 20 Z"
+          fill="#ffd34e" stroke="#e59b18" stroke-width="1"/>
+
+    <circle cx="18" cy="38" r="3" fill="#70cfff"/>
+    <circle cx="99" cy="43" r="2.5" fill="#62d8bd"/>
+
+  </svg>
+        </div>
         <h3>محصلات الطلاب</h3>
         <p>متابعة الدرجات والنتائج</p>
       </div>
