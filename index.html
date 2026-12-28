@@ -1380,25 +1380,90 @@ footer .social-btn.instagram svg * {
        <div class="hero-cta-row">
 <div class="wordart-banner is-lit" aria-label="معاً نصنع الفرق">
 
-    <span class="wordart-icon" aria-hidden="true">
-      <svg viewBox="0 0 64 64" width="46" height="46" fill="none">
-        <!-- لابتوب -->
-        <rect x="10" y="26" width="38" height="24" rx="4" fill="#0c4da2" stroke="#06295c" stroke-width="2.5"/>
-        <rect x="14" y="30" width="30" height="16" rx="2" fill="#e0f2fe"/>
-        <path d="M4 52H54L50 56H8L4 52Z" fill="#06295c"/>
-        <!-- علامة برمجة </> -->
-        <path d="M24 35L20 38L24 41M34 35L38 38L34 41M30 33L28 43" stroke="#0c4da2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        <!-- صاروخ الانطلاق -->
-        <g transform="translate(46, 18) rotate(35)">
-          <path d="M0 -14 C5 -7 6 3 4 10 L-4 10 C-6 3 -5 -7 0 -14Z" fill="#f5b400" stroke="#9a3412" stroke-width="1.5"/>
-          <circle cx="0" cy="-2" r="2.5" fill="#ffffff"/>
-          <path d="M-3 10 L0 16 L3 10 Z" fill="#f97316"/>
-        </g>
-        <!-- قبعة تخرج -->
-        <path d="M22 14L34 9L46 14L34 19L22 14Z" fill="#06295c"/>
-        <path d="M27 16.5V22C27 23.5 30 25 34 25C38 25 41 23.5 41 22V16.5" stroke="#f5b400" stroke-width="2" stroke-linecap="round"/>
-      </svg>
-    </span>
+    
+<span class="wordart-icon" aria-hidden="true">
+  <svg viewBox="0 0 80 80" width="52" height="52"
+       fill="none" xmlns="http://www.w3.org/2000/svg">
+
+    <defs>
+      <linearGradient id="handBlue" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#8bdcff"/>
+        <stop offset=".5" stop-color="#1685d0"/>
+        <stop offset="1" stop-color="#064477"/>
+      </linearGradient>
+
+      <linearGradient id="handGreen" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#c5efad"/>
+        <stop offset=".5" stop-color="#55aa70"/>
+        <stop offset="1" stop-color="#24613d"/>
+      </linearGradient>
+
+      <linearGradient id="handGold" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#fff0a8"/>
+        <stop offset=".5" stop-color="#efbd43"/>
+        <stop offset="1" stop-color="#b87918"/>
+      </linearGradient>
+
+      <filter id="handsShadow" x="-30%" y="-30%" width="160%" height="170%">
+        <feGaussianBlur stdDeviation="2.2"/>
+      </filter>
+    </defs>
+
+    <!-- ظل الأيدي -->
+    <ellipse cx="40" cy="68" rx="27" ry="5"
+             fill="#06295c" opacity=".22"
+             filter="url(#handsShadow)"/>
+
+    <!-- الذراع الأزرق -->
+    <path d="M7 56 L18 43 L30 31 L39 35
+             L45 44 L37 53 L25 65 L13 66 Z"
+          fill="url(#handBlue)" stroke="#07518b" stroke-width="1.5"/>
+
+    <!-- الذراع الأخضر -->
+    <path d="M73 56 L62 43 L50 31 L41 35
+             L35 44 L43 53 L55 65 L67 66 Z"
+          fill="url(#handGreen)" stroke="#24613d" stroke-width="1.5"/>
+
+    <!-- الذراع الذهبي -->
+    <path d="M29 75 L30 57 L34 44
+             L40 35 L46 44 L50 57 L51 75 Z"
+          fill="url(#handGold)" stroke="#a87519" stroke-width="1.5"/>
+
+    <!-- تداخل الأيدي في المنتصف -->
+    <path d="M18 43 L27 34 Q31 31 35 36
+             L41 43 L35 50 L27 56 L18 50 Z"
+          fill="url(#handBlue)" stroke="#07518b" stroke-width="1.2"/>
+
+    <path d="M62 43 L53 34 Q49 31 45 36
+             L39 43 L45 50 L53 56 L62 50 Z"
+          fill="url(#handGreen)" stroke="#24613d" stroke-width="1.2"/>
+
+    <path d="M30 43 Q40 31 50 43
+             L47 55 L40 61 L33 55 Z"
+          fill="url(#handGold)" stroke="#a87519" stroke-width="1.2"/>
+
+    <!-- خطوط الأصابع -->
+    <g fill="none" stroke="#ffffff" stroke-width="1.5"
+       stroke-linecap="round" opacity=".65">
+      <path d="M13 48 L21 54"/>
+      <path d="M17 43 L25 49"/>
+      <path d="M67 48 L59 54"/>
+      <path d="M63 43 L55 49"/>
+      <path d="M36 42 L40 38 L44 42"/>
+    </g>
+
+    <!-- انعكاسات الضوء -->
+    <g fill="#ffffff" opacity=".55">
+      <ellipse cx="21" cy="39" rx="5" ry="2"
+               transform="rotate(-35 21 39)"/>
+      <ellipse cx="59" cy="39" rx="5" ry="2"
+               transform="rotate(35 59 39)"/>
+      <ellipse cx="40" cy="49" rx="5" ry="2"/>
+    </g>
+
+  </svg>
+</span>
+
     <span class="wordart-text">معاً نصنع الفرق</span>
   </div>
 </div>
