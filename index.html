@@ -1473,7 +1473,98 @@ footer .social-btn.instagram svg * {
 
     <div class="feature-card" onclick="showPage('tests')">
       <div>
-        <div class="feature-icon-box">📋</div>
+        <div class="feature-icon-box">
+  <svg class="feature-illustration"
+       viewBox="0 0 120 110"
+       xmlns="http://www.w3.org/2000/svg">
+
+    <defs>
+      <linearGradient id="quizCubeFront" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#65caff"/>
+        <stop offset=".5" stop-color="#1685d0"/>
+        <stop offset="1" stop-color="#06447f"/>
+      </linearGradient>
+
+      <linearGradient id="quizCubeSide" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#1265a8"/>
+        <stop offset="1" stop-color="#04345f"/>
+      </linearGradient>
+
+      <linearGradient id="quizCubeTop" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#b5eaff"/>
+        <stop offset="1" stop-color="#248ed2"/>
+      </linearGradient>
+
+      <linearGradient id="quizGold" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#fff3a6"/>
+        <stop offset=".5" stop-color="#f6c443"/>
+        <stop offset="1" stop-color="#bd7912"/>
+      </linearGradient>
+
+      <filter id="quizShadow" x="-40%" y="-40%" width="180%" height="190%">
+        <feGaussianBlur stdDeviation="3"/>
+      </filter>
+    </defs>
+
+    <!-- الظل -->
+    <ellipse cx="57" cy="99" rx="38" ry="7"
+             fill="#123d65" opacity=".22"
+             filter="url(#quizShadow)"/>
+
+    <!-- جسم المكعب -->
+    <path d="M17 35 L65 17 L104 37 L104 79 L57 99 L17 78 Z"
+          fill="url(#quizCubeFront)"/>
+
+    <!-- الوجه الجانبي -->
+    <path d="M65 17 L104 37 L104 79 L65 59 Z"
+          fill="url(#quizCubeSide)"/>
+
+    <!-- الوجه الأمامي -->
+    <path d="M17 35 L65 17 L65 59 L17 78 Z"
+          fill="url(#quizCubeFront)"/>
+
+    <!-- السطح العلوي -->
+    <path d="M17 35 L65 17 L104 37 L57 56 Z"
+          fill="url(#quizCubeTop)"/>
+
+    <!-- لمعة المكعب -->
+    <path d="M24 37 L64 22 L91 36"
+          fill="none" stroke="#ffffff"
+          stroke-width="2.5" opacity=".65"
+          stroke-linecap="round"/>
+
+    <!-- علامة الاستفهام -->
+    <text x="43" y="67"
+          font-size="48"
+          font-weight="bold"
+          font-family="Arial"
+          fill="#ffffff"
+          stroke="#07518b"
+          stroke-width="1"
+          paint-order="stroke"
+          text-anchor="middle">؟</text>
+
+    <!-- علامة الصح الذهبية -->
+    <circle cx="91" cy="76" r="17"
+            fill="#a96b12" opacity=".55"/>
+    <circle cx="89" cy="73" r="16"
+            fill="url(#quizGold)"
+            stroke="#fff1b5"
+            stroke-width="1.5"/>
+
+    <path d="M81 73 L87 79 L98 66"
+          fill="none"
+          stroke="#ffffff"
+          stroke-width="4"
+          stroke-linecap="round"
+          stroke-linejoin="round"/>
+
+    <!-- لمعة صغيرة -->
+    <path d="M12 19 L14 13 L16 19 L22 21 L16 23 L14 29 L12 23 L6 21 Z"
+          fill="#f6c443"/>
+
+  </svg>
+        </div>
         <h3>اختبر معلوماتك</h3>
         <p>تحديات واختبارات تفاعلية</p>
       </div>
