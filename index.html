@@ -1229,7 +1229,8 @@ footer .social-btn.instagram svg * {
 
 
 /* ===== التعديلات المطلوبة فقط ===== */
-/* تصغير العبارة مع إبقاء لونها الأصلي وإضافة إضاءة ذهبية حولها فقط */
+
+/* عبارة معاً نصنع الفرق: لون أخضر أصلي وهالة ذهبية */
 .wordart-banner .wordart-text,
 .wordart-banner.is-lit .wordart-text {
   font-size: 25px !important;
@@ -1240,26 +1241,24 @@ footer .social-btn.instagram svg * {
   background-clip: initial !important;
   -webkit-text-stroke: 0 !important;
   text-shadow:
-    -1.5px -1.5px 0 #ffffff,
-     1.5px -1.5px 0 #ffffff,
-    -1.5px  1.5px 0 #ffffff,
-     1.5px  1.5px 0 #ffffff,
-     0 0 7px rgba(229,196,123,.85),
-     0 0 16px rgba(229,196,123,.65),
-     0 0 27px rgba(229,196,123,.38) !important;
+    0 0 5px rgba(255, 255, 255, .8),
+    0 0 9px rgba(229, 196, 123, .95),
+    0 0 18px rgba(229, 196, 123, .75),
+    0 0 28px rgba(229, 196, 123, .45) !important;
   animation: none !important;
 }
 
-/* جعل أزرار التنقل والبطاقات مستطيلة بزوايا مستديرة */
+/* الأزرار مستطيلة بزوايا مستديرة */
 .nav-btn,
 .card-pill-btn {
   border-radius: 14px !important;
 }
 
-/* تكبير الشعار قليلاً وتوسيع الهالة المحيطة به */
+/* تكبير الشعار والهالة المحيطة به */
 .brand-logo-wrap {
   width: 90px;
   height: 90px;
+  flex-shrink: 0;
   background: radial-gradient(
     circle,
     rgba(255,230,170,.48) 0%,
@@ -1279,24 +1278,49 @@ footer .social-btn.instagram svg * {
     drop-shadow(0 0 13px rgba(229,196,123,.4));
 }
 
-/* تكبير نص اسم المنصة بجانب الشعار قليلاً */
-.brand-titles h1 { font-size: 20px; }
-.brand-titles p { font-size: 13.5px; }
-
-/* زر استكشف الخرائط: مستطيل بزوايا مستديرة مثل بقية الأزرار */
-.concept-map-promo-action {
-  border-radius: 14px !important;
+/* تكبير خط اسم المنصة قليلاً */
+.brand-titles h1 {
+  font-size: 20px;
 }
 
+.brand-titles p {
+  font-size: 13.5px;
+}
+
+/* زر استكشف الخرائط: مستطيل وليس بيضاوياً */
+.concept-map-promo .concept-map-promo-action {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  padding: 11px 20px;
+  border-radius: 12px !important;
+}
+
+/* ضبط الأحجام على الهاتف */
 @media (max-width: 600px) {
   .wordart-banner .wordart-text,
   .wordart-banner.is-lit .wordart-text {
     font-size: 21px !important;
   }
-  .brand-logo-wrap { width: 84px; height: 84px; }
-  .platform-logo { width: 78px; height: 78px; }
-  .brand-titles h1 { font-size: 19px; }
-  .brand-titles p { font-size: 13px; }
+
+  .brand-logo-wrap {
+    width: 84px;
+    height: 84px;
+  }
+
+  .platform-logo {
+    width: 78px;
+    height: 78px;
+  }
+
+  .brand-titles h1 {
+    font-size: 19px;
+  }
+
+  .brand-titles p {
+    font-size: 13px;
+  }
 }
 
 </style>
