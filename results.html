@@ -231,6 +231,7 @@ button:active { transform: translateY(1px); }
 .primary { background: var(--blue2); color: #fff; }
 .green { background: var(--green); color: #fff; }
 .gold { background: #b8923d; color: #fff; }
+.danger { background: var(--red); color: #fff; }
 .gray { background: #e6edf5; color: var(--blue); border: 1px solid #cedbe9; }
 
 .hint {
@@ -302,7 +303,6 @@ footer {
   }
   .buttons button { padding: 10px 8px; font-size: 12.5px; }
 
-  /* تثبيت عمودي التسلسل والاسم أثناء التمرير الأفقي */
   th:nth-child(1), td:nth-child(1) {
     position: sticky;
     right: 0;
@@ -540,6 +540,7 @@ footer {
       <button type="button" class="green" onclick="exportData()">💾 حفظ نسخة على الهاتف</button>
       <button type="button" class="green" onclick="exportToExcel()">📊 تصدير إلى Excel</button>
       <button type="button" class="gold" onclick="previewResults()">👁️ معاينة</button>
+      <button type="button" class="danger" onclick="previewFailedStudents()">❌ الراسبون / طباعة</button>
       <button type="button" class="gold" onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
       <button type="button" class="gray" onclick="location.href='index.html'">🏠 العودة للمنصة</button>
     </div>
@@ -547,7 +548,7 @@ footer {
     <div class="hint">
       الشفهي من 50، الوظائف من 50، المذاكرة من 100.
       درجة الأعمال من 200، وامتحان الفصل من 200، والمحصلة من 200.
-      علامة النجاح 80 فأكثر. تُحسب الدرجات تلقائياً.
+      علامة النجاح 80 فأكثر، وتُقرّب الكسور للأعلى لصالح الطالب (مثال: 53.3 ← 54).
       الحفظ التلقائي يبقى على هذا المتصفح والجهاز،
       ويمكنك تنزيل نسخة احتياطية أو تصدير السجل إلى Excel.
     </div>
@@ -604,6 +605,26 @@ function makeStudent(data = {}) {
     study: data.study ?? "",
     exam: data.exam ?? ""
   };
+}
+
+/* تقريب لصالح الطالب بدون فواصل */
+function roundUpScore(value) {
+  return Math.ceil(Number(value));
+}
+
+function getStudentComputed(s) {
+  const workComplete = s.oral !== "" && s.jobs !== "" && s.study !== "";
+  const examComplete = s.exam !== "";
+
+  const work = workComplete
+    ? roundUpScore(Number(s.oral) + Number(s.jobs) + Number(s.study))
+    : null;
+
+  const finalScore = (work !== null && examComplete)
+    ? roundUpScore((work + Number(s.exam)) / 2)
+    : null;
+
+  return { work, finalScore };
 }
 
 /* إضافة طالب */
@@ -717,36 +738,21 @@ function calculateStudent(id) {
 
   const workCell = document.getElementById("work-" + id);
   const finalCell = document.getElementById("final-" + id);
-
-  const workFields = [s.oral, s.jobs, s.study];
-  const examPresent = s.exam !== "";
-  const workComplete = workFields.every(v => v !== "");
-
-  const work = workComplete
-    ? Number(s.oral) + Number(s.jobs) + Number(s.study)
-    : null;
+  const { work, finalScore } = getStudentComputed(s);
 
   if (workCell) {
-    workCell.textContent = work === null ? "—" : formatNumber(work);
+    workCell.textContent = work === null ? "—" : String(work);
   }
 
   if (finalCell) {
     finalCell.classList.remove("pass", "fail");
-    if (work !== null && examPresent) {
-      const result = (work + Number(s.exam)) / 2;
-      finalCell.textContent = formatNumber(result);
-      finalCell.classList.add(result >= PASS_MARK ? "pass" : "fail");
+    if (finalScore !== null) {
+      finalCell.textContent = String(finalScore);
+      finalCell.classList.add(finalScore >= PASS_MARK ? "pass" : "fail");
     } else {
       finalCell.textContent = "—";
     }
   }
-}
-
-/* تنسيق الأرقام */
-function formatNumber(number) {
-  return Number.isInteger(number)
-    ? number
-    : number.toFixed(2).replace(/0+$/, "").replace(/\.$/, "");
 }
 
 /* حذف طالب */
@@ -762,21 +768,14 @@ function deleteStudent(id) {
 function updateSummary() {
   const namedStudents = students.filter(s => s.name.trim() !== "");
 
-  const completed = namedStudents.filter(s =>
-    s.oral !== "" &&
-    s.jobs !== "" &&
-    s.study !== "" &&
-    s.exam !== ""
-  );
-
   let successful = 0;
   let failed = 0;
 
-  completed.forEach(s => {
-    const work = Number(s.oral) + Number(s.jobs) + Number(s.study);
-    const result = (work + Number(s.exam)) / 2;
+  namedStudents.forEach(s => {
+    const { finalScore } = getStudentComputed(s);
+    if (finalScore === null) return;
 
-    if (result >= PASS_MARK) {
+    if (finalScore >= PASS_MARK) {
       successful++;
     } else {
       failed++;
@@ -883,26 +882,17 @@ function exportToExcel() {
   students
     .filter(s => s.name.trim() !== "")
     .forEach(s => {
-      const workComplete = s.oral !== "" && s.jobs !== "" && s.study !== "";
-      const examComplete = s.exam !== "";
-
-      const work = workComplete
-        ? Number(s.oral) + Number(s.jobs) + Number(s.study)
-        : "";
-
-      const result = workComplete && examComplete
-        ? (work + Number(s.exam)) / 2
-        : "";
+      const { work, finalScore } = getStudentComputed(s);
 
       studentData.push([
         serial++,
         s.name,
-        s.oral === "" ? "" : Number(s.oral),
-        s.jobs === "" ? "" : Number(s.jobs),
-        s.study === "" ? "" : Number(s.study),
-        work,
-        s.exam === "" ? "" : Number(s.exam),
-        result
+        s.oral === "" ? "" : roundUpScore(s.oral),
+        s.jobs === "" ? "" : roundUpScore(s.jobs),
+        s.study === "" ? "" : roundUpScore(s.study),
+        work === null ? "" : work,
+        s.exam === "" ? "" : roundUpScore(s.exam),
+        finalScore === null ? "" : finalScore
       ]);
     });
 
@@ -925,6 +915,23 @@ function exportToExcel() {
   }
 }
 
+function buildMetaDetailsHtml(esc) {
+  const get = id => document.getElementById(id).value;
+  const fields = [
+    ["المدرسة", "school"],
+    ["الصف", "grade"],
+    ["الشعبة", "section"],
+    ["المادة", "subject"],
+    ["المدرّس", "teacher"],
+    ["الفصل الدراسي", "semester"],
+    ["العام الدراسي", "year"]
+  ];
+
+  return fields.map(([label, id]) =>
+    `<div><b>${label}:</b> ${esc(get(id))}</div>`
+  ).join("");
+}
+
 /* معاينة الكشف */
 function previewResults() {
   const w = window.open("", "_blank");
@@ -933,8 +940,6 @@ function previewResults() {
     alert("يرجى السماح بفتح النوافذ المنبثقة لمعاينة الكشف.");
     return;
   }
-
-  const get = id => document.getElementById(id).value;
 
   const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({
     "&": "&amp;",
@@ -947,44 +952,22 @@ function previewResults() {
   const rows = students
     .filter(s => s.name.trim())
     .map((s, i) => {
-      const workComplete = [s.oral, s.jobs, s.study].every(v => v !== "");
-      const complete = workComplete && s.exam !== "";
-
-      const work = workComplete
-        ? Number(s.oral) + Number(s.jobs) + Number(s.study)
-        : "—";
-
-      const numericResult = complete ? (work + Number(s.exam)) / 2 : null;
-      const result = numericResult !== null ? formatNumber(numericResult) : "—";
-      const statusClass = numericResult === null ? "" : (numericResult >= PASS_MARK ? "pass" : "fail");
+      const { work, finalScore } = getStudentComputed(s);
+      const statusClass = finalScore === null ? "" : (finalScore >= PASS_MARK ? "pass" : "fail");
 
       return `
         <tr>
           <td>${i + 1}</td>
           <td style="text-align:right">${esc(s.name)}</td>
-          <td>${esc(s.oral)}</td>
-          <td>${esc(s.jobs)}</td>
-          <td>${esc(s.study)}</td>
-          <td>${work}</td>
-          <td>${esc(s.exam)}</td>
-          <td class="${statusClass}">${result}</td>
+          <td>${s.oral === "" ? "—" : roundUpScore(s.oral)}</td>
+          <td>${s.jobs === "" ? "—" : roundUpScore(s.jobs)}</td>
+          <td>${s.study === "" ? "—" : roundUpScore(s.study)}</td>
+          <td>${work === null ? "—" : work}</td>
+          <td>${s.exam === "" ? "—" : roundUpScore(s.exam)}</td>
+          <td class="${statusClass}">${finalScore === null ? "—" : finalScore}</td>
         </tr>
       `;
     }).join("");
-
-  const fields = [
-    ["المدرسة", "school"],
-    ["الصف", "grade"],
-    ["الشعبة", "section"],
-    ["المادة", "subject"],
-    ["المدرّس", "teacher"],
-    ["الفصل الدراسي", "semester"],
-    ["العام الدراسي", "year"]
-  ];
-
-  const details = fields.map(([label, id]) =>
-    `<div><b>${label}:</b> ${esc(get(id))}</div>`
-  ).join("");
 
   w.document.open();
 
@@ -996,51 +979,21 @@ function previewResults() {
       <meta name="viewport" content="width=device-width, initial-scale=1">
       <title>معاينة محصلات الطلاب</title>
       <style>
-        body {
-          font-family: 'Cairo', Arial, sans-serif;
-          padding: 20px;
-          color: #22354a;
-        }
-        h2 {
-          text-align: center;
-          color: #174b80;
-          margin-top: 0;
-        }
+        body { font-family: 'Cairo', Arial, sans-serif; padding: 20px; color: #22354a; }
+        h2 { text-align: center; color: #174b80; margin-top: 0; }
         .details {
-          display: grid;
-          grid-template-columns: repeat(3, 1fr);
-          gap: 10px 14px;
-          margin: 18px 0;
-          background: #f4f8fc;
-          padding: 12px;
-          border-radius: 8px;
-          border: 1px solid #d7e2ee;
+          display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 14px;
+          margin: 18px 0; background: #f4f8fc; padding: 12px;
+          border-radius: 8px; border: 1px solid #d7e2ee;
         }
-        table {
-          width: 100%;
-          border-collapse: collapse;
-          text-align: center;
-        }
-        th, td {
-          border: 1px solid #999;
-          padding: 8px 5px;
-        }
-        th {
-          background: #174b80;
-          color: #fff;
-        }
+        table { width: 100%; border-collapse: collapse; text-align: center; }
+        th, td { border: 1px solid #999; padding: 8px 5px; }
+        th { background: #174b80; color: #fff; }
         .pass { color: #16835d; background: #e6f6ef; font-weight: 700; }
         .fail { color: #b83737; background: #fdecec; font-weight: 700; }
         .print {
-          margin: 18px 0;
-          padding: 10px 20px;
-          background: #174b80;
-          color: #fff;
-          border: none;
-          border-radius: 8px;
-          cursor: pointer;
-          font-family: inherit;
-          font-weight: 700;
+          margin: 18px 0; padding: 10px 20px; background: #174b80; color: #fff;
+          border: none; border-radius: 8px; cursor: pointer; font-family: inherit; font-weight: 700;
         }
         @media print {
           .print { display: none; }
@@ -1050,11 +1003,7 @@ function previewResults() {
     </head>
     <body>
       <h2>📊 سجل محصلات الطلاب</h2>
-
-      <div class="details">
-        ${details}
-      </div>
-
+      <div class="details">${buildMetaDetailsHtml(esc)}</div>
       <table>
         <thead>
           <tr>
@@ -1068,14 +1017,104 @@ function previewResults() {
             <th>محصلة الفصل</th>
           </tr>
         </thead>
-        <tbody>
-          ${rows}
-        </tbody>
+        <tbody>${rows}</tbody>
       </table>
+      <button class="print" onclick="window.print()">🖨️ طباعة</button>
+    </body>
+    </html>
+  `);
 
-      <button class="print" onclick="window.print()">
-        🖨️ طباعة
-      </button>
+  w.document.close();
+}
+
+/* معاينة وطباعة أسماء الراسبين */
+function previewFailedStudents() {
+  const w = window.open("", "_blank");
+
+  if (!w) {
+    alert("يرجى السماح بفتح النوافذ المنبثقة لعرض قائمة الراسبين.");
+    return;
+  }
+
+  const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[c]);
+
+  const failedList = students
+    .filter(s => s.name.trim() !== "")
+    .map(s => ({ student: s, ...getStudentComputed(s) }))
+    .filter(item => item.finalScore !== null && item.finalScore < PASS_MARK);
+
+  const rows = failedList.length
+    ? failedList.map((item, idx) => {
+        const deficit = PASS_MARK - item.finalScore;
+        return `
+          <tr>
+            <td>${idx + 1}</td>
+            <td style="text-align:right">${esc(item.student.name)}</td>
+            <td>${item.work}</td>
+            <td>${roundUpScore(item.student.exam)}</td>
+            <td class="fail">${item.finalScore}</td>
+            <td>${deficit}</td>
+          </tr>
+        `;
+      }).join("")
+    : `<tr><td colspan="6">لا يوجد طلاب راسبون مسجلون حالياً.</td></tr>`;
+
+  w.document.open();
+
+  w.document.write(`
+    <!DOCTYPE html>
+    <html lang="ar" dir="rtl">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <title>كشف أسماء الطلاب الراسبين</title>
+      <style>
+        body { font-family: 'Cairo', Arial, sans-serif; padding: 20px; color: #22354a; }
+        h2 { text-align: center; color: #b83737; margin-top: 0; }
+        .details {
+          display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 14px;
+          margin: 18px 0; background: #fdf4f4; padding: 12px;
+          border-radius: 8px; border: 1px solid #f0c9c9;
+        }
+        table { width: 100%; border-collapse: collapse; text-align: center; }
+        th, td { border: 1px solid #999; padding: 8px 6px; }
+        th { background: #b83737; color: #fff; }
+        .fail { color: #b83737; background: #fdecec; font-weight: 700; }
+        .count { margin-top: 12px; font-weight: 700; color: #22354a; }
+        .print {
+          margin: 18px 0; padding: 10px 20px; background: #b83737; color: #fff;
+          border: none; border-radius: 8px; cursor: pointer; font-family: inherit; font-weight: 700;
+        }
+        @media print {
+          .print { display: none; }
+          th, .fail { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+        }
+      </style>
+    </head>
+    <body>
+      <h2>❌ كشف أسماء الطلاب الراسبين (أقل من ${PASS_MARK})</h2>
+      <div class="details">${buildMetaDetailsHtml(esc)}</div>
+      <table>
+        <thead>
+          <tr>
+            <th>التسلسل</th>
+            <th>اسم الطالب الثلاثي</th>
+            <th>درجة الأعمال</th>
+            <th>امتحان الفصل</th>
+            <th>المحصلة</th>
+            <th>الفرق عن النجاح</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+      <div class="count">إجمالي عدد الراسبين: ${failedList.length}</div>
+      <button class="print" onclick="window.print()">🖨️ طباعة كشف الراسبين</button>
     </body>
     </html>
   `);
