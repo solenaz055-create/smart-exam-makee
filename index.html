@@ -1406,31 +1406,55 @@ footer .social-btn.instagram svg * {
     <div class="feature-card" onclick="showPage('units')">
       <div>
         <div class="feature-icon-box">
-  <svg class="feature-illustration" viewBox="0 0 100 100">
+  <svg class="feature-illustration" viewBox="0 0 120 110">
     <defs>
-      <linearGradient id="bookBlue" x1="0" y1="0" x2="1" y2="1">
-        <stop stop-color="#55baff"/>
-        <stop offset="1" stop-color="#0750a5"/>
+      <linearGradient id="bkBlue" x2="0.9" y2="1">
+        <stop stop-color="#65caff"/>
+        <stop offset=".5" stop-color="#1685d0"/>
+        <stop offset="1" stop-color="#06447f"/>
       </linearGradient>
-      <linearGradient id="bookGold" x1="0" y1="0" x2="1" y2="1">
-        <stop stop-color="#ffe17b"/>
-        <stop offset="1" stop-color="#e99a16"/>
+      <linearGradient id="bkGreen" x2="0.8" y2="1">
+        <stop stop-color="#a6e69b"/>
+        <stop offset=".5" stop-color="#35a86b"/>
+        <stop offset="1" stop-color="#17613e"/>
       </linearGradient>
+      <linearGradient id="bkOrange" x2=".8" y2="1">
+        <stop stop-color="#ffd477"/>
+        <stop offset=".5" stop-color="#f39a32"/>
+        <stop offset="1" stop-color="#bd5217"/>
+      </linearGradient>
+      <linearGradient id="bkPages" x2="0" y2="1">
+        <stop stop-color="#ffffff"/>
+        <stop offset="1" stop-color="#d8e5f1"/>
+      </linearGradient>
+      <filter id="bkShadow" x="-30%" y="-30%" width="160%" height="170%">
+        <feGaussianBlur stdDeviation="3"/>
+      </filter>
     </defs>
-    <ellipse cx="50" cy="88" rx="39" ry="6" fill="#0c4da2" opacity=".15"/>
-    <path d="M12 67L77 57L91 66L25 78Z" fill="#0b4d91"/>
-    <path d="M12 67L77 57L77 72L25 83L12 77Z" fill="url(#bookBlue)"/>
-    <path d="M25 83L77 72L91 66L91 75L25 88Z" fill="#e7f2ff"/>
-    <path d="M18 48L78 39L90 48L29 59Z" fill="#e9a52d"/>
-    <path d="M18 48L78 39L78 55L29 66L18 60Z" fill="url(#bookGold)"/>
-    <path d="M29 66L78 55L90 48L90 58L29 70Z" fill="#fff1c8"/>
-    <path d="M26 30L76 23L89 32L39 41Z" fill="#d9efff"/>
-    <path d="M26 30L76 23L76 40L39 49L26 42Z" fill="url(#bookBlue)"/>
-    <path d="M39 49L76 40L89 32L89 43L39 54Z" fill="#f3f8ff"/>
-    <path d="M18 24L48 7L77 24L47 39Z" fill="#06295c"/>
-    <path d="M18 24L48 7L77 24L47 39Z" stroke="#0c4da2" stroke-width="2"/>
-    <path d="M47 39V46" stroke="#e9a52d" stroke-width="3"/>
-    <path d="M47 46L42 52L52 52Z" fill="#e9a52d"/>
+
+    <ellipse cx="60" cy="99" rx="43" ry="6" fill="#163d65" opacity=".18" filter="url(#bkShadow)"/>
+
+    <!-- الكتاب السفلي البرتقالي -->
+    <path d="M14 72 L82 61 L108 71 L39 84 Z" fill="#8d431a"/>
+    <path d="M14 72 L82 61 L82 77 L39 91 L14 84 Z" fill="url(#bkOrange)" stroke="#b65c20" stroke-width="1"/>
+    <path d="M39 91 L82 77 L108 71 L108 82 L39 99 Z" fill="url(#bkPages)"/>
+    <path d="M42 94 L84 81 M42 97 L84 84" stroke="#b7c8d8" stroke-width="1"/>
+
+    <!-- الكتاب الأوسط الأخضر -->
+    <path d="M17 51 L81 41 L105 51 L40 64 Z" fill="#145a3c"/>
+    <path d="M17 51 L81 41 L81 57 L40 70 L17 63 Z" fill="url(#bkGreen)" stroke="#287a4c" stroke-width="1"/>
+    <path d="M40 70 L81 57 L105 51 L105 62 L40 78 Z" fill="url(#bkPages)"/>
+    <path d="M43 73 L84 61 M43 76 L84 64" stroke="#b7c8d8" stroke-width="1"/>
+
+    <!-- الكتاب العلوي الأزرق -->
+    <path d="M20 30 L82 20 L106 30 L42 43 Z" fill="#073e78"/>
+    <path d="M20 30 L82 20 L82 37 L42 50 L20 43 Z" fill="url(#bkBlue)" stroke="#07549b" stroke-width="1"/>
+    <path d="M42 50 L82 37 L106 30 L106 41 L42 57 Z" fill="url(#bkPages)"/>
+    <path d="M45 53 L85 41 M45 56 L85 44" stroke="#b7c8d8" stroke-width="1"/>
+
+    <!-- لمعة الغلاف العلوي -->
+    <path d="M25 31 L81 22 L98 29 L43 39 Z" fill="#ffffff" opacity=".18"/>
+    <path d="M23 33 L23 42" stroke="#a8e4ff" stroke-width="2" stroke-linecap="round" opacity=".8"/>
   </svg>
         </div>
         <h3>الوحدات والدروس</h3>
