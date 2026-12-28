@@ -1229,22 +1229,28 @@ footer .social-btn.instagram svg * {
 
 
 /* ===== التعديلات المطلوبة فقط ===== */
-/* تصغير عبارة معاً نصنع الفرق ومنحها إضاءة ذهبية - دون المساس بالأيقونة */
+/* تصغير العبارة مع إبقاء لونها الأصلي وإضافة إضاءة ذهبية حولها فقط */
 .wordart-banner .wordart-text,
 .wordart-banner.is-lit .wordart-text {
   font-size: 25px !important;
-  color: #E5C47B !important;
-  -webkit-text-fill-color: #E5C47B !important;
+  color: #0b5d5b !important;
+  -webkit-text-fill-color: #0b5d5b !important;
   background: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
   -webkit-text-stroke: 0 !important;
   text-shadow:
-    0 0 5px rgba(229,196,123,.55),
-    0 0 12px rgba(229,196,123,.45),
-    0 0 22px rgba(229,196,123,.25) !important;
+    -1.5px -1.5px 0 #ffffff,
+     1.5px -1.5px 0 #ffffff,
+    -1.5px  1.5px 0 #ffffff,
+     1.5px  1.5px 0 #ffffff,
+     0 0 7px rgba(229,196,123,.85),
+     0 0 16px rgba(229,196,123,.65),
+     0 0 27px rgba(229,196,123,.38) !important;
   animation: none !important;
 }
 
-/* جعل أزرار شريط التنقل وأزرار البطاقات مستطيلة بزوايا مستديرة */
+/* جعل أزرار التنقل والبطاقات مستطيلة بزوايا مستديرة */
 .nav-btn,
 .card-pill-btn {
   border-radius: 14px !important;
@@ -1273,21 +1279,24 @@ footer .social-btn.instagram svg * {
     drop-shadow(0 0 13px rgba(229,196,123,.4));
 }
 
+/* تكبير نص اسم المنصة بجانب الشعار قليلاً */
+.brand-titles h1 { font-size: 20px; }
+.brand-titles p { font-size: 13.5px; }
+
+/* زر استكشف الخرائط: مستطيل بزوايا مستديرة مثل بقية الأزرار */
+.concept-map-promo-action {
+  border-radius: 14px !important;
+}
+
 @media (max-width: 600px) {
   .wordart-banner .wordart-text,
   .wordart-banner.is-lit .wordart-text {
     font-size: 21px !important;
   }
-
-  .brand-logo-wrap {
-    width: 84px;
-    height: 84px;
-  }
-
-  .platform-logo {
-    width: 78px;
-    height: 78px;
-  }
+  .brand-logo-wrap { width: 84px; height: 84px; }
+  .platform-logo { width: 78px; height: 78px; }
+  .brand-titles h1 { font-size: 19px; }
+  .brand-titles p { font-size: 13px; }
 }
 
 </style>
