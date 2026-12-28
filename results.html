@@ -78,7 +78,7 @@ header p { margin: 0; font-size: 13.5px; opacity: 0.95; }
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
-  margin-bottom: 15px;
+  margin-bottom: 12px;
   padding-bottom: 12px;
   border-bottom: 1px solid #e7edf4;
 }
@@ -115,6 +115,99 @@ header p { margin: 0; font-size: 13.5px; opacity: 0.95; }
 .back-platform-btn .arrow {
   font-size: 14px;
   line-height: 1;
+}
+
+/* شريط تبويب الشعب */
+.sections-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: #f6f9fc;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+}
+
+.sections-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.section-tab {
+  background: #fff;
+  color: var(--navy);
+  border: 1px solid #cbd7e5;
+  border-radius: 10px;
+  padding: 7px 13px;
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.section-tab.active {
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+  box-shadow: 0 2px 8px rgba(30, 58, 95, 0.2);
+}
+
+.section-tab .count-badge {
+  background: rgba(30, 58, 95, 0.1);
+  color: inherit;
+  border-radius: 999px;
+  padding: 1px 7px;
+  font-size: 11px;
+}
+
+.section-tab.active .count-badge {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.sections-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-add-section {
+  background: var(--slate);
+  color: #fff;
+  padding: 7px 13px;
+  font-size: 12.5px;
+  border-radius: 9px;
+}
+
+.btn-rename-section {
+  background: #fff9ea;
+  color: var(--navy);
+  border: 1px solid var(--gold);
+  padding: 7px 11px;
+  font-size: 12.5px;
+  border-radius: 9px;
+}
+
+.btn-del-section {
+  background: var(--terracotta-bg);
+  color: var(--terracotta);
+  border: 1px solid #ecc6be;
+  padding: 7px 11px;
+  font-size: 12.5px;
+  border-radius: 9px;
+}
+
+.sections-note {
+  width: 100%;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
 }
 
 .info-grid {
@@ -274,7 +367,6 @@ button {
 button:hover { filter: brightness(0.95); }
 button:active { transform: translateY(1px); }
 
-/* الخيار الثالث مع موازنة "إضافة طالب" و"معاينة" */
 .btn-add { background: var(--slate); color: #fff; }
 .btn-save { background: #6289ad; color: #fff; }
 .btn-excel { background: var(--sage); color: #fff; }
@@ -344,14 +436,8 @@ footer {
   header h1 { font-size: 21px; }
   .panel { padding: 14px; }
 
-  .table-header-bar {
-    justify-content: space-between;
-  }
-
-  .back-platform-btn {
-    padding: 7px 13px;
-    font-size: 12.5px;
-  }
+  .table-header-bar { justify-content: space-between; }
+  .back-platform-btn { padding: 7px 13px; font-size: 12.5px; }
 
   .buttons {
     display: grid;
@@ -389,126 +475,45 @@ footer {
     margin: 10mm;
   }
 
-  body {
-    background: #fff;
-    color: #000;
-    font-size: 11px;
-  }
-
+  body { background: #fff; color: #000; font-size: 11px; }
   header {
     background: #fff !important;
     color: var(--navy) !important;
     border-bottom: 2px solid var(--gold-dark);
     padding: 8px;
   }
-
   header h1 { font-size: 19px; }
-
-  .container {
-    width: 100%;
-    max-width: none;
-    margin: 8px auto;
-  }
-
-  .panel {
-    box-shadow: none;
-    border: none;
-    padding: 5px 0;
-    margin-bottom: 8px;
-  }
-
+  .container { width: 100%; max-width: none; margin: 8px auto; }
+  .panel { box-shadow: none; border: none; padding: 5px 0; margin-bottom: 8px; }
   .panel-title { font-size: 14px; }
-
-  .buttons, .delete-column, .back-platform-btn, footer, .hint {
+  .buttons, .delete-column, .back-platform-btn, .sections-bar, footer, .hint {
     display: none !important;
   }
-
-  .info-grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
-  }
-
-  .field label {
-    font-size: 10px;
-    margin-bottom: 2px;
-  }
-
+  .info-grid { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .field label { font-size: 10px; margin-bottom: 2px; }
   .field input, .field select {
-    border: none;
-    border-bottom: 1px dotted #777;
-    border-radius: 0;
-    padding: 3px;
-    font-size: 11px;
-    background: #fff;
-    color: #000;
-    appearance: none;
-    box-shadow: none;
+    border: none; border-bottom: 1px dotted #777; border-radius: 0;
+    padding: 3px; font-size: 11px; background: #fff; color: #000;
+    appearance: none; box-shadow: none;
   }
-
-  .table-wrap {
-    overflow: visible;
-    border: none;
-  }
-
-  table {
-    min-width: 0;
-    font-size: 10px;
-  }
-
-  th, td {
-    padding: 5px 3px;
-    border: 1px solid #888;
-    position: static !important;
-    box-shadow: none !important;
-  }
-
+  .table-wrap { overflow: visible; border: none; }
+  table { min-width: 0; font-size: 10px; }
+  th, td { padding: 5px 3px; border: 1px solid #888; position: static !important; box-shadow: none !important; }
   th {
-    background: #e7edf4 !important;
-    color: var(--navy) !important;
-    print-color-adjust: exact;
-    -webkit-print-color-adjust: exact;
+    background: #e7edf4 !important; color: var(--navy) !important;
+    print-color-adjust: exact; -webkit-print-color-adjust: exact;
   }
-
   td input {
-    min-width: 0;
-    border: none;
-    border-radius: 0;
-    padding: 3px 1px;
-    background: transparent;
-    color: #000;
-    font-size: 10px;
-    box-shadow: none;
+    min-width: 0; border: none; border-radius: 0; padding: 3px 1px;
+    background: transparent; color: #000; font-size: 10px; box-shadow: none;
   }
-
   td input.student-name { min-width: 0; }
-
-  .work-total, .final-total {
-    print-color-adjust: exact;
-    -webkit-print-color-adjust: exact;
-  }
-
-  .summary {
-    grid-template-columns: repeat(3, 1fr);
-    margin-top: 8px;
-  }
-
-  .summary-card {
-    padding: 5px;
-    border: 1px solid #aaa;
-    background: #fff;
-  }
-
+  .work-total, .final-total { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .summary { grid-template-columns: repeat(3, 1fr); margin-top: 8px; }
+  .summary-card { padding: 5px; border: 1px solid #aaa; background: #fff; }
   .summary-card strong { font-size: 15px; }
   .summary-card span { font-size: 10px; }
-
-  .signature {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 25px;
-    font-size: 11px;
-    page-break-inside: avoid;
-  }
-
+  .signature { display: flex; justify-content: space-between; margin-top: 25px; font-size: 11px; page-break-inside: avoid; }
   tr { page-break-inside: avoid; }
 }
 </style>
@@ -579,6 +584,16 @@ footer {
       </button>
     </div>
 
+    <div class="sections-bar">
+      <div class="sections-tabs" id="sectionsTabs"></div>
+      <div class="sections-actions">
+        <button type="button" class="btn-add-section" onclick="addNewSection()">＋ إضافة شعبة جديدة</button>
+        <button type="button" class="btn-rename-section" onclick="renameCurrentSection()">✏️ تسمية الشعبة</button>
+        <button type="button" class="btn-del-section" onclick="deleteCurrentSection()">🗑️ حذف الشعبة</button>
+      </div>
+      <div class="sections-note">التبديل بين الشعب يحفظ بيانات كل شعبة تلقائياً على هذا الجهاز دون تداخل.</div>
+    </div>
+
     <div class="table-wrap">
       <table>
         <thead>
@@ -646,21 +661,42 @@ footer {
 <script>
 "use strict";
 
-const STORAGE_KEY = "schoolStudentResults2026";
+const LEGACY_STORAGE_KEY = "schoolStudentResults2026";
+const SECTIONS_STORAGE_KEY = "schoolStudentResults_sections_v1";
 const PASS_MARK = 80;
+
 const studentsBody = document.getElementById("students");
+const sectionsTabsEl = document.getElementById("sectionsTabs");
 
 const metaIds = [
   "school", "grade", "section", "subject",
   "teacher", "semester", "year"
 ];
 
+let sections = [];
+let activeSectionId = null;
 let students = [];
 let nextId = 1;
 
-function makeStudent(data = {}) {
+function createSectionObject(name, meta = {}, studentsList = []) {
   return {
-    id: nextId++,
+    id: "sec_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+    name: name || "أ",
+    meta: {
+      school: meta.school || "",
+      grade: meta.grade || "",
+      section: name || meta.section || "",
+      subject: meta.subject || "",
+      teacher: meta.teacher || "",
+      semester: meta.semester || "",
+      year: meta.year || "2026–2027"
+    },
+    students: Array.isArray(studentsList) ? studentsList.map(cloneStudentData) : []
+  };
+}
+
+function cloneStudentData(data = {}) {
+  return {
     name: data.name || "",
     oral: data.oral ?? "",
     jobs: data.jobs ?? "",
@@ -669,7 +705,17 @@ function makeStudent(data = {}) {
   };
 }
 
-/* تقريب لصالح الطالب بدون فواصل */
+function makeStudent(data = {}) {
+  return {
+    id: nextId++,
+    ...cloneStudentData(data)
+  };
+}
+
+function getCurrentSection() {
+  return sections.find(sec => sec.id === activeSectionId) || sections[0];
+}
+
 function roundUpScore(value) {
   return Math.ceil(Number(value));
 }
@@ -687,6 +733,131 @@ function getStudentComputed(s) {
     : null;
 
   return { work, finalScore };
+}
+
+function syncCurrentSectionFromDOM() {
+  const sec = getCurrentSection();
+  if (!sec) return;
+  metaIds.forEach(id => {
+    sec.meta[id] = document.getElementById(id).value;
+  });
+  if (sec.meta.section && sec.meta.section.trim() !== "") {
+    sec.name = sec.meta.section.trim();
+  }
+  sec.students = students.map(({ id, ...rest }) => cloneStudentData(rest));
+}
+
+function applySectionToDOM(sec) {
+  if (!sec) return;
+  metaIds.forEach(id => {
+    const el = document.getElementById(id);
+    if (id === "section") {
+      el.value = sec.meta.section || sec.name || "";
+    } else if (id === "year") {
+      el.value = sec.meta.year || "2026–2027";
+    } else {
+      el.value = sec.meta[id] ?? "";
+    }
+  });
+
+  nextId = 1;
+  students = (sec.students && sec.students.length > 0)
+    ? sec.students.map(makeStudent)
+    : [makeStudent()];
+
+  renderSectionsTabs();
+  renderStudents();
+}
+
+function renderSectionsTabs() {
+  sectionsTabsEl.innerHTML = "";
+  sections.forEach(sec => {
+    const namedCount = (sec.students || []).filter(s => (s.name || "").trim() !== "").length;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "section-tab" + (sec.id === activeSectionId ? " active" : "");
+    btn.innerHTML = `
+      <span>شعبة ${escapeAttr(sec.name)}</span>
+      <span class="count-badge">${namedCount}</span>
+    `;
+    btn.onclick = () => switchSection(sec.id);
+    sectionsTabsEl.appendChild(btn);
+  });
+}
+
+function switchSection(sectionId) {
+  if (sectionId === activeSectionId) return;
+  syncCurrentSectionFromDOM();
+  persistAllSections();
+  activeSectionId = sectionId;
+  const sec = getCurrentSection();
+  applySectionToDOM(sec);
+}
+
+function addNewSection() {
+  syncCurrentSectionFromDOM();
+  const current = getCurrentSection();
+  const suggestedName = `شعبة ${sections.length + 1}`;
+  const inputName = prompt("أدخلي اسم أو رمز الشعبة الجديدة (مثلاً: ب أو ج أو العاشر ب):", suggestedName);
+  if (inputName === null) return;
+  const cleanName = inputName.trim() || suggestedName;
+
+  const baseMeta = {
+    school: current ? current.meta.school : document.getElementById("school").value,
+    grade: current ? current.meta.grade : document.getElementById("grade").value,
+    section: cleanName,
+    subject: current ? current.meta.subject : document.getElementById("subject").value,
+    teacher: current ? current.meta.teacher : document.getElementById("teacher").value,
+    semester: current ? current.meta.semester : document.getElementById("semester").value,
+    year: current ? current.meta.year : document.getElementById("year").value
+  };
+
+  const newSec = createSectionObject(cleanName, baseMeta, []);
+  sections.push(newSec);
+  activeSectionId = newSec.id;
+  applySectionToDOM(newSec);
+  persistAllSections();
+}
+
+function renameCurrentSection() {
+  const sec = getCurrentSection();
+  if (!sec) return;
+  const newName = prompt("أدخلي الاسم الجديد للشعبة الحالية:", sec.name);
+  if (newName === null) return;
+  const cleanName = newName.trim();
+  if (!cleanName) return;
+
+  sec.name = cleanName;
+  sec.meta.section = cleanName;
+  document.getElementById("section").value = cleanName;
+  renderSectionsTabs();
+  persistAllSections();
+}
+
+function deleteCurrentSection() {
+  if (sections.length <= 1) {
+    alert("يجب أن تبقى شعبة واحدة على الأقل في السجل.");
+    return;
+  }
+  const sec = getCurrentSection();
+  if (!confirm(`هل تريدين حذف «شعبة ${sec.name}» وجميع بياناتها؟`)) return;
+
+  sections = sections.filter(item => item.id !== sec.id);
+  activeSectionId = sections[0].id;
+  applySectionToDOM(getCurrentSection());
+  persistAllSections();
+}
+
+function persistAllSections() {
+  try {
+    const payload = {
+      activeSectionId,
+      sections
+    };
+    localStorage.setItem(SECTIONS_STORAGE_KEY, JSON.stringify(payload));
+  } catch (error) {
+    // تجاهل أخطاء التخزين الصامتة
+  }
 }
 
 /* إضافة طالب */
@@ -712,39 +883,13 @@ function renderStudents() {
           value="${escapeAttr(s.name)}"
           oninput="updateStudent(${s.id}, 'name', this.value)">
       </td>
-
-      <td>
-        <input type="number" min="0" max="50" step="0.5"
-          value="${s.oral}"
-          oninput="updateStudent(${s.id}, 'oral', this.value)">
-      </td>
-
-      <td>
-        <input type="number" min="0" max="50" step="0.5"
-          value="${s.jobs}"
-          oninput="updateStudent(${s.id}, 'jobs', this.value)">
-      </td>
-
-      <td>
-        <input type="number" min="0" max="100" step="0.5"
-          value="${s.study}"
-          oninput="updateStudent(${s.id}, 'study', this.value)">
-      </td>
-
+      <td><input type="number" min="0" max="50" step="0.5" value="${s.oral}" oninput="updateStudent(${s.id}, 'oral', this.value)"></td>
+      <td><input type="number" min="0" max="50" step="0.5" value="${s.jobs}" oninput="updateStudent(${s.id}, 'jobs', this.value)"></td>
+      <td><input type="number" min="0" max="100" step="0.5" value="${s.study}" oninput="updateStudent(${s.id}, 'study', this.value)"></td>
       <td class="work-total" id="work-${s.id}">—</td>
-
-      <td>
-        <input type="number" min="0" max="200" step="0.5"
-          value="${s.exam}"
-          oninput="updateStudent(${s.id}, 'exam', this.value)">
-      </td>
-
+      <td><input type="number" min="0" max="200" step="0.5" value="${s.exam}" oninput="updateStudent(${s.id}, 'exam', this.value)"></td>
       <td class="final-total" id="final-${s.id}">—</td>
-
-      <td class="delete-column">
-        <button type="button" class="delete-btn"
-          onclick="deleteStudent(${s.id})">✕</button>
-      </td>
+      <td class="delete-column"><button type="button" class="delete-btn" onclick="deleteStudent(${s.id})">✕</button></td>
     `;
 
     studentsBody.appendChild(row);
@@ -754,35 +899,19 @@ function renderStudents() {
   updateSummary();
 }
 
-/* حماية أسماء الطلاب */
 function escapeAttr(value) {
-  return String(value).replace(/[&<>"']/g, function(char) {
-    return {
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
-    }[char];
-  });
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[char]));
 }
 
-/* تحديث بيانات الطالب */
 function updateStudent(id, field, value) {
   const student = students.find(s => s.id === id);
   if (!student) return;
 
   if (field !== "name" && value !== "") {
-    let number = Number(value);
-
-    const limits = {
-      oral: 50,
-      jobs: 50,
-      study: 100,
-      exam: 200
-    };
-
-    number = Math.max(0, Math.min(limits[field], number));
+    const limits = { oral: 50, jobs: 50, study: 100, exam: 200 };
+    const number = Math.max(0, Math.min(limits[field], Number(value)));
     student[field] = number;
   } else {
     student[field] = value;
@@ -793,7 +922,6 @@ function updateStudent(id, field, value) {
   saveData(false);
 }
 
-/* حساب درجة الأعمال والمحصلة */
 function calculateStudent(id) {
   const s = students.find(item => item.id === id);
   if (!s) return;
@@ -802,9 +930,7 @@ function calculateStudent(id) {
   const finalCell = document.getElementById("final-" + id);
   const { work, finalScore } = getStudentComputed(s);
 
-  if (workCell) {
-    workCell.textContent = work === null ? "—" : String(work);
-  }
+  if (workCell) workCell.textContent = work === null ? "—" : String(work);
 
   if (finalCell) {
     finalCell.classList.remove("pass", "fail");
@@ -817,90 +943,74 @@ function calculateStudent(id) {
   }
 }
 
-/* حذف طالب */
 function deleteStudent(id) {
   if (!confirm("هل تريدين حذف هذا الطالب من السجل؟")) return;
-
   students = students.filter(s => s.id !== id);
+  if (students.length === 0) students.push(makeStudent());
   renderStudents();
   saveData(false);
 }
 
-/* إحصاءات الطلاب */
 function updateSummary() {
   const namedStudents = students.filter(s => s.name.trim() !== "");
-
   let successful = 0;
   let failed = 0;
 
   namedStudents.forEach(s => {
     const { finalScore } = getStudentComputed(s);
     if (finalScore === null) return;
-
-    if (finalScore >= PASS_MARK) {
-      successful++;
-    } else {
-      failed++;
-    }
+    if (finalScore >= PASS_MARK) successful++;
+    else failed++;
   });
 
   document.getElementById("studentCount").textContent = namedStudents.length;
   document.getElementById("successCount").textContent = successful;
   document.getElementById("failedCount").textContent = failed;
+  renderSectionsTabs();
 }
 
-/* الحفظ التلقائي على الجهاز */
 function saveData(showMessage = true) {
-  const data = {
-    meta: {},
-    students: students.map(({ id, ...rest }) => rest)
-  };
-
-  metaIds.forEach(id => {
-    data.meta[id] = document.getElementById(id).value;
-  });
-
+  syncCurrentSectionFromDOM();
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-    if (showMessage) alert("تم حفظ البيانات داخل المتصفح بنجاح 💙");
+    persistAllSections();
+    if (showMessage) alert("تم حفظ بيانات الشعبة داخل المتصفح بنجاح 💙");
   } catch (error) {
     if (showMessage) alert("تعذر حفظ البيانات في هذا المتصفح.");
   }
 }
 
-/* تنزيل نسخة احتياطية */
+function getSectionFileSuffix() {
+  const sec = getCurrentSection();
+  const raw = (document.getElementById("section").value || (sec && sec.name) || "").trim();
+  return raw ? ` - شعبة ${raw.replace(/[\\/:*?"<>|]/g, "")}` : "";
+}
+
 async function exportData() {
+  syncCurrentSectionFromDOM();
+  const sec = getCurrentSection();
   const data = {
-    version: 2,
+    version: 3,
     scale: "200",
     savedAt: new Date().toISOString(),
-    meta: {},
+    sectionName: sec ? sec.name : "",
+    meta: { ...sec.meta },
     students: students.map(({ id, ...rest }) => rest)
   };
 
-  metaIds.forEach(id => {
-    data.meta[id] = document.getElementById(id).value;
-  });
-
   const content = JSON.stringify(data, null, 2);
   const blob = new Blob([content], { type: "application/json;charset=utf-8" });
-  const filename = "سجل محصلات الطلاب.json";
+  const filename = `سجل محصلات الطلاب${getSectionFileSuffix()}.json`;
 
   try {
     if ("showSaveFilePicker" in window) {
       const handle = await window.showSaveFilePicker({
         suggestedName: filename,
-        types: [{
-          description: "ملف سجل المحصلات",
-          accept: { "application/json": [".json"] }
-        }]
+        types: [{ description: "ملف سجل المحصلات", accept: { "application/json": [".json"] } }]
       });
-
       const writable = await handle.createWritable();
       await writable.write(blob);
       await writable.close();
-
-      alert("تم حفظ نسخة السجل بنجاح 💙");
+      alert("تم حفظ نسخة الشعبة بنجاح 💙");
       return;
     }
 
@@ -908,11 +1018,9 @@ async function exportData() {
     const link = document.createElement("a");
     link.href = url;
     link.download = filename;
-
     document.body.appendChild(link);
     link.click();
     link.remove();
-
     setTimeout(() => URL.revokeObjectURL(url), 2000);
     alert("تم تجهيز النسخة الاحتياطية للتنزيل.");
   } catch (error) {
@@ -921,7 +1029,6 @@ async function exportData() {
   }
 }
 
-/* تصدير Excel */
 function exportToExcel() {
   if (typeof XLSX === "undefined") {
     alert("تعذر تحميل مكتبة Excel. تأكدي من اتصال الإنترنت.");
@@ -929,49 +1036,38 @@ function exportToExcel() {
   }
 
   const studentData = [[
-    "التسلسل",
-    "اسم الطالب الثلاثي",
-    "الشفهي (50)",
-    "الوظائف (50)",
-    "المذاكرة (100)",
-    "درجة الأعمال (200)",
-    "امتحان الفصل (200)",
-    "محصلة الفصل (200)"
+    "التسلسل", "اسم الطالب الثلاثي", "الشفهي (50)", "الوظائف (50)",
+    "المذاكرة (100)", "درجة الأعمال (200)", "امتحان الفصل (200)", "محصلة الفصل (200)"
   ]];
 
   let serial = 1;
-
-  students
-    .filter(s => s.name.trim() !== "")
-    .forEach(s => {
-      const { work, finalScore } = getStudentComputed(s);
-
-      studentData.push([
-        serial++,
-        s.name,
-        s.oral === "" ? "" : roundUpScore(s.oral),
-        s.jobs === "" ? "" : roundUpScore(s.jobs),
-        s.study === "" ? "" : roundUpScore(s.study),
-        work === null ? "" : work,
-        s.exam === "" ? "" : roundUpScore(s.exam),
-        finalScore === null ? "" : finalScore
-      ]);
-    });
+  students.filter(s => s.name.trim() !== "").forEach(s => {
+    const { work, finalScore } = getStudentComputed(s);
+    studentData.push([
+      serial++,
+      s.name,
+      s.oral === "" ? "" : roundUpScore(s.oral),
+      s.jobs === "" ? "" : roundUpScore(s.jobs),
+      s.study === "" ? "" : roundUpScore(s.study),
+      work === null ? "" : work,
+      s.exam === "" ? "" : roundUpScore(s.exam),
+      finalScore === null ? "" : finalScore
+    ]);
+  });
 
   const workbook = XLSX.utils.book_new();
-  const studentsSheet = XLSX.utils.aoa_to_sheet(studentData);
-
-  studentsSheet["!cols"] = [
+  const sheet = XLSX.utils.aoa_to_sheet(studentData);
+  sheet["!cols"] = [
     { wch: 10 }, { wch: 28 }, { wch: 15 }, { wch: 15 },
     { wch: 15 }, { wch: 20 }, { wch: 20 }, { wch: 20 }
   ];
+  sheet["!autofilter"] = { ref: `A1:H${studentData.length}` };
 
-  studentsSheet["!autofilter"] = { ref: `A1:H${studentData.length}` };
-
-  XLSX.utils.book_append_sheet(workbook, studentsSheet, "محصلات الطلاب");
+  const secName = (document.getElementById("section").value || "الشعبة").slice(0, 28);
+  XLSX.utils.book_append_sheet(workbook, sheet, `محصلات ${secName}`);
 
   try {
-    XLSX.writeFile(workbook, "سجل محصلات الطلاب.xlsx");
+    XLSX.writeFile(workbook, `سجل محصلات الطلاب${getSectionFileSuffix()}.xlsx`);
   } catch (error) {
     alert("حدث خطأ أثناء إنشاء ملف Excel.");
   }
@@ -980,59 +1076,42 @@ function exportToExcel() {
 function buildMetaDetailsHtml(esc) {
   const get = id => document.getElementById(id).value;
   const fields = [
-    ["المدرسة", "school"],
-    ["الصف", "grade"],
-    ["الشعبة", "section"],
-    ["المادة", "subject"],
-    ["المدرّس", "teacher"],
-    ["الفصل الدراسي", "semester"],
-    ["العام الدراسي", "year"]
+    ["المدرسة", "school"], ["الصف", "grade"], ["الشعبة", "section"],
+    ["المادة", "subject"], ["المدرّس", "teacher"],
+    ["الفصل الدراسي", "semester"], ["العام الدراسي", "year"]
   ];
-
-  return fields.map(([label, id]) =>
-    `<div><b>${label}:</b> ${esc(get(id))}</div>`
-  ).join("");
+  return fields.map(([label, id]) => `<div><b>${label}:</b> ${esc(get(id))}</div>`).join("");
 }
 
-/* معاينة الكشف */
 function previewResults() {
   const w = window.open("", "_blank");
-
   if (!w) {
     alert("يرجى السماح بفتح النوافذ المنبثقة لمعاينة الكشف.");
     return;
   }
 
   const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[c]);
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
 
-  const rows = students
-    .filter(s => s.name.trim())
-    .map((s, i) => {
-      const { work, finalScore } = getStudentComputed(s);
-      const statusClass = finalScore === null ? "" : (finalScore >= PASS_MARK ? "pass" : "fail");
-
-      return `
-        <tr>
-          <td>${i + 1}</td>
-          <td style="text-align:right">${esc(s.name)}</td>
-          <td>${s.oral === "" ? "—" : roundUpScore(s.oral)}</td>
-          <td>${s.jobs === "" ? "—" : roundUpScore(s.jobs)}</td>
-          <td>${s.study === "" ? "—" : roundUpScore(s.study)}</td>
-          <td>${work === null ? "—" : work}</td>
-          <td>${s.exam === "" ? "—" : roundUpScore(s.exam)}</td>
-          <td class="${statusClass}">${finalScore === null ? "—" : finalScore}</td>
-        </tr>
-      `;
-    }).join("");
+  const rows = students.filter(s => s.name.trim()).map((s, i) => {
+    const { work, finalScore } = getStudentComputed(s);
+    const statusClass = finalScore === null ? "" : (finalScore >= PASS_MARK ? "pass" : "fail");
+    return `
+      <tr>
+        <td>${i + 1}</td>
+        <td style="text-align:right">${esc(s.name)}</td>
+        <td>${s.oral === "" ? "—" : roundUpScore(s.oral)}</td>
+        <td>${s.jobs === "" ? "—" : roundUpScore(s.jobs)}</td>
+        <td>${s.study === "" ? "—" : roundUpScore(s.study)}</td>
+        <td>${work === null ? "—" : work}</td>
+        <td>${s.exam === "" ? "—" : roundUpScore(s.exam)}</td>
+        <td class="${statusClass}">${finalScore === null ? "—" : finalScore}</td>
+      </tr>
+    `;
+  }).join("");
 
   w.document.open();
-
   w.document.write(`
     <!DOCTYPE html>
     <html lang="ar" dir="rtl">
@@ -1043,24 +1122,14 @@ function previewResults() {
       <style>
         body { font-family: 'Cairo', Arial, sans-serif; padding: 20px; color: #1f3347; }
         h2 { text-align: center; color: #1e3a5f; margin-top: 0; }
-        .details {
-          display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 14px;
-          margin: 18px 0; background: #f4f8fc; padding: 12px;
-          border-radius: 8px; border: 1px solid #dde4ec;
-        }
+        .details { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 14px; margin: 18px 0; background: #f4f8fc; padding: 12px; border-radius: 8px; border: 1px solid #dde4ec; }
         table { width: 100%; border-collapse: collapse; text-align: center; }
         th, td { border: 1px solid #999; padding: 8px 5px; }
         th { background: #1e3a5f; color: #fff; }
         .pass { color: #2a7b6f; background: #e7f3f0; font-weight: 700; }
         .fail { color: #b84a39; background: #fceee9; font-weight: 700; }
-        .print {
-          margin: 18px 0; padding: 10px 20px; background: #1e3a5f; color: #fff;
-          border: none; border-radius: 8px; cursor: pointer; font-family: inherit; font-weight: 700;
-        }
-        @media print {
-          .print { display: none; }
-          .pass, .fail { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-        }
+        .print { margin: 18px 0; padding: 10px 20px; background: #1e3a5f; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-family: inherit; font-weight: 700; }
+        @media print { .print { display: none; } .pass, .fail { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
       </style>
     </head>
     <body>
@@ -1069,14 +1138,8 @@ function previewResults() {
       <table>
         <thead>
           <tr>
-            <th>التسلسل</th>
-            <th>اسم الطالب</th>
-            <th>شفهي</th>
-            <th>وظائف</th>
-            <th>مذاكرة</th>
-            <th>درجة الأعمال</th>
-            <th>امتحان الفصل</th>
-            <th>محصلة الفصل</th>
+            <th>التسلسل</th><th>اسم الطالب</th><th>شفهي</th><th>وظائف</th>
+            <th>مذاكرة</th><th>درجة الأعمال</th><th>امتحان الفصل</th><th>محصلة الفصل</th>
           </tr>
         </thead>
         <tbody>${rows}</tbody>
@@ -1085,26 +1148,19 @@ function previewResults() {
     </body>
     </html>
   `);
-
   w.document.close();
 }
 
-/* معاينة وطباعة أسماء الراسبين */
 function previewFailedStudents() {
   const w = window.open("", "_blank");
-
   if (!w) {
     alert("يرجى السماح بفتح النوافذ المنبثقة لعرض قائمة الراسبين.");
     return;
   }
 
   const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[c]);
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
 
   const failedList = students
     .filter(s => s.name.trim() !== "")
@@ -1112,23 +1168,19 @@ function previewFailedStudents() {
     .filter(item => item.finalScore !== null && item.finalScore < PASS_MARK);
 
   const rows = failedList.length
-    ? failedList.map((item, idx) => {
-        const deficit = PASS_MARK - item.finalScore;
-        return `
-          <tr>
-            <td>${idx + 1}</td>
-            <td style="text-align:right">${esc(item.student.name)}</td>
-            <td>${item.work}</td>
-            <td>${roundUpScore(item.student.exam)}</td>
-            <td class="fail">${item.finalScore}</td>
-            <td>${deficit}</td>
-          </tr>
-        `;
-      }).join("")
+    ? failedList.map((item, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td style="text-align:right">${esc(item.student.name)}</td>
+          <td>${item.work}</td>
+          <td>${roundUpScore(item.student.exam)}</td>
+          <td class="fail">${item.finalScore}</td>
+          <td>${PASS_MARK - item.finalScore}</td>
+        </tr>
+      `).join("")
     : `<tr><td colspan="6">لا يوجد طلاب راسبون مسجلون حالياً.</td></tr>`;
 
   w.document.open();
-
   w.document.write(`
     <!DOCTYPE html>
     <html lang="ar" dir="rtl">
@@ -1139,24 +1191,14 @@ function previewFailedStudents() {
       <style>
         body { font-family: 'Cairo', Arial, sans-serif; padding: 20px; color: #1f3347; }
         h2 { text-align: center; color: #b84a39; margin-top: 0; }
-        .details {
-          display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 14px;
-          margin: 18px 0; background: #fdf4f2; padding: 12px;
-          border-radius: 8px; border: 1px solid #ecc6be;
-        }
+        .details { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 14px; margin: 18px 0; background: #fdf4f2; padding: 12px; border-radius: 8px; border: 1px solid #ecc6be; }
         table { width: 100%; border-collapse: collapse; text-align: center; }
         th, td { border: 1px solid #999; padding: 8px 6px; }
         th { background: #b84a39; color: #fff; }
         .fail { color: #b84a39; background: #fceee9; font-weight: 700; }
         .count { margin-top: 12px; font-weight: 700; color: #1f3347; }
-        .print {
-          margin: 18px 0; padding: 10px 20px; background: #b84a39; color: #fff;
-          border: none; border-radius: 8px; cursor: pointer; font-family: inherit; font-weight: 700;
-        }
-        @media print {
-          .print { display: none; }
-          th, .fail { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-        }
+        .print { margin: 18px 0; padding: 10px 20px; background: #b84a39; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-family: inherit; font-weight: 700; }
+        @media print { .print { display: none; } th, .fail { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
       </style>
     </head>
     <body>
@@ -1165,12 +1207,8 @@ function previewFailedStudents() {
       <table>
         <thead>
           <tr>
-            <th>التسلسل</th>
-            <th>اسم الطالب الثلاثي</th>
-            <th>درجة الأعمال</th>
-            <th>امتحان الفصل</th>
-            <th>المحصلة</th>
-            <th>الفرق عن النجاح</th>
+            <th>التسلسل</th><th>اسم الطالب الثلاثي</th><th>درجة الأعمال</th>
+            <th>امتحان الفصل</th><th>المحصلة</th><th>الفرق عن النجاح</th>
           </tr>
         </thead>
         <tbody>${rows}</tbody>
@@ -1180,47 +1218,60 @@ function previewFailedStudents() {
     </body>
     </html>
   `);
-
   w.document.close();
 }
 
-/* تحميل البيانات المحفوظة */
 function loadData() {
   try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-
-    if (saved) {
-      const data = JSON.parse(saved);
-
-      if (data.meta) {
-        metaIds.forEach(id => {
-          document.getElementById(id).value =
-            data.meta[id] ?? document.getElementById(id).value;
-        });
-      }
-
-      if (Array.isArray(data.students)) {
-        students = data.students.map(makeStudent);
+    const multiRaw = localStorage.getItem(SECTIONS_STORAGE_KEY);
+    if (multiRaw) {
+      const parsed = JSON.parse(multiRaw);
+      if (Array.isArray(parsed.sections) && parsed.sections.length > 0) {
+        sections = parsed.sections;
+        activeSectionId = parsed.activeSectionId || sections[0].id;
+        applySectionToDOM(getCurrentSection());
+        return;
       }
     }
+
+    const legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEY);
+    if (legacyRaw) {
+      const legacy = JSON.parse(legacyRaw);
+      const secName = (legacy.meta && legacy.meta.section) ? legacy.meta.section.trim() : "أ";
+      const migrated = createSectionObject(secName || "أ", legacy.meta || {}, legacy.students || []);
+      sections = [migrated];
+      activeSectionId = migrated.id;
+      applySectionToDOM(migrated);
+      persistAllSections();
+      return;
+    }
   } catch (error) {
-    students = [];
+    sections = [];
   }
 
-  if (students.length === 0) {
-    addStudent();
-  } else {
-    renderStudents();
-  }
+  const initialSection = createSectionObject("أ", { section: "أ" }, []);
+  sections = [initialSection];
+  activeSectionId = initialSection.id;
+  applySectionToDOM(initialSection);
+  persistAllSections();
 }
 
-/* حفظ بيانات المدرسة تلقائياً */
 metaIds.forEach(id => {
-  document.getElementById(id).addEventListener("input", () => saveData(false));
-  document.getElementById(id).addEventListener("change", () => saveData(false));
+  const handleMetaChange = () => {
+    const sec = getCurrentSection();
+    if (!sec) return;
+    if (id === "section") {
+      const val = document.getElementById("section").value.trim();
+      if (val) sec.name = val;
+    }
+    syncCurrentSectionFromDOM();
+    renderSectionsTabs();
+    persistAllSections();
+  };
+  document.getElementById(id).addEventListener("input", handleMetaChange);
+  document.getElementById(id).addEventListener("change", handleMetaChange);
 });
 
-/* إخفاء الصفوف الفارغة عند الطباعة */
 window.addEventListener("beforeprint", () => {
   document.querySelectorAll("#students tr").forEach(row => {
     const name = row.querySelector(".student-name").value.trim();
@@ -1234,7 +1285,6 @@ window.addEventListener("afterprint", () => {
   });
 });
 
-/* تشغيل الصفحة */
 loadData();
 </script>
 </body>
