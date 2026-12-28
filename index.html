@@ -1482,7 +1482,116 @@ footer .social-btn.instagram svg * {
 
     <div class="feature-card" onclick="window.location.href='question-bank.html'">
       <div>
-        <div class="feature-icon-box">🧠</div>
+        
+<div class="feature-icon-box">
+  <svg class="feature-illustration"
+       viewBox="0 0 120 110"
+       xmlns="http://www.w3.org/2000/svg">
+
+    <defs>
+      <linearGradient id="qbCover" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#65caff"/>
+        <stop offset=".45" stop-color="#187fce"/>
+        <stop offset="1" stop-color="#073c79"/>
+      </linearGradient>
+
+      <linearGradient id="qbSpine" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#0b5598"/>
+        <stop offset="1" stop-color="#042b59"/>
+      </linearGradient>
+
+      <linearGradient id="qbPages" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffffff"/>
+        <stop offset=".55" stop-color="#e7f0f8"/>
+        <stop offset="1" stop-color="#b9cddd"/>
+      </linearGradient>
+
+      <linearGradient id="qbQuestion" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#fff3a7"/>
+        <stop offset=".45" stop-color="#ffc13e"/>
+        <stop offset="1" stop-color="#d8750c"/>
+      </linearGradient>
+
+      <filter id="qbShadow" x="-35%" y="-35%" width="180%" height="190%">
+        <feGaussianBlur stdDeviation="3.5"/>
+      </filter>
+
+      <filter id="qbGlow" x="-60%" y="-60%" width="220%" height="220%">
+        <feGaussianBlur stdDeviation="2.2"/>
+      </filter>
+    </defs>
+
+    <!-- الظل أسفل الكتاب -->
+    <ellipse cx="61" cy="94" rx="43" ry="7"
+             fill="#092f55" opacity=".24" filter="url(#qbShadow)"/>
+
+    <!-- كتلة الصفحات السميكة -->
+    <path d="M22 29 L83 19 L105 30 L44 43 Z"
+          fill="#d5e5f1"/>
+    <path d="M44 43 L105 30 L105 78 L44 94 Z"
+          fill="url(#qbPages)" stroke="#a9bfd1" stroke-width="1"/>
+
+    <!-- خطوط الصفحات الجانبية -->
+    <path d="M49 49 L99 36 M49 54 L99 41 M49 59 L99 46
+             M49 83 L99 70"
+          stroke="#b1c6d8" stroke-width="1.2" opacity=".8"/>
+
+    <!-- الغلاف السفلي -->
+    <path d="M15 24 L83 13 L111 28 L43 43 L43 99 L15 79 Z"
+          fill="#063c72"/>
+
+    <!-- جانب الكتاب -->
+    <path d="M15 24 L43 39 L43 99 L15 79 Z"
+          fill="url(#qbSpine)"/>
+
+    <!-- الواجهة الأمامية -->
+    <path d="M43 39 L111 25 L111 83 L43 99 Z"
+          fill="url(#qbCover)" stroke="#064477" stroke-width="1.5"/>
+
+    <!-- لمعان الغلاف -->
+    <path d="M49 43 L104 32"
+          stroke="#ffffff" stroke-width="2.5"
+          opacity=".55" stroke-linecap="round"/>
+
+    <path d="M20 29 L38 39 L38 88"
+          fill="none" stroke="#8bdcff"
+          stroke-width="2" opacity=".55"/>
+
+    <!-- إطار زخرفي ناعم -->
+    <path d="M51 48 L102 37 L102 76 L51 88 Z"
+          fill="none" stroke="#a9e3ff"
+          stroke-width="1.2" opacity=".5"/>
+
+    <!-- توهج خلف علامة الاستفهام -->
+    <text x="77" y="76" text-anchor="middle"
+          font-size="48" font-weight="900"
+          fill="#ffcc58" opacity=".35"
+          filter="url(#qbGlow)">?</text>
+
+    <!-- علامة استفهام بارزة -->
+    <text x="74" y="73" text-anchor="middle"
+          font-size="47" font-weight="900"
+          fill="#a85a08" stroke="#a85a08"
+          stroke-width="2.5" paint-order="stroke">?</text>
+
+    <text x="72" y="69" text-anchor="middle"
+          font-size="47" font-weight="900"
+          fill="url(#qbQuestion)">?</text>
+
+    <!-- انعكاس صغير على العلامة -->
+    <path d="M65 43 Q70 39 76 41"
+          fill="none" stroke="#ffffff"
+          stroke-width="2.2" stroke-linecap="round"
+          opacity=".8"/>
+
+    <!-- لمعة صغيرة على الغلاف -->
+    <path d="M101 17 L103 22 L108 24 L103 26 L101 31
+             L99 26 L94 24 L99 22 Z"
+          fill="#ffe18b"/>
+
+  </svg>
+</div>
+
         <h3>بنك الأسئلة الشامل</h3>
         <p>مرجع للمراجعة والتحضير للامتحان</p>
       </div>
