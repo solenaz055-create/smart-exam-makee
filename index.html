@@ -1384,103 +1384,89 @@ footer .social-btn.instagram svg * {
 
 <span class="wordart-icon" aria-hidden="true">
 
-<svg viewBox="0 0 120 120" width="58" height="58"
+
+<svg viewBox="0 0 100 100" width="58" height="58"
      xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="skinA" x1="0" y1="0" x2="1" y2="1">
-      <stop stop-color="#ffe0d8"/>
-      <stop offset=".55" stop-color="#f2bdb5"/>
-      <stop offset="1" stop-color="#d9918c"/>
+    <linearGradient id="rocketBody" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#8bdcff"/>
+      <stop offset=".35" stop-color="#258fe0"/>
+      <stop offset=".72" stop-color="#0755a8"/>
+      <stop offset="1" stop-color="#062e70"/>
     </linearGradient>
-    <linearGradient id="skinB" x1="0" y1="0" x2="1" y2="1">
-      <stop stop-color="#ffe7df"/>
-      <stop offset=".6" stop-color="#f4c4bd"/>
-      <stop offset="1" stop-color="#d9948d"/>
+    <linearGradient id="rocketGold" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fff0a6"/>
+      <stop offset=".5" stop-color="#f6bd42"/>
+      <stop offset="1" stop-color="#bd7416"/>
     </linearGradient>
-    <linearGradient id="blueCuff" x2="1" y2="1">
-      <stop stop-color="#3976ff"/>
-      <stop offset=".55" stop-color="#1746ce"/>
-      <stop offset="1" stop-color="#092b8e"/>
+    <linearGradient id="rocketGreen" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#8ce5b0"/>
+      <stop offset="1" stop-color="#168653"/>
     </linearGradient>
-    <linearGradient id="greenCuff" x2="1" y2="1">
-      <stop stop-color="#52e0a0"/>
-      <stop offset=".55" stop-color="#13a86c"/>
-      <stop offset="1" stop-color="#087348"/>
+    <linearGradient id="rocketFire" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#fff5a0"/>
+      <stop offset=".45" stop-color="#ffad32"/>
+      <stop offset="1" stop-color="#ed5428"/>
     </linearGradient>
-    <linearGradient id="purpleCuff" x2="1" y2="1">
-      <stop stop-color="#c77cff"/>
-      <stop offset=".55" stop-color="#8738c8"/>
-      <stop offset="1" stop-color="#55218d"/>
-    </linearGradient>
-    <filter id="handShadow" x="-30%" y="-30%" width="160%" height="170%">
-      <feGaussianBlur stdDeviation="2.2"/>
+    <filter id="rocketShadow" x="-40%" y="-40%" width="180%" height="190%">
+      <feGaussianBlur stdDeviation="2.5"/>
     </filter>
   </defs>
 
-  <ellipse cx="61" cy="104" rx="39" ry="7"
-           fill="#183653" opacity=".16" filter="url(#handShadow)"/>
+  <ellipse cx="49" cy="85" rx="22" ry="5"
+           fill="#092f58" opacity=".22" filter="url(#rocketShadow)"/>
 
-  <!-- اليد اليسرى -->
-  <g transform="rotate(-13 34 39)">
-    <path d="M17 36 C22 27 35 25 46 32
-             L66 45 C73 50 75 58 69 63
-             C64 68 57 65 51 61
-             L36 53 L32 72
-             C30 82 22 82 19 74
-             L12 55 C9 48 11 41 17 36Z"
-          fill="url(#skinA)"/>
-    <path d="M8 16 L27 7 L43 29 L23 42 L5 31Z"
-          fill="url(#blueCuff)" stroke="#17419b" stroke-width="1"/>
-    <path d="M22 9 L28 12 L45 31 L39 35Z" fill="#fff" opacity=".9"/>
-    <path d="M12 19 L25 11" stroke="#8eb5ff" stroke-width="2"
-          stroke-linecap="round" opacity=".7"/>
-  </g>
+  <!-- اللهب -->
+  <path d="M43 65 Q34 77 43 91 Q49 85 50 76
+           Q54 86 59 91 Q67 77 56 65Z"
+        fill="url(#rocketFire)"/>
+  <path d="M47 69 Q43 79 50 85 Q56 77 53 69Z"
+        fill="#fff4b0"/>
 
-  <!-- اليد اليمنى -->
-  <g transform="rotate(13 83 38)">
-    <path d="M103 35 C97 27 85 25 74 31
-             L54 44 C47 49 45 57 51 62
-             C56 67 63 64 69 60
-             L84 52 L88 71
-             C90 81 98 81 101 73
-             L108 54 C111 47 109 40 103 35Z"
-          fill="url(#skinB)"/>
-    <path d="M77 29 L94 7 L113 17 L116 32 L96 42Z"
-          fill="url(#greenCuff)" stroke="#087348" stroke-width="1"/>
-    <path d="M94 10 L100 8 L117 29 L110 33Z" fill="#fff" opacity=".9"/>
-    <path d="M101 14 L112 21" stroke="#9df2c9" stroke-width="2"
-          stroke-linecap="round" opacity=".7"/>
-  </g>
+  <!-- الزعنفة الخلفية -->
+  <path d="M37 53 L22 67 Q20 70 24 72 L43 67Z"
+        fill="url(#rocketGreen)" stroke="#176c4b" stroke-width="1.5"/>
+  <path d="M59 53 L74 67 Q76 70 72 72 L53 67Z"
+        fill="url(#rocketGreen)" stroke="#176c4b" stroke-width="1.5"/>
 
-  <!-- اليد الثالثة من الأسفل -->
-  <g>
-    <path d="M48 105 L43 88
-             C39 77 35 66 38 59
-             C40 54 46 55 49 61
-             L57 77 L53 53
-             C52 45 60 42 64 50
-             L72 73 L68 51
-             C67 43 75 41 79 49
-             L87 73 L84 58
-             C83 51 91 49 95 56
-             C100 65 97 82 92 94
-             L86 109Z"
-          fill="url(#skinB)"/>
-    <path d="M69 104 L94 91 L109 110 L84 120 L66 113Z"
-          fill="url(#purpleCuff)" stroke="#652a9d" stroke-width="1"/>
-    <path d="M68 104 L75 101 L99 91 L104 97 L81 109Z"
-          fill="#fff" opacity=".92"/>
-    <path d="M79 112 L100 103" stroke="#d7a2ff" stroke-width="2"
-          stroke-linecap="round" opacity=".8"/>
-  </g>
+  <!-- جسم الصاروخ -->
+  <path d="M50 9 C65 20 68 39 61 61
+           L50 73 L39 61 C32 39 35 20 50 9Z"
+        fill="url(#rocketBody)" stroke="#073b78" stroke-width="2"/>
 
-  <!-- لمسات إضاءة ناعمة -->
-  <path d="M28 37 Q39 31 51 42 M77 40 Q89 30 98 38"
+  <!-- لمعان الجسم -->
+  <path d="M49 14 C40 26 39 43 43 58"
+        fill="none" stroke="#d7f4ff" stroke-width="3"
+        stroke-linecap="round" opacity=".75"/>
+  <path d="M58 25 Q64 43 57 57"
+        fill="none" stroke="#062e70" stroke-width="3"
+        stroke-linecap="round" opacity=".5"/>
+
+  <!-- نافذة الصاروخ -->
+  <circle cx="50" cy="38" r="9"
+          fill="url(#rocketGold)" stroke="#073b78" stroke-width="2"/>
+  <circle cx="50" cy="38" r="5.5" fill="#d9f5ff"/>
+  <path d="M47 35 Q50 32 53 36"
         fill="none" stroke="#fff" stroke-width="2"
-        stroke-linecap="round" opacity=".38"/>
+        stroke-linecap="round"/>
+
+  <!-- مقدمة ذهبية -->
+  <path d="M50 9 Q58 15 62 25 L38 25 Q42 15 50 9Z"
+        fill="url(#rocketGold)"/>
+  <path d="M50 11 Q54 16 56 21"
+        fill="none" stroke="#fff4c4" stroke-width="2"
+        stroke-linecap="round"/>
+
+  <!-- شريط ذهبي -->
+  <path d="M37 57 Q50 64 63 57 L61 64 Q50 71 39 64Z"
+        fill="url(#rocketGold)" stroke="#a66a19" stroke-width="1"/>
+
+  <!-- نجوم صغيرة -->
+  <path d="M17 29 L19 34 L24 36 L19 38 L17 43 L15 38 L10 36 L15 34Z"
+        fill="#f3bd4d"/>
+  <path d="M79 18 L81 22 L85 24 L81 26 L79 30 L77 26 L73 24 L77 22Z"
+        fill="#f3bd4d"/>
 </svg>
-
-
 
     <span class="wordart-text">معاً نصنع الفرق</span>
   </div>
