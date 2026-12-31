@@ -2732,7 +2732,8 @@ const CONCEPT_MAPS = {
   3: { title: 'الوحدة الثالثة: الأجهزة الخلوية الذكية', src: 'assets/maps/unit3.png' },
   4: { title: 'الوحدة الرابعة: الشبكات والاتصال عن بُعد', src: 'assets/maps/unit4.png' },
   5: { title: 'الوحدة الخامسة: التجارة الإلكترونية واعتبارات الأمان', src: 'assets/maps/unit5.png' }
-};function showConceptMap(unitNum) {
+};
+  function showConceptMap(unitNum) {
   const titles = {
     1: "قواعد المعطيات (Access)",
     2: "البرمجة بلغة C#",
@@ -2743,17 +2744,19 @@ const CONCEPT_MAPS = {
 
   const cards = document.getElementById("conceptMapCards");
   const viewer = document.getElementById("conceptMapViewer");
-  const image = document.getElementById("conceptMapViewerImage")
-if (!cards || !viewer || !image) return;
-  title.textContent = titles[unitNum];
+  const image = document.getElementById("conceptMapViewerImage");
+
+  if (!cards || !viewer || !image) return;
+
   image.src = `images/map-unit${unitNum}.jpg`;
   image.alt = "خارطة مفاهيم " + titles[unitNum];
 
   cards.style.display = "none";
-viewer.hidden = false;
-viewer.style.display = "block";
+  viewer.hidden = false;
+  viewer.style.display = "block";
+
   viewer.scrollIntoView({ behavior: "smooth", block: "start" });
-}
+  }
 
 // ===== العودة إلى بطاقات الوحدات =====
   function backToConceptMaps() {
