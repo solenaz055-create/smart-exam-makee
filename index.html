@@ -2602,7 +2602,14 @@ function showPage(pageId, btnEl) {
   if (pageId === "results") renderStudentResults();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
+// فتح صفحة الاختبارات مباشرة عند العودة من الاختبار
+window.addEventListener("DOMContentLoaded", function () {
+  const params = new URLSearchParams(window.location.search);
 
+  if (params.get("openTests") === "1") {
+    showPage("tests");
+  }
+});
 function setUnitTheme(u) {
   const l = document.getElementById("lessons"), b = document.getElementById("unitsHeaderBanner");
   if (l) l.className = u ? `section unit-theme-${u}` : "section";
