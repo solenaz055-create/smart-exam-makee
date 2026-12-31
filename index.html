@@ -2053,7 +2053,7 @@ footer .social-btn.instagram svg * {
     </div>
   </section>
 
-    <h2 id="conceptMapViewerTitle" style="text-align:center;margin:16px 0;"></h2>
+
   <div class="concept-maps-intro">
     <strong>خرائط الوحدات الدراسية</strong>
     <span>استعرض الخرائط المصوّرة للوحدات الخمس بالترتيب الدراسي.</span>
@@ -2743,11 +2743,8 @@ const CONCEPT_MAPS = {
 
   const cards = document.getElementById("conceptMapCards");
   const viewer = document.getElementById("conceptMapViewer");
-  const image = document.getElementById("conceptMapViewerImage");
-  const title = document.getElementById("conceptMapViewerTitle");
-
-  if (!cards || !viewer || !image || !title) return;
-
+  const image = document.getElementById("conceptMapViewerImage")
+if (!cards || !viewer || !image) return;
   title.textContent = titles[unitNum];
   image.src = `images/map-unit${unitNum}.jpg`;
   image.alt = "خارطة مفاهيم " + titles[unitNum];
