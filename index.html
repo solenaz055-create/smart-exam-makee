@@ -1377,6 +1377,25 @@ select,
 textarea {
   border-radius: 10px !important;
 }
+.home-extras-row {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 18px;
+  margin-bottom: 24px;
+  align-items: stretch;
+}
+
+.home-extras-row .concept-map-promo {
+  margin: 0 !important;
+  height: 100%;
+}
+
+@media (max-width: 820px) {
+  .home-extras-row {
+    grid-template-columns: 1fr !important;
+  }
+}
+ 
 </style>
 </head>
 
@@ -2271,13 +2290,7 @@ textarea {
       <div class="quiz-bento-card quiz-card-u3"><div><div class="quiz-card-top"><span class="quiz-unit-pill">الوحدة الثالثة</span><span class="quiz-illustration-badge">📱</span></div><h3>الأجهزة الذكية وتطبيقاتها</h3><div class="quiz-meta-chips"><span class="quiz-chip">4 دروس</span></div></div><p>اختبر معرفتك بأنظمة التشغيل والتطبيقات عبر App Inventor.</p><a class="quiz-start-btn" href="quiz3.html">ابدأ الاختبار ←</a></div>
       <div class="quiz-bento-card quiz-card-u4"><div><div class="quiz-card-top"><span class="quiz-unit-pill">الوحدة الرابعة</span><span class="quiz-illustration-badge">🌐</span></div><h3>الشبكات الحاسوبية والاتصالات</h3><div class="quiz-meta-chips"><span class="quiz-chip">4 دروس</span></div></div><p>اختبر معلوماتك في أنواع الشبكات وعناوين IP.</p><a class="quiz-start-btn" href="quiz4.html">ابدأ الاختبار ←</a></div>
       <div class="quiz-bento-card quiz-card-u5"><div><div class="quiz-card-top"><span class="quiz-unit-pill">الوحدة الخامسة</span><span class="quiz-illustration-badge">🛒🔐</span></div><h3>التجارة الإلكترونية واعتبارات الأمان</h3><div class="quiz-meta-chips"><span class="quiz-chip">4 دروس</span></div></div><p>اختبر فهمك لأنماط التجارة الإلكترونية والتشفير.</p><a class="quiz-start-btn" href="quiz5.html">ابدأ الاختبار ←</a></div>
-      <div class="quiz-bento-card quiz-card-achievements"><div><div class="quiz-card-top"><span class="quiz-unit-pill">رحلة التميز</span><span class="quiz-illustration-badge">🏆</span></div><h3>أوسمتي وإنجازاتي</h3><div class="quiz-meta-chips"><span class="quiz-chip">سجل إنجازاتي</span></div></div><p>اكتشف الأوسمة التي حصلت عليها وتابع تقدمك.</p><a class="quiz-start-btn" href="#achievements" onclick="showPage('achievements'); return false;">استعرض إنجازاتك ←</a></div>
-  <div class="quiz-bento-card quiz-card-comprehensive">
-  <div>
-    <div class="quiz-card-top">
-      <span class="quiz-unit-pill">شامل • جميع الوحدات</span>
-      <span class="quiz-illustration-badge">🎯</span>
-    </div>
+      
     <h3>الاختبار الشامل لمادة المعلوماتية</h3>
     <div class="quiz-meta-chips">
       <span class="quiz-chip">5 وحدات</span>
