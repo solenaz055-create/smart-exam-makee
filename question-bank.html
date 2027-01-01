@@ -7,344 +7,69 @@
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --navy:#0b3d7a;
-  --blue:#0e63b8;
-  --sky:#eef6ff;
-  --bg:#f2f7fc;
-  --ink:#0f2942;
-  --muted:#52687d;
-  --line:#d5e4f3;
-  --gold:#c9941a;
-  --gold-soft:#fff7e3;
-  --green:#147a52;
-  --green-soft:#e6f6ee;
-  --red:#b23131;
-  --red-soft:#fdecec;
+  --navy:#0b3d7a;--blue:#0e63b8;--sky:#eef6ff;--bg:#f2f7fc;
+  --ink:#0f2942;--muted:#52687d;--line:#d5e4f3;--gold:#c9941a;
+  --gold-soft:#fff7e3;--green:#147a52;--green-soft:#e6f6ee;
+  --red:#b23131;--red-soft:#fdecec;
 }
 *{box-sizing:border-box}
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--ink);
-  font-family:'Tajawal',sans-serif;
-  font-size:16px;
-  line-height:1.75;
-}
-header{
-  background:linear-gradient(135deg,#093266 0%,#0e63b8 65%,#2b8ce0 100%);
-  color:#fff;
-  padding:28px 16px 36px;
-  text-align:center;
-  box-shadow:0 8px 24px rgba(9,50,102,.18);
-}
-header .tag{
-  display:inline-block;
-  background:rgba(255,255,255,.16);
-  border:1px solid rgba(255,243,196,.55);
-  color:#fff6d6;
-  padding:4px 14px;
-  border-radius:999px;
-  font-size:13.5px;
-  font-weight:600;
-}
-header h1{
-  font-size:clamp(24px,5vw,34px);
-  margin:10px 0 4px;
-  font-weight:800;
-  letter-spacing:-.2px;
-}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Tajawal',sans-serif;font-size:17px;line-height:1.85}
+header{background:linear-gradient(135deg,#093266 0%,#0e63b8 65%,#2b8ce0 100%);color:#fff;padding:28px 16px 36px;text-align:center;box-shadow:0 8px 24px rgba(9,50,102,.18)}
+header .tag{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,243,196,.55);color:#fff6d6;padding:4px 14px;border-radius:999px;font-size:13.5px;font-weight:600}
+header h1{font-size:clamp(24px,5vw,34px);margin:10px 0 4px;font-weight:800;letter-spacing:-.2px}
 header p{margin:2px 0;color:#e4f1ff;font-size:15px}
 main{width:min(980px,94%);margin:-18px auto 52px;position:relative;z-index:2}
-
-/* أزرار التنقل العلوية */
-.bank-navigation{
-  display:flex;
-  flex-wrap:wrap;
-  gap:9px;
-  margin:0 0 16px;
-  justify-content:center;
-}
-.bank-nav-btn{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:7px;
-  padding:9px 16px;
-  border-radius:999px;
-  text-decoration:none;
-  font:700 14px 'Tajawal',sans-serif;
-  background:#fff;
-  border:1px solid var(--line);
-  box-shadow:0 5px 14px rgba(11,61,122,.09);
-  transition:transform .2s,box-shadow .2s,background .2s;
-}
+.bank-navigation{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 16px;justify-content:center}
+.bank-nav-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 18px;border-radius:12px;text-decoration:none;font:700 15.5px 'Tajawal',sans-serif;background:#fff;border:1.5px solid #8fb4d9;box-shadow:0 5px 14px rgba(11,61,122,.09);transition:transform .2s,box-shadow .2s,background .2s}
 .bank-nav-btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(11,61,122,.14)}
 .bank-home{color:var(--navy)}
-.bank-units{color:var(--green);background:#f3fbf7;border-color:#c6e6d6}
-.bank-tests{color:#214e94;background:#f2f6ff;border-color:#cddbf5}
-
-/* بطاقة الترحيب والملاحظة */
-.intro{
-  background:linear-gradient(135deg,#fff 0%,var(--sky) 100%);
-  border:1px solid var(--line);
-  border-right:5px solid var(--gold);
-  border-radius:18px;
-  padding:18px 20px;
-  margin-bottom:16px;
-  box-shadow:0 8px 24px rgba(11,61,122,.06);
-}
-.intro h2{margin:0 0 6px;color:var(--navy);font-size:21px;font-weight:800}
-.intro p{margin:5px 0;color:var(--muted);font-size:15px}
-.intro .note{
-  display:block;
-  margin-top:10px;
-  padding:9px 12px;
-  background:var(--gold-soft);
-  border:1px solid #eed9a2;
-  border-radius:11px;
-  color:#755300;
-  font-size:14px;
-}
-
-/* شريط الوحدات */
-.unit-tabs{
-  display:flex;
-  gap:8px;
-  overflow-x:auto;
-  padding:4px 2px 10px;
-  margin:6px 0 8px;
-  scrollbar-width:thin;
-}
-.unit-btn{
-  flex:0 0 auto;
-  border:1px solid var(--line);
-  background:#fff;
-  color:var(--ink);
-  border-radius:12px;
-  padding:9px 15px;
-  font:700 14.5px 'Tajawal',sans-serif;
-  cursor:pointer;
-  box-shadow:0 3px 10px rgba(11,61,122,.05);
-  transition:all .2s;
-}
+.bank-units{color:var(--green);background:#f3fbf7;border-color:#7cc4a2}
+.bank-tests{color:#214e94;background:#f2f6ff;border-color:#93b3e8}
+.intro{background:linear-gradient(135deg,#fff 0%,var(--sky) 100%);border:1px solid var(--line);border-right:5px solid var(--gold);border-radius:18px;padding:18px 20px;margin-bottom:16px;box-shadow:0 8px 24px rgba(11,61,122,.06)}
+.intro h2{margin:0 0 6px;color:var(--navy);font-size:22px;font-weight:800}
+.intro p{margin:5px 0;color:var(--muted);font-size:16px}
+.intro .note{display:block;margin-top:10px;padding:9px 12px;background:var(--gold-soft);border:1px solid #eed9a2;border-radius:11px;color:#755300;font-size:16px}
+.unit-tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin:6px 0 8px;scrollbar-width:thin}
+.unit-btn{flex:0 0 auto;border:1.5px solid #94b8db;background:#fff;color:var(--ink);border-radius:12px;padding:9px 16px;font:700 15.5px 'Tajawal',sans-serif;cursor:pointer;box-shadow:0 3px 10px rgba(11,61,122,.05);transition:all .2s}
 .unit-btn:hover{border-color:var(--blue);color:var(--blue)}
-.unit-btn.active{
-  background:linear-gradient(135deg,var(--navy),var(--blue));
-  color:#fff;
-  border-color:transparent;
-  box-shadow:0 6px 16px rgba(14,99,184,.25);
-}
-
-/* لوحة البحث والفلاتر الموحدة */
-.filter-panel{
-  background:#fff;
-  border:1px solid var(--line);
-  border-radius:18px;
-  padding:15px;
-  margin-bottom:14px;
-  box-shadow:0 6px 20px rgba(11,61,122,.05);
-}
-.controls{
-  display:grid;
-  grid-template-columns:1fr;
-  gap:10px;
-}
-@media(min-width:720px){
-  .controls{grid-template-columns:1.8fr repeat(3,1fr);align-items:center}
-}
-input,select{
-  width:100%;
-  padding:11px 13px;
-  border:1px solid #c7d9eb;
-  border-radius:12px;
-  background:#f8fbff;
-  font:500 15px 'Tajawal',sans-serif;
-  color:var(--ink);
-  outline:none;
-  transition:border-color .2s,box-shadow .2s,background .2s;
-}
-input:focus,select:focus{
-  border-color:var(--blue);
-  background:#fff;
-  box-shadow:0 0 0 3px rgba(14,99,184,.12);
-}
-.summary{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  flex-wrap:wrap;
-  margin-top:12px;
-  padding-top:10px;
-  border-top:1px solid #e6eff8;
-  color:var(--muted);
-  font-size:14.5px;
-  font-weight:600;
-}
-.small-btn{
-  border:1px solid #c7d9eb;
-  background:#fff;
-  color:var(--navy);
-  border-radius:11px;
-  padding:7px 14px;
-  font:700 14px 'Tajawal',sans-serif;
-  cursor:pointer;
-  transition:all .2s;
-}
+.unit-btn.active{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;border-color:transparent;box-shadow:0 6px 16px rgba(14,99,184,.25)}
+.filter-panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px;margin-bottom:14px;box-shadow:0 6px 20px rgba(11,61,122,.05)}
+.controls{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:720px){.controls{grid-template-columns:1.8fr repeat(3,1fr);align-items:center}}
+input,select{width:100%;padding:12px 14px;border:1.5px solid #94b8db;border-radius:12px;background:#f8fbff;font:500 16px 'Tajawal',sans-serif;color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s,background .2s}
+input:focus,select:focus{border-color:#0e63b8;background:#fff;box-shadow:0 0 0 3px rgba(14,99,184,.16)}
+.summary{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid #e6eff8;color:var(--muted);font-size:16px;font-weight:600}
+.small-btn{border:1px solid #c7d9eb;background:#fff;color:var(--navy);border-radius:11px;padding:7px 14px;font:700 14px 'Tajawal',sans-serif;cursor:pointer;transition:all .2s}
 .small-btn:hover{background:var(--sky);border-color:var(--blue)}
-.small-btn.primary{
-  background:linear-gradient(135deg,var(--navy),var(--blue));
-  color:#fff;
-  border:none;
-  padding:9px 18px;
-  box-shadow:0 5px 14px rgba(11,61,122,.2);
-}
+.small-btn.primary{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;border:none;padding:10px 20px;font-size:15.5px;box-shadow:0 5px 14px rgba(11,61,122,.2)}
 .small-btn.primary:hover{filter:brightness(1.06);transform:translateY(-1px)}
-
-/* بطاقات الأسئلة */
-.question{
-  background:#fff;
-  border:1px solid var(--line);
-  border-top:4px solid var(--blue);
-  border-radius:16px;
-  padding:17px 18px;
-  margin-bottom:14px;
-  box-shadow:0 6px 18px rgba(11,61,122,.05);
-  transition:transform .2s,box-shadow .2s;
-}
+.question{background:#fff;border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:16px;padding:17px 18px;margin-bottom:14px;box-shadow:0 6px 18px rgba(11,61,122,.05);transition:transform .2s,box-shadow .2s}
 .question:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(11,61,122,.1)}
-.question.u-0{border-top-color:#0b3d7a}
-.question.u-1{border-top-color:#0284c7}
-.question.u-2{border-top-color:#0ea5e9}
-.question.u-3{border-top-color:#1d4ed8}
-.question.u-4{border-top-color:#c9941a}
-
+.question.u-0{border-top-color:#0b3d7a}.question.u-1{border-top-color:#0284c7}.question.u-2{border-top-color:#0ea5e9}.question.u-3{border-top-color:#1d4ed8}.question.u-4{border-top-color:#c9941a}
 .qhead{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
-.badge{
-  font-size:12.5px;
-  padding:3px 10px;
-  border-radius:999px;
-  background:#ebf4ff;
-  color:#0e539e;
-  font-weight:700;
-}
-.badge.level-easy{background:var(--green-soft);color:var(--green)}
-.badge.level-medium{background:var(--gold-soft);color:#936400}
-.badge.level-hard{background:var(--red-soft);color:var(--red)}
-.badge.type{background:#f1f5f9;color:#3d5368}
-
-.lesson-name{font-size:12.5px;color:#6c8094;font-weight:600;margin-bottom:4px}
-.question h3{font-size:17px;font-weight:800;margin:6px 0 13px;color:var(--ink);line-height:1.55}
-
-.answer{
-  display:none;
-  background:var(--green-soft);
-  border-right:4px solid var(--green);
-  padding:12px 15px;
-  border-radius:12px;
-  margin-top:12px;
-  color:#11422e;
-}
-.answer.show{display:block}
-.answer strong{color:#0f6141}
-.answer p{margin:4px 0;font-size:15px}
-
-.empty{
-  text-align:center;
-  padding:36px 20px;
-  color:var(--muted);
-  background:#fff;
-  border:1.5px dashed #b9cde0;
-  border-radius:16px;
-}
-footer{
-  text-align:center;
-  color:#607488;
-  padding:22px 16px 32px;
-  font-size:14px;
-  font-weight:600;
-}
-
+.badge{font-size:13.5px;padding:3px 10px;border-radius:999px;background:#ebf4ff;color:#0e539e;font-weight:700}
+.badge.level-easy{background:var(--green-soft);color:var(--green)}.badge.level-medium{background:var(--gold-soft);color:#936400}.badge.level-hard{background:var(--red-soft);color:var(--red)}.badge.type{background:#f1f5f9;color:#3d5368}
+.lesson-name{font-size:13.5px;color:#6c8094;font-weight:600;margin-bottom:4px}
+.question h3{font-size:18.5px;font-weight:800;margin:6px 0 13px;color:var(--ink);line-height:1.55}
+.options-list{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0 14px}
+.option-item{display:flex;align-items:center;gap:9px;min-height:48px;padding:9px 12px;border:1.5px solid #cbdced;border-radius:12px;background:#f8fbff;color:#24415d;font-size:15.5px;font-weight:600}
+.option-letter{display:inline-flex;align-items:center;justify-content:center;flex:0 0 28px;width:28px;height:28px;border-radius:8px;background:#e6f0fb;color:#0b4d8d;font-size:14px;font-weight:800}
+.option-item.correct{background:var(--green-soft);border-color:#58ad83;color:#10583b}
+.option-item.correct .option-letter{background:#147a52;color:#fff}
+.options-hint{margin:3px 0 10px;color:#71869a;font-size:13px;font-weight:600}
+.answer{display:none;background:var(--green-soft);border-right:4px solid var(--green);padding:12px 15px;border-radius:12px;margin-top:12px;color:#11422e}
+.answer.show{display:block}.answer strong{color:#0f6141}.answer p{margin:4px 0;font-size:16px}
+.empty{text-align:center;padding:36px 20px;color:var(--muted);background:#fff;border:1.5px dashed #b9cde0;border-radius:16px}
+footer{text-align:center;color:#607488;padding:22px 16px 32px;font-size:14px;font-weight:600}
 @media(max-width:520px){
-  header{padding:24px 12px 32px}
-  .intro,.filter-panel,.question{padding:14px}
-  .bank-navigation{gap:7px}
-  .bank-nav-btn{padding:8px 12px;font-size:13px}
-  .controls{grid-template-columns:1fr 1fr}
-  .controls input{grid-column:1/-1}
+ header{padding:24px 12px 32px}
+ .intro,.filter-panel,.question{padding:14px}
+ .bank-navigation{gap:7px}
+ .bank-nav-btn{padding:9px 14px;font-size:14.5px}
+ .controls{grid-template-columns:1fr 1fr}
+ .controls input{grid-column:1/-1}
+ .options-list{grid-template-columns:1fr}
 }
-/* ===== تعديل الإطارات الواضحة والحواف المستطيلة وتكبير الخط ===== */
-body {
-  font-size: 17px;
-  line-height: 1.85;
-}
-
-/* الأزرار العلوية: مستطيل مستدير الحواف + إطار واضح + خط أكبر */
-.bank-nav-btn {
-  border-radius: 12px;
-  border: 1.5px solid #8fb4d9;
-  padding: 10px 18px;
-  font-size: 15.5px;
-}
-.bank-units {
-  border-color: #7cc4a2;
-}
-.bank-tests {
-  border-color: #93b3e8;
-}
-
-/* مستطيل البحث وقوائم الفلاتر: إطار واضح + خط أكبر */
-input,
-select {
-  border: 1.5px solid #94b8db;
-  border-radius: 12px;
-  padding: 12px 14px;
-  font-size: 16px;
-}
-input:focus,
-select:focus {
-  border-color: #0e63b8;
-  box-shadow: 0 0 0 3px rgba(14, 99, 184, 0.16);
-}
-
-/* زر إعادة ضبط التصفية + أزرار الوحدات */
-#reset,
-.unit-btn {
-  border: 1.5px solid #94b8db;
-  border-radius: 12px;
-  padding: 9px 16px;
-  font-size: 15.5px;
-}
-
-/* تكبير خط البطاقات والنصوص */
-.intro h2 { font-size: 22px; }
-.intro p,
-.intro .note,
-.summary,
-.answer p {
-  font-size: 16px;
-}
-.question h3 {
-  font-size: 18.5px;
-}
-.small-btn.primary {
-  font-size: 15.5px;
-  padding: 10px 20px;
-}
-.badge {
-  font-size: 13.5px;
-}
-.lesson-name {
-  font-size: 13.5px;
-}
-
-@media (max-width: 520px) {
-  .bank-nav-btn {
-    padding: 9px 14px;
-    font-size: 14.5px;
-  }
-}
-
 </style>
 </head>
 <body>
@@ -360,15 +85,12 @@ select:focus {
     <a class="bank-nav-btn bank-units" href="index.html?openUnits=1">📚 الوحدات والدروس</a>
     <a class="bank-nav-btn bank-tests" href="index.html?openTests=1">📝 الاختبارات</a>
   </nav>
-
   <section class="intro">
     <h2>أهلاً بك في بنك الأسئلة</h2>
     <p>اختر الوحدة والدرس ونوع السؤال أو ابحث بكلمة مفتاحية. حاول الإجابة أولاً، ثم اضغط «عرض الإجابة» للاطلاع على الحل والتوضيح.</p>
     <span class="note"><b>ملاحظة:</b> هذا القسم مرجع للتعلّم والمراجعة، أما الاختبارات والدرجات فتجدها في قسم الاختبارات بالمنصة.</span>
   </section>
-
   <div class="unit-tabs" id="unitTabs"></div>
-
   <section class="filter-panel" aria-label="تصفية الأسئلة">
     <div class="controls">
       <input id="search" type="search" placeholder="🔎 ابحث في الأسئلة أو الإجابات..." aria-label="بحث">
@@ -381,11 +103,9 @@ select:focus {
       <button class="small-btn" id="reset">↺ إعادة ضبط التصفية</button>
     </div>
   </section>
-
   <section id="questions"></section>
 </main>
 <footer>إعداد المدرّسة سوليناز زفنكي · منصة المعلوماتية للجميع</footer>
-
 <script>
 const units=[
 { name:"الوحدة الأولى: قواعد المعطيات – Access", lessons:["مفهوم قاعدة المعطيات","برنامج Access ومكوناته","الجداول والحقول والسجلات","المفتاح الأساسي والعلاقات","الاستعلامات"]},
@@ -395,10 +115,11 @@ const units=[
 { name:"الوحدة الخامسة: الشبكات والتجارة الإلكترونية والأمان", lessons:["التجارة الإلكترونية (1)","التجارة الإلكترونية (2)","اعتبارات الأمان (1)","اعتبارات الأمان (2)"]}
 ];
 const Q=[];
-function add(u,l,level,kind,q,a,why){Q.push({u,l,level,kind,q,a,why})}
+function add(u,l,level,kind,q,a,why,options=[]){Q.push({u,l,level,kind,q,a,why,options})}
+
 // الوحدة الأولى
 add(0,0,"سهل","تعريف","ما المقصود بقاعدة المعطيات؟","مجموعة من المعطيات المرتبطة بعضها ببعض والمخزنة بطريقة منظمة، بما يسمح بالوصول إلى المعلومات بسهولة وسرعة ودقة.","تنظيم البيانات يسهل البحث عنها واسترجاعها والاستفادة منها.");
-add(0,0,"سهل","اختيار من متعدد","أي برنامج يُستخدم لإدارة قواعد المعطيات في الدروس؟","Microsoft Access","Access هو البرنامج المستخدم في إنشاء قواعد المعطيات وإدارتها ضمن محتوى الوحدة.");
+add(0,0,"سهل","اختيار من متعدد","أي برنامج يُستخدم لإدارة قواعد المعطيات في الدروس؟","Microsoft Access","Access هو البرنامج المستخدم في إنشاء قواعد المعطيات وإدارتها ضمن محتوى الوحدة.",["Microsoft Word","Microsoft Excel","Microsoft Access","Microsoft PowerPoint"]);
 add(0,1,"متوسط","تعريف","ما المقصود بقاعدة المعطيات العلائقية؟","قاعدة معطيات تتكون من جداول مترابطة فيما بينها بعلاقات.","تسمح العلاقات بالاستفادة من البيانات الموجودة في أكثر من جدول.");
 add(0,2,"سهل","تعريف","ممّ يتألف الجدول في قاعدة المعطيات؟","يتألف من حقول وسجلات؛ الحقول تمثل أنواع البيانات، والسجلات تمثل البيانات الخاصة بكل حالة أو عنصر.","كل سجل يشكل صفاً في الجدول، وكل حقل يمثل عموداً.");
 add(0,3,"سهل","تعريف","ما المفتاح الأساسي؟","حقل في الجدول يميز كل سجل عن غيره، وتكون قيمته غير مكررة ضمن الجدول.","يساعد المفتاح الأساسي على تحديد السجل بشكل فريد.");
@@ -406,43 +127,47 @@ add(0,3,"متوسط","صح أو خطأ","يمكن أن تتكرر قيمة ال�
 add(0,3,"متوسط","تطبيق","إذا كان لدينا جدول طلاب، فما الحقل المناسب غالباً ليكون مفتاحاً أساسياً؟","رقم الطالب أو رقم الاكتتاب، بشرط أن تكون قيمته فريدة لكل طالب.","الاسم قد يتكرر، أما الرقم الفريد فيميز كل طالب.");
 add(0,4,"متوسط","تعريف","ما فائدة إنشاء علاقة بين جدولين؟","ربط البيانات ذات الصلة في الجدولين، وإتاحة الاستفادة منها معاً.","العلاقات تقلل تكرار البيانات وتسمح بعرض معلومات مترابطة.");
 add(0,4,"متقدم","تعريف","ما الاستعلام في قاعدة المعطيات؟","وسيلة لاستخراج بيانات محددة من جدول أو أكثر وفق شروط معينة.","يستخدم الاستعلام للبحث عن البيانات المطلوبة وعرضها دون الحاجة إلى استعراض جميع السجلات.");
+
 // الوحدة الثانية
 add(1,0,"سهل","تعريف","ما المقصود بالبرنامج الحاسوبي؟","مجموعة من الأوامر المكتوبة بلغة برمجة محددة والمرتبة منطقياً لحل مشكلة أو تنفيذ مهمة.","تنفذ الحواسيب التعليمات وفق ترتيب وقواعد محددة.");
 add(1,0,"سهل","تعريف","ما الخوارزمية؟","مجموعة خطوات وتعليمات مرتبة ومنطقية لحل مسألة أو إنجاز مهمة.","تسبق الخوارزمية عادة كتابة البرنامج، وتوضح طريقة الحل.");
-add(1,1,"سهل","اختيار من متعدد","أي مما يأتي لغة برمجة؟","C#","C# لغة برمجة تُستخدم لكتابة البرامج، وهي موضوع هذه الوحدة.");
+add(1,1,"سهل","اختيار من متعدد","أي مما يأتي لغة برمجة؟","C#","C# لغة برمجة تُستخدم لكتابة البرامج، وهي موضوع هذه الوحدة.",["HTML","C#","لغة SQL فقط","لغة CSS"]);
 add(1,2,"متوسط","تعريف","ما وظيفة بنية الاختيار في البرنامج؟","تنفيذ مسار أو مجموعة أوامر بناءً على تحقق شرط معين.","تسمح بنية الاختيار للبرنامج باتخاذ قرار بحسب قيمة الشرط.");
 add(1,2,"متوسط","صح أو خطأ","تُستخدم الحلقات لتنفيذ مجموعة من التعليمات أكثر من مرة.","صح.","تسمح بنى التكرار بإعادة تنفيذ التعليمات وفق شرط أو عدد محدد من المرات.");
 add(1,2,"متقدم","قارن","ما الفرق بين بنية الاختيار وبنية التكرار؟","الاختيار يحدد أي مسار ينفذ بحسب شرط، أما التكرار فيعيد تنفيذ مجموعة تعليمات ما دام شرط التكرار متحققاً أو وفق عدد محدد.","كلتاهما تتحكمان في سير تنفيذ البرنامج، لكن لكل منهما غرض مختلف.");
 add(1,3,"متوسط","تعريف","ما المقصود بالتوابع في البرمجة؟","وحدات أو مقاطع برمجية مستقلة تنفذ مهمة محددة، ويمكن استدعاؤها عند الحاجة.","تساعد التوابع على تنظيم البرنامج وإعادة استخدام التعليمات.");
 add(1,4,"متقدم","تعريف","ما المقصود بالخوارزمية العودية؟","خوارزمية تستدعي نفسها لحل المسألة على حالات أصغر، مع وجود حالة توقف تنهي الاستدعاءات.","وجود حالة توقف ضروري لتجنب استمرار الاستدعاء بلا نهاية.");
 add(1,4,"متقدم","علّل","لماذا تحتاج الخوارزمية العودية إلى حالة توقف؟","لمنع استمرار استدعاء الخوارزمية لنفسها إلى ما لا نهاية.","عند تحقق حالة التوقف تتوقف الاستدعاءات وتبدأ النتائج بالعودة.");
+
 // الوحدة الثالثة
 add(2,0,"سهل","تعريف","ما المقصود بواجهة المستخدم الرسومية GUI؟","واجهة تتيح للمستخدم التعامل مع البرنامج من خلال عناصر مرئية مثل الأزرار ومربعات النص والقوائم.","تسهل الواجهة الرسومية استخدام البرنامج بدلاً من الاعتماد على كتابة الأوامر فقط.");
 add(2,1,"سهل","تعريف","ما المقصود بالأداة في الواجهة الرسومية؟","عنصر مرئي يوضع على الواجهة ليتيح للمستخدم تنفيذ إجراء أو إدخال معلومات أو عرضها.","من أمثلتها الأزرار ومربعات النص والتسميات.");
-add(2,1,"متوسط","اختيار من متعدد","أي أداة تستخدم عادة لعرض نص ثابت أو عنوان للمستخدم؟","Label","تُستخدم أداة Label لعرض نصوص توضيحية على الواجهة.");
-add(2,2,"متوسط","اختيار من متعدد","أي أداة تتيح للمستخدم إدخال نص؟","TextBox","تُستخدم أداة TextBox لإدخال النصوص أو عرضها بحسب إعدادات البرنامج.");
+add(2,1,"متوسط","اختيار من متعدد","أي أداة تستخدم عادة لعرض نص ثابت أو عنوان للمستخدم؟","Label","تُستخدم أداة Label لعرض نصوص توضيحية على الواجهة.",["TextBox","Button","Label","CheckBox"]);
+add(2,2,"متوسط","اختيار من متعدد","أي أداة تتيح للمستخدم إدخال نص؟","TextBox","تُستخدم أداة TextBox لإدخال النصوص أو عرضها بحسب إعدادات البرنامج.",["Label","TextBox","PictureBox","Timer"]);
 add(2,2,"متوسط","تعريف","ما المقصود بخصائص الأداة؟","إعدادات تحدد شكل الأداة وسلوكها، مثل الاسم والنص واللون والحجم والموقع.","تعديل الخصائص يغير مظهر الأداة أو طريقة عملها.");
 add(2,2,"متقدم","تطبيق","نريد أن ينفذ البرنامج أمراً عند نقر المستخدم على زر. ما الأداة المناسبة؟","Button","زر Button مخصص لبدء تنفيذ إجراء عند تفاعل المستخدم معه.");
 add(2,3,"سهل","تعريف","ما المقصود بالرسالة في الواجهة الرسومية؟","نافذة أو إشعار يظهر للمستخدم لعرض معلومة أو تنبيه أو طلب تأكيد.","تساعد الرسائل على توضيح نتيجة إجراء أو تنبيه المستخدم إلى أمر مهم.");
 add(2,3,"متوسط","علّل","لماذا نستخدم رسائل التأكيد قبل تنفيذ بعض العمليات؟","لإعلام المستخدم بالعملية المطلوبة ومنحه فرصة لتأكيدها أو إلغائها، خاصة إذا كانت العملية مهمة أو يصعب التراجع عنها.","تقلل رسائل التأكيد من الأخطاء الناتجة عن النقر غير المقصود.");
+
 // الوحدة الرابعة
 add(3,0,"سهل","تعريف","ما المقصود بنظام التشغيل؟","مجموعة من البرمجيات التي تدير موارد الجهاز وبرامجه، وتشكل وسيطاً بين المستخدم وعتاد الحاسوب.","يدير نظام التشغيل الذاكرة والملفات وأجهزة الإدخال والإخراج وتشغيل التطبيقات.");
 add(3,0,"متوسط","أكمل","أكمل: من مهام نظام التشغيل إدارة الملفات وإدارة ______ الجهاز.","موارد","تشمل الموارد الذاكرة والأجهزة الملحقة ووسائل التخزين وغيرها.");
 add(3,0,"متوسط","علّل","لماذا يُعد نظام التشغيل ضرورياً في الجهاز الذكي؟","لأنه يدير موارد الجهاز ويتيح تشغيل التطبيقات والتعامل مع مكوناته وتقديم واجهة للمستخدم.","من دون نظام تشغيل يصعب على المستخدم تشغيل التطبيقات وإدارة موارد الجهاز.");
 add(3,0,"متقدم","قارن","ما الفرق بين نظام مفتوح المصدر ونظام مغلق المصدر؟","النظام مفتوح المصدر يتيح الاطلاع على شيفرته وإمكانية تطويرها أو تعديلها وفق ترخيصه، أما المغلق فلا يتيح الشيفرة للمستخدمين بالطريقة نفسها.","يعرض درس أنظمة التشغيل مقارنة بين طبيعة المصدر وإمكانية التطوير والتعديل.");
 add(3,1,"سهل","تعريف","ما المقصود بتطبيقات الأجهزة الذكية؟","برامج تُثبت أو تُستخدم على الأجهزة الذكية لتقديم خدمات أو تنفيذ مهام مختلفة.","قد تكون التطبيقات تعليمية أو خدمية أو ترفيهية وغيرها.");
-add(3,1,"متوسط","اختيار من متعدد","أي مما يأتي مثال على متجر لتطبيقات نظام Android؟","Google Play","يُستخدم Google Play للحصول على تطبيقات أجهزة Android.");
+add(3,1,"متوسط","اختيار من متعدد","أي مما يأتي مثال على متجر لتطبيقات نظام Android؟","Google Play","يُستخدم Google Play للحصول على تطبيقات أجهزة Android.",["App Store","Google Play","Microsoft Store","Windows Update"]);
 add(3,1,"متوسط","صح أو خطأ","يمكن أن تكون التطبيقات الذكية تعليمية أو خدمية أو ترفيهية.","صح.","تتنوع التطبيقات بحسب الغرض الذي صممت من أجله.");
 add(3,2,"متقدم","تطبيق","يريد طالب إنشاء تطبيق بسيط للهاتف. ما الذي ينبغي تحديده أولاً قبل البدء بالبناء؟","تحديد فكرة التطبيق والهدف منه والمهام التي سيؤديها والمستخدمين المستهدفين.","تحديد الهدف يساعد على اختيار الشاشات والأدوات والوظائف المناسبة.");
 add(3,1,"متوسط","علّل","اذكر فائدة تعليمية واحدة للأجهزة الذكية.","تسهيل الوصول إلى المعلومات والمواد التعليمية والتواصل والتعلم.","تتيح الأجهزة الذكية الوصول إلى مصادر التعلم في أماكن وأوقات مختلفة.");
 add(3,1,"متقدم","علّل","لماذا ينبغي تنظيم وقت استخدام الأجهزة الذكية؟","لتجنب إضاعة الوقت والإفراط في التصفح وتأثير ذلك في الدراسة والتواصل والأنشطة اليومية.","من أضرار الاستخدام غير المنظم إضاعة الوقت وضعف التواصل والانشغال عن الواجبات.");
+
 // الوحدة الخامسة
 add(4,0,"سهل","تعريف","ما المقصود بالتجارة الإلكترونية؟","بيع وشراء المنتجات والخدمات والمعلومات عبر الإنترنت.","تتم عمليات العرض والطلب والشراء عبر الوسائل الإلكترونية.");
 add(4,0,"متوسط","قارن","ما الفرق بين التجارة الإلكترونية والتسويق الإلكتروني؟","التجارة الإلكترونية تشمل بيع وشراء المنتجات والخدمات عبر الإنترنت، أما التسويق الإلكتروني فيركز على التعريف بها والترويج لها، وهو جزء من التجارة الإلكترونية.","التسويق يعرّف بالمنتج ويشجع على شرائه، بينما التجارة تشمل عملية البيع والشراء.");
 add(4,0,"متوسط","قارن","ما الفرق بين موقع التجارة الإلكترونية وموقع الإعلانات؟","موقع التجارة الإلكترونية يتيح استعراض المنتجات وطلب شرائها إلكترونياً، أما موقع الإعلانات فيعرض إعلاناً وقد تتم عملية البيع بعد التواصل وبطريقة تقليدية.","وجود إعلان على الإنترنت لا يعني بالضرورة أن الشراء يتم من الموقع نفسه.");
 add(4,0,"سهل","تعريف","ما الفرق بين بطاقة Credit Card وبطاقة Debit Card؟","بطاقة Credit Card تتيح الشراء على أساس ائتماني وفق شروط الجهة المصدرة، أما Debit Card فتُخصم قيمة الشراء عادة من رصيد الحساب المرتبط بها.","الفرق الأساسي يتعلق بمصدر الأموال وطريقة تسوية قيمة المشتريات.");
-add(4,1,"سهل","اختيار من متعدد","ماذا يعني الرمز B2B في التجارة الإلكترونية؟","تعامل تجاري بين شركة وشركة أخرى.","B2B اختصار Business to Business.");
-add(4,1,"متوسط","اختيار من متعدد","شخص يبيع هاتفاً مستعملاً لشخص آخر عبر منصة إلكترونية. ما نوع التعامل؟","C2C","C2C يعني تعامل مستهلك مع مستهلك.");
+add(4,1,"سهل","اختيار من متعدد","ماذا يعني الرمز B2B في التجارة الإلكترونية؟","تعامل تجاري بين شركة وشركة أخرى.","B2B اختصار Business to Business.",["تعامل شركة مع مستهلك","تعامل شركة مع شركة","تعامل مستهلك مع مستهلك","تعامل مستهلك مع جهة حكومية"]);
+add(4,1,"متوسط","اختيار من متعدد","شخص يبيع هاتفاً مستعملاً لشخص آخر عبر منصة إلكترونية. ما نوع التعامل؟","C2C","C2C يعني تعامل مستهلك مع مستهلك.",["B2B","B2C","C2C","G2B"]);
 add(4,1,"متوسط","أكمل","أكمل: B2C تعني تعامل ______ مع مستهلك.","شركة","B2C اختصار Business to Consumer.");
 add(4,1,"متوسط","تعريف","ما المقصود بالتجارة الإلكترونية الجزئية؟","أن يتم جزء من عناصر العملية التجارية إلكترونياً، بينما يتم جزء آخر بصورة تقليدية أو مادية.","مثال ذلك شراء كتاب ورقي من متجر إلكتروني؛ الطلب إلكتروني والكتاب مادي.");
 add(4,1,"متقدم","علّل","لماذا يُعد شراء كتاب ورقي من متجر إلكتروني تجارة إلكترونية جزئية؟","لأن الطلب والشراء يتمان إلكترونياً، لكن المنتج نفسه ملموس ويُسلّم بصورة مادية.","ليست جميع عناصر العملية رقمية.");
@@ -460,11 +185,7 @@ add(4,3,"متقدم","قارن","ما الفرق بين الشهادة الرق�
 
 let selectedUnit=-1;
 const tabs=document.getElementById('unitTabs'),lessonSel=document.getElementById('lesson');
-function levelClass(lvl){
-  if(lvl==='سهل') return 'level-easy';
-  if(lvl==='متوسط') return 'level-medium';
-  return 'level-hard';
-}
+function levelClass(lvl){if(lvl==='سهل')return 'level-easy';if(lvl==='متوسط')return 'level-medium';return 'level-hard'}
 function buildTabs(){
   tabs.innerHTML='<button class="unit-btn active" data-u="-1">كل الوحدات</button>'+units.map((u,i)=>`<button class="unit-btn" data-u="${i}">الوحدة ${i+1}</button>`).join('');
   tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>{
@@ -484,15 +205,19 @@ function render(){
         lev=document.getElementById('level').value,
         k=document.getElementById('kind').value,
         l=lessonSel.value;
-  const arr=Q.filter(x=>(selectedUnit<0||x.u===selectedUnit)&&(!s||(x.q+' '+x.a+' '+x.why).toLowerCase().includes(s))&&(!lev||x.level===lev)&&(!k||x.kind===k)&&(!l||`${x.u}-${x.l}`===l));
+  const arr=Q.filter(x=>(selectedUnit<0||x.u===selectedUnit)&&(!s||(x.q+' '+x.a+' '+x.why+' '+(x.options||[]).join(' ')).toLowerCase().includes(s))&&(!lev||x.level===lev)&&(!k||x.kind===k)&&(!l||`${x.u}-${x.l}`===l));
   document.getElementById('count').textContent=`عدد الأسئلة المعروضة: ${arr.length} من أصل ${Q.length}`;
   const root=document.getElementById('questions');
-  if(!arr.length){
-    root.innerHTML='<div class="empty">لا توجد أسئلة تطابق خيارات البحث. جرّب تغيير التصفية.</div>';
-    return;
-  }
-  root.innerHTML=arr.map((x,i)=>`
-    <article class="question u-${x.u}">
+  if(!arr.length){root.innerHTML='<div class="empty">لا توجد أسئلة تطابق خيارات البحث. جرّب تغيير التصفية.</div>';return}
+  root.innerHTML=arr.map((x,i)=>{
+    const hasOptions=x.kind==='اختيار من متعدد'&&Array.isArray(x.options)&&x.options.length===4;
+    const optionsHTML=hasOptions?`<div class="options-list">${x.options.map((option,j)=>`
+      <div class="option-item" data-option="${j}">
+        <span class="option-letter">${['أ','ب','ج','د'][j]}</span>
+        <span>${option}</span>
+      </div>`).join('')}</div>`:'';
+    const correctIndex=hasOptions?x.options.findIndex(option=>option===x.a):-1;
+    return `<article class="question u-${x.u}">
       <div class="qhead">
         <span class="badge">الوحدة ${x.u+1}</span>
         <span class="badge ${levelClass(x.level)}">${x.level}</span>
@@ -500,13 +225,26 @@ function render(){
       </div>
       <div class="lesson-name">${units[x.u].lessons[x.l]}</div>
       <h3>${i+1}. ${x.q}</h3>
-      <button class="small-btn primary" onclick="this.nextElementSibling.classList.toggle('show');this.textContent=this.nextElementSibling.classList.contains('show')?'إخفاء الإجابة':'عرض الإجابة'">عرض الإجابة</button>
+      ${optionsHTML}
+      <button class="small-btn primary" onclick="toggleAnswer(this,${hasOptions},${correctIndex})">عرض الإجابة</button>
       <div class="answer">
         <strong>الإجابة النموذجية:</strong>
         <p>${x.a}</p>
         <p><strong>توضيح:</strong> ${x.why}</p>
       </div>
-    </article>`).join('');
+    </article>`;
+  }).join('');
+}
+function toggleAnswer(button,hasOptions,correctIndex){
+  const answer=button.nextElementSibling;
+  const isShown=answer.classList.toggle('show');
+  button.textContent=isShown?'إخفاء الإجابة':'عرض الإجابة';
+  if(hasOptions){
+    const card=button.closest('.question');
+    card.querySelectorAll('.option-item').forEach((option,index)=>{
+      option.classList.toggle('correct',isShown&&index===correctIndex);
+    });
+  }
 }
 ['search','level','kind','lesson'].forEach(id=>document.getElementById(id).addEventListener(id==='search'?'input':'change',render));
 document.getElementById('reset').onclick=()=>{
