@@ -1486,13 +1486,6 @@ textarea {
     font-size: 11px;
   }
 }
-.concept-map-promo-icon svg {
-  width: 56px;
-  height: 56px;
-  display: block;
-  filter: drop-shadow(0 6px 10px rgba(6, 41, 92, 0.22));
-}
-
 </style>
 </head>
 
@@ -2066,68 +2059,16 @@ textarea {
   </section>
 
   <!-- ===== خرائط المفاهيم وأوسمتي وإنجازاتي ===== -->
- 
-   <section class="concept-map-promo" onclick="showPage('concept-maps')" role="button" tabindex="0"
-         onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showPage('concept-maps');}">
-  <div class="concept-map-promo-icon" aria-hidden="true">
-    <svg viewBox="0 0 120 110" width="56" height="56" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <radialGradient id="nodeBlue" cx="35%" cy="30%" r="70%">
-          <stop offset="0%" stop-color="#8be0ff"/>
-          <stop offset="55%" stop-color="#0c4da2"/>
-          <stop offset="100%" stop-color="#06295c"/>
-        </radialGradient>
-        <radialGradient id="nodeCyan" cx="35%" cy="30%" r="70%">
-          <stop offset="0%" stop-color="#b8f6ff"/>
-          <stop offset="60%" stop-color="#0ea5e9"/>
-          <stop offset="100%" stop-color="#0369a1"/>
-        </radialGradient>
-        <radialGradient id="nodeGold" cx="35%" cy="30%" r="70%">
-          <stop offset="0%" stop-color="#fff0a8"/>
-          <stop offset="60%" stop-color="#f5b400"/>
-          <stop offset="100%" stop-color="#b45309"/>
-        </radialGradient>
-        <radialGradient id="nodeOrange" cx="35%" cy="30%" r="70%">
-          <stop offset="0%" stop-color="#fed7aa"/>
-          <stop offset="60%" stop-color="#ea580c"/>
-          <stop offset="100%" stop-color="#9a3412"/>
-        </radialGradient>
-      </defs>
-
-      <!-- المسارات الهرمية -->
-      <path d="M60 27 V40 Q60 46 53 46 H35 Q29 46 29 52 V56" fill="none" stroke="#0ea5e9" stroke-width="4.5" stroke-linecap="round"/>
-      <path d="M60 27 V40 Q60 46 67 46 H85 Q91 46 91 52 V56" fill="none" stroke="#f5b400" stroke-width="4.5" stroke-linecap="round"/>
-
-      <path d="M29 74 V80 Q29 84 24 84 H20 Q16 84 16 88 V90" fill="none" stroke="#0c4da2" stroke-width="4" stroke-linecap="round"/>
-      <path d="M29 74 V80 Q29 84 34 84 H38 Q42 84 42 88 V90" fill="none" stroke="#0ea5e9" stroke-width="4" stroke-linecap="round"/>
-
-      <path d="M91 74 V80 Q91 84 86 84 H82 Q78 84 78 88 V90" fill="none" stroke="#ea580c" stroke-width="4" stroke-linecap="round"/>
-      <path d="M91 74 V80 Q91 84 96 84 H100 Q104 84 104 88 V90" fill="none" stroke="#f5b400" stroke-width="4" stroke-linecap="round"/>
-
-      <!-- العقدة العليا -->
-      <circle cx="60" cy="18" r="11.5" fill="url(#nodeBlue)" stroke="#ffffff" stroke-width="1.5"/>
-      <ellipse cx="56.5" cy="14" rx="3.8" ry="2.2" fill="#ffffff" opacity="0.7" transform="rotate(-25 56.5 14)"/>
-
-      <!-- المستوى الثاني -->
-      <circle cx="29" cy="64" r="10" fill="url(#nodeCyan)" stroke="#ffffff" stroke-width="1.4"/>
-      <circle cx="91" cy="64" r="10" fill="url(#nodeGold)" stroke="#ffffff" stroke-width="1.4"/>
-
-      <!-- المستوى الثالث -->
-      <circle cx="16" cy="96" r="8.2" fill="url(#nodeBlue)" stroke="#ffffff" stroke-width="1.2"/>
-      <circle cx="42" cy="96" r="8.2" fill="url(#nodeCyan)" stroke="#ffffff" stroke-width="1.2"/>
-      <circle cx="78" cy="96" r="8.2" fill="url(#nodeOrange)" stroke="#ffffff" stroke-width="1.2"/>
-      <circle cx="104" cy="96" r="8.2" fill="url(#nodeGold)" stroke="#ffffff" stroke-width="1.2"/>
-    </svg>
-  </div>
-
-  <div class="concept-map-promo-text">
-    <span class="concept-map-eyebrow">تعلّم بصري • افهم • اربط • تذكّر</span>
-    <h2>خرائط المفاهيم</h2>
-    <p>اكتشف أفكار الوحدات الدراسية وروابطها من خلال خرائط مفاهيم منظمة وملونة.</p>
-  </div>
-  <span class="concept-map-promo-action">استكشف الخرائط ←</span>
-</section>
-
+  <div class="home-extras-row">
+    <section class="feature-card home-extra-card" onclick="showPage('concept-maps')" role="button" tabindex="0"
+             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showPage('concept-maps');}">
+      <div class="home-extra-content">
+        <div class="feature-icon-box home-extra-icon" aria-hidden="true">🗺️</div>
+        <h3>خرائط المفاهيم</h3>
+        <p>أفكار الوحدات الدراسية وروابطها من خلال خرائط مفاهيم منظمة وملونة.</p>
+      </div>
+      <span class="card-pill-btn"><span>استكشف الخرائط</span><span class="arrow-circle">←</span></span>
+    </section>
 
     <section class="feature-card home-extra-card achievements-promo-card" onclick="showPage('achievements')" role="button" tabindex="0"
              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showPage('achievements');}">
@@ -2156,7 +2097,7 @@ textarea {
     <div>
       <h2>خرائط المفاهيم</h2>
       <p>ملخصات بصرية تساعدك على تنظيم المعلومات وربط المفاهيم في كل وحدة دراسية.</p>
-      <button type="button" class="concept-maps-back" onclick="backToConceptMaps()">العودة إلى الخرائط ↩️</button>
+      <button type="button" class="concept-maps-back" onclick="backToConceptMaps()">← العودة إلى صفحة الخرائط</button>
     </div>
   </section>
 
@@ -2932,3 +2873,4 @@ const CONCEPT_MAPS = {
 </script>
 </body>
 </html>
+
