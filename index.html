@@ -1377,33 +1377,115 @@ select,
 textarea {
   border-radius: 10px !important;
 }
+/* ===== بطاقتا الخرائط والأوسمة: مطابقة للبطاقات الرئيسية ===== */
 .home-extras-row {
-  display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
-  margin-bottom: 24px;
+  margin: 0 0 24px;
   align-items: stretch;
 }
 
-
-.home-extras-row .concept-map-promo {
-  flex-direction: column !important;
-  align-items: flex-start !important;
-  justify-content: space-between !important;
-  gap: 14px;
-  margin: 0 !important;
-  height: 100%;
+.home-extra-card {
+  min-width: 0;
+  min-height: 190px;
+  margin: 0;
+  padding: 20px 18px;
+  text-align: center;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
 }
 
-.home-extras-row .concept-map-promo-text {
+.home-extra-content {
   width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-.home-extras-row .concept-map-promo .concept-map-promo-action {
-  margin-top: auto;
+.home-extra-icon {
+  width: 88px;
+  height: 88px;
+  margin: 0 auto 10px;
+  font-size: 55px;
+  line-height: 1;
+  background: transparent;
+  filter: drop-shadow(0 5px 5px rgba(6, 41, 92, .16));
 }
 
- 
+.home-extra-card h3 {
+  font-size: 19.5px;
+  font-weight: 900;
+  color: var(--navy-dark);
+  margin: 0 0 4px;
+}
+
+.home-extra-card p {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin: 0 0 12px;
+}
+
+.home-extra-card .card-pill-btn {
+  width: 90%;
+  min-height: 40px;
+  padding: 9px 14px;
+  border-radius: 12px;
+  font-size: 14.5px;
+}
+
+.achievements-promo-badge {
+  display: inline-block;
+  margin: 0 0 10px;
+  padding: 3px 10px;
+  border-radius: 8px;
+  background: #e3f2fd;
+  color: var(--navy-dark);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+@media (max-width: 600px) {
+  .home-extras-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .home-extra-card {
+    min-height: 190px;
+    padding: 16px 10px;
+  }
+
+  .home-extra-icon {
+    width: 76px;
+    height: 76px;
+    font-size: 48px;
+  }
+
+  .home-extra-card h3 {
+    font-size: 15px;
+  }
+
+  .home-extra-card p {
+    font-size: 11px;
+    line-height: 1.6;
+  }
+
+  .home-extra-card .card-pill-btn {
+    width: 100%;
+    padding: 8px 6px;
+    font-size: 11px;
+    gap: 5px;
+  }
+
+  .home-extra-card .arrow-circle {
+    width: 19px;
+    height: 19px;
+    font-size: 11px;
+  }
+}
 </style>
 </head>
 
@@ -1978,30 +2060,27 @@ textarea {
 
   <!-- ===== خرائط المفاهيم وأوسمتي وإنجازاتي ===== -->
   <div class="home-extras-row">
-    <section class="concept-map-promo" onclick="showPage('concept-maps')" role="button" tabindex="0"
+    <section class="feature-card home-extra-card" onclick="showPage('concept-maps')" role="button" tabindex="0"
              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showPage('concept-maps');}">
-      <div class="concept-map-promo-icon" aria-hidden="true">🗺️</div>
-      <div class="concept-map-promo-text">
-        <span class="concept-map-eyebrow">تعلّم بصري • افهم • اربط • تذكّر</span>
-        <h2>خرائط المفاهيم</h2>
+      <div class="home-extra-content">
+        <div class="feature-icon-box home-extra-icon" aria-hidden="true">🗺️</div>
+        <h3>خرائط المفاهيم</h3>
         <p>اكتشف أفكار الوحدات الدراسية وروابطها من خلال خرائط مفاهيم منظمة وملونة.</p>
       </div>
-      <span class="concept-map-promo-action">استكشف الخرائط ←</span>
+      <span class="card-pill-btn"><span>استكشف الخرائط</span><span class="arrow-circle">←</span></span>
     </section>
 
-    <section class="concept-map-promo achievements-promo-card" onclick="showPage('achievements')" role="button" tabindex="0"
+    <section class="feature-card home-extra-card achievements-promo-card" onclick="showPage('achievements')" role="button" tabindex="0"
              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showPage('achievements');}">
-      <div class="concept-map-promo-icon" aria-hidden="true">🏆</div>
-      <div class="concept-map-promo-text">
-        <span class="concept-map-eyebrow">تحفيز • تقدّم • تميّز</span>
-        <h2>أوسمتي وإنجازاتي</h2>
+      <div class="home-extra-content">
+        <div class="feature-icon-box home-extra-icon" aria-hidden="true">🏆</div>
+        <h3>أوسمتي وإنجازاتي</h3>
         <p>اكتشف الأوسمة التي حصلت عليها وتابع تقدمك في الوحدات.</p>
         <span class="achievements-promo-badge" id="homeAchievementsCount">0 / 20 وساماً</span>
       </div>
-      <span class="concept-map-promo-action">عرض الأوسمة ←</span>
+      <span class="card-pill-btn"><span>عرض الأوسمة</span><span class="arrow-circle">←</span></span>
     </section>
   </div>
-
 
   <section class="unified-stats-bar">
     <div class="stat-cell"><span class="stat-badge-icon">📘</span><div class="stat-info"><span class="stat-num">5</span><span class="stat-txt">وحدات تعليمية</span></div></div>
