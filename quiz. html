@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>الاختبار الشامل لمادة المعلوماتية - الصف العاشر</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #06295c;
+      --blue: #0c4da2;
+      --sky: #0ea5e9;
+      --bg: #eef5fc;
+      --surface: #ffffff;
+      --border: #cfe1f5;
+      --text: #0b294e;
+      --ok-bg: #e7f6ee;
+      --ok-bd: #1f8a5b;
+      --err-bg: #fdecec;
+      --err-bd: #c62828;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 24px 16px 48px;
+    }
+    .container { max-width: 920px; margin: 0 auto; }
+    .header {
+      background: linear-gradient(to left, var(--navy), var(--blue), var(--sky));
+      color: #fff;
+      padding: 24px 28px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .header h1 { font-size: 24px; font-weight: 900; }
+    .header p { font-size: 14px; opacity: 0.92; }
+    .back-btn {
+      background: rgba(255,255,255,0.18);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.45);
+      padding: 8px 16px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 800;
+    }
+    .meta-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .meta-bar input {
+      flex: 1;
+      min-width: 220px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+    }
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-right: 5px solid var(--blue);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+    }
+    .q-card.correct { border-right-color: var(--ok-bd); background: #f8fcf9; }
+    .q-card.wrong { border-right-color: var(--err-bd); background: #fff9f9; }
+    .q-title { font-weight: 800; font-size: 16px; margin-bottom: 10px; }
+    .options { display: grid; gap: 8px; }
+    .opt {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      background: #f9fcff;
+    }
+    .opt input { accent-color: var(--blue); }
+    .feedback { margin-top: 10px; font-size: 13.5px; font-weight: 700; }
+    .feedback.ok { color: var(--ok-bd); }
+    .feedback.err { color: var(--err-bd); }
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+    .btn-primary {
+      background: linear-gradient(to left, var(--navy), var(--blue));
+      color: #fff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .btn-secondary {
+      background: #fff;
+      color: var(--navy);
+      border: 1px solid var(--border);
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .result-box {
+      display: none;
+      background: var(--surface);
+      border: 2px solid var(--blue);
+      border-radius: 18px;
+      padding: 20px;
+      margin-top: 20px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <h1>الاختبار الشامل لمادة المعلوماتية</h1>
+        <p>الصف العاشر — 20 سؤالاً تغطي جميع الوحدات الخمس</p>
+      </div>
+      <a class="back-btn" href="index.html">← العودة للمنصة</a>
+    </div>
+
+    <div class="meta-bar">
+      <input type="text" id="studentName" placeholder="أدخل اسم الطالب / الطالبة لحفظ النتيجة (اختياري)">
+      <span id="progressCount">تمت الإجابة: 0 / 20</span>
+    </div>
+
+    <form id="quizForm"></form>
+
+    <div class="actions">
+      <button type="button" class="btn-primary" onclick="gradeQuiz()">تصحيح الاختبار وحفظ النتيجة</button>
+      <button type="button" class="btn-secondary" onclick="resetQuiz()">إعادة المحاولة</button>
+    </div>
+
+    <div id="resultBox" class="result-box"></div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+      {
+        q: "في قاعدة معطيات (Access) تربط جدول «الطلاب» بجدول «التسجيل»، أي إجراء يحمي السجلات من حذف طالب ما تزال له قيود مرتبطة في جدول التسجيل دون ترك سجلات يتيمة؟",
+        options: ["تفعيل فرض التكامل المرجعي", "حذف المفتاح الأساسي مؤقتاً", "تحويل الجدول إلى ملف نصي", "تعطيل الفهرسة التلقائية"],
+        answer: "تفعيل فرض التكامل المرجعي"
+      },
+      {
+        q: "عند تصميم نموذج إدخال في واجهة رسومية (GUI) لاختيار «طريقة الدفع» بحيث يُسمح للمستخدم بانتقاء خيار واحد فقط من ثلاثة خيارات، أي مكوّن يُعد الأنسب؟",
+        options: ["أزرار الخيار (Radio Buttons)", "مربعات النص (Text Boxes)", "شريط التمرير (Slider)", "ملصق نصي (Label)"],
+        answer: "أزرار الخيار (Radio Buttons)"
+      },
+      {
+        q: "في لغة C#، ما السمة الأساسية التي يجب توافرها في تابع عودي (Recursive Function) لضمان عدم حدوث حلقة لا نهائية أو خطأ تجاوز المكدس؟",
+        options: ["تضمين شرط توقف وتقليص المعامل", "استخدام متغير عام فقط", "إلغاء القيم المرجعة", "تكرار الاستدعاء داخل حلقة while"],
+        answer: "تضمين شرط توقف وتقليص المعامل"
+      },
+      {
+        q: "في تطبيق رسم على App Inventor يستخدم Canvas1، أي زوج من الأحداث والإحداثيات يضمن رسم خط متصل يتبع حركة إصبع المستخدم بدقة؟",
+        options: ["Dragged مع prevX, prevY إلى currentX, currentY", "GotFocus مع X, Y ثابتين", "Timer مع Width, Height", "ScreenInitialize مع 0, 0"],
+        answer: "Dragged مع prevX, prevY إلى currentX, currentY"
+      },
+      {
+        q: "عند رفع ملفات صوتية وصورية إلى مشروع App Inventor لتشغيل قصيدة، ما الممارسة الأكثر أماناً لتجنب أعطال التحميل أو القراءة في بيئات التطوير؟",
+        options: ["تسمية الملفات بأحرف لاتينية دون مسافات", "ضغط الملفات داخل أرشيف ZIP داخل Media", "استخدام رموز خاصة ومسافات طويلة", "تغيير اللاحقة إلى txt"],
+        answer: "تسمية الملفات بأحرف لاتينية دون مسافات"
+      },
+      {
+        q: "في تطبيق تحديد الموقع الجغرافي عبر LocationSensor1، أي حدث يُعد الأنسب لتحديث حقول خطوط الطول والعرض والارتفاع تلقائياً عند تحرك المستخدم؟",
+        options: ["حدث LocationChanged", "حدث BackPressed", "حدث ErrorOccurred", "حدث Initialize"],
+        answer: "حدث LocationChanged"
+      },
+      {
+        q: "ما الفرق الجوهري بين استخدام المحاكي (Emulator) وتصدير التطبيق إلى APK في دورة تطوير تطبيقات أندرويد؟",
+        options: ["المحاكي للمعاينة السريعة و APK للتثبيت", "المحاكي يعمل دون Blocks و APK بلا Designer", "لا يوجد فرق بينهما", "APK يعمل داخل المتصفح فقط"],
+        answer: "المحاكي للمعاينة السريعة و APK للتثبيت"
+      },
+      {
+        q: "في الشبكات الحاسوبية، ما الوظيفة الأساسية لعنوان الشبكة (IP) عند تبادل البيانات بين جهازين متصلين؟",
+        options: ["تحديد هوية الجهاز ومساره المنطقي", "زيادة سعة القرص الصلب", "ضغط ملفات الفيديو", "إيقاف جدار الحماية"],
+        answer: "تحديد هوية الجهاز ومساره المنطقي"
+      },
+      {
+        q: "عند مشاركة طابعة أو مجلد عبر شبكة محلية، أي إعداد يُعد ضرورياً لضمان وصول الأجهزة المصرح لها فقط دون تعريض البيانات للعبث؟",
+        options: ["ضبط أذونات الوصول والمشاركة بدقة", "إلغاء كلمات المرور", "فتح جميع المنافذ للجميع", "إيقاف التحديثات الأمنية"],
+        answer: "ضبط أذونات الوصول والمشاركة بدقة"
+      },
+      {
+        q: "في التجارة الإلكترونية، أي إجراء يضمن سرية بيانات البطاقات المصرفية وسلامتها أثناء انتقالها بين متصفح العميل والخادم؟",
+        options: ["استخدام التشفير وبروتوكول اتصال آمن", "إرسال البيانات كنص عادي", "حفظ كلمة المرور في رابط الصفحة", "تعطيل شهادات الأمان"],
+        answer: "استخدام التشفير وبروتوكول اتصال آمن"
+      },
+      {
+        q: "في برنامج Microsoft Access، ما الاسم الذي يُطلق على الحقل الذي يميّز كل سجل داخل الجدول بشكل فريد ولا يسمح بتكرار قيمته؟",
+        options: ["المفتاح الأساسي (Primary Key)", "الحقل المحسوب", "المذكرة", "التقرير"],
+        answer: "المفتاح الأساسي (Primary Key)"
+      },
+      {
+        q: "ماذا يُطلق على مجموعة الخطوات المنطقية المتسلسلة والمحددة لحل مشكلة معينة قبل كتابتها بلغة برمجة؟",
+        options: ["الخوارزمية (Algorithm)", "المترجم", "القرص المرن", "المتصفح"],
+        answer: "الخوارزمية (Algorithm)"
+      },
+      {
+        q: "في واجهة المستخدم الرسومية (GUI)، أي أداة تُستخدم لإدخال النصوص أو الأرقام من قبل المستخدم؟",
+        options: ["مربع النص (TextBox)", "مؤشر التحميل", "إطار الصورة", "شريط العنوان"],
+        answer: "مربع النص (TextBox)"
+      },
+      {
+        q: "في واجهة المستخدم الرسومية (GUI)، أي أداة تسمح للمستخدم باختيار خيار واحد أو أكثر في نفس الوقت؟",
+        options: ["مربع الاختيار (CheckBox)", "زر الخيار (Radio Button)", "شريط الحالة", "قائمة الإغلاق"],
+        answer: "مربع الاختيار (CheckBox)"
+      },
+      {
+        q: "ما اسم الواجهة في برنامج App Inventor التي نستخدمها لسحب الأزرار والصور وتنسيق شكل الشاشة؟",
+        options: ["واجهة التصميم (Designer)", "واجهة الملفات", "موجه الأوامر", "مدير المهام"],
+        answer: "واجهة التصميم (Designer)"
+      },
+      {
+        q: "ما هو العنوان المحلي الذي نكتبه في المتصفح لتشغيل برنامج App Inventor محلياً على الحاسوب؟",
+        options: ["localhost:8888", "www.appinventor.local", "127.0.0.1:21", "ftp://localhost"],
+        answer: "localhost:8888"
+      },
+      {
+        q: "في برنامج App Inventor، من أي قائمة نختار تصدير التطبيق بصيغة APK لتثبيته على الهاتف؟",
+        options: ["قائمة Build", "قائمة Help", "قائمة Edit", "قائمة View"],
+        answer: "قائمة Build"
+      },
+      {
+        q: "ما اسم اللوحة التي نستخدمها للرسم بالإصبع في تطبيقات App Inventor؟",
+        options: ["Canvas", "Notifier", "Clock", "WebViewer"],
+        answer: "Canvas"
+      },
+      {
+        q: "أي مما يلي يُعد من أبرز فوائد إنشاء شبكة حاسوبية في مدرسة أو مكتب؟",
+        options: ["مشاركة الطابعات والملفات بين الأجهزة", "تقليل سعة الذاكرة في كل حاسوب", "منع النسخ الاحتياطي", "إلغاء الحاجة للبرمجيات"],
+        answer: "مشاركة الطابعات والملفات بين الأجهزة"
+      },
+      {
+        q: "ماذا يُسمى بيع وشراء السلع والخدمات عبر شبكة الإنترنت باستخدام الوسائل الإلكترونية؟",
+        options: ["التجارة الإلكترونية", "التنقيب عن البيانات", "الضغط الفاقد", "التهيئة السريعة"],
+        answer: "التجارة الإلكترونية"
+      }
+    ];
+
+    const form = document.getElementById("quizForm");
+    QUESTIONS.forEach((item, idx) => {
+      const card = document.createElement("div");
+      card.className = "q-card";
+      card.id = `qCard_${idx}`;
+      const optsHtml = item.options.map((opt, oIdx) => `
+        <label class="opt">
+          <input type="radio" name="q_${idx}" value="${opt.replace(/"/g, '&quot;')}" onchange="updateCount()">
+          <span>${opt}</span>
+        </label>
+      `).join("");
+      card.innerHTML = `<div class="q-title">${idx + 1}. ${item.q}</div><div class="options">${optsHtml}</div><div class="feedback" id="fb_${idx}"></div>`;
+      form.appendChild(card);
+    });
+
+    function updateCount() {
+      const answered = QUESTIONS.filter((_, i) => document.querySelector(`input[name="q_${i}"]:checked`)).length;
+      document.getElementById("progressCount").textContent = `تمت الإجابة: ${answered} / ${QUESTIONS.length}`;
+    }
+
+    function gradeQuiz() {
+      let score = 0;
+      QUESTIONS.forEach((item, i) => {
+        const selected = document.querySelector(`input[name="q_${i}"]:checked`);
+        const card = document.getElementById(`qCard_${i}`);
+        const fb = document.getElementById(`fb_${i}`);
+        card.classList.remove("correct", "wrong");
+        fb.classList.remove("ok", "err");
+
+        if (selected && selected.value === item.answer) {
+          score++;
+          card.classList.add("correct");
+          fb.classList.add("ok");
+          fb.textContent = "✓ إجابة صحيحة";
+        } else {
+          card.classList.add("wrong");
+          fb.classList.add("err");
+          fb.textContent = `✕ الإجابة الصحيحة: ${item.answer}`;
+        }
+      });
+
+      const pct = Math.round((score / QUESTIONS.length) * 100);
+      const box = document.getElementById("resultBox");
+      box.style.display = "block";
+      box.innerHTML = `<h2>نتيجتك: ${score} من ${QUESTIONS.length} (${pct}%)</h2>`;
+
+      const studentName = document.getElementById("studentName").value.trim();
+      if (studentName) {
+        try {
+          const key = "inf10_student_results_v1";
+          const list = JSON.parse(localStorage.getItem(key) || "[]");
+          list.unshift({
+            name: studentName,
+            quiz: "الاختبار الشامل (جميع الوحدات)",
+            score: `${score}/${QUESTIONS.length}`,
+            date: new Date().toLocaleDateString("ar-SY")
+          });
+          localStorage.setItem(key, JSON.stringify(list));
+        } catch (e) {}
+      }
+      box.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function resetQuiz() {
+      form.reset();
+      document.querySelectorAll(".q-card").forEach(c => c.classList.remove("correct", "wrong"));
+      document.querySelectorAll(".feedback").forEach(f => { f.textContent = ""; f.classList.remove("ok", "err"); });
+      document.getElementById("resultBox").style.display = "none";
+      updateCount();
+    }
+  </script>
+</body>
+</html>
