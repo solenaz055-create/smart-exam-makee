@@ -2060,19 +2060,15 @@ textarea {
 
   <!-- ===== خرائط المفاهيم وأوسمتي وإنجازاتي ===== -->
   <div class="home-extras-row">
-    <div class="concept-map-promo-icon" aria-hidden="true">
-  <svg viewBox="0 0 64 64" width="52" height="52" fill="none">
-    <rect x="21" y="3" width="22" height="17" rx="5" fill="#668BA5"/>
-    <path d="M32 20V29M12 29H52M12 29V38M32 29V38M52 29V38"
-      stroke="#456B85" stroke-width="3" stroke-linecap="round"/>
-    <rect x="3" y="38" width="18" height="20" rx="5" fill="#91B99B"/>
-    <rect x="23" y="38" width="18" height="20" rx="5" fill="#83A9D5"/>
-    <rect x="43" y="38" width="18" height="20" rx="5" fill="#79BDB8"/>
-    <path d="M8 45H16M8 50H16M28 45H36M28 50H36M48 45H56M48 50H56"
-      stroke="#F7FBFD" stroke-width="2" stroke-linecap="round"/>
-  </svg>
-</div>
-
+    <section class="feature-card home-extra-card" onclick="showPage('concept-maps')" role="button" tabindex="0"
+             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showPage('concept-maps');}">
+      <div class="home-extra-content">
+        <div class="feature-icon-box home-extra-icon" aria-hidden="true">🗺️</div>
+        <h3>خرائط المفاهيم</h3>
+        <p>أفكار الوحدات الدراسية وروابطها من خلال خرائط مفاهيم منظمة وملونة.</p>
+      </div>
+      <span class="card-pill-btn"><span>استكشف الخرائط</span><span class="arrow-circle">←</span></span>
+    </section>
 
     <section class="feature-card home-extra-card achievements-promo-card" onclick="showPage('achievements')" role="button" tabindex="0"
              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showPage('achievements');}">
@@ -2097,28 +2093,13 @@ textarea {
 <!-- ===== صفحة خرائط المفاهيم ===== -->
 <div id="concept-maps" class="page hidden">
   <section class="concept-maps-header">
-    <div class="concept-maps-header-icon" aria-hidden="true">
-       <svg viewBox="0 0 64 64" width="52" height="52" fill="none">
-    <rect x="21" y="3" width="22" height="17" rx="5" fill="#668BA5"/>
-    <path d="M32 20V29M12 29H52M12 29V38M32 29V38M52 29V38"
-      stroke="#456B85" stroke-width="3" stroke-linecap="round"/>
-    <rect x="3" y="38" width="18" height="20" rx="5" fill="#91B99B"/>
-    <rect x="23" y="38" width="18" height="20" rx="5" fill="#83A9D5"/>
-    <rect x="43" y="38" width="18" height="20" rx="5" fill="#79BDB8"/>
-    <path d="M8 45H16M8 50H16M28 45H36M28 50H36M48 45H56M48 50H56"
-      stroke="#F7FBFD" stroke-width="2" stroke-linecap="round"/>
-       </svg>
-    </div>
+    <div class="concept-maps-header-icon" aria-hidden="true">🗺️</div>
     <div>
       <h2>خرائط المفاهيم</h2>
       <p>ملخصات بصرية تساعدك على تنظيم المعلومات وربط المفاهيم في كل وحدة دراسية.</p>
       <button type="button" class="concept-maps-back" onclick="backToConceptMaps()">← العودة إلى صفحة الخرائط</button>
     </div>
   </section>
- 
-
-</div>
-
 
 
   <div class="concept-maps-intro">
@@ -2892,4 +2873,3 @@ const CONCEPT_MAPS = {
 </script>
 </body>
 </html>
-
